@@ -420,18 +420,12 @@ learn82 = [
 ]
 
 q82 = []
-# Do and Learn 1: nets of a cuboid E, F, G, H (L=4, W=2, H=1)
+# Book p.60: preserve the actual face arrangement of each choice.
 u = 20
-fE = cuboid_net(30, 10, 4, 2, 1, YELLOW)
-fF = [rect(30, 30, 80, 40, YELLOW), rect(30, 10, 80, 20, YELLOW), rect(30, 70, 80, 20, YELLOW), rect(30, 90, 80, 40, YELLOW), rect(10, 30, 20, 40, YELLOW)]
-fG = cuboid_net(30, 10, 4, 2, 1, YELLOW) + [rect(130, 10, 20, 20, YELLOW)]
-fH = [rect(30, 30, 80, 40, YELLOW), rect(30, 10, 80, 20, YELLOW), rect(30, 70, 80, 20, YELLOW), rect(30, 90, 80, 40, YELLOW),
-      rect(-10, 30, 40, 40, YELLOW), rect(110, 30, 40, 40, YELLOW)]
-nets_cuboid = {"E": (fE, [(4, 2)] * 2 + [(4, 1)] * 2 + [(2, 1)] * 2), "F": (fF, [(4, 2)] * 2 + [(4, 1)] * 2 + [(2, 1)]),
-               "G": (fG, [(4, 2)] * 2 + [(4, 1)] * 2 + [(2, 1)] * 2 + [(1, 1)]), "H": (fH, [(4, 2)] * 2 + [(4, 1)] * 2 + [(2, 2)] * 2)}
-need = sorted([(4, 2)] * 2 + [(4, 1)] * 2 + [(2, 1)] * 2)
-for k, (_, faces) in nets_cuboid.items():
-    check(sorted(faces) == need, k == "E", f"p.60 Q1 net {k}")
+fE = [rect(10,70,20,10,YELLOW), rect(30,70,60,10,YELLOW), rect(90,70,20,10,YELLOW), rect(110,70,60,10,YELLOW), rect(110,50,60,20,YELLOW), rect(110,80,60,20,YELLOW)]
+fF = [rect(30,10,20,10,YELLOW), rect(50,10,60,10,YELLOW), rect(30,20,20,10,YELLOW), rect(50,20,60,10,YELLOW), rect(10,30,20,60,YELLOW), rect(30,30,20,60,YELLOW)]
+fG = [rect(30,20,60,20,YELLOW), rect(30,40,60,10,YELLOW), rect(30,50,60,10,YELLOW), rect(30,60,60,20,YELLOW), rect(10,40,20,10,YELLOW), rect(90,50,20,10,YELLOW)]
+fH = [rect(30,40,60,20,YELLOW), rect(30,30,60,10,YELLOW), rect(30,60,60,10,YELLOW), rect(20,40,10,20,YELLOW), rect(90,40,10,20,YELLOW)]
 
 
 def shift(items, dx, dy):
@@ -450,41 +444,48 @@ q82.append(Q("Do and Learn 1", 60, "Which of the following are the nets of a cub
              "The cuboid needs 6 faces in 3 matching pairs: 2 big tops, 2 long sides, 2 small ends.",
              ["The cuboid needs: 2 big rectangles, 2 long thin rectangles and 2 small end rectangles. That is 6 faces.",
               "<b>E</b>: 6 faces, 3 matching pairs, and the ends are on opposite sides ✓",
-              "<b>F</b>: only 5 faces. One end is missing ✗",
-              "<b>G</b>: 7 faces. There is an extra face ✗",
-              "<b>H</b>: the 2 end faces are too big. They do not fit the ends of the cuboid ✗"],
+              "<b>F</b>: the long faces would not make the wide top and bottom of the given cuboid ✗",
+              "<b>G</b>: the wide faces are next to each other around the strip. They must be opposite faces ✗",
+              "<b>H</b>: only 5 faces. The other large face is missing ✗"],
              "E", "Only E has exactly the 6 faces of the cuboid, in the right places.", fig60a))
 
 # Do and Learn 2: nets of a prism P, Q, R, S
 def tri_l(x, y):
-    return poly([[x, y], [x, y + 40], [x - 34, y + 20]], BLUE)
+    return poly([[x, y], [x, y + 40], [x - 20 * math.sqrt(3), y + 20]], BLUE)
 
 
 def tri_r(x, y):
-    return poly([[x, y], [x, y + 40], [x + 34, y + 20]], BLUE)
+    return poly([[x, y], [x, y + 40], [x + 20 * math.sqrt(3), y + 20]], BLUE)
 
 
 def strip(x, y, n):
     return [rect(x, y + 40 * i, 80, 40, BLUE) for i in range(n)]
 
 
-netP = strip(40, 10, 3) + [tri_l(40, 50), tri_r(120, 90)]          # triangles on opposite ends ✓
-netQ = strip(40, 10, 3) + [tri_l(40, 10), tri_r(120, 50)]          # ✓
-netR = strip(40, 10, 3) + [tri_l(40, 10), tri_l(40, 90)]           # both triangles on the left side: they land on the same end ✗
-netS = strip(40, 10, 2) + [tri_l(40, 10), tri_r(120, 50)]          # only 2 rectangles ✗
-prism_nets = {"P": (3, "opposite"), "Q": (3, "opposite"), "R": (3, "same"), "S": (2, "opposite")}
-for k, (rects, sides) in prism_nets.items():
-    check(rects == 3 and sides == "opposite", k in ("P", "Q"), f"p.60 Q2 net {k}")
+# Triangles are equilateral; build the sloping rectangular flaps on their edges.
+import math
+htri = 20 * math.sqrt(3)
+def flap(a, b, direction):
+    dx, dy = direction
+    return poly([a, b, [b[0]+dx,b[1]+dy], [a[0]+dx,a[1]+dy]], BLUE)
+netP = strip(40,90,1) + [tri_l(40,90), tri_r(120,90),
+    flap([120,90],[120+htri,110],[40,-2*htri]),
+    flap([120+htri,110],[120,130],[40,2*htri])]
+netQ = strip(40,30,3) + [tri_l(40,70), tri_r(120,110)]
+netR = strip(40,30,2) + [tri_l(40,30), tri_l(40,70),
+    flap([40-htri,90],[40,110],[-40,2*htri])]
+netS = strip(40,30,2) + [tri_l(40,70), tri_r(120,30),
+    flap([120+htri,50],[120,70],[40,2*htri])]
 fig60b = F(shift(netP, 0, 30) + [txt(80, 20, "P", 20)] + shift(netQ, 190, 30) + [txt(270, 20, "Q", 20)]
-           + shift(netR, 0, 200) + [txt(80, 190, "R", 20)] + shift(netS, 190, 200) + [txt(270, 190, "S", 20)]
-           + tri_prism(390, 120, 70, 60, 90, BLUE) + [txt(440, 210, "prism", 15)], 500, 340)
+           + shift(netR, 0, 260) + [txt(80, 250, "R", 20)] + shift(netS, 190, 260) + [txt(270, 250, "S", 20)]
+           + tri_prism(390, 120, 70, 60, 90, BLUE) + [txt(440, 210, "prism", 15)], 500, 460)
 q82.append(Q("Do and Learn 2", 60, "Which of the following are the nets of a prism?",
              "A triangular prism needs 3 rectangles and 2 triangles. The triangles must end up at opposite ends.",
              ["The prism needs <b>3 rectangles</b> and <b>2 triangles</b>, one triangle at each end.",
               "<b>P</b>: 3 rectangles, 1 triangle on the left and 1 on the right ✓",
               "<b>Q</b>: 3 rectangles, triangles on opposite sides ✓",
               "<b>R</b>: both triangles are on the same side. When you fold it, they cover the same end ✗",
-              "<b>S</b>: only 2 rectangles. The tube cannot close ✗"],
+              "<b>S</b>: the sloping rectangle folds onto a rectangle already there. Another side stays open ✗"],
              "P and Q", "P and Q have 3 rectangles and a triangle at each end.", fig60b))
 
 dl3 = [
@@ -536,20 +537,22 @@ strip4 = [poly(eq_tri(30, 20, s), ORANGE), poly([[30 + s / 2, 20], [30 + 1.5 * s
 big = [poly([[230, 20], [330, 20], [280, 20 + 2 * tri_h]], "#FFAB91"), seg([255, 20 + tri_h], [305, 20 + tri_h]),
        seg([255, 20 + tri_h], [280, 20]), seg([305, 20 + tri_h], [280, 20])]
 sqnet = shift(sq_pyr_net, -60, 170)
-five = [poly(eq_tri(230, 200, s), BLUE), poly([[255, 200], [305, 200], [280, 200 + tri_h]], BLUE), poly(eq_tri(280, 200, s), BLUE),
-        poly([[305, 200], [355, 200], [330, 200 + tri_h]], BLUE), poly(eq_tri(330, 200, s), BLUE)]
-pyr_nets = {"1": (4, "triangles only"), "2": (4, "triangles only"), "3": (5, "has a square"), "4": (5, "triangles only")}
-for k, (faces, kind) in pyr_nets.items():
-    check(faces == 4 and kind == "triangles only", k in ("1", "2"), f"p.62 net {k}")
-fig62 = F(strip4 + [txt(20, 15, "1", 18)] + big + [txt(220, 15, "2", 18)] + sqnet + [txt(20, 185, "3", 18)] + five + [txt(220, 190, "4", 18)]
+# Book p.62 choice 4: FOUR triangles meet at one vertex. A tetrahedron
+# has only THREE faces at each vertex, so face-count alone is insufficient.
+four_fan = [poly(t, BLUE) for t in [
+    [[230,200],[230,250],[273.3,225]],
+    [[230,250],[273.3,275],[273.3,225]],
+    [[273.3,275],[316.6,250],[273.3,225]],
+    [[316.6,250],[316.6,200],[273.3,225]]]]
+fig62 = F(strip4 + [txt(20, 15, "1", 18)] + big + [txt(220, 15, "2", 18)] + sqnet + [txt(20, 185, "3", 18)] + four_fan + [txt(220, 190, "4", 18)]
           + shift(tri_pyramid(160, 0, 140, 110, GREEN), 300, 130), 560, 400)
 q82.append(Q("Exercise 1 (b)", 62, "Tick (✓) all the nets that form the given solid.<br>(b) Pyramid (a triangular pyramid)",
              "This pyramid has 4 faces, and all 4 are triangles.",
              ["The triangular pyramid has a triangle base and 3 triangle sides: <b>4 triangles</b>.",
               "Net 1: a strip of 4 triangles ✓", "Net 2: a big triangle made of 4 triangles ✓",
               "Net 3: it has a square base. That makes a square pyramid, not this one ✗",
-              "Net 4: it has 5 triangles. That is one too many ✗"],
-             "Nets 1 and 2", "Only nets 1 and 2 have exactly 4 triangles.", fig62))
+              "Net 4: all 4 triangles meet at one point. Only 3 faces can meet at a corner of this pyramid, so it cannot fold correctly ✗"],
+             "Nets 1 and 2", "Nets 1 and 2 fold into the pyramid without overlapping faces.", fig62))
 
 # Exercise 1 (c): cuboid with square ends, length 4
 u = 22
@@ -598,6 +601,8 @@ ex3 = [("(a)", [(2, 1), (4, 1)]), ("(b)", [(2, 1), (4, 2)]), ("(c)", [(2, 1), (4
 for part, pink in ex3:
     check(is_cube_net(blue + pink), True, f"p.64 Q3 {part}")
     fg = F([{"t": "grid", "x": 20, "y": 20, "cols": 7, "rows": 7, "size": 26}] + cells_fig(blue, BLUE, 26, 20, 20) + cells_fig(pink, "#F48FB1", 26, 20, 20), 230, 230)
+    solution = fg
+    fg = F([{ "t": "grid", "x": 20, "y": 20, "cols": 7, "rows": 7, "size": 26}] + cells_fig(blue, BLUE, 26, 20, 20), 230, 230)
     q82.append(Q(f"Exercise 3 {part}", 64, "Color 2 more squares in the grid to complete a net of a cube. (The blue squares are given.)",
                  "A column of 4 squares makes the 4 sides around the cube. You need a top and a bottom.",
                  ["The 4 blue squares in a column fold round into a ring: front, top, back, bottom.",
@@ -605,6 +610,7 @@ for part, pink in ex3:
                   "They can be next to any of the 4 blue squares, one on each side.",
                   "The pink squares show the answer in the key. Fold it in your mind: all 6 faces are different ✓"],
                  "See the pink squares in the picture", "One square on each side of the column of 4 always makes a cube net.", fg))
+    q82[-1]["answerFig"] = solution
 
 flash82 = [
     {"front": "Net", "back": "A flat figure that folds to make a solid"},

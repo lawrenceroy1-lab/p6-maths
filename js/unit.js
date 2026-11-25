@@ -184,7 +184,7 @@ function Guided(sec) {
         <div class="q-head"><span>${q.label}</span><span class="badge">📖 p.${q.page}</span></div>
         <div class="q-body">
           <div class="q-text">${q.q}</div>
-          ${fig(q.fig)}
+          ${fig(ans && q.answerFig ? q.answerFig : q.fig)}
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}
           ${ans ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${q.answer}</span></div><div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${q.why}</div></div>` : ""}
@@ -221,7 +221,7 @@ function printGuided(sec) {
       <div class="q-card" style="margin-bottom:14px">
         <div class="q-head"><span>${esc(q.label)}</span><span class="badge">📖 p.${q.page}</span></div>
         <div class="q-body">
-          <div class="q-text">${q.q}</div>${fig(q.fig, "small")}
+          <div class="q-text">${q.q}</div>${fig(q.answerFig || q.fig, "small")}
           <div class="hint-box">💡 ${q.hint}</div>
           ${q.steps.map((s, k) => `<div class="step"><b class="n">Step ${k + 1}:</b> ${s}</div>`).join("")}
           <div class="answer-box"><div>Answer: <span class="final">${q.answer}</span></div><div class="why">✅ WHY: ${q.why}</div></div>

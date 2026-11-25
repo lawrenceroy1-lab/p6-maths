@@ -15,7 +15,9 @@ No disagreements. Every cube net was checked with a Python folding test.
 Notes for T. Roy:
 - p.64 Q3 says "six incomplete nets" but the answer key page only shows 4 grids, (a) to (d). The site has those 4.
 - Photos of objects (p.51, p.52) are replaced with simple drawings of the solid.
-- The nets on p.60 and p.62 are redrawn. They are not exact copies, but each one has the same right or wrong answer as in the key.
+- 25 Nov review: p.60 choices E–H and P–S now preserve the book's face arrangements. Independent 3D folding confirms E and P/Q only.
+- p.62 choice 4 has FOUR triangles meeting at one point, not five. Diagram and English/Thai explanation corrected; it cannot form a tetrahedron.
+- p.64 cube-completion grids now hide the pink solution squares until Show answer. Print answers retain the solution.
 
 ## Unit 9
 No disagreements. All 50 answers matched the key.
