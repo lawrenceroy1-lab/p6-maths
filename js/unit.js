@@ -109,7 +109,18 @@ function onJump(f) {
 }
 
 // =============== 1. LEARN ===============
-// Jokes and tips (content/funXX.json, English + Thai), shown on the last Learn card. Missing file = no box.
+// A small moving picture on every Learn card, picked from words in the card title (no files to download).
+const STICKERS = [["compass", "🧭"], ["protractor", "📐"], ["ruler", "📏"], ["tool", "🧰"], ["grid", "🟩"], ["right", "📐"], ["circle", "⭕"], ["radius", "⭕"],
+  ["diameter", "⭕"], ["chord", "⭕"], ["string", "🧵"], ["equilateral", "🔺"], ["isosceles", "🔺"], ["scalene", "🔺"], ["angle", "📐"], ["triangle", "🔺"],
+  ["cube", "🎲"], ["cuboid", "📦"], ["box", "📦"], ["cone", "🍦"], ["cylinder", "🥫"], ["sphere", "⚽"], ["ball", "⚽"], ["pyramid", "🔺"], ["prism", "🍫"],
+  ["net", "✂️"], ["fold", "✂️"], ["face", "🧊"], ["edge", "🧊"], ["vertex", "📍"], ["draw", "✏️"], ["example", "✏️"]];
+const MOVES = ["wobble", "bounce", "spin", "float"];
+function sticker(c, i) {
+  const t = plain(c.title).toLowerCase(), hit = STICKERS.find(([w]) => t.includes(w));
+  return `<span class="sticker ${MOVES[i % MOVES.length]}" aria-hidden="true">${hit ? hit[1] : "⭐"}</span>`;
+}
+
+// Tips (content/funXX.json, English + Thai), shown on the last Learn card. Missing file = no box.
 let FUN = null;
 function loadFun() {
   if (FUN) return Promise.resolve(FUN);
@@ -119,8 +130,7 @@ function funBox(sec) {
   const f = FUN && FUN[sec.id];
   if (!f) return "";
   const t = x => U(x[0], x[1]);
-  return `<div class="funbox"><b>😄 ${U("On the funny side", "มุมขำขัน")}</b><div>${t(f.joke)}</div></div>
-    <div class="tipbox"><b>💡 ${U("Tip", "เคล็ดลับ")}</b><div>${t(f.tip)}</div></div>`;
+  return `<div class="tipbox"><b>💡 ${U("Tip", "เคล็ดลับ")}</b><div>${t(f.tip)}</div></div>`;
 }
 
 function Learn(sec) {
@@ -133,7 +143,7 @@ function Learn(sec) {
       <div class="learn-card">
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
-        <h3>${c.title}</h3>
+        <h3>${sticker(c, i)}${c.title}</h3>
         ${fig(c.fig)}
         <div>${c.html}</div>
         ${c.stepFigs ? `${stepView(c.steps, c.stepFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
@@ -174,7 +184,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=36");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=37");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();

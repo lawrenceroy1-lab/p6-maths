@@ -1,6 +1,20 @@
-{"8-1": {"joke": ["Why did the cone go to the party? Because it was a cool ice cream cone!", "ทำไมกรวยไปงานปาร์ตี้? เพราะมันเป็นโคนไอศกรีมสุดเท่!"],
-         "tip": ["Count the flat faces and look for a point (vertex). Round with no face = sphere.", "นับหน้าแบน แล้วดูว่ามีจุดยอดไหม กลมและไม่มีหน้า = ทรงกลม"]},
- "8-2": {"joke": ["Why did the cube love its net? Because the net always helped it fold up neatly!", "ทำไมลูกบาศก์รักรูปคลี่ของมัน? เพราะรูปคลี่ช่วยให้มันพับได้เรียบร้อย!"],
-         "tip": ["Imagine folding the net. Two squares must never land on the same side.", "ลองนึกภาพพับรูปคลี่ สองหน้าต้องไม่ไปทับกันที่ด้านเดียวกัน"]},
- "8-ch": {"joke": ["What did the pyramid say to the prism? You have got 2 bases, I only need 1!", "พีระมิดพูดกับปริซึมว่าอะไร? เธอมี 2 ฐาน ฉันมีแค่ 1 ก็พอ!"],
-          "tip": ["Faces + vertices - edges = 2 for these solids. Use it to check your counting.", "หน้า + จุดยอด - ขอบ = 2 สำหรับรูปเหล่านี้ ใช้ตรวจการนับได้"]}}
+{
+ "8-1": {
+  "tip": [
+   "Count the flat faces and look for a point (vertex). Round with no face = sphere.",
+   "นับหน้าแบน แล้วดูว่ามีจุดยอดไหม กลมและไม่มีหน้า = ทรงกลม"
+  ]
+ },
+ "8-2": {
+  "tip": [
+   "Imagine folding the net. Two squares must never land on the same side.",
+   "ลองนึกภาพพับรูปคลี่ สองหน้าต้องไม่ไปทับกันที่ด้านเดียวกัน"
+  ]
+ },
+ "8-ch": {
+  "tip": [
+   "Faces + vertices - edges = 2 for these solids. Use it to check your counting.",
+   "หน้า + จุดยอด - ขอบ = 2 สำหรับรูปเหล่านี้ ใช้ตรวจการนับได้"
+  ]
+ }
+}
