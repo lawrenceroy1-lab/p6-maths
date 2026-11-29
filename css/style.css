@@ -372,3 +372,8 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 .stepidx button { min-width: 40px; height: 40px; border-radius: 20px; border: 2px solid var(--teach, #1565c0); background: #fff; font-weight: 800; font-size: 1em; cursor: pointer; }
 .stepidx button.on { background: var(--teach, #1565c0); color: #fff; }
 .toolchip { display: inline-block; background: #fff8e1; border: 1px solid #ffb300; border-radius: 12px; padding: 0 8px; font-size: .8em; font-weight: 800; margin-right: 4px; }
+.funbox, .tipbox, .understood { border-radius: 14px; padding: 10px 14px; margin: 10px 0; font-size: .95em; }
+.funbox { background: #fff3e0; border: 2px dashed #ff9800; }
+.tipbox { background: #e8f5e9; border: 2px solid #66bb6a; }
+.understood { background: #e3f2fd; border: 2px solid #64b5f6; text-align: center; }
+.understood.ok { background: #e8f5e9; border-color: #66bb6a; }

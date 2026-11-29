@@ -109,8 +109,23 @@ function onJump(f) {
 }
 
 // =============== 1. LEARN ===============
+// Jokes and tips (content/funXX.json, English + Thai), shown on the last Learn card. Missing file = no box.
+let FUN = null;
+function loadFun() {
+  if (FUN) return Promise.resolve(FUN);
+  return fetch(`content/fun${DATA.unit}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => (FUN = d));
+}
+function funBox(sec) {
+  const f = FUN && FUN[sec.id];
+  if (!f) return "";
+  const t = x => U(x[0], x[1]);
+  return `<div class="funbox"><b>😄 ${U("On the funny side", "มุมขำขัน")}</b><div>${t(f.joke)}</div></div>
+    <div class="tipbox"><b>💡 ${U("Tip", "เคล็ดลับ")}</b><div>${t(f.tip)}</div></div>`;
+}
+
 function Learn(sec) {
-  let i = 0, ls = 0;   // ls = how many drawing steps are shown on this card
+  let i = 0, ls = 0;
+  loadFun().then(() => { if (i === sec.learn.length - 1) draw(); });   // ls = how many drawing steps are shown on this card
   const cards = sec.learn;
   function draw() {
     const c = cards[i];
@@ -123,6 +138,7 @@ function Learn(sec) {
         <div>${c.html}</div>
         ${c.stepFigs ? `${stepView(c.steps, c.stepFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
+      ${i === cards.length - 1 ? funBox(sec) : ""}
       <div class="btnrow">
         <button class="bigbtn grey" id="lp" ${i === 0 ? "disabled" : ""}>${U("⬅ Back", "ย้อนกลับ")}</button>
         <button class="bigbtn" id="ln">${i === cards.length - 1 ? U("Done ✅", "เสร็จแล้ว") : U("Next ➡", "ถัดไป")}</button>
@@ -158,7 +174,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=35");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=36");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -219,7 +235,8 @@ function Guided(sec) {
         <button class="bigbtn grey" id="gp" ${i === 0 ? "disabled" : ""}>${U("⬅ Previous question", "ข้อก่อนหน้า")}</button>
         <button class="bigbtn orange" id="gn" ${i === qs.length - 1 ? "disabled" : ""}>${U("Next question ➡", "ข้อถัดไป")}</button>
       </div>
-      <div class="dots">Question ${i + 1} of ${qs.length}</div>`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
+      <div class="dots">Question ${i + 1} of ${qs.length}</div>
+      ${i === qs.length - 1 ? understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
     on("gh", () => { hint = true; draw(); });
     on("gs", () => { shown++; draw(); });
@@ -229,10 +246,27 @@ function Guided(sec) {
     on("gp", () => { i--; reset(); });
     on("gn", () => { i++; reset(); });
     on("gprint", () => printGuided(sec));
+    on("uYes", () => understood(sec, 1, draw));
+    on("uNo", () => understood(sec, 0, draw));
     onJump(k => { i = k; reset(); });
   }
   function reset() { shown = 0; hint = false; ans = false; if (window.DrawPad) DrawPad.clear(); draw(); }
   draw();
+}
+
+// "Did you understand?" (from the tutoring site): one tap at the end of Guided Answers. Goes to the score sheet.
+function understoodBox(sec) {
+  const key = `understood:${DATA.unit}:${sec.id}`, got = store.get(key, null);
+  if (got === 1) return `<div class="understood ok">👍 ${U("Great! You said you understood this part.", "เยี่ยม! เธอบอกว่าเข้าใจส่วนนี้แล้ว")}</div>`;
+  if (got === 0) return `<div class="understood">🤔 ${U("That's OK! Go back to Learn, try the steps again, or ask T. Roy in class.", "ไม่เป็นไร! กลับไปที่เรียนรู้ ลองทำทีละขั้นอีกครั้ง หรือถามครูรอยในห้องเรียน")}
+    <button class="linkbtn" id="uYes">${U("Now I understand 👍", "ตอนนี้เข้าใจแล้ว 👍")}</button></div>`;
+  return `<div class="understood"><b>${U("Did you understand this part?", "เธอเข้าใจส่วนนี้ไหม?")}</b>
+    <div class="btnrow"><button class="bigbtn green" id="uYes">👍 ${U("Yes", "เข้าใจ")}</button><button class="bigbtn yellow" id="uNo">🤔 ${U("Not yet", "ยังไม่เข้าใจ")}</button></div></div>`;
+}
+function understood(sec, v, redraw) {
+  store.set(`understood:${DATA.unit}:${sec.id}`, v);
+  saveScore({ unit: (isNaN(Number(DATA.unit)) ? "Review" : Number(DATA.unit)), section: sec.title, activity: "Did you understand?", score: v, total: 1, time: 0 });
+  redraw();
 }
 
 function printGuided(sec) {

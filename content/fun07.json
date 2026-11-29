@@ -1,0 +1,62 @@
+{
+ "7-1": {
+  "joke": [
+   "Why did the triangle go to the gym? To get its angles in shape!",
+   "ทำไมรูปสามเหลี่ยมไปเข้ายิม? เพื่อให้มุมของมันฟิตและเข้ารูป!"
+  ],
+  "tip": [
+   "Look at the sides first: 3 equal = equilateral, 2 equal = isosceles, none equal = scalene.",
+   "ดูด้านก่อน: เท่ากัน 3 ด้าน = ด้านเท่า, เท่ากัน 2 ด้าน = หน้าจั่ว, ไม่เท่ากันเลย = ด้านไม่เท่า"
+  ]
+ },
+ "7-2": {
+  "joke": [
+   "Why are triangles never hungry? Their angles always add up to a full 180!",
+   "ทำไมรูปสามเหลี่ยมไม่เคยหิว? เพราะมุมของมันรวมกันได้ 180 เต็มเสมอ!"
+  ],
+  "tip": [
+   "Missing angle? Take the angles you know away from 180°.",
+   "หามุมที่หายไป? เอา 180° ลบมุมที่รู้แล้ว"
+  ]
+ },
+ "7-3": {
+  "joke": [
+   "What did the protractor say to the ruler? You are so straight, I am a little bent!",
+   "ไม้โปรแทรกเตอร์พูดกับไม้บรรทัดว่าอะไร? เธอตรงมาก ส่วนฉันโค้งนิดหน่อย!"
+  ],
+  "tip": [
+   "Sharp pencil, 0° on the line, centre of the protractor on the corner. Then draw!",
+   "ดินสอแหลม ให้ 0° ทับเส้น จุดกึ่งกลางไม้โปรแทรกเตอร์อยู่ที่มุม แล้วค่อยวาด!"
+  ]
+ },
+ "7-4": {
+  "joke": [
+   "Why is a circle so friendly? It has no sides, so it never takes sides!",
+   "ทำไมวงกลมเป็นมิตรกับทุกคน? เพราะมันไม่มีด้าน จึงไม่เคยเลือกข้าง!"
+  ],
+  "tip": [
+   "Diameter = radius × 2. Radius = diameter ÷ 2.",
+   "เส้นผ่านศูนย์กลาง = รัศมี × 2 รัศมี = เส้นผ่านศูนย์กลาง ÷ 2"
+  ]
+ },
+ "7-5": {
+  "joke": [
+   "Why did the compass get a prize? It went round and round and never gave up!",
+   "ทำไมวงเวียนได้รางวัล? เพราะมันหมุนไปรอบ ๆ และไม่เคยยอมแพ้!"
+  ],
+  "tip": [
+   "Hold the compass at the top, not the legs. Then the gap stays the same.",
+   "จับวงเวียนที่ด้านบน ไม่จับที่ขา ระยะกางจะได้ไม่เปลี่ยน"
+  ]
+ },
+ "7-ch": {
+  "joke": [
+   "Why was the obtuse angle so calm? It was never in a rush. It was more than 90!",
+   "ทำไมมุมป้านใจเย็น? เพราะมันเกิน 90 แล้ว ไม่ต้องรีบ!"
+  ],
+  "tip": [
+   "Draw the picture first and write every angle you find on it.",
+   "วาดรูปก่อน แล้วเขียนทุกมุมที่หาได้ลงในรูป"
+  ]
+ }
+}
