@@ -105,6 +105,12 @@ class Drawing:
         new = [{"t": "seg", "p": [a, b]}] + [self.label(n) for n in name]
         if show_len:
             new.append({"t": "len", "p": [a, b], "s": show_len})
+        # put the ruler body on the inside (towards the middle), so it never covers the length label outside
+        A, B = self.pts[a], self.pts[b]
+        ps = [self.pts[k] for k in self.corners]
+        cx, cy = sum(p[0] for p in ps) / len(ps), sum(p[1] for p in ps) / len(ps)
+        t = math.atan2(B[1] - A[1], B[0] - A[0])
+        side = 1 if (-math.sin(t)) * (cx - A[0]) + math.cos(t) * (cy - A[1]) > 0 else -1
         tool = [{"t": "ruler", "p": [a, b], "cm": self.cm, "side": side}]
         self.step(text, new, tool)
 

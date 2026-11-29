@@ -1044,7 +1044,7 @@ def sss_steps(d, names, a_cm, b_cm, c_cm, base_text, arc1, arc2, join1, join2, l
 
 
 # ---- p.25 Exercise 1: each side equal to CB (4 cm in the book) ----
-d = sss("ACB", 4, 4, 4, x0=70)
+d = sss("ACB", 4, 4, 4, cm=40, x0=60)
 sss_steps(d, "ACB", 4, 4, 4, "Measure CB in your book with the <b>ruler</b>. It is 4 cm. Draw CB = 4 cm.",
           "Open the <b>compass</b> to 4 cm (check it on your ruler). Put the needle on C. Draw an arc above the line.",
           "Keep the compass at 4 cm. Put the needle on B. Draw an arc that crosses the first arc.",

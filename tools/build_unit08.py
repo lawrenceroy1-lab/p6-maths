@@ -115,23 +115,31 @@ def pyramid(base, apex, fill, hidden_idx=()):
 
 
 def prism(front, d, fill, hidden_idx=()):
-    """front: polygon of the front end; d: depth offset."""
+    """front: polygon of the front end; d: depth offset (the back end is drawn up and to the right).
+    Which side faces you can see is worked out from the shape: a side face shows if it faces up or right
+    (towards the back end). Hidden edges are dashed, edges you can see are solid. (hidden_idx is no longer needed.)"""
     dx, dy = d * 0.8, -d * 0.45
     back = [[p[0] + dx, p[1] + dy] for p in front]
     n = len(front)
-    items = []
+    cx = sum(p[0] for p in front) / n
+    cy = sum(p[1] for p in front) / n
+    seen = []
     for i in range(n):
         j = (i + 1) % n
-        if i in hidden_idx or j in hidden_idx:
-            continue
-        items.append(poly([front[i], front[j], back[j], back[i]], fill))
+        ex, ey = front[j][0] - front[i][0], front[j][1] - front[i][1]
+        nx, ny = ey, -ex                                   # a normal of the edge
+        mx, my = (front[i][0] + front[j][0]) / 2 - cx, (front[i][1] + front[j][1]) / 2 - cy
+        if nx * mx + ny * my < 0:                          # make it point outwards
+            nx, ny = -nx, -ny
+        seen.append(nx * dx + ny * dy > 1e-9)
+    items = [poly([front[i], front[(i + 1) % n], back[(i + 1) % n], back[i]], fill) for i in range(n) if seen[i]]
     items.append(poly(front, fill))
     for i in range(n):
         j = (i + 1) % n
-        if i in hidden_idx or j in hidden_idx:
-            items.append(seg(back[i], back[j], True, 1.5))
-    for i in hidden_idx:
-        items.append(seg(front[i], back[i], True, 1.5))
+        if not seen[i]:
+            items.append(seg(back[i], back[j], True, 1.5))           # back edge behind the solid
+        if not seen[i] and not seen[i - 1]:
+            items.append(seg(front[i], back[i], True, 1.5))          # edge going back from a hidden corner
     return items
 
 
@@ -323,21 +331,154 @@ ex2 = [
     ("(e)", "2 pentagonal bases and quadrilateral faces", "a pentagonal prism", F(pent_prism(YELLOW)), "2 pentagon ends with 4-sided faces between them is a pentagonal prism."),
     ("(f)", "1 hexagonal base, 1 vertex and triangle faces", "a hexagonal pyramid", F(hex_pyramid(160, 190, 80, 170, YELLOW)), "A hexagon base with triangle faces meeting at a vertex is a hexagonal pyramid."),
 ]
-SEE = {"(a)": "Draw a circle (a <b>compass</b> helps). Then draw a curved line across the front, like the middle of a ball.",
-       "(b)": "Draw the front half of the round base. Use the <b>ruler</b> to draw 2 straight lines up to the vertex.",
-       "(c)": "Use the <b>ruler</b>. Draw the front edges of the base and the triangle faces you can see, up to the vertex.",
-       "(d)": "Draw the top circle. Use the <b>ruler</b> to draw the 2 straight sides. Draw the front half of the bottom circle.",
-       "(e)": "Use the <b>ruler</b>. Draw the front pentagon and the edges you can see going back to the other pentagon.",
-       "(f)": "Use the <b>ruler</b>. Draw the front edges of the hexagon base and the lines up to the vertex that you can see."}
+# ---- p.53 "Read and draw": the easy way, one line at a time (front shape, back shape, join the corners) ----
+import math as _m
+
+
+def _hull(pts):
+    """Outline around all the points (so the finished solid can be lightly coloured with no overlaps)."""
+    P = sorted(set((round(x, 1), round(y, 1)) for x, y in pts))
+    cross = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lo, up = [], []
+    for p_ in P:
+        while len(lo) >= 2 and cross(lo[-2], lo[-1], p_) <= 0:
+            lo.pop()
+        lo.append(p_)
+    for p_ in reversed(P):
+        while len(up) >= 2 and cross(up[-2], up[-1], p_) <= 0:
+            up.pop()
+        up.append(p_)
+    return [list(p_) for p_ in lo[:-1] + up[:-1]]
+
+
+def E(a, b, dash=False):
+    return seg(a, b, dash, 1.6 if dash else None)
+
+
+def oval(c, rx, ry, half=None, dash=False):
+    it = {"t": "ell", "c": c, "rx": rx, "ry": ry}
+    if half:
+        it["half"] = half
+    if dash:
+        it["dash"] = True
+    return it
+
+
+def finished(lines, pts, fill=YELLOW):
+    """Light colour behind the whole solid (no outline), then the lines on top."""
+    return F([dict(poly(_hull(pts), fill), color="none")] + lines)
+
+
+def easy_prism(front, dx, dy):
+    """Front shape, the same shape moved by (dx, dy), then join the corners. Returns the pictures for steps 2 to 5.
+    A back corner is hidden when both side faces next to it face away from us."""
+    n = len(front)
+    back = [[p[0] + dx, p[1] + dy] for p in front]
+    cx, cy = sum(p[0] for p in front) / n, sum(p[1] for p in front) / n
+    face_seen = []
+    for i in range(n):
+        a_, b_ = front[i], front[(i + 1) % n]
+        nx, ny = b_[1] - a_[1], -(b_[0] - a_[0])
+        if nx * ((a_[0] + b_[0]) / 2 - cx) + ny * ((a_[1] + b_[1]) / 2 - cy) < 0:
+            nx, ny = -nx, -ny
+        face_seen.append(nx * dx + ny * dy > 0)
+    hidden = {i for i in range(n) if not face_seen[i] and not face_seen[i - 1]}
+    fr = [E(front[i], front[(i + 1) % n]) for i in range(n)]
+    bk = [E(back[i], back[(i + 1) % n]) for i in range(n)]
+    jn = [E(front[i], back[i]) for i in range(n)]
+    bk_d = [E(back[i], back[(i + 1) % n], i in hidden or (i + 1) % n in hidden) for i in range(n)]
+    jn_d = [E(front[i], back[i], i in hidden) for i in range(n)]
+    return [F(fr), F(fr + bk), F(fr + bk + jn), finished(fr + bk_d + jn_d, front + back)]
+
+
+def _inside(p_, poly_):
+    """Is point p_ strictly inside the outline poly_?"""
+    h = _hull(poly_)
+    sgn = None
+    for i in range(len(h)):
+        a_, b_ = h[i], h[(i + 1) % len(h)]
+        c_ = (b_[0] - a_[0]) * (p_[1] - a_[1]) - (b_[1] - a_[1]) * (p_[0] - a_[0])
+        if abs(c_) < 1e-6:
+            return False
+        if sgn is None:
+            sgn = c_ > 0
+        elif (c_ > 0) != sgn:
+            return False
+    return True
+
+
+def easy_pyramid(base, top):
+    """Flat base, a dot above the middle, join the corners. A base corner is hidden when it is inside the outline."""
+    n = len(base)
+    hidden = {i for i in range(n) if _inside(base[i], [base[k] for k in range(n) if k != i] + [top])}
+    bs = [E(base[i], base[(i + 1) % n]) for i in range(n)]
+    dot = [{"t": "dot", "p": top, "r": 5}]
+    jn = [E(base[i], top) for i in range(n)]
+    bs_d = [E(base[i], base[(i + 1) % n], i in hidden or (i + 1) % n in hidden) for i in range(n)]
+    jn_d = [E(base[i], top, i in hidden) for i in range(n)]
+    return [F(bs), F(bs + dot), F(bs + dot + jn), finished(bs_d + jn_d, base + [top])]
+
+
+def flat_ngon(cx, cy, r, n, start):
+    """A flat (squashed) base: a regular n-gon seen from the side, front corners lower down."""
+    return [[round(cx + r * _m.cos(_m.radians(start + k * 360 / n)), 1), round(cy + r * 0.38 * _m.sin(_m.radians(start + k * 360 / n)), 1)] for k in range(n)]
+
+
+# sphere
+sph = [F([{"t": "circle", "c": [160, 115], "r": 80}]),
+       F([{"t": "circle", "c": [160, 115], "r": 80}, oval([160, 115], 80, 24)]),
+       None,
+       finished([{"t": "circle", "c": [160, 115], "r": 80}, oval([160, 115], 80, 24, "front"), oval([160, 115], 80, 24, "back", True)],
+                [[80, 115], [240, 115], [160, 35], [160, 195]])]
+sph[-1]["items"][0] = {"t": "circle", "c": [160, 115], "r": 80, "fill": YELLOW}
+# cone
+cb, ct = [160, 190], [160, 30]
+cone_s = [F([oval(cb, 75, 22)]), F([oval(cb, 75, 22), {"t": "dot", "p": ct, "r": 5}]),
+          F([oval(cb, 75, 22), E([85, 190], ct), E([235, 190], ct)]),
+          finished([oval(cb, 75, 22, "front"), oval(cb, 75, 22, "back", True), E([85, 190], ct), E([235, 190], ct)],
+                   [[85, 190], [235, 190], ct, [160, 212]])]
+# square pyramid, hexagonal pyramid
+sq = flat_ngon(160, 185, 95, 4, 30)
+sqp = easy_pyramid(sq, [160, 30])
+hx = flat_ngon(160, 190, 90, 6, 0)
+hxp = easy_pyramid(hx, [160, 30])
+# cylinder
+ct_, cb_ = [160, 50], [160, 190]
+cyl = [F([oval(ct_, 65, 20)]), F([oval(ct_, 65, 20), oval(cb_, 65, 20)]),
+       F([oval(ct_, 65, 20), oval(cb_, 65, 20), E([95, 50], [95, 190]), E([225, 50], [225, 190])]),
+       finished([oval(ct_, 65, 20), oval(cb_, 65, 20, "front"), oval(cb_, 65, 20, "back", True), E([95, 50], [95, 190]), E([225, 50], [225, 190])],
+                [[95, 50], [225, 50], [95, 190], [225, 190], [160, 30], [160, 210]])]
+# pentagonal prism: front pentagon, the same pentagon up and to the right, join the corners
+pent = [[round(100 + 50 * _m.cos(_m.radians(a_)), 1), round(160 + 50 * _m.sin(_m.radians(a_)), 1)] for a_ in (-90, -18, 54, 126, 198)]
+pp = easy_prism(pent, 105, -60)
+
+EASY = {
+    "(a)": (sph, ["Draw a circle (a <b>compass</b> helps).", "Draw an oval across the middle of the circle, like the middle of a ball.",
+                  None, "Make the back half of the oval dashed (- - -). The drawing is finished."]),
+    "(b)": (cone_s, ["Draw a flat circle (an oval) for the base.", "Make a dot above the middle of the oval. This is the vertex.",
+                     "Use the <b>ruler</b>. Join the dot to the left end and the right end of the oval.",
+                     "Make the back half of the oval dashed (- - -). The drawing is finished."]),
+    "(c)": (sqp, ["Use the <b>ruler</b>. Draw a flat 4-sided shape for the base.", "Make a dot above the middle of the base. This is the vertex.",
+                  "Use the <b>ruler</b>. Join each corner of the base to the dot (4 lines).",
+                  "Make the lines at the back that you cannot see dashed (- - -). The drawing is finished."]),
+    "(d)": (cyl, ["Draw an oval for the top.", "Draw the same oval lower down for the bottom.",
+                  "Use the <b>ruler</b>. Join the left ends and the right ends of the 2 ovals.",
+                  "Make the back half of the bottom oval dashed (- - -). The drawing is finished."]),
+    "(e)": (pp, ["Use the <b>ruler</b>. Draw a pentagon (5 sides). This is the front.",
+                 "Draw the same pentagon a little up and to the right. This is the back.",
+                 "Use the <b>ruler</b>. Join each corner of the front to the same corner at the back (5 lines).",
+                 "Make the lines at the back that you cannot see dashed (- - -). The drawing is finished."]),
+    "(f)": (hxp, ["Use the <b>ruler</b>. Draw a flat hexagon (6 sides) for the base.", "Make a dot above the middle of the base. This is the vertex.",
+                  "Use the <b>ruler</b>. Join each corner of the base to the dot (6 lines).",
+                  "Make the lines at the back that you cannot see dashed (- - -). The drawing is finished."]),
+}
 for part, clue, ans, fg, why in ex2:
-    # The solid is never shown first: step 1 is words only, step 2 the lines you can see, step 3 adds the dashed hidden lines.
-    seen = dict(fg, items=[it for it in fg["items"] if not it.get("dash")])
+    figs, texts = EASY[part]
+    steps = [f"Read the clue: <b>{clue}</b>. This is <b>{ans}</b>."] + [t for t in texts if t]
+    sfigs = [None] + [f_ for f_, t in zip(figs, texts) if t]
     x = Q(f"Exercise 2 {part}", 53, f"Read and draw the correct figure.<br>{clue}",
-          "First name the solid from the clue. Then draw it. Dashed lines show hidden edges.",
-          [f"Read the clue: <b>{clue}</b>. This is <b>{ans}</b>.", SEE[part],
-           "Draw the edges at the back that you cannot see with dashed lines (- - -). The drawing is finished."],
-          f"Draw {ans} (see the picture)", why)
-    x["stepFigs"], x["answerFig"] = [None, seen, fg], fg
+          "First name the solid from the clue. Then draw it one line at a time.", steps, f"Draw {ans} (see the picture)", why)
+    x["stepFigs"], x["answerFig"] = sfigs, sfigs[-1]
     q81.append(x)
 
 flash81 = [
