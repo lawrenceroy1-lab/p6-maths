@@ -262,9 +262,24 @@ def obj_fig(items, label, photo=None):
     return F(items + [txt(160, 228, label, 17)], 320, 240)
 
 
+def puzzle_pyramid():
+    """A triangle puzzle toy (triangular pyramid) turned so 2 faces show. The hidden back edge is dashed.
+    Each face is cut into 9 small triangles, like the toy."""
+    A, B, C, T = [55, 185], [185, 205], [265, 160], [150, 25]
+    L_ = lambda p, q, t: [round(p[0] + (q[0] - p[0]) * t, 1), round(p[1] + (q[1] - p[1]) * t, 1)]
+    items = [{"t": "seg", "p": [A, C], "dash": True},
+             {"t": "poly", "p": [T, A, B], "fill": "#64B5F6"}, {"t": "poly", "p": [T, B, C], "fill": "#FFF176"}]
+    for P, Q, R in ((A, B, T), (B, C, T)):          # base corners P, Q and the top R of each front face
+        for t in (1 / 3, 2 / 3):
+            items.append({"t": "seg", "p": [L_(R, P, t), L_(R, Q, t)], "width": 1.6})   # parallel to the base
+            items.append({"t": "seg", "p": [L_(P, Q, t), L_(P, R, t)], "width": 1.6})   # parallel to side QR
+            items.append({"t": "seg", "p": [L_(Q, P, t), L_(Q, R, t)], "width": 1.6})   # parallel to side PR
+    return items
+
+
 q81 = []
 dl = [
-    ("Do and Learn (a)", obj_fig(tri_pyramid(160, 190, 200, 170, "#90CAF9"), "a puzzle toy", "puzzle-toy"), "Triangular pyramid",
+    ("Do and Learn (a)", obj_fig(puzzle_pyramid(), "a puzzle toy (a triangle puzzle)"), "Triangular pyramid",
      ["Look at the base: it is a <b>triangle</b>.", "All the other faces are triangles that meet at one point (a vertex).",
       "A pyramid with a triangle base is a <b>triangular pyramid</b>."], "Its base is a triangle and its triangle faces meet at a vertex."),
     ("Do and Learn (b)", obj_fig(cylinder(160, 50, 55, 15, 140, "#FFCC80"), "a glass of juice", "glass-of-juice"), "Cylinder",
