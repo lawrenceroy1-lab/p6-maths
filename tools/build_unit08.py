@@ -64,9 +64,11 @@ def cuboid(x, y, w, h, d, fill, hidden=True):
 
 
 def cylinder(cx, top, rx, ry, h, fill):
-    return [poly([[cx - rx, top], [cx + rx, top], [cx + rx, top + h], [cx - rx, top + h]], fill),
-            {"t": "ell", "c": [cx, top + h], "rx": rx, "ry": ry, "fill": fill},
-            poly([[cx - rx, top], [cx + rx, top], [cx + rx, top + h], [cx - rx, top + h]], fill),
+    # The side is filled with no outline, then only its 2 straight sides are drawn:
+    # a cylinder has no straight line across its round bottom.
+    side = dict(poly([[cx - rx, top], [cx + rx, top], [cx + rx, top + h], [cx - rx, top + h]], fill), color="none")
+    return [{"t": "ell", "c": [cx, top + h], "rx": rx, "ry": ry, "fill": fill}, side,
+            {"t": "seg", "p": [[cx - rx, top], [cx - rx, top + h]]}, {"t": "seg", "p": [[cx + rx, top], [cx + rx, top + h]]},
             {"t": "ell", "c": [cx, top + h], "rx": rx, "ry": ry, "half": "front"},
             {"t": "ell", "c": [cx, top + h], "rx": rx, "ry": ry, "half": "back", "dash": True},
             {"t": "ell", "c": [cx, top], "rx": rx, "ry": ry, "fill": fill}]
@@ -76,8 +78,10 @@ def cone(cx, apex_y, base_y, rx, ry, fill, flip=False):
     if flip:  # point down (ice cream)
         return [poly([[cx - rx, base_y], [cx + rx, base_y], [cx, apex_y]], fill),
                 {"t": "ell", "c": [cx, base_y], "rx": rx, "ry": ry, "fill": fill}]
-    return [poly([[cx - rx, base_y], [cx, apex_y], [cx + rx, base_y]], fill),
+    # Filled with no outline, then the 2 slant sides: no straight line across the round base.
+    return [dict(poly([[cx - rx, base_y], [cx, apex_y], [cx + rx, base_y]], fill), color="none"),
             {"t": "ell", "c": [cx, base_y], "rx": rx, "ry": ry, "half": "front", "fill": fill},
+            {"t": "seg", "p": [[cx - rx, base_y], [cx, apex_y]]}, {"t": "seg", "p": [[cx + rx, base_y], [cx, apex_y]]},
             {"t": "ell", "c": [cx, base_y], "rx": rx, "ry": ry, "half": "back", "dash": True}]
 
 
