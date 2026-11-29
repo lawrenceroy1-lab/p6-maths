@@ -29,6 +29,8 @@ def texts(u):
         add(s["title"])
         for l in s["learn"]:
             add(l["title"]); add(l["html"])
+            for st in l.get("steps", []):
+                add(st)
         for q in s["questions"]:
             add(q["q"]); add(q["hint"])
             for st in q["steps"]:

@@ -363,3 +363,12 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 .act { position: relative; }
 @media (min-width: 900px) { .ex-cards { grid-template-columns: 1fr 1fr; } .ex-card.words { grid-column: 1 / -1; } }
 @media print { .ex-box { display: none !important; } }
+
+/* One drawing step at a time (Drawing Triangles): earlier steps small, current step with its picture */
+.step.old { opacity: .65; font-size: .85em; }
+.step-fig { margin: 6px 0 12px; }
+.step-fig svg.diagram { width: 100%; max-width: 420px; height: auto; display: block; margin: 0 auto; }
+.stepidx { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0; font-weight: 700; }
+.stepidx button { min-width: 40px; height: 40px; border-radius: 20px; border: 2px solid var(--teach, #1565c0); background: #fff; font-weight: 800; font-size: 1em; cursor: pointer; }
+.stepidx button.on { background: var(--teach, #1565c0); color: #fff; }
+.toolchip { display: inline-block; background: #fff8e1; border: 1px solid #ffb300; border-radius: 12px; padding: 0 8px; font-size: .8em; font-weight: 800; margin-right: 4px; }

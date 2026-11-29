@@ -110,7 +110,7 @@ function onJump(f) {
 
 // =============== 1. LEARN ===============
 function Learn(sec) {
-  let i = 0;
+  let i = 0, ls = 0;   // ls = how many drawing steps are shown on this card
   const cards = sec.learn;
   function draw() {
     const c = cards[i];
@@ -121,16 +121,21 @@ function Learn(sec) {
         <h3>${c.title}</h3>
         ${fig(c.fig)}
         <div>${c.html}</div>
+        ${c.stepFigs ? `${stepView(c.steps, c.stepFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
       <div class="btnrow">
         <button class="bigbtn grey" id="lp" ${i === 0 ? "disabled" : ""}>${U("⬅ Back", "ย้อนกลับ")}</button>
         <button class="bigbtn" id="ln">${i === cards.length - 1 ? U("Done ✅", "เสร็จแล้ว") : U("Next ➡", "ถัดไป")}</button>
       </div>
       <div class="dots">Card ${i + 1} of ${cards.length}</div>`, sideList(thaiOn() ? "📘 All cards · ทุกบัตร" : "📘 All cards", cards.map(c => plain(c.title)), i))}</div>`;
-    onJump(k => { i = k; draw(); });
-    document.getElementById("lp").onclick = () => { i--; draw(); };
+    onJump(k => { i = k; ls = 0; draw(); });
+    const b1 = document.getElementById("lsn"), b2 = document.getElementById("lsb");
+    if (b1) b1.onclick = () => { ls++; draw(); };
+    if (b2) b2.onclick = () => { ls--; draw(); };
+    wireStepIndex(k => { ls = k; draw(); });
+    document.getElementById("lp").onclick = () => { i--; ls = 0; draw(); };
     document.getElementById("ln").onclick = () => {
-      if (i < cards.length - 1) { i++; draw(); }
+      if (i < cards.length - 1) { i++; ls = 0; draw(); }
       else { act = "guided"; renderTabs(); go(); }
     };
   }
@@ -153,11 +158,27 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=30");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=35");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
   } catch (e) { document.getElementById("exBox").innerHTML = "<p>Could not load the explorer. Please check the internet and reload.</p>"; }
+}
+
+// One drawing step at a time: earlier steps stay as short text, the current step shows its picture.
+// Used when a question or Learn card has "stepFigs" (one picture per step). The finished picture is never shown here.
+const TOOLS = [["ruler", "📏 Ruler", "ไม้บรรทัด"], ["protractor", "📐 Protractor", "ไม้โปรแทรกเตอร์"], ["compass", "🧭 Compass", "วงเวียน"], ["set square", "🔺 Set square", "ไม้ฉาก"]];
+function toolOf(s) { const t = TOOLS.find(([w]) => s.toLowerCase().includes(`<b>${w}</b>`)); return t ? `<span class="toolchip">${U(t[1], t[2])}</span>` : ""; }
+// Numbered buttons to jump to any step (step 0 = nothing drawn yet).
+function stepIndex(n, shown) {
+  return `<div class="stepidx no-print"><span>${U("Go to step:", "ไปที่ขั้น:")}</span>${Array.from({ length: n }, (_, j) => `<button class="${j + 1 === shown ? "on" : ""}" data-k="${j + 1}">${j + 1}</button>`).join("")}</div>`;
+}
+function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEach(b => b.onclick = () => go(+b.dataset.k)); }
+function stepView(steps, figs, shown) {
+  if (!shown) return stepIndex(steps.length, 0);
+  const k = shown - 1;
+  const old = steps.slice(0, k).map((s, j) => `<div class="step old"><b class="n">${U(`Step ${j + 1}:`, `ขั้นที่ ${j + 1}:`)}</b> ${s}</div>`).join("");
+  return `${stepIndex(steps.length, shown)}${old}<div class="step new"><b class="n">${U(`Step ${k + 1} of ${steps.length}:`, `ขั้นที่ ${k + 1} จาก ${steps.length}:`)}</b> ${toolOf(steps[k])} ${steps[k]}</div><div class="step-fig">${fig(figs[k])}</div>`;
 }
 
 // =============== 2. GUIDED ANSWERS ===============
@@ -173,22 +194,24 @@ function Guided(sec) {
   }).join('<span class="th">');
   function draw() {
     const q = qs[i];
-    const steps = q.steps.slice(0, shown).map((s, k) => `<div class="step${k === shown - 1 ? " new" : ""}"><b class="n">Step ${k + 1}${thaiOn() ? ` (ขั้นที่ ${k + 1})` : ""}:</b> ${k === q.steps.length - 1 && !ans ? maskLast(s) : s}</div>`).join("");
+    const stepped = !!q.stepFigs;
+    const steps = stepped ? stepView(q.steps, q.stepFigs, shown) : q.steps.slice(0, shown).map((s, k) => `<div class="step${k === shown - 1 ? " new" : ""}"><b class="n">Step ${k + 1}${thaiOn() ? ` (ขั้นที่ ${k + 1})` : ""}:</b> ${k === q.steps.length - 1 && !ans ? maskLast(s) : s}</div>`).join("");
     const done = shown >= q.steps.length;
     let btns = "";
     if (!hint) btns += `<button class="bigbtn yellow" id="gh">${U("💡 Hint", "คำใบ้")}</button>`;
-    if (!done) btns += `<button class="bigbtn" id="gs">${shown === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Show next step", "ดูขั้นต่อไป")}</button>`;
+    if (stepped && shown > 0) btns += `<button class="bigbtn grey" id="gb">${U("⬅ Step back", "ย้อนขั้น")}</button>`;
+    if (!done) btns += `<button class="bigbtn" id="gs">${shown === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>`;
     view().innerHTML = `<div class="panel">${header(sec, U("🧭 Guided Answers", "เฉลยทีละขั้น"),
         `<button class="bigbtn dark no-print" id="gprint">🖨️ Print / Save as PDF</button>`)}
       ${withSide(`<div class="q-card">
         <div class="q-head"><span>${q.label}</span><span class="badge">📖 p.${q.page}</span></div>
         <div class="q-body">
           <div class="q-text">${q.q}</div>
-          ${fig(ans && q.answerFig ? q.answerFig : q.fig)}
+          ${fig(!stepped && ans && q.answerFig ? q.answerFig : q.fig)}
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}
-          ${ans ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${q.answer}</span></div><div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${q.why}</div></div>` : ""}
-          <div class="btnrow">${btns}<button class="bigbtn ansbtn ${ans ? "grey" : "green"}" id="ga">${ans ? U("🙈 Hide answer", "ซ่อนคำตอบ") : U("👀 Show answer", "ดูคำตอบ")}</button></div>
+          ${ans ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${q.answer}</span></div>${stepped && q.answerFig ? fig(q.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${q.why}</div></div>` : ""}
+          <div class="btnrow">${btns}<button class="bigbtn ansbtn ${ans ? "grey" : "green"}" id="ga">${ans ? U("🙈 Hide the answer", "ซ่อนคำตอบ") : U("👀 Show the answer", "ดูคำตอบ")}</button></div>
           <div class="workspace no-print">✏️ ${U("Working space", "พื้นที่ทดเลข")}</div>
         </div>
       </div>
@@ -200,6 +223,8 @@ function Guided(sec) {
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
     on("gh", () => { hint = true; draw(); });
     on("gs", () => { shown++; draw(); });
+    on("gb", () => { shown--; draw(); });
+    wireStepIndex(k => { shown = k; draw(); });
     on("ga", () => { ans = !ans; draw(); });
     on("gp", () => { i--; reset(); });
     on("gn", () => { i++; reset(); });

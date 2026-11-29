@@ -924,6 +924,29 @@ Y4, Z4 = [80, 200], [80 + 150, 200]
 X4 = [80, 50]
 rt_fig = built("XYZ", X4, Y4, Z4, BLUE, rights=["Y"], sides=[("Z", "Y", "5 cm"), ("Y", "X", "5 cm")])
 
+from drawsteps import Drawing  # noqa: E402
+
+
+def learn_steps(card, d):
+    card["steps"], card["stepFigs"] = d.out()
+    return card
+
+
+ex1_draw = Drawing({"A": A3, "B": B3, "C": C3}, CM * 1.2, w=340)
+ex1_draw.ruler_line("B", "C", "Use the <b>ruler</b>. Draw a straight line BC = 5 cm.", show_len="5 cm", name=("B", "C"))
+ex1_draw.protractor_mark("B", "C", "A", 50, "Put the <b>protractor</b> on B, with 0° on the line BC. Make a dot at 50°.")
+ex1_draw.ray("B", "A", "Use the <b>ruler</b>. Draw a long line from B through the dot.")
+ex1_draw.protractor_mark("C", "B", "A", 45, "Put the <b>protractor</b> on C, with 0° on the line CB. Make a dot at 45°.")
+ex1_draw.ray("C", "A", "Use the <b>ruler</b>. Draw a long line from C through the dot.")
+ex1_draw.mark_point("A", "The 2 lines cross. Name this corner A. The triangle is finished.")
+ex1_draw.check_side("B", "C", 5, "p.22 example"); ex1_draw.check_angle("B", "A", "C", 50, "p.22 example"); ex1_draw.check_angle("C", "A", "B", 45, "p.22 example")
+ex2_draw = Drawing({"X": X4, "Y": Y4, "Z": Z4}, CM, w=300)
+ex2_draw.ruler_line("Y", "Z", "Use the <b>ruler</b>. Draw a straight line YZ = 5 cm.", show_len="5 cm", name=("Y", "Z"))
+ex2_draw.set_square("Y", "Z", "X", "Put the <b>set square</b> on YZ with its square corner on Y. Draw a line straight up from Y.")
+ex2_draw.mark_point("X", "Use the <b>ruler</b>. Measure 5 cm up from Y. Name this point X.", along="Y", length_cm=5)
+ex2_draw.join("X", "Z", "Use the <b>ruler</b>. Join X to Z.")
+ex2_draw.check_side("X", "Y", 5, "p.23 example"); ex2_draw.check_side("Y", "Z", 5, "p.23 example"); ex2_draw.check_angle("Y", "X", "Z", 90, "p.23 example")
+
 learn73 = [
     L("Idea", "Drawing triangles on square grids",
       "<p>Grid lines go straight across and straight up. So it is easy to make <b>right angles</b> and <b>equal sides</b> by counting squares.</p>", None, 21),
@@ -932,145 +955,212 @@ learn73 = [
       "<p>Triangle DEF: D is right above the middle of EF. So DE = DF. It is isosceles.</p>", grid_fig, 21),
     L("Idea", "Your drawing tools",
       "<p><b>Ruler</b>: draws straight lines and measures length in cm.</p><p><b>Protractor</b>: measures and draws angles in degrees.</p>"
-      "<p><b>Set square</b>: draws a right angle (90°).</p><p>Always draw a quick <b>sketch</b> first and write the measurements on it.</p>", None, 22),
-    L("Example", "Draw ABC: BC = 5 cm, ∠ABC = 50°, ∠ACB = 45°",
-      "<p><b>Step 1:</b> Draw a straight line BC 5 cm long.<br><b>Step 2:</b> Put the protractor at B. Draw an angle of 50°.<br>"
-      "<b>Step 3:</b> Put the protractor at C. Draw an angle of 45°.<br><b>Step 4:</b> The 2 lines meet. Label this point A.</p>", draw_fig, 22),
+      "<p><b>Set square</b>: draws a right angle (90°).</p><p><b>Compass</b>: draws arcs. It can copy a length.</p>", None, 22),
+    learn_steps(L("Example", "Draw ABC: BC = 5 cm, ∠ABC = 50°, ∠ACB = 45°",
+      "<p>Watch it one step at a time. Press <b>Show Step 1</b>.</p>", None, 22), ex1_draw),
     L("Idea", "Using a set square for a right angle",
       "<p>Put one edge of the set square on the line. The other edge makes a line at <b>90°</b>.</p>", None, 23),
-    L("Example", "Draw XYZ: XY = YZ = 5 cm, ∠XYZ = 90°",
-      "<p><b>Step 1:</b> Draw YZ 5 cm long.<br><b>Step 2:</b> Use the set square to draw a line at Y that makes 90° with YZ.<br>"
-      "<b>Step 3:</b> Measure 5 cm up from Y. Mark X.<br><b>Step 4:</b> Join X and Z.</p>", rt_fig, 23),
+    learn_steps(L("Example", "Draw XYZ: XY = YZ = 5 cm, ∠XYZ = 90°",
+      "<p>Watch it one step at a time. Press <b>Show Step 1</b>.</p>", None, 23), ex2_draw),
 ]
 
-q73 = []
-check(180 - 40 - 55, 85, "p.24 third angle")
-B24, C24 = [50, 200], [50 + 6 * 40, 200]
-A24 = apex(B24, C24, 40, 55)
-q73.append(Q("Do and Learn", 24, "Draw a triangle ABC in which BC = 6 cm, ∠ABC = 40° and ∠ACB = 55°.",
-             "Draw the side you know first (BC). Then draw the 2 angles at B and at C.",
-             ["Make a quick sketch. Write 6 cm on BC, 40° at B and 55° at C.",
-              "Use your ruler. Draw a straight line <b>BC = 6 cm</b>.",
-              "Put the centre of the protractor on B, with 0° on BC. Mark <b>40°</b>. Draw a long line from B through the mark.",
-              "Put the centre of the protractor on C, with 0° on CB. Mark <b>55°</b>. Draw a long line from C through the mark.",
-              "The 2 lines cross. Label this point <b>A</b>.",
-              "Check: ∠BAC should be 180° - 40° - 55° = <b>85°</b>. Measure it with your protractor."],
-             "Triangle ABC with BC = 6 cm, ∠ABC = 40°, ∠ACB = 55° (and ∠BAC = 85°)",
-             "The side and the 2 angles fix the triangle. The 3 angles add up to 180°.",
-             built("ABC", A24, B24, C24, YELLOW, angles=[("B", "40°"), ("C", "55°")], sides=[("C", "B", "6 cm")])))
-
-C25, B25 = [70, 200], [70 + 4 * 45, 200]
-A25 = apex(C25, B25, 60, 60)
-q73.append(Q("Exercise 1", 25, "Draw a triangle ABC such that each side is equal to CB. (In your book, CB is 4 cm. Measure it with your ruler.)",
-             "If all 3 sides are equal, what type of triangle is it? What are its angles?",
-             ["Measure CB with your ruler. It is <b>4 cm</b>.",
-              "Each side must be equal to CB, so <b>AB = AC = CB = 4 cm</b>. This is an equilateral triangle.",
-              "An equilateral triangle has 3 angles of 60°.",
-              "Draw CB 4 cm long. At C, draw an angle of <b>60°</b> with the protractor. At B, draw an angle of <b>60°</b>.",
-              "The 2 lines meet at A. Measure AB and AC. Each should be <b>4 cm</b>."],
-             "An equilateral triangle ABC with each side 4 cm and each angle 60°",
-             "All 3 sides are equal to CB, so the triangle is equilateral.",
-             built("ABC", A25, C25, B25, PINK, angles=[("A", "60°"), ("B", "60°"), ("C", "60°")],
-                   sides=[("C", "A", "4 cm"), ("A", "B", "4 cm"), ("B", "C", "4 cm")])))
-
-check(180 - 70 - 70, 40, "p.25 Q2")
-M25, L25 = [70, 210], [250, 210]
-K25 = apex(M25, L25, 70, 70)
-q73.append(Q("Exercise 2", 25, "Draw a triangle KLM in which ∠KLM = 70° and ∠LMK = 70°.",
-             "Draw the base ML first (any length). Then draw 70° at L and 70° at M.",
-             ["Sketch first: base ML, with 70° at L and 70° at M.",
-              "Draw a straight line ML. (Any length is fine, for example 6 cm.)",
-              "At L, use the protractor to draw an angle of <b>70°</b>.",
-              "At M, use the protractor to draw an angle of <b>70°</b>.",
-              "The 2 lines meet. Label the point <b>K</b>.",
-              "Check: ∠MKL = 180° - 70° - 70° = <b>40°</b>."],
-             "Triangle KLM with ∠KLM = 70°, ∠LMK = 70° and ∠MKL = 40°",
-             "2 equal angles make an isosceles triangle (KL = KM). 70° + 70° + 40° = 180°.",
-             built("KML", K25, M25, L25, PURPLE, angles=[("K", "40°"), ("M", "70°"), ("L", "70°")])))
-
-# p.26 Q3: three sides 6, 5.5, 3.5 -> angles 65, 80, 35 (as in the key sketch)
 import math
-EF, GF, EG = 6, 5.5, 3.5
-angE = math.degrees(math.acos((EF ** 2 + EG ** 2 - GF ** 2) / (2 * EF * EG)))
-angF = math.degrees(math.acos((EF ** 2 + GF ** 2 - EG ** 2) / (2 * EF * GF)))
-angG = 180 - angE - angF
-check(round(angE), 65, "p.26 Q3 angle E")
-check(round(angF), 35, "p.26 Q3 angle F")
-check(round(angG), 80, "p.26 Q3 angle G")
-E26, F26 = [40, 200], [40 + 6 * 45, 200]
-G26 = [round(40 + 3.5 * 45 * math.cos(math.radians(angE)), 1), round(200 - 3.5 * 45 * math.sin(math.radians(angE)), 1)]
-q73.append(Q("Exercise 3", 26, "Draw a triangle EFG in which EF = 6 cm, GF = 5.5 cm and EG = 3.5 cm.",
-             "You know all 3 sides. Use a compass to find point G.",
-             ["Sketch first: EF = 6 cm, GF = 5.5 cm, EG = 3.5 cm.",
-              "Draw a straight line <b>EF = 6 cm</b>.",
-              "Open your compass to <b>3.5 cm</b>. Put the needle on E and draw an arc above the line.",
-              "Open your compass to <b>5.5 cm</b>. Put the needle on F and draw an arc that crosses the first arc.",
-              "The arcs cross at <b>G</b>. Join EG and FG with your ruler.",
-              "Check with your protractor: ∠E is about 65°, ∠G is about 80° and ∠F is about 35°. 65° + 80° + 35° = 180°."],
-             "Triangle EFG with EF = 6 cm, GF = 5.5 cm and EG = 3.5 cm (∠E ≈ 65°, ∠G ≈ 80°, ∠F ≈ 35°)",
-             "G is 3.5 cm from E and 5.5 cm from F, so it is where the 2 arcs meet.",
-             built("EFG", E26, F26, G26, ORANGE, angles=[("E", "65°"), ("F", "35°"), ("G", "80°")],
-                   sides=[("F", "E", "6 cm"), ("E", "G", "3.5 cm"), ("G", "F", "5.5 cm")])))
+from drawsteps import Drawing, circles_meet  # noqa: E402
 
-J26, K26 = [70, 210], [70 + 5 * 40, 210]
-L26 = apex(J26, K26, 60, 60)
-q73.append(Q("Exercise 4", 26, "Draw an equilateral triangle JKL such that each side is 5 cm long.",
-             "An equilateral triangle has three 60° angles.",
-             ["Sketch first: 3 sides of 5 cm and three angles of 60°.",
-              "Draw a straight line <b>JK = 5 cm</b>.",
-              "At J, draw an angle of <b>60°</b>. At K, draw an angle of <b>60°</b>.",
-              "The 2 lines meet at <b>L</b>.",
-              "Check: JL and KL should both measure <b>5 cm</b>, and ∠L should be 60°."],
-             "Equilateral triangle JKL with each side 5 cm and each angle 60°",
-             "3 equal sides means 3 equal angles of 60°.",
-             built("LJK", L26, J26, K26, GREEN, angles=[("L", "60°"), ("J", "60°"), ("K", "60°")],
-                   sides=[("K", "J", "5 cm"), ("J", "L", "5 cm"), ("L", "K", "5 cm")])))
+q73 = []
 
-Y27, Z27 = [70, 210], [70 + 3 * 30, 210]
-X27 = [70, 210 - 6 * 30]
-q73.append(Q("Exercise 5", 27, "Draw a right triangle XYZ such that XY = 6 cm, YZ = 3 cm and ∠XYZ = 90°.",
-             "Use a set square to make the right angle at Y.",
-             ["Sketch first: right angle at Y, XY = 6 cm, YZ = 3 cm.",
-              "Draw a straight line <b>YZ = 3 cm</b>.",
-              "Put the set square on YZ with the corner at Y. Draw a line at <b>90°</b> to YZ.",
-              "Measure <b>6 cm</b> along this line from Y. Mark X.",
-              "Join X and Z with your ruler."],
-             "Right triangle XYZ with XY = 6 cm, YZ = 3 cm and ∠XYZ = 90°",
-             "The set square makes an exact right angle at Y.",
-             built("XYZ", X27, Y27, Z27, BLUE, rights=["Y"], sides=[("Z", "Y", "3 cm"), ("Y", "X", "6 cm")], w=260)))
 
+def drawq(label, page, q, hint, d, answer, why, afig, qfig=None):
+    """A drawing question: one picture per step, the finished picture only behind "Show the answer"."""
+    steps, figs = d.out()
+    x = Q(label, page, q, hint, steps, answer, why, qfig)
+    x["stepFigs"] = figs
+    x["answerFig"] = afig
+    return x
+
+
+def asa(names, base_cm, angB, angC, cm=30, x0=50, y=215, w=340):
+    """Side + 2 angles: base names[1]-names[2], angles angB at names[1] and angC at names[2], apex names[0]."""
+    A_, B_, C_ = names
+    B = [x0, y]
+    C = [x0 + base_cm * cm, y]
+    A = [round(v, 1) for v in apex(B, C, angB, angC)]
+    return Drawing({A_: A, B_: B, C_: C}, cm, w=w)
+
+
+def asa_steps(d, names, base_cm, angB, angC, base_text):
+    A_, B_, C_ = names
+    d.ruler_line(B_, C_, base_text, show_len=f"{fmt(base_cm)} cm", name=(B_, C_))
+    d.protractor_mark(B_, C_, A_, angB, f"Put the <b>protractor</b> on {B_}, with 0° on the line {B_}{C_}. Make a dot at {angB}°.")
+    d.ray(B_, A_, f"Use the <b>ruler</b>. Draw a long line from {B_} through the dot.")
+    d.protractor_mark(C_, B_, A_, angC, f"Put the <b>protractor</b> on {C_}, with 0° on the line {C_}{B_}. Make a dot at {angC}°.")
+    d.ray(C_, A_, f"Use the <b>ruler</b>. Draw a long line from {C_} through the dot.")
+
+
+# ---- p.24 Hands-On Activity: BC = 7 cm, angle B = 50, angle C = 70 ----
+check(180 - 50 - 70, 60, "p.24 Hands-On third angle")
+d = asa("ABC", 7, 50, 70)
+asa_steps(d, "ABC", 7, 50, 70, "Use the <b>ruler</b>. Draw a straight line BC = 7 cm.")
+d.mark_point("A", "The 2 lines cross. Name this corner A. Check with the protractor: ∠BAC = 60°.")
+d.check_side("B", "C", 7, "p.24 Hands-On"); d.check_angle("B", "A", "C", 50, "p.24 Hands-On"); d.check_angle("C", "A", "B", 70, "p.24 Hands-On")
+d.check_angle("A", "B", "C", 60, "p.24 Hands-On"); d.check_sum("ABC", "p.24 Hands-On")
+q73.append(drawq("Hands-On Activity", 24, "Work in groups. Use a ruler, protractor and/or set square to draw triangle ABC: ∠ABC = 50°, ∠ACB = 70°, BC = 7 cm.",
+                 "Draw the side you know first (BC). Then draw the angle at each end of it.", d,
+                 "Triangle ABC with BC = 7 cm, ∠ABC = 50°, ∠ACB = 70° (and ∠BAC = 60°)",
+                 "The side and the 2 angles at its ends fix the triangle. 50° + 70° + 60° = 180°.",
+                 d.answer_fig("ABC", YELLOW, angles=[("B", "50°"), ("C", "70°"), ("A", "60°")], sides=[("C", "B", "7 cm")])))
+
+# ---- p.24 Do and Learn: BC = 6 cm, angle B = 40, angle C = 55 ----
+check(180 - 40 - 55, 85, "p.24 third angle")
+d = asa("ABC", 6, 40, 55)
+asa_steps(d, "ABC", 6, 40, 55, "Use the <b>ruler</b>. Draw a straight line BC = 6 cm.")
+d.mark_point("A", "The 2 lines cross. Name this corner A. Check with the protractor: ∠BAC = 85°.")
+d.check_side("B", "C", 6, "p.24 Do and Learn"); d.check_angle("B", "A", "C", 40, "p.24 Do and Learn"); d.check_angle("C", "A", "B", 55, "p.24 Do and Learn")
+d.check_angle("A", "B", "C", 85, "p.24 Do and Learn"); d.check_sum("ABC", "p.24 Do and Learn")
+q73.append(drawq("Do and Learn", 24, "Draw a triangle ABC in which BC = 6 cm, ∠ABC = 40° and ∠ACB = 55°.",
+                 "Draw the side you know first (BC). Then draw the angle at each end of it.", d,
+                 "Triangle ABC with BC = 6 cm, ∠ABC = 40°, ∠ACB = 55° (and ∠BAC = 85°)",
+                 "The side and the 2 angles at its ends fix the triangle. 40° + 55° + 85° = 180°.",
+                 d.answer_fig("ABC", YELLOW, angles=[("B", "40°"), ("C", "55°"), ("A", "85°")], sides=[("C", "B", "6 cm")])))
+
+
+def sss(names, a_cm, b_cm, c_cm, cm=30, x0=60, y=215, w=320):
+    """3 sides. names = (top, left, right). base left-right = a_cm, left-top = b_cm, right-top = c_cm."""
+    T_, L_, R_ = names
+    Lp = [x0, y]
+    Rp = [x0 + a_cm * cm, y]
+    Tp = circles_meet(Lp, Rp, b_cm * cm, c_cm * cm)
+    return Drawing({T_: Tp, L_: Lp, R_: Rp}, cm, w=w)
+
+
+def sss_steps(d, names, a_cm, b_cm, c_cm, base_text, arc1, arc2, join1, join2, last):
+    T_, L_, R_ = names
+    d.ruler_line(L_, R_, base_text, show_len=f"{fmt(a_cm)} cm", name=(L_, R_))
+    d.compass_arc(L_, T_, b_cm, arc1)
+    d.compass_arc(R_, T_, c_cm, arc2)
+    d.mark_point(T_, last)
+    d.join(T_, L_, join1)
+    d.join(T_, R_, join2)
+
+
+# ---- p.25 Exercise 1: each side equal to CB (4 cm in the book) ----
+d = sss("ACB", 4, 4, 4, x0=70)
+sss_steps(d, "ACB", 4, 4, 4, "Measure CB in your book with the <b>ruler</b>. It is 4 cm. Draw CB = 4 cm.",
+          "Open the <b>compass</b> to 4 cm (check it on your ruler). Put the needle on C. Draw an arc above the line.",
+          "Keep the compass at 4 cm. Put the needle on B. Draw an arc that crosses the first arc.",
+          "Use the <b>ruler</b>. Join A to C.", "Use the <b>ruler</b>. Join A to B. All 3 sides are now 4 cm.",
+          "The 2 arcs cross. Name this corner A.")
+for a, b in (("A", "C"), ("A", "B"), ("C", "B")):
+    d.check_side(a, b, 4, "p.25 Q1")
+for v, a, b in (("A", "B", "C"), ("B", "A", "C"), ("C", "A", "B")):
+    d.check_angle(v, a, b, 60, "p.25 Q1")
+q1fig = {"w": 220, "h": 60, "pts": {"C": [40, 30], "B": [160, 30]},
+         "items": [{"t": "seg", "p": ["C", "B"]}, {"t": "pl", "p": "C", "d": [-14, 6]}, {"t": "pl", "p": "B", "d": [14, 6]}]}
+q73.append(drawq("Exercise 1", 25, "Draw a triangle ABC such that each side is equal to CB. (In your book, CB is 4 cm. Measure it with your ruler.)",
+                 "Every side must be as long as CB. A compass can copy that length.", d,
+                 "An equilateral triangle ABC: AB = BC = CA = 4 cm, and each angle is 60°",
+                 "All 3 sides are equal to CB, so the triangle is equilateral. Equal sides make equal angles: 180° ÷ 3 = 60°.",
+                 d.answer_fig("ACB", PINK, angles=[("A", "60°"), ("B", "60°"), ("C", "60°")],
+                              sides=[("C", "A", "4 cm"), ("A", "B", "4 cm"), ("B", "C", "4 cm")]), qfig=q1fig))
+
+# ---- p.25 Exercise 2: angle KLM = 70, angle LMK = 70 ----
+check(180 - 70 - 70, 40, "p.25 Q2")
+d = asa("KML", 6, 70, 70, x0=60)
+d.ruler_line("M", "L", "Use the <b>ruler</b>. Draw a straight line ML. Any length is fine. Here it is 6 cm.", show_len="6 cm", name=("M", "L"))
+d.protractor_mark("L", "M", "K", 70, "Put the <b>protractor</b> on L, with 0° on the line LM. Make a dot at 70°.")
+d.ray("L", "K", "Use the <b>ruler</b>. Draw a long line from L through the dot.")
+d.protractor_mark("M", "L", "K", 70, "Put the <b>protractor</b> on M, with 0° on the line ML. Make a dot at 70°.")
+d.ray("M", "K", "Use the <b>ruler</b>. Draw a long line from M through the dot.")
+d.mark_point("K", "The 2 lines cross. Name this corner K. Check with the protractor: ∠MKL = 40°.")
+d.check_angle("L", "K", "M", 70, "p.25 Q2"); d.check_angle("M", "K", "L", 70, "p.25 Q2"); d.check_angle("K", "M", "L", 40, "p.25 Q2"); d.check_sum("KML", "p.25 Q2")
+q73.append(drawq("Exercise 2", 25, "Draw a triangle KLM in which ∠KLM = 70° and ∠LMK = 70°.",
+                 "Draw the base ML first (any length). Then draw 70° at L and 70° at M.", d,
+                 "Triangle KLM with ∠KLM = 70°, ∠LMK = 70° and ∠MKL = 40°",
+                 "2 equal angles make an isosceles triangle (KL = KM). 70° + 70° + 40° = 180°.",
+                 d.answer_fig("KML", PURPLE, angles=[("K", "40°"), ("M", "70°"), ("L", "70°")])))
+
+# ---- p.26 Exercise 3: EF = 6, GF = 5.5, EG = 3.5 (key: angle E 65, G 80, F 35) ----
+d = sss("EGF", 5.5, 3.5, 6, x0=60)
+sss_steps(d, "EGF", 5.5, 3.5, 6, "Use the <b>ruler</b>. Draw a straight line GF = 5.5 cm.",
+          "Open the <b>compass</b> to 3.5 cm. Put the needle on G. Draw an arc above the line.",
+          "Open the <b>compass</b> to 6 cm. Put the needle on F. Draw an arc that crosses the first arc.",
+          "Use the <b>ruler</b>. Join E to G. EG = 3.5 cm.", "Use the <b>ruler</b>. Join E to F. EF = 6 cm.",
+          "The 2 arcs cross. Name this corner E.")
+d.check_side("E", "F", 6, "p.26 Q3"); d.check_side("G", "F", 5.5, "p.26 Q3"); d.check_side("E", "G", 3.5, "p.26 Q3")
+d.check_angle("E", "G", "F", 65, "p.26 Q3"); d.check_angle("G", "E", "F", 80, "p.26 Q3"); d.check_angle("F", "E", "G", 35, "p.26 Q3")
+d.check_sum("EGF", "p.26 Q3")
+q73.append(drawq("Exercise 3", 26, "Draw a triangle EFG in which EF = 6 cm, GF = 5.5 cm and EG = 3.5 cm.",
+                 "You know all 3 sides. Draw one side with the ruler, then use a compass for the other 2.", d,
+                 "Triangle EFG with EF = 6 cm, GF = 5.5 cm and EG = 3.5 cm (∠E ≈ 65°, ∠G ≈ 80°, ∠F ≈ 35°)",
+                 "E is 3.5 cm from G and 6 cm from F, so it is where the 2 arcs cross. 65° + 80° + 35° = 180°.",
+                 d.answer_fig("EGF", ORANGE, angles=[("E", "65°"), ("G", "80°"), ("F", "35°")],
+                              sides=[("G", "F", "5.5 cm"), ("E", "G", "3.5 cm"), ("F", "E", "6 cm")])))
+
+# ---- p.26 Exercise 4: equilateral JKL, each side 5 cm ----
+d = sss("JKL", 5, 5, 5, x0=70)
+sss_steps(d, "JKL", 5, 5, 5, "Use the <b>ruler</b>. Draw a straight line KL = 5 cm.",
+          "Open the <b>compass</b> to 5 cm. Put the needle on K. Draw an arc above the line.",
+          "Keep the compass at 5 cm. Put the needle on L. Draw an arc that crosses the first arc.",
+          "Use the <b>ruler</b>. Join J to K.", "Use the <b>ruler</b>. Join J to L. All 3 sides are now 5 cm.",
+          "The 2 arcs cross. Name this corner J.")
+for a, b in (("J", "K"), ("J", "L"), ("K", "L")):
+    d.check_side(a, b, 5, "p.26 Q4")
+for v, a, b in (("J", "K", "L"), ("K", "J", "L"), ("L", "J", "K")):
+    d.check_angle(v, a, b, 60, "p.26 Q4")
+q73.append(drawq("Exercise 4", 26, "Draw an equilateral triangle JKL such that each side is 5 cm long.",
+                 "All 3 sides are 5 cm. A compass opened to 5 cm finds the top corner.", d,
+                 "Equilateral triangle JKL: JK = KL = LJ = 5 cm, and each angle is 60°",
+                 "3 equal sides make 3 equal angles: 180° ÷ 3 = 60°.",
+                 d.answer_fig("JKL", GREEN, angles=[("J", "60°"), ("K", "60°"), ("L", "60°")],
+                              sides=[("K", "L", "5 cm"), ("J", "K", "5 cm"), ("L", "J", "5 cm")])))
+
+# ---- p.27 Exercise 5: right triangle XYZ, XY = 6, YZ = 3, angle Y = 90 ----
+d = Drawing({"X": [70, 35], "Y": [70, 215], "Z": [160, 215]}, 30, w=260)
+d.ruler_line("Y", "Z", "Use the <b>ruler</b>. Draw a straight line YZ = 3 cm.", show_len="3 cm", name=("Y", "Z"))
+d.set_square("Y", "Z", "X", "Put the <b>set square</b> on YZ with its square corner on Y. Draw a line straight up from Y.")
+d.mark_point("X", "Use the <b>ruler</b>. Measure 6 cm up from Y. Name this point X.", along="Y", length_cm=6)
+d.join("X", "Z", "Use the <b>ruler</b>. Join X to Z.")
+d.check_side("X", "Y", 6, "p.27 Q5"); d.check_side("Y", "Z", 3, "p.27 Q5"); d.check_angle("Y", "X", "Z", 90, "p.27 Q5")
+q73.append(drawq("Exercise 5", 27, "Draw a right triangle XYZ such that XY = 6 cm, YZ = 3 cm and ∠XYZ = 90°.",
+                 "Use a set square to make the right angle at Y.", d,
+                 "Right triangle XYZ with XY = 6 cm, YZ = 3 cm and ∠XYZ = 90°",
+                 "The set square makes an exact right angle at Y. Then the ruler measures the 2 sides.",
+                 d.answer_fig("XYZ", BLUE, rights=["Y"], sides=[("Z", "Y", "3 cm"), ("Y", "X", "6 cm")])))
+
+# ---- p.27 Exercise 6: PQ = QR = 4 cm, angle PQR = 135 ----
 check((180 - 135) / 2, 22.5, "p.27 Q6 base angles")
-Q27 = [170, 170]
-P27 = [round(170 - 4 * 30, 1), 170]
-R27 = [round(170 + 4 * 30 * math.cos(math.radians(45)), 1), round(170 - 4 * 30 * math.sin(math.radians(45)), 1)]
-q73.append(Q("Exercise 6", 27, "Draw an isosceles triangle PQR in which PQ = QR = 4 cm and ∠PQR = 135°.",
-             "Draw PQ first. The 135° angle is at Q, between the 2 equal sides.",
-             ["Sketch first: PQ = 4 cm, QR = 4 cm, ∠PQR = 135°.",
-              "Draw a straight line <b>PQ = 4 cm</b>.",
-              "Put the protractor at Q, with 0° on QP. Mark <b>135°</b> and draw a line from Q.",
-              "Measure <b>4 cm</b> along this line from Q. Mark R.",
-              "Join P and R.",
-              "Check: the other 2 angles are equal: (180° - 135°) ÷ 2 = 22.5° each."],
-             "Isosceles triangle PQR with PQ = QR = 4 cm and ∠PQR = 135°",
-             "2 equal sides with a 135° angle between them. It is isosceles and obtuse.",
-             built("PQR", P27, Q27, R27, PINK, angles=[("Q", "135°")], sides=[("P", "Q", "4 cm"), ("Q", "R", "4 cm")], w=320, h=220)))
+Qp, Rp = [130, 200], [130 + 4 * 30, 200]
+Pp = [round(130 + 4 * 30 * math.cos(math.radians(135)), 1), round(200 - 4 * 30 * math.sin(math.radians(135)), 1)]
+d = Drawing({"P": Pp, "Q": Qp, "R": Rp}, 30, w=300)
+d.ruler_line("Q", "R", "Use the <b>ruler</b>. Draw a straight line QR = 4 cm.", show_len="4 cm", name=("Q", "R"))
+d.protractor_mark("Q", "R", "P", 135, "Put the <b>protractor</b> on Q, with 0° on the line QR. Make a dot at 135°.")
+d.ray("Q", "P", "Use the <b>ruler</b>. Draw a long line from Q through the dot.")
+d.mark_point("P", "Use the <b>ruler</b>. Measure 4 cm from Q along this line. Name this point P.", along="Q", length_cm=4)
+d.join("P", "R", "Use the <b>ruler</b>. Join P to R.")
+d.check_side("P", "Q", 4, "p.27 Q6"); d.check_side("Q", "R", 4, "p.27 Q6"); d.check_angle("Q", "P", "R", 135, "p.27 Q6")
+d.check_angle("P", "Q", "R", 22.5, "p.27 Q6"); d.check_angle("R", "P", "Q", 22.5, "p.27 Q6")
+q73.append(drawq("Exercise 6", 27, "Draw an isosceles triangle PQR in which PQ = QR = 4 cm and ∠PQR = 135°.",
+                 "Draw QR first. The 135° angle is at Q, between the 2 equal sides.", d,
+                 "Isosceles triangle PQR with PQ = QR = 4 cm and ∠PQR = 135° (∠QPR = ∠QRP = 22.5°)",
+                 "2 equal sides with a 135° angle between them: isosceles and obtuse. (180° - 135°) ÷ 2 = 22.5°.",
+                 d.answer_fig("PQR", PINK, angles=[("Q", "135°")], sides=[("P", "Q", "4 cm"), ("Q", "R", "4 cm")])))
 
 flash73 = [
     {"front": "Ruler", "back": "Draws straight lines and measures length (cm)"},
     {"front": "Protractor", "back": "Measures and draws angles (°)"},
     {"front": "Set square", "back": "Draws a right angle (90°)"},
     {"front": "Compass", "back": "Draws circles and arcs. Helps when you know all 3 sides."},
-    {"front": "What do you draw first?", "back": "A quick sketch with all the measurements"},
+    {"front": "What do you draw first?", "back": "The side you know (the base), with a ruler"},
     {"front": "Drawing with 1 side and 2 angles", "back": "Draw the side, then the angle at each end. Where the lines meet is the third corner."},
     {"front": "Drawing with 2 sides and the angle between", "back": "Draw one side, draw the angle, measure the second side, then join the ends."},
     {"front": "How to check your triangle", "back": "Measure the third angle. All 3 angles must add up to 180°."},
 ]
 match73 = [["Ruler", "Straight lines"], ["Protractor", "Angles"], ["Set square", "Right angle"], ["Compass", "Arcs and circles"],
-           ["Sketch", "Draw first with measurements"], ["Check", "Angles add up to 180°"], ["cm", "Unit for length"], ["°", "Unit for angles"]]
+           ["Base", "The first line you draw"], ["Check", "Angles add up to 180°"], ["cm", "Unit for length"], ["°", "Unit for angles"]]
 quiz73 = [
     {"q": "Which tool do you use to draw an angle of 50°?", "options": ["Protractor", "Ruler", "Compass", "Set square"]},
     {"q": "Which tool draws a right angle quickly?", "options": ["Set square", "Compass", "Protractor only", "Pencil"]},
-    {"q": "What should you do before you draw a triangle?", "options": ["Make a sketch", "Draw a circle", "Colour it", "Measure the third angle"]},
+    {"q": "What do you draw first when you draw a triangle?", "options": ["The base, with a ruler", "The third angle", "A circle", "The last side"]},
     {"q": "Triangle ABC: ∠B = 40°, ∠C = 55°. What will ∠A measure?", "options": ["85°", "95°", "105°", "75°"]},
     {"q": "Triangle KLM: ∠L = 70°, ∠M = 70°. What will ∠K measure?", "options": ["40°", "70°", "140°", "110°"]},
     {"q": "You know all 3 sides of a triangle. Which tool helps you find the third corner?", "options": ["Compass", "Protractor", "Set square", "Eraser"]},
@@ -1264,13 +1354,18 @@ f32 = F(320, 240, {"A": O4, "B": polar(O4, R, 180), "C": polar(O4, R, 0), "D": p
     {"t": "circle", "c": "A", "r": R, "fill": GREEN},
     {"t": "seg", "p": ["B", "C"]}, {"t": "seg", "p": ["A", "D"]}, {"t": "seg", "p": ["C", "E"]}, {"t": "seg", "p": ["B", "F"]}, {"t": "dot", "p": "A", "color": "#c62828"}]
     + [{"t": "pl", "p": n, "d": d} for n, d in [("A", [0, 24]), ("B", [-14, 6]), ("C", [14, 6]), ("D", [4, -8]), ("E", [6, 22]), ("F", [-6, 22])]])
-q74.append(Q("Exercise 4", 32, "Draw the given parts of a circle. (Answers vary.)<br>Center: A<br>Diameter: BC<br>Radius: AD<br>Chord: CE and BF",
-             "Mark the center A first. A diameter must pass through A.",
-             ["Draw a circle. Mark the center and call it <b>A</b>.",
-              "Draw a line across the circle through A. Call the ends <b>B</b> and <b>C</b>. That is the diameter BC.",
-              "Draw a line from A to the edge. Call the end <b>D</b>. That is the radius AD.",
-              "Mark points E and F on the edge. Join <b>C to E</b> and <b>B to F</b>. These are the chords CE and BF."],
-             "One possible drawing is shown (answers vary)", "Any drawing is correct if BC goes through A, AD starts at A, and CE and BF join 2 points on the edge.", f32))
+d32 = Drawing({k: [round(v[0], 1), round(v[1], 1)] for k, v in f32["pts"].items()}, 30, w=320, h=250)
+d32.centre("A", "Make a dot with your pencil. Name it A. This is the center.")
+d32.draw_circle("A", 3, "Open the <b>compass</b> to any size (here 3 cm). Put the needle on A and draw the circle.")
+d32.ruler_line("B", "C", "Use the <b>ruler</b>. Draw a line across the circle that goes through A. Name the ends B and C. This is the diameter BC.", name=("B", "C"))
+d32.ruler_line("A", "D", "Use the <b>ruler</b>. Draw a line from A to the edge. Name the end D. This is the radius AD.", name=("D",))
+d32.ruler_line("C", "E", "Use the <b>ruler</b>. Mark a point E on the edge. Join C to E. This is the chord CE.", name=("E",))
+d32.ruler_line("B", "F", "Use the <b>ruler</b>. Mark a point F on the edge. Join B to F. This is the chord BF.", name=("F",))
+x32 = Q("Exercise 4", 32, "Draw the given parts of a circle. (Answers vary.)<br>Center: A<br>Diameter: BC<br>Radius: AD<br>Chord: CE and BF",
+        "Mark the center A first. A diameter must pass through A.", *d32.out()[:1],
+        "One possible drawing is shown (answers vary)", "Any drawing is correct if BC goes through A, AD starts at A, and CE and BF join 2 points on the edge.")
+x32["stepFigs"], x32["answerFig"] = d32.out()[1], f32
+q74.append(x32)
 
 for lab, txt, d, key, fig_, hint in [
     ("Exercise 5 (a)", "O is the center and AB is the diameter of the circle. AB = 12 cm.", 12, 6, None, "AB is a diameter. Halve it."),
@@ -1424,19 +1519,24 @@ compass_fig = F(320, 220, {"N": [120, 190], "P": [210, 190], "T": [165, 30]}, [
     {"t": "circle", "c": "T", "r": 10, "fill": "#90a4ae"},
     {"t": "txt", "at": [85, 205], "s": "needle", "size": 16, "bold": True}, {"t": "txt", "at": [255, 205], "s": "pencil", "size": 16, "bold": True},
     {"t": "seg", "p": [[110, 200], [230, 200]], "dash": True, "color": "#1565c0"}, {"t": "txt", "at": [165, 218], "s": "radius", "size": 15, "color": "#1565c0", "bold": True}])
+lc1 = Drawing({"O": [170, 140]}, 60, w=320, h=230)
+lc1.centre("O", "Make a dot with your pencil. Name it O. This is the center.")
+lc1.set_compass(1, "Take out the <b>compass</b> and a ruler. Put the needle on 0 cm. Open the pencil to 1 cm.")
+lc1.draw_circle("O", 1, "Put the needle of the <b>compass</b> on O. Turn it all the way round until the circle joins up.")
+lc2 = Drawing({"O": [170, 150]}, 40, w=320, h=240)
+lc2.centre("O", "Make a dot with your pencil. Name it O. This is the center.")
+lc2.set_compass(2, "Take out the <b>compass</b> and a ruler. Put the needle on 0 cm. Open the pencil to 2 cm.")
+lc2.draw_circle("O", 2, "Put the needle of the <b>compass</b> on O. Turn it all the way round until the circle joins up.")
 learn75 = [
     L("Idea", "Using a compass",
       "<p>A compass has a <b>needle</b> and a <b>pencil</b>. The gap between them is the <b>radius</b> of the circle.</p>"
       "<p>Use a ruler to set the gap.</p>", compass_fig, 35),
-    L("Example", "Draw a circle with radius 1 cm",
-      "<p><b>Step 1:</b> Mark O as the center.<br><b>Step 2:</b> Open the compass to 1 cm using a ruler.<br>"
-      "<b>Step 3:</b> Put the needle on O and the pencil on the paper. Turn the compass.<br><b>Step 4:</b> Keep turning until the circle is complete.</p>",
-      drawn_circle(1, "O", scale=60), 35),
+    learn_steps(L("Example", "Draw a circle with radius 1 cm",
+      "<p>Watch it one step at a time. Press <b>Show Step 1</b>.</p>", None, 35), lc1),
     L("Idea", "Given the diameter? Find the radius first!",
       "<p>A compass is set to the <b>radius</b>, not the diameter.</p><p><b>Radius = Diameter ÷ 2</b></p>", None, 36),
-    L("Example", "Draw a circle with diameter 4 cm",
-      "<p>Radius = 4 ÷ 2 = <b>2 cm</b>.</p><p>Mark O. Open the compass to 2 cm. Put the needle on O and turn the compass all the way round.</p>"
-      "<p>Make sure the circle joins up completely.</p>", drawn_circle(2, "O", scale=40), 36),
+    learn_steps(L("Example", "Draw a circle with diameter 4 cm",
+      "<p>A compass is set to the radius. Radius = 4 ÷ 2 = <b>2 cm</b>. Press <b>Show Step 1</b>.</p>", None, 36), lc2),
     L("Idea", "A string and a pin",
       "<p>Tie a string to a pin and a pencil. Hold the pin still and pull the string tight. Go round the pin with the pencil.</p>"
       "<p>The <b>length of the string</b> is the <b>radius</b>. (Be careful: pins are sharp!)</p>", None, 37),
@@ -1446,72 +1546,130 @@ check(4 / 2, 2, "p.36 example")
 q75 = []
 
 
-def circle_q(label, page, q, hint, steps, ans, why, fig):
-    return Q(label, page, q, hint, steps, ans, why, fig)
+def circle_steps(name, r_cm, cm, text_centre, text_open, text_draw, pre=(), c=(170, 150), w=320, extra_pts=None):
+    """Center, open the compass on the ruler, draw the circle. `pre` = steps before (callables on d)."""
+    pts = {name: list(c)}
+    if extra_pts:
+        pts.update(extra_pts)
+    d = Drawing(pts, cm, w=w, h=260)
+    for f_ in pre:
+        f_(d)
+    d.centre(name, text_centre)
+    d.set_compass(r_cm, text_open)
+    d.draw_circle(name, r_cm, text_draw)
+    return d
 
 
-q75.append(circle_q("Do and Learn", 37, "Draw a circle O in which its radius is 3 cm long.", "The compass gap is the radius.",
-                    ["Mark a point and call it <b>O</b>. This is the center.",
-                     "Use a ruler to open the compass to <b>3 cm</b>.",
-                     "Put the needle on O. Turn the compass all the way round to draw the circle."],
+def circle_q(label, page, q, hint, d, ans, why, afig, qfig=None):
+    steps, figs = d.out()
+    x = Q(label, page, q, hint, steps, ans, why, qfig)
+    x["stepFigs"], x["answerFig"] = figs, afig
+    return x
+
+
+q75.append(Q("Pair Share", 37, "Tie a string to a pin and a pencil. Hold the pin still and draw a circle by going round the pin. What does the length of the string represent?",
+             "The pin stays at the middle. The pencil is always the same distance from it.",
+             ["The pin stays still in the middle of the circle. It is the <b>center</b>.",
+              "The string goes from the center to the pencil on the edge. That is the <b>radius</b>."],
+             "The radius of the circle", "The string joins the center (the pin) to the circumference (the pencil)."))
+
+d = circle_steps("O", 3, 28, "Make a dot with your pencil. Name it O. This is the center.",
+                 "Take out the <b>compass</b> and a ruler. Put the needle on 0 cm. Open the pencil to 3 cm.",
+                 "Put the needle of the <b>compass</b> on O. Turn the compass all the way round. The circle is finished.")
+q75.append(circle_q("Do and Learn", 37, "Draw a circle O in which its radius is 3 cm long.", "The compass gap is the radius.", d,
                     "A circle with center O and radius 3 cm", "Every point on the circle is 3 cm from O.", drawn_circle(3, "O", scale=28)))
-q75.append(circle_q("Exercise 1", 38, "Draw a circle A in which its radius is 2.5 cm long.", "Open the compass to the radius.",
-                    ["Mark a point and call it <b>A</b>. This is the center.",
-                     "Use a ruler to open the compass to <b>2.5 cm</b> (2 and a half cm).",
-                     "Put the needle on A. Turn the compass all the way round."],
+
+d = circle_steps("A", 2.5, 32, "Make a dot with your pencil. Name it A. This is the center.",
+                 "Take out the <b>compass</b> and a ruler. Put the needle on 0 cm. Open the pencil to 2.5 cm.",
+                 "Put the needle of the <b>compass</b> on A. Turn the compass all the way round. The circle is finished.")
+q75.append(circle_q("Exercise 1", 38, "Draw a circle A in which its radius is 2.5 cm long.", "Open the compass to the radius.", d,
                     "A circle with center A and radius 2.5 cm", "The compass gap is the radius, 2.5 cm.", drawn_circle(2.5, "A", scale=32)))
+
 check(7 / 2, 3.5, "p.38 Q2")
-q75.append(circle_q("Exercise 2", 38, "Draw a circle B in which its diameter is 7 cm long.", "You are given the diameter. Find the radius first.",
-                    ["Find the radius: 7 ÷ 2 = <b>3.5 cm</b>.",
-                     "Mark the center <b>B</b>.",
-                     "Open the compass to <b>3.5 cm</b>. Put the needle on B and draw the circle.",
-                     "Check: measure across the circle through B. It should be 7 cm."],
+d = circle_steps("B", 3.5, 26, "Make a dot with your pencil. Name it B. This is the center.",
+                 "Take out the <b>compass</b> and a ruler. Put the needle on 0 cm. Open the pencil to 3.5 cm.",
+                 "Put the needle of the <b>compass</b> on B. Turn the compass all the way round. Check: across the circle through B is 7 cm.",
+                 pre=[lambda d: d.words("The compass needs the radius, not the diameter. Radius = 7 ÷ 2 = 3.5 cm.")])
+q75.append(circle_q("Exercise 2", 38, "Draw a circle B in which its diameter is 7 cm long.", "You are given the diameter. Find the radius first.", d,
                     "A circle with center B and radius 3.5 cm (diameter 7 cm)", "Radius = 7 ÷ 2 = 3.5 cm.", drawn_circle(3.5, "B", scale=26)))
+
 fAB = drawn_circle(4, "E", scale=22)
 fAB["items"] += [{"t": "seg", "p": [[30, 12], [118, 12]]}, {"t": "txt", "at": [22, 18], "s": "A", "size": 16, "bold": True},
                  {"t": "txt", "at": [128, 18], "s": "B", "size": 16, "bold": True}]
+qAB = {"w": 160, "h": 40, "pts": {"A": [20, 20], "B": [108, 20]},
+       "items": [{"t": "seg", "p": ["A", "B"]}, {"t": "pl", "p": "A", "d": [-12, 6]}, {"t": "pl", "p": "B", "d": [12, 6]}]}
+d = circle_steps("E", 4, 22, "Make a dot with your pencil. Name it E. This is the center.",
+                 "Take out the <b>compass</b>. Put the needle on A and open the pencil to B. Now the gap is 4 cm.",
+                 "Put the needle of the <b>compass</b> on E. Turn the compass all the way round. The circle is finished.",
+                 pre=[lambda d: d.measure("A", "B", "Measure AB in your book with the <b>ruler</b>. AB = 4 cm. The radius must be this long.")],
+                 c=(200, 170), extra_pts={"A": [40, 20], "B": [128, 20]})
+for f_ in d.figs:
+    f_["items"][0:0] = [{"t": "seg", "p": ["A", "B"]}, {"t": "pl", "p": "A", "d": [-12, 6]}, {"t": "pl", "p": "B", "d": [12, 6]}]
 q75.append(circle_q("Exercise 3", 39, "Draw a circle E in which its radius is equal to AB. (Measure AB in your book. It is 4 cm.)",
-                    "Measure AB first. That length is the radius.",
-                    ["Measure AB with your ruler. AB = <b>4 cm</b>.",
-                     "The radius must be equal to AB, so the radius is <b>4 cm</b>.",
-                     "Mark the center <b>E</b>. Open the compass to 4 cm and draw the circle."],
-                    "A circle with center E and radius 4 cm", "The radius is the same length as AB.", fAB))
+                    "Measure AB first. That length is the radius.", d,
+                    "A circle with center E and radius 4 cm", "The radius is the same length as AB.", fAB, qfig=qAB))
+
 check(6 / 2, 3, "p.39 Q4")
 fGD = drawn_circle(3, "F", scale=28)
-fGD["items"] += [{"t": "seg", "p": [[20, 12], [152, 12]]}, {"t": "txt", "at": [12, 18], "s": "G", "size": 16, "bold": True},
-                 {"t": "txt", "at": [162, 18], "s": "D", "size": 16, "bold": True}]
+fGD["items"] += [{"t": "seg", "p": [[20, 12], [188, 12]]}, {"t": "txt", "at": [12, 18], "s": "G", "size": 16, "bold": True},
+                 {"t": "txt", "at": [198, 18], "s": "D", "size": 16, "bold": True}]
+qGD = {"w": 220, "h": 40, "pts": {"G": [20, 20], "D": [188, 20]},
+       "items": [{"t": "seg", "p": ["G", "D"]}, {"t": "pl", "p": "G", "d": [-12, 6]}, {"t": "pl", "p": "D", "d": [12, 6]}]}
+d = circle_steps("F", 3, 28, "Make a dot with your pencil. Name it F. This is the center.",
+                 "Take out the <b>compass</b> and a ruler. Put the needle on 0 cm. Open the pencil to 3 cm.",
+                 "Put the needle of the <b>compass</b> on F. Turn the compass all the way round. Check: across the circle through F is 6 cm.",
+                 pre=[lambda d: d.measure("G", "D", "Measure GD in your book with the <b>ruler</b>. GD = 6 cm. This is the diameter."),
+                      lambda d: d.words("The compass needs the radius. Radius = 6 ÷ 2 = 3 cm.")],
+                 c=(170, 170), extra_pts={"G": [20, 20], "D": [188, 20]})
+for f_ in d.figs:
+    f_["items"][0:0] = [{"t": "seg", "p": ["G", "D"]}, {"t": "pl", "p": "G", "d": [-12, 6]}, {"t": "pl", "p": "D", "d": [12, 6]}]
 q75.append(circle_q("Exercise 4", 39, "Draw a circle F in which its diameter is equal to GD. (Measure GD in your book. It is 6 cm.)",
-                    "GD is the diameter. The compass needs the radius.",
-                    ["Measure GD with your ruler. GD = <b>6 cm</b>. This is the diameter.",
-                     "Radius = 6 ÷ 2 = <b>3 cm</b>.",
-                     "Mark the center <b>F</b>. Open the compass to 3 cm and draw the circle."],
-                    "A circle with center F and radius 3 cm (diameter 6 cm)", "The diameter is GD = 6 cm, so the radius is 3 cm.", fGD))
+                    "GD is the diameter. The compass needs the radius.", d,
+                    "A circle with center F and radius 3 cm (diameter 6 cm)", "The diameter is GD = 6 cm, so the radius is 3 cm.", fGD, qfig=qGD))
+
 check(8 / 2, 4, "p.40 Q5")
-c5 = [160, 120]
-f40a = F(320, 240, {"E": c5, "A": [160 - 96, 120], "B": [160 + 96, 120]}, [
+c5 = [160, 150]
+f40a = F(320, 240, {"E": [160, 120], "A": [160 - 96, 120], "B": [160 + 96, 120]}, [
     {"t": "circle", "c": "E", "r": 96, "fill": "#F3E5F5"}, {"t": "seg", "p": ["A", "B"]}, {"t": "dot", "p": "E"},
     {"t": "len", "p": ["A", "B"], "s": "8 cm", "off": -14},
     {"t": "pl", "p": "A", "d": [-12, 6]}, {"t": "pl", "p": "B", "d": [12, 6]}, {"t": "pl", "p": "E", "d": [0, 24]}])
+d = Drawing({"A": [c5[0] - 96, c5[1]], "B": [c5[0] + 96, c5[1]], "E": c5}, 24, w=320, h=270)
+d.ruler_line("A", "B", "Take out the <b>ruler</b>. Draw a straight line AB = 8 cm.", show_len="8 cm", name=("A", "B"))
+d.words("AB is the diameter, so the center E is in the middle. 8 ÷ 2 = 4 cm.")
+d.mark_point("E", "Use the <b>ruler</b>. Measure 4 cm from A. Make a dot and name it E.", along="A", length_cm=4)
+d.set_compass(4, "Take out the <b>compass</b>. Put the needle on 0 cm of the ruler. Open the pencil to 4 cm.", at=(20, 10))
+d.draw_circle("E", 4, "Put the needle of the <b>compass</b> on E. Turn it all the way round. The circle goes through A and B.")
+d.check_side("A", "B", 8, "p.40 Q5"); d.check_side("A", "E", 4, "p.40 Q5"); d.check_side("E", "B", 4, "p.40 Q5")
 q75.append(circle_q("Exercise 5", 40, "Create a straight line AB of 8 cm long. Then draw a circle in which its center is E and its diameter is AB.",
-                    "The center of a diameter is exactly in the middle of it.",
-                    ["Draw a straight line <b>AB = 8 cm</b>.",
-                     "AB is the diameter, so the center is in the middle. Measure 4 cm from A and mark <b>E</b>.",
-                     "Radius = 8 ÷ 2 = <b>4 cm</b>.",
-                     "Open the compass to 4 cm. Put the needle on E and draw the circle. It passes through A and B."],
+                    "The center of a diameter is exactly in the middle of it.", d,
                     "A circle with center E (the middle of AB) and radius 4 cm", "E is the middle of the diameter AB, so EA = EB = 4 cm.", f40a))
+
 check(4 / 2, 2, "p.40 Q6")
-c6 = [160, 120]
 s6 = 2 * 45
-f40b = F(320, 240, {"O": c6, "P": [160, 120 - s6], "Q": [160 + s6, 120], "R": [160, 120 + s6], "S": [160 - s6, 120]}, [
+f40b = F(320, 240, {"O": [160, 120], "P": [160, 120 - s6], "Q": [160 + s6, 120], "R": [160, 120 + s6], "S": [160 - s6, 120]}, [
     {"t": "circle", "c": "O", "r": s6, "fill": "#F3E5F5"}, {"t": "poly", "p": ["P", "Q", "R", "S"], "fill": "#FFE0B2"},
     {"t": "seg", "p": ["P", "R"]}, {"t": "seg", "p": ["S", "Q"]}, {"t": "dot", "p": "O"},
     {"t": "len", "p": ["S", "Q"], "s": "4 cm", "off": 16}, {"t": "pl", "p": "O", "d": [12, -6]}])
+c6 = [170, 160]
+d = Drawing({"P": [c6[0], c6[1] - s6], "Q": [c6[0] + s6, c6[1]], "R": [c6[0], c6[1] + s6], "S": [c6[0] - s6, c6[1]], "O": c6}, 45, w=340, h=280)
+d.ruler_line("S", "Q", "Take out the <b>ruler</b>. Draw a straight line SQ = 4 cm. This is the first diagonal.", show_len="4 cm", name=("S", "Q"))
+d.mark_point("O", "Use the <b>ruler</b>. Measure 2 cm from S. Make a dot and name it O. It is the middle.", along="S", length_cm=2)
+d.set_square("O", "Q", "P", "Put the <b>set square</b> on SQ with its square corner on O. Draw a line straight up from O.")
+d.set_square("O", "Q", "R", "Turn the <b>set square</b> over. Draw a line straight down from O.")
+d.mark_point("P", "Use the <b>ruler</b>. Measure 2 cm up from O. Name this point P.", along="O", length_cm=2)
+d.mark_point("R", "Use the <b>ruler</b>. Measure 2 cm down from O. Name this point R. Now PR = 4 cm too.", along="O", length_cm=2)
+d.join("P", "Q", "Use the <b>ruler</b>. Join P to Q.")
+d.join("Q", "R", "Use the <b>ruler</b>. Join Q to R.")
+d.join("R", "S", "Use the <b>ruler</b>. Join R to S.")
+d.join("S", "P", "Use the <b>ruler</b>. Join S to P. The square is finished.")
+d.set_compass(2, "Take out the <b>compass</b>. Open it to 2 cm (half of a diagonal: 4 ÷ 2 = 2 cm).", at=(20, 10))
+d.draw_circle("O", 2, "Put the needle of the <b>compass</b> on O. Turn it all the way round. The circle touches all 4 corners.")
+d.check_side("S", "Q", 4, "p.40 Q6"); d.check_side("P", "R", 4, "p.40 Q6")
+for n_ in "PQRS":
+    d.check_side("O", n_, 2, "p.40 Q6")
+d.check_angle("O", "P", "Q", 90, "p.40 Q6")
 q75.append(circle_q("Exercise 6", 40, "Draw a square in which its diagonals are 4 cm long. With O as the center, draw a circle such that its circumference meets all four vertices of the square.",
-                    "The diagonals of a square cross in the middle at right angles. Each half is 2 cm.",
-                    ["Draw 2 lines of <b>4 cm</b> that cross in the middle at right angles. Mark the middle point <b>O</b>.",
-                     "Join the 4 ends. This is the square.",
-                     "From O to each corner is half a diagonal: 4 ÷ 2 = <b>2 cm</b>. This is the radius.",
-                     "Open the compass to 2 cm. Put the needle on O and draw the circle. It passes through all 4 corners."],
+                    "The diagonals of a square are equal, cross in the middle and meet at right angles. Each half is 2 cm.", d,
                     "A circle with center O and radius 2 cm passing through the 4 corners of the square",
                     "Each corner is 2 cm from O, so a circle of radius 2 cm touches all 4 corners.", f40b))
 

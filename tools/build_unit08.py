@@ -304,12 +304,22 @@ ex2 = [
     ("(e)", "2 pentagonal bases and quadrilateral faces", "a pentagonal prism", F(pent_prism(YELLOW)), "2 pentagon ends with 4-sided faces between them is a pentagonal prism."),
     ("(f)", "1 hexagonal base, 1 vertex and triangle faces", "a hexagonal pyramid", F(hex_pyramid(160, 190, 80, 170, YELLOW)), "A hexagon base with triangle faces meeting at a vertex is a hexagonal pyramid."),
 ]
+SEE = {"(a)": "Draw a circle (a <b>compass</b> helps). Then draw a curved line across the front, like the middle of a ball.",
+       "(b)": "Draw the front half of the round base. Use the <b>ruler</b> to draw 2 straight lines up to the vertex.",
+       "(c)": "Use the <b>ruler</b>. Draw the front edges of the base and the triangle faces you can see, up to the vertex.",
+       "(d)": "Draw the top circle. Use the <b>ruler</b> to draw the 2 straight sides. Draw the front half of the bottom circle.",
+       "(e)": "Use the <b>ruler</b>. Draw the front pentagon and the edges you can see going back to the other pentagon.",
+       "(f)": "Use the <b>ruler</b>. Draw the front edges of the hexagon base and the lines up to the vertex that you can see."}
 for part, clue, ans, fg, why in ex2:
-    q81.append(Q(f"Exercise 2 {part}", 53, f"Read and draw the correct figure.<br>{clue}",
-                 "First name the solid from the clue. Then draw it. Dashed lines show hidden edges.",
-                 [f"Read the clue: <b>{clue}</b>.", f"This is <b>{ans}</b>.",
-                  "Draw it. Use dashed lines for edges you cannot see at the back."],
-                 f"Draw {ans} (see the picture)", why, fg))
+    # The solid is never shown first: step 1 is words only, step 2 the lines you can see, step 3 adds the dashed hidden lines.
+    seen = dict(fg, items=[it for it in fg["items"] if not it.get("dash")])
+    x = Q(f"Exercise 2 {part}", 53, f"Read and draw the correct figure.<br>{clue}",
+          "First name the solid from the clue. Then draw it. Dashed lines show hidden edges.",
+          [f"Read the clue: <b>{clue}</b>. This is <b>{ans}</b>.", SEE[part],
+           "Draw the edges at the back that you cannot see with dashed lines (- - -). The drawing is finished."],
+          f"Draw {ans} (see the picture)", why)
+    x["stepFigs"], x["answerFig"] = [None, seen, fg], fg
+    q81.append(x)
 
 flash81 = [
     {"front": "Cube", "back": "6 square faces, all the same size"},

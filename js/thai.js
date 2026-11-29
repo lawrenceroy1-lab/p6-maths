@@ -14,7 +14,7 @@ async function loadThai(uid) {
 // Words used in question labels and book sources ("Exercise 2 (a)", "Review Q27, p.261")
 const TH_WORDS = [
   ["Do and Learn", "ลงมือทำและเรียนรู้"], ["Exercise", "แบบฝึกหัด"], ["Let's Recall", "ทบทวน"], ["Let's Think Along", "คิดไปด้วยกัน"],
-  ["Problem Solving", "การแก้โจทย์ปัญหา"], ["Math Journal", "บันทึกคณิตศาสตร์"], ["See and Learn", "ดูและเรียนรู้"], ["Hands-On", "ลงมือปฏิบัติ"],
+  ["Problem Solving", "การแก้โจทย์ปัญหา"], ["Math Journal", "บันทึกคณิตศาสตร์"], ["See and Learn", "ดูและเรียนรู้"], ["Hands-On Activity", "กิจกรรมลงมือปฏิบัติ"], ["Pair Share", "ทำงานเป็นคู่"], ["Hands-On", "ลงมือปฏิบัติ"],
   ["Challenge", "ท้าทาย"], ["Review", "ทบทวน"], ["New", "ใหม่"],
 ];
 function thLabel(s) {
@@ -34,7 +34,7 @@ function thaiUnit(d) {
   if (!thaiOn()) return x;
   x.sections.forEach(s => {
     s.thTitle = thOf(s.title);
-    s.learn.forEach(l => { l.title = tb(l.title); l.html = tb(l.html); });
+    s.learn.forEach(l => { l.title = tb(l.title); l.html = tb(l.html); if (l.steps) l.steps = l.steps.map(tb); });
     s.questions.forEach(q => {
       q.label = tlab(q.label); q.q = tb(q.q); q.hint = tb(q.hint);
       q.steps = q.steps.map(tb); q.answer = tb(q.answer); q.why = tb(q.why);

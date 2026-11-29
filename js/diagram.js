@@ -12,6 +12,10 @@
 //   tick   p:[a,b] n               equal-side tick marks
 //   len    p:[a,b] s off           length label beside a side
 //   grid   x y cols rows size      square grid
+//   ruler  p:[a,b] cm side         see-through ruler along a to b (drawing tool)
+//   protractor v a mark side r     protractor centred on v, 0° along v to a, orange dot at mark°
+//   compass c r deg                compass with the needle on c, opened to r, pencil at deg
+//   setsq  v a side size           set square with its right-angle corner on v
 
 const Diagram = (() => {
   const COLORS = { line: "#1f2a44", label: "#0D2B6B", angle: "#c2185b", len: "#1565c0" };
@@ -22,7 +26,7 @@ const Diagram = (() => {
   function render(spec) {
     if (!spec) return "";
     if (spec.img) return `<figure class="photo"><img class="diagram photo" src="${esc(spec.img)}" alt="${esc(spec.alt || "")}" loading="lazy">${spec.label ? `<figcaption>${esc(spec.label)}</figcaption>` : ""}</figure>`;
-    const out = [];
+    const out = [], extra = [];   // extra = points of drawn tools, so the view grows to fit them
     const w = spec.w || 300, h = spec.h || 220;
     for (const it of spec.items || []) {
       const pt = q => P(spec, q);
@@ -137,6 +141,78 @@ const Diagram = (() => {
           }
           break;
         }
+        case "ruler": {
+          // a see-through ruler lying along a to b, with cm marks (cm = pixels for 1 cm), body on side 1 or -1
+          const a = pt(it.p[0]), b = pt(it.p[1]), cm = it.cm || 30, sd = it.side || 1;
+          const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(L / cm + 0.01);
+          const ang = Math.atan2(b[1] - a[1], a[0] === b[0] && a[1] === b[1] ? 1 : b[0] - a[0]) * 180 / Math.PI;
+          const H = 30 * sd, x0r = -0.4 * cm, x1r = n * cm + 0.4 * cm;
+          let g = `<rect x="${f(x0r)}" y="${f(Math.min(0, H))}" width="${f(x1r - x0r)}" height="30" rx="3" fill="#fff59d" fill-opacity="0.75" stroke="#9e8a00" stroke-width="1.2"/>`;
+          for (let k = 0; k <= n * 2; k++) {
+            const x = k * cm / 2, long = k % 2 === 0;
+            g += `<line x1="${f(x)}" y1="0" x2="${f(x)}" y2="${f((long ? 11 : 6) * sd)}" stroke="#5d4c00" stroke-width="1.2"/>`;
+            if (long) g += `<text x="${f(x)}" y="${f(sd > 0 ? 24 : -15)}" font-size="10" text-anchor="middle" fill="#5d4c00" transform="rotate(${f(-ang)} ${f(x)} ${f(sd > 0 ? 20 : -19)})">${k / 2}</text>`;
+          }
+          out.push(`<g transform="translate(${f(a[0])} ${f(a[1])}) rotate(${f(ang)})">${g}</g>`);
+          const ca = Math.cos(ang * Math.PI / 180), sa = Math.sin(ang * Math.PI / 180);
+          [[x0r, 0], [x1r, 0], [x0r, H], [x1r, H]].forEach(([x, y]) => extra.push([a[0] + x * ca - y * sa, a[1] + x * sa + y * ca]));
+          break;
+        }
+        case "protractor": {
+          // a see-through protractor with its centre on v and 0° along the ray to a. side 1 = the half above the ray (on screen)
+          const v = pt(it.v), a = pt(it.a), r = it.r || 70, sd = it.side || 1;
+          const base = Math.atan2(a[1] - v[1], a[0] - v[0]);
+          const at = (deg, rr) => { const t = base - sd * deg * Math.PI / 180; return [v[0] + rr * Math.cos(t), v[1] + rr * Math.sin(t)]; };
+          const e0 = at(0, r), e1 = at(180, r);
+          let g = `<path d="M${f(e0[0])},${f(e0[1])} A${r},${r} 0 0 ${sd > 0 ? 0 : 1} ${f(e1[0])},${f(e1[1])} Z" fill="#b3e5fc" fill-opacity="0.55" stroke="#0277bd" stroke-width="1.4"/>`;
+          for (let d = 0; d <= 180; d += 10) {
+            const p1 = at(d, r), p2 = at(d, r - (d % 30 === 0 ? 11 : 6));
+            g += `<line x1="${f(p1[0])}" y1="${f(p1[1])}" x2="${f(p2[0])}" y2="${f(p2[1])}" stroke="#01579b" stroke-width="1"/>`;
+            if (d % 30 === 0) { const tp = at(d, r - 20); g += `<text x="${f(tp[0])}" y="${f(tp[1] + 3.5)}" font-size="9" text-anchor="middle" fill="#01579b">${d}</text>`; }
+          }
+          g += `<circle cx="${f(v[0])}" cy="${f(v[1])}" r="3" fill="#01579b"/>`;
+          if (it.mark !== undefined) {
+            const m = at(it.mark, r + 7);
+            g += `<circle cx="${f(m[0])}" cy="${f(m[1])}" r="5" fill="#e65100"/>`;
+            const tl = at(it.mark, r + 24);
+            g += text(tl[0], tl[1] + 5, `${it.mark}°`, { size: 15, color: "#e65100", bold: true, anchor: "middle" });
+            extra.push(tl);
+          }
+          out.push(g);
+          for (let d = 0; d <= 180; d += 30) extra.push(at(d, r + 8));
+          break;
+        }
+        case "compass": {
+          // a compass with the needle on c, opened to r pixels, pencil at angle deg (clockwise from 3 o'clock)
+          const c = pt(it.c), r = it.r, t = (it.deg || 0) * Math.PI / 180;
+          const p = [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)];
+          const mx = (c[0] + p[0]) / 2, my = (c[1] + p[1]) / 2;
+          let nx = -(p[1] - c[1]), ny = p[0] - c[0];
+          const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+          if (ny > 0) { nx = -nx; ny = -ny; }
+          const hh = Math.max(40, r * 0.8), h = [mx + nx * hh, my + ny * hh];
+          const top = [h[0] + nx * 16, h[1] + ny * 16];
+          out.push(`<g stroke-linecap="round" opacity="0.85"><line x1="${f(h[0])}" y1="${f(h[1])}" x2="${f(c[0])}" y2="${f(c[1])}" stroke="#b0bec5" stroke-width="7"/>`
+            + `<line x1="${f(h[0])}" y1="${f(h[1])}" x2="${f(c[0])}" y2="${f(c[1])}" stroke="#78909c" stroke-width="2"/>`
+            + `<line x1="${f(h[0])}" y1="${f(h[1])}" x2="${f(p[0])}" y2="${f(p[1])}" stroke="#ffcc80" stroke-width="7"/>`
+            + `<line x1="${f(h[0])}" y1="${f(h[1])}" x2="${f(p[0])}" y2="${f(p[1])}" stroke="#ef6c00" stroke-width="2"/>`
+            + `<line x1="${f(h[0])}" y1="${f(h[1])}" x2="${f(top[0])}" y2="${f(top[1])}" stroke="#37474f" stroke-width="6"/>`
+            + `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="6" fill="#37474f"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.5" fill="#e65100"/></g>`
+            + text(top[0], top[1] - 8, "compass", { size: 12, color: "#546e7a", bold: true, anchor: "middle" }));
+          extra.push(h, [top[0], top[1] - 22], p);
+          break;
+        }
+        case "setsq": {
+          // a see-through set square with its right-angle corner on v, one edge along the ray to a, the other edge on side 1 or -1
+          const v = pt(it.v), a = pt(it.a), s = it.size || 80, sd = it.side || 1;
+          const u = [(a[0] - v[0]), (a[1] - v[1])], ul = Math.hypot(u[0], u[1]) || 1;
+          u[0] /= ul; u[1] /= ul;
+          const n = [u[1] * sd, -u[0] * sd];
+          const p1 = [v[0] + u[0] * s * 0.7, v[1] + u[1] * s * 0.7], p2 = [v[0] + n[0] * s, v[1] + n[1] * s];
+          out.push(`<path d="M${f(v[0])},${f(v[1])} L${f(p1[0])},${f(p1[1])} L${f(p2[0])},${f(p2[1])} Z" fill="#c8e6c9" fill-opacity="0.65" stroke="#2e7d32" stroke-width="1.4"/>`);
+          extra.push(p1, p2);
+          break;
+        }
       }
     }
     // grow the view so nothing is cut off at the edges
@@ -150,6 +226,7 @@ const Diagram = (() => {
       if (it.t === "poly" || it.t === "seg") it.p.forEach(q => { const c = P(spec, q); if (c) grow(c[0], c[1], 8); });
       if (it.t === "txt") grow(it.at[0], it.at[1], 20);
     }
+    extra.forEach(p => grow(p[0], p[1], 6));
     return `<svg class="diagram" viewBox="${f(x0)} ${f(y0)} ${f(x1 - x0)} ${f(y1 - y0)}" role="img" aria-label="diagram" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
   }
 
