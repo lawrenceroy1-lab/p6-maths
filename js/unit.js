@@ -133,6 +133,19 @@ function funBox(sec) {
   return `<div class="tipbox"><b>💡 ${U("Tip", "เคล็ดลับ")}</b><div>${t(f.tip)}</div></div>`;
 }
 
+// A picture on every teaching card: a card with none shows the nearest picture of its section (next card first).
+function nearFig(cards, i) {
+  for (let d = 1; d < cards.length; d++) {
+    for (const j of [i + d, i - d]) if (cards[j] && cards[j].fig) return cards[j].fig;
+  }
+  // no Learn picture in the section: use a question picture (question pictures never show an answer)
+  const s = typeof DATA !== "undefined" && DATA ? DATA.sections.find(x => x.learn === cards) : null;
+  const q = s && s.questions.filter(x => x.fig)[i % Math.max(1, s.questions.filter(x => x.fig).length)];
+  if (q) return q.fig;
+  const any = DATA && DATA.sections.flatMap(x => x.learn).find(l => l.fig);
+  return any ? any.fig : null;
+}
+
 function Learn(sec) {
   let i = 0, ls = 0;
   loadFun().then(() => { if (i === sec.learn.length - 1) draw(); });   // ls = how many drawing steps are shown on this card
@@ -144,7 +157,7 @@ function Learn(sec) {
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
         <h3>${sticker(c, i)}${c.title}</h3>
-        ${fig(c.fig)}
+        ${fig(c.fig || (c.stepFigs ? null : nearFig(cards, i)))}
         <div>${c.html}</div>
         ${c.stepFigs ? `${stepView(c.steps, c.stepFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
@@ -184,7 +197,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=38");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=39");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -205,6 +218,28 @@ function stepView(steps, figs, shown) {
   const k = shown - 1;
   const old = steps.slice(0, k).map((s, j) => `<div class="step old"><b class="n">${U(`Step ${j + 1}:`, `ขั้นที่ ${j + 1}:`)}</b> ${s}</div>`).join("");
   return `${stepIndex(steps.length, shown)}${old}<div class="step new"><b class="n">${U(`Step ${k + 1} of ${steps.length}:`, `ขั้นที่ ${k + 1} จาก ${steps.length}:`)}</b> ${toolOf(steps[k])} ${steps[k]}</div><div class="step-fig">${fig(figs[k])}</div>`;
+}
+
+// Picture for the BACK of a flashcard (seen only after flipping): the Learn card of the same section with the same name.
+const enOnly = h => plain(String(h || "").split('<span class="th">')[0]).toLowerCase();
+const STOPW = new Set(["the", "what", "with", "your", "from", "that", "this", "find", "does", "have", "when", "which"]);
+function backFig(sec, front) {
+  const f = enOnly(front).replace(/[?.]+$/, "");
+  if (f.length < 3) return null;
+  const words = (f.match(/[a-z]{4,}/g) || []).filter(w => !STOPW.has(w)).slice(0, 2);
+  const c = sec.learn.find(l => {
+    if (!l.fig || l.fig.img) return false;
+    const t = enOnly(l.title), all = t + " " + enOnly(l.html);
+    return t.includes(f) || f.includes(t) || (words.length && words.every(w => all.includes(w)));
+  });
+  return c ? c.fig : null;
+}
+// Picture for the "why" box after answering a Practice / Test question: a Learn card from the same book page.
+function whyFig(src) {
+  const m = String(src || "").match(/p\.(\d+)/);
+  if (!m || typeof DATA === "undefined" || !DATA) return "";
+  for (const s of DATA.sections) for (const l of s.learn) if (l.page === +m[1] && l.fig && !l.fig.img) return `<div class="whyfig">📘 ${l.title}${fig(l.fig, "small")}</div>`;
+  return "";
 }
 
 // =============== 2. GUIDED ANSWERS ===============
@@ -331,7 +366,7 @@ function Flash(sec) {
       <div class="piles"><span>Card ${pos + 1} of ${order.length}</span><span class="pile-know">✅ I know it: ${count("know")}</span><span class="pile-learn">🔁 Still learning: ${count("learn")}</span></div>
       <div class="flash-area"><div class="flash ${flipped ? "flipped" : ""}" id="card">
         <div class="face front">${fig(c.fig)}<div>${c.front}</div></div>
-        <div class="face back"><div>${c.back}</div></div>
+        <div class="face back"><div>${c.back}</div>${c.fig ? "" : fig(backFig(sec, c.front), "small")}</div>
       </div></div>
       <p class="tapnote">${U("Tap the card to flip it", "แตะบัตรเพื่อพลิก")}</p>
       <div class="btnrow">

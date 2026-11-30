@@ -1848,6 +1848,55 @@ CARD_FIGS = {
         {"t": "dot", "p": "O", "r": 6, "color": "#c62828"}, {"t": "dot", "p": "P", "r": 5, "color": "#e65100"},
         T_(160, 145, "pin · หมุด", 14), T_(262, 78, "pencil · ดินสอ", 13), T_(160, 225, "string = radius · เชือก = รัศมี", 14, "#1565c0")]),
 }
+check(90 + 30 + 60, 180, "Learn picture try it")
+check(130 + 50, 180, "Learn picture straight line")
+check(15 / 2, 7.5, "Learn picture diameter 15 m")
+import math as _mm
+_O = [160, 160]
+_P = [round(160 + 100 * _mm.cos(_mm.radians(50)), 1), round(160 - 100 * _mm.sin(_mm.radians(50)), 1)]
+
+
+def _mini(x0, kind):
+    """Small triangle for the big-ideas card: equilateral, isosceles or scalene, with tick marks."""
+    if kind == "eq":
+        A, B, C = [x0 + 45, 40], [x0, 118], [x0 + 90, 118]
+        ticks = [((A, B), 1), ((B, C), 1), ((C, A), 1)]
+    elif kind == "iso":
+        A, B, C = [x0 + 45, 30], [x0 + 10, 118], [x0 + 80, 118]
+        ticks = [((A, B), 1), ((A, C), 1)]
+    else:
+        A, B, C = [x0 + 20, 50], [x0, 118], [x0 + 95, 118]
+        ticks = [((A, B), 1), ((B, C), 2), ((C, A), 3)]
+    return [{"t": "poly", "p": [A, B, C], "fill": "#E3F2FD"}] + [{"t": "tick", "p": list(pq), "n": n} for pq, n in ticks]
+
+
+def _box(x, label):
+    return [{"t": "poly", "p": [[x, 60], [x + 70, 60], [x + 70, 120], [x, 120]], "fill": "#FFF3E0"}, T_(x + 35, 95, label, 12)]
+
+
+CARD_FIGS.update({
+    "One triangle, two names": _with(angles_fig("JKL", [90, 45, 45], PURPLE), {"t": "tick", "p": ["J", "K"]}, {"t": "tick", "p": ["J", "L"]},
+                                     T_(160, 225, "right + isosceles · มุมฉาก + หน้าจั่ว", 14, "#c2185b")),
+    "Try it with numbers": _with(right_fig(30), T_(170, 230, "90° + 30° + 60° = 180°", 16, "#c2185b")),
+    "Two more helpful facts": F(320, 200, {"A": [40, 160], "B": [280, 160], "O": _O, "P": _P}, [
+        {"t": "seg", "p": ["A", "B"]}, {"t": "seg", "p": ["O", "P"]},
+        {"t": "ang", "v": "O", "a": "B", "b": "P", "s": "50°", "r": 30}, {"t": "ang", "v": "O", "a": "P", "b": "A", "s": "130°", "r": 26},
+        T_(160, 195, "130° + 50° = 180°", 16, "#c2185b")]),
+    "Drawing triangles on square grids": F(260, 200, {"A": [40, 40], "C": [40, 160], "B": [160, 160]}, [
+        {"t": "grid", "x": 20, "y": 20, "cols": 11, "rows": 8, "size": 20},
+        {"t": "poly", "p": ["A", "C", "B"], "fill": ORANGE}, {"t": "ra", "v": "C", "a": "A", "b": "B"},
+        {"t": "tick", "p": ["A", "C"]}, {"t": "tick", "p": ["C", "B"]}, T_(200, 100, "6 = 6", 16, "#c2185b")]),
+    "Diameter 15 m. Find the radius.": F(320, 230, {"O": [160, 115], "L": [70, 115], "R": [250, 115]}, [
+        {"t": "circle", "c": "O", "r": 90, "fill": "#F3E5F5"}, {"t": "seg", "p": ["L", "R"]}, {"t": "dot", "p": "O"},
+        T_(160, 140, "15 m", 16, "#c2185b"), T_(205, 105, "7.5 m", 15, "#1565c0")]),
+    "Unit 7 big ideas": F(340, 160, {}, _mini(10, "eq") + _mini(125, "iso") + _mini(235, "sca") + [
+        T_(55, 145, "equilateral", 12), T_(170, 145, "isosceles", 12), T_(285, 145, "scalene", 12)]),
+    "Angle facts": CARD_FIGS["Angles of a triangle add up to 180°"],
+    "Circle facts": CARD_FIGS["Radius and diameter"],
+    "Problem solving plan": F(340, 150, {}, _box(5, "Understand") + _box(90, "Plan") + _box(175, "Solve") + _box(260, "Check") + [
+        {"t": "seg", "p": [[75, 90], [90, 90]], "width": 3}, {"t": "seg", "p": [[160, 90], [175, 90]], "width": 3}, {"t": "seg", "p": [[245, 90], [260, 90]], "width": 3},
+        T_(40, 140, "เข้าใจ", 12, "#2e7d32"), T_(125, 140, "วางแผน", 12, "#2e7d32"), T_(210, 140, "แก้โจทย์", 12, "#2e7d32"), T_(295, 140, "ตรวจ", 12, "#2e7d32")]),
+})
 for sec_ in sections:
     for card in sec_["learn"]:
         if not card.get("fig") and not card.get("stepFigs") and card["title"] in CARD_FIGS:

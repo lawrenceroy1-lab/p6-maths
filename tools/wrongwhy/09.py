@@ -1,0 +1,133 @@
+# Why each wrong option is wrong: Unit 9 bank (content/bank09.json, same order).
+from common import nohalf, isarea, isper, check, say
+
+W = [
+ ("Find the perimeter of the triangle.", {"20 cm": check("20 cm", "6 + 6 + 6 = 18 cm"), "15.6 cm": isarea("15.6"),
+   "12 cm": say("12 cm is only 2 sides. Add all 3: 6 + 6 + 6 = 18 cm.", "12 cm คือ 2 ด้านเท่านั้น ต้องบวกทั้ง 3 ด้าน: 6 + 6 + 6 = 18 cm")}),
+ ("Find the area of the triangle.", {"31.2 cm²": nohalf("31.2 cm²", "15.6 cm²"), "18 cm²": isper("18"),
+   "25.6 cm²": check("25.6 cm²", "½ × 6 × 5.2 = 15.6 cm²")}),
+ ("Find the perimeter of the triangle.", {"41.3 cm": check("41.3 cm", "12 + 11 + 16.3 = 39.3 cm"), "66 cm": isarea("66"),
+   "33.3 cm": check("33.3 cm", "12 + 11 + 16.3 = 39.3 cm")}),
+ ("Find the area of the triangle.", {"132 cm²": nohalf("132 cm²", "66 cm²"), "39.3 cm²": isper("39.3"),
+   "76 cm²": check("76 cm²", "½ × 11 × 12 = 66 cm²")}),
+ ("Find the perimeter of the triangle.", {"53 cm": check("53 cm", "9 + 22 + 20 = 51 cm"), "88 cm": isarea("88"),
+   "45 cm": check("45 cm", "9 + 22 + 20 = 51 cm")}),
+ ("Find the area of the triangle.", {"176 cm²": nohalf("176 cm²", "88 cm²"), "51 cm²": isper("51"),
+   "98 cm²": check("98 cm²", "½ × 22 × 8 = 88 cm²")}),
+ ("Find the perimeter of the triangle.", {"56 cm": check("56 cm", "23 + 20 + 11 = 54 cm"), "99 cm": isarea("99"),
+   "48 cm": check("48 cm", "23 + 20 + 11 = 54 cm")}),
+ ("Find the area of the triangle.", {"198 cm²": nohalf("198 cm²", "99 cm²"), "54 cm²": isper("54"),
+   "109 cm²": check("109 cm²", "½ × 11 × 18 = 99 cm²")}),
+ ("Each square is 1 cm.", {
+   "11.5 cm²": say("11.5 cm² is the white triangles. Take them away from the rectangle: 20 - 11.5 = 8.5 cm².", "11.5 cm² คือรูปสามเหลี่ยมสีขาว ต้องเอาไปลบจากสี่เหลี่ยม: 20 - 11.5 = 8.5 cm²"),
+   "20 cm²": say("20 cm² is the whole rectangle. Take away the white triangles: 20 - 11.5 = 8.5 cm².", "20 cm² คือสี่เหลี่ยมทั้งรูป ต้องลบรูปสามเหลี่ยมสีขาว: 20 - 11.5 = 8.5 cm²"),
+   "10 cm²": check("10 cm²", "20 - 11.5 = 8.5 cm²")}),
+ ("The figure shows a right triangle.", {"67.84 cm²": nohalf("67.84 cm²", "33.92 cm²"),
+   "17 cm²": say("17 is 6.4 + 10.6. For area you multiply, then halve: 6.4 × 10.6 = 67.84, 67.84 ÷ 2 = 33.92 cm².", "17 คือ 6.4 + 10.6 พื้นที่ต้องคูณแล้วหารครึ่ง: 6.4 × 10.6 = 67.84, 67.84 ÷ 2 = 33.92 cm²"),
+   "34 cm²": say("34 cm² is rounded. Keep the exact answer: 33.92 cm².", "34 cm² เป็นค่าที่ปัดแล้ว ต้องใช้คำตอบที่แน่นอน: 33.92 cm²")}),
+ ("How many of these right triangles", {
+   "10": say("10 is the number of rectangles. Each rectangle holds 2 triangles: 10 × 2 = 20.", "10 คือจำนวนสี่เหลี่ยมผืนผ้า แต่ละรูปมีรูปสามเหลี่ยม 2 รูป: 10 × 2 = 20"),
+   "40": say("40 counts each triangle twice. 10 rectangles × 2 triangles = 20.", "40 นับรูปสามเหลี่ยมซ้ำ สี่เหลี่ยม 10 รูป × รูปสามเหลี่ยม 2 = 20"),
+   "15": check("15", "10 × 2 = 20")}),
+ ("Paul bent a wire", {
+   "48 cm": say("48 cm is only 2 sides. The wire makes all 3: 24 + 24 + 24 = 72 cm.", "48 cm คือ 2 ด้านเท่านั้น ลวดทำครบ 3 ด้าน: 24 + 24 + 24 = 72 cm"),
+   "24 cm": say("24 cm is one side. The wire goes all the way round: 24 × 3 = 72 cm.", "24 cm คือด้านเดียว ลวดยาวรอบรูป: 24 × 3 = 72 cm"),
+   "576 cm": say("576 is 24 × 24. The wire is the sides added: 24 + 24 + 24 = 72 cm.", "576 คือ 24 × 24 ลวดคือผลบวกของด้าน: 24 + 24 + 24 = 72 cm")}),
+ ("A triangular tray has height 20 cm", {"960 cm²": nohalf("960 cm²", "480 cm²"),
+   "68 cm²": say("68 is 48 + 20. Area is ½ × base × height: ½ × 48 × 20 = 480 cm².", "68 คือ 48 + 20 พื้นที่คือ ½ × ฐาน × สูง: ½ × 48 × 20 = 480 cm²"),
+   "240 cm²": say("240 cm² halves twice. Halve only once: ½ × 48 × 20 = 480 cm².", "240 cm² หารครึ่งสองครั้ง ต้องหารครึ่งครั้งเดียว: ½ × 48 × 20 = 480 cm²")}),
+ ("ABCD and EFGD are squares.", {"108 cm²": nohalf("108 cm²", "54 cm²"),
+   "36 cm²": say("36 cm² uses 12 for the base. The base is AG = 18 cm: ½ × 18 × 6 = 54 cm².", "36 cm² ใช้ฐาน 12 ฐานคือ AG = 18 cm: ½ × 18 × 6 = 54 cm²"),
+   "162 cm²": check("162 cm²", "½ × 18 × 6 = 54 cm²")}),
+ ("A triangle has sides 28 cm, 11 cm and 22 cm", {"51 cm": check("51 cm", "28 + 11 + 22 = 61 cm"), "60 cm": check("60 cm", "28 + 11 + 22 = 61 cm"),
+   "71 cm": check("71 cm", "28 + 11 + 22 = 61 cm")}),
+ ("An equilateral triangle has sides of 13 cm", {
+   "26 cm": say("26 cm is only 2 sides. Add all 3: 13 + 13 + 13 = 39 cm.", "26 cm คือ 2 ด้านเท่านั้น ต้องบวกทั้ง 3 ด้าน: 13 + 13 + 13 = 39 cm"),
+   "169 cm": say("169 is 13 × 13. Perimeter adds the sides: 13 + 13 + 13 = 39 cm.", "169 คือ 13 × 13 ความยาวรอบรูปคือผลบวกของด้าน: 13 + 13 + 13 = 39 cm"),
+   "36 cm": check("36 cm", "13 + 13 + 13 = 39 cm")}),
+ ("An isosceles triangle has sides 23 cm, 23 cm and 31 cm", {
+   "54 cm": say("54 cm is 23 + 31. You forgot the second 23 cm: 23 + 23 + 31 = 77 cm.", "54 cm คือ 23 + 31 ลืมด้าน 23 cm อีกด้าน: 23 + 23 + 31 = 77 cm"),
+   "85 cm": check("85 cm", "23 + 23 + 31 = 77 cm"), "69 cm": check("69 cm", "23 + 23 + 31 = 77 cm")}),
+ ("A triangle has perimeter 47 cm", {
+   "28 cm": say("28 cm is the 2 sides added. Take it away from 47: 47 - 28 = 19 cm.", "28 cm คือผลบวกของ 2 ด้าน ต้องเอา 47 ลบ: 47 - 28 = 19 cm"),
+   "75 cm": say("75 is 47 + 28. Take away, do not add: 47 - 28 = 19 cm.", "75 คือ 47 + 28 ต้องลบ ไม่ใช่บวก: 47 - 28 = 19 cm"),
+   "21 cm": check("21 cm", "47 - 28 = 19 cm")}),
+ ("A triangle has perimeter 52 cm", {
+   "36 cm": say("36 cm is the 2 sides added. Take it away from 52: 52 - 36 = 16 cm.", "36 cm คือผลบวกของ 2 ด้าน ต้องเอา 52 ลบ: 52 - 36 = 16 cm"),
+   "88 cm": say("88 is 52 + 36. Take away, do not add: 52 - 36 = 16 cm.", "88 คือ 52 + 36 ต้องลบ ไม่ใช่บวก: 52 - 36 = 16 cm"),
+   "26 cm": check("26 cm", "52 - 36 = 16 cm")}),
+ ("An equilateral triangle has perimeter 36 cm", {
+   "18 cm": say("18 cm is 36 ÷ 2. A triangle has 3 sides: 36 ÷ 3 = 12 cm.", "18 cm คือ 36 ÷ 2 รูปสามเหลี่ยมมี 3 ด้าน: 36 ÷ 3 = 12 cm"),
+   "108 cm": say("108 is 36 × 3. Share the perimeter: 36 ÷ 3 = 12 cm.", "108 คือ 36 × 3 ต้องแบ่งความยาวรอบรูป: 36 ÷ 3 = 12 cm"),
+   "9 cm": say("9 cm is 36 ÷ 4. A triangle has 3 sides: 36 ÷ 3 = 12 cm.", "9 cm คือ 36 ÷ 4 รูปสามเหลี่ยมมี 3 ด้าน: 36 ÷ 3 = 12 cm")}),
+ ("A triangle has sides 2.5 cm, 4.1 cm and 6 cm", {"12.5 cm": check("12.5 cm", "2.5 + 4.1 + 6 = 12.6 cm"), "11.6 cm": check("11.6 cm", "2.5 + 4.1 + 6 = 12.6 cm"),
+   "13.6 cm": check("13.6 cm", "2.5 + 4.1 + 6 = 12.6 cm")}),
+ ("A triangle has base 8 cm and height 6 cm", {"48 cm²": nohalf("48 cm²", "24 cm²"),
+   "14 cm²": say("14 is 8 + 6. Multiply, then halve: ½ × 8 × 6 = 24 cm².", "14 คือ 8 + 6 ต้องคูณแล้วหารครึ่ง: ½ × 8 × 6 = 24 cm²"),
+   "28 cm²": check("28 cm²", "½ × 8 × 6 = 24 cm²")}),
+ ("A right triangle has sides 5 cm, 12 cm and 13 cm", {"60 cm²": nohalf("60 cm²", "30 cm²"),
+   "32.5 cm²": say("32.5 cm² uses the 13 cm side. Use the 2 sides at the right angle: ½ × 5 × 12 = 30 cm².", "32.5 cm² ใช้ด้าน 13 cm ต้องใช้ 2 ด้านที่ประกอบมุมฉาก: ½ × 5 × 12 = 30 cm²"),
+   "78 cm²": say("78 cm² uses 12 and 13. Use the 2 sides at the right angle: ½ × 5 × 12 = 30 cm².", "78 cm² ใช้ 12 และ 13 ต้องใช้ 2 ด้านที่ประกอบมุมฉาก: ½ × 5 × 12 = 30 cm²")}),
+ ("A triangle has base 20 cm and height 26 cm", {"520 cm²": nohalf("520 cm²", "260 cm²"),
+   "46 cm²": say("46 is 20 + 26. Multiply, then halve: ½ × 20 × 26 = 260 cm².", "46 คือ 20 + 26 ต้องคูณแล้วหารครึ่ง: ½ × 20 × 26 = 260 cm²"),
+   "280 cm²": check("280 cm²", "½ × 20 × 26 = 260 cm²")}),
+ ("A triangle has base 7 cm and height 24 cm", {"168 cm²": nohalf("168 cm²", "84 cm²"),
+   "31 cm²": say("31 is 7 + 24. Multiply, then halve: ½ × 7 × 24 = 84 cm².", "31 คือ 7 + 24 ต้องคูณแล้วหารครึ่ง: ½ × 7 × 24 = 84 cm²"),
+   "87.5 cm²": check("87.5 cm²", "½ × 7 × 24 = 84 cm²")}),
+ ("A triangle has base 30 m and height 15 m", {"450 m²": nohalf("450 m²", "225 m²"),
+   "45 m²": say("45 is 30 + 15. Multiply, then halve: ½ × 30 × 15 = 225 m².", "45 คือ 30 + 15 ต้องคูณแล้วหารครึ่ง: ½ × 30 × 15 = 225 m²"),
+   "225 m": say("The number is right but the unit is wrong. Area is in square metres: 225 m².", "ตัวเลขถูก แต่หน่วยผิด พื้นที่ใช้ตารางเมตร: 225 m²")}),
+ ("A triangle has base 8 m and height 35 m", {"280 m²": nohalf("280 m²", "140 m²"),
+   "43 m²": say("43 is 8 + 35. Multiply, then halve: ½ × 8 × 35 = 140 m².", "43 คือ 8 + 35 ต้องคูณแล้วหารครึ่ง: ½ × 8 × 35 = 140 m²"),
+   "148 m²": check("148 m²", "½ × 8 × 35 = 140 m²")}),
+ ("ABCD is a square of side 12 cm and E is the middle of DC", {
+   "72 cm²": say("72 cm² uses the whole side 12 cm as the base. EC is half of it, 6 cm: ½ × 6 × 12 = 36 cm².", "72 cm² ใช้ด้าน 12 cm ทั้งด้านเป็นฐาน แต่ EC ยาวครึ่งเดียว 6 cm: ½ × 6 × 12 = 36 cm²"),
+   "144 cm²": say("144 cm² is the whole square. The triangle is much smaller: ½ × 6 × 12 = 36 cm².", "144 cm² คือพื้นที่สี่เหลี่ยมจัตุรัสทั้งรูป รูปสามเหลี่ยมเล็กกว่ามาก: ½ × 6 × 12 = 36 cm²"),
+   "24 cm²": check("24 cm²", "½ × 6 × 12 = 36 cm²")}),
+ ("Triangle ABC has area 56 cm²", {
+   "112 cm²": say("112 is double 56. Half of 56 is 28 cm².", "112 คือสองเท่าของ 56 ครึ่งหนึ่งของ 56 คือ 28 cm²"),
+   "56 cm²": say("56 cm² is the whole triangle ABC. DBE is half: 28 cm².", "56 cm² คือรูปสามเหลี่ยม ABC ทั้งรูป DBE เป็นครึ่งหนึ่ง: 28 cm²"),
+   "14 cm²": say("14 cm² is a quarter of 56. Halve only once: 28 cm².", "14 cm² คือหนึ่งในสี่ของ 56 หารครึ่งครั้งเดียว: 28 cm²")}),
+ ("A rectangle is 5 cm by 4 cm", {
+   "33 cm²": say("33 is 20 + 13. Take the white part away: 20 - 13 = 7 cm².", "33 คือ 20 + 13 ต้องลบส่วนสีขาว: 20 - 13 = 7 cm²"),
+   "13 cm²": say("13 cm² is the white triangles. The shaded part is what is left: 20 - 13 = 7 cm².", "13 cm² คือรูปสามเหลี่ยมสีขาว ส่วนที่แรเงาคือส่วนที่เหลือ: 20 - 13 = 7 cm²"),
+   "9 cm²": check("9 cm²", "5 × 4 = 20, 20 - 13 = 7 cm²")}),
+ ("An isosceles triangle has perimeter 46.5 cm", {
+   "32 cm": check("32 cm", "46.5 - 29 = 17.5 cm"),
+   "29 cm": say("29 cm is the 2 equal sides together. Take it away: 46.5 - 29 = 17.5 cm.", "29 cm คือด้านที่เท่ากัน 2 ด้านรวมกัน ต้องเอาไปลบ: 46.5 - 29 = 17.5 cm"),
+   "18.5 cm": check("18.5 cm", "46.5 - 29 = 17.5 cm")}),
+ ("An isosceles triangle has base 36.5 cm", {
+   "59 cm": say("59 cm is 36.5 + 22.5. Add the second equal side too: 36.5 + 22.5 + 22.5 = 81.5 cm.", "59 cm คือ 36.5 + 22.5 ต้องบวกด้านที่เท่ากันอีกด้าน: 36.5 + 22.5 + 22.5 = 81.5 cm"),
+   "82.5 cm": check("82.5 cm", "36.5 + 22.5 + 22.5 = 81.5 cm"), "95.5 cm": check("95.5 cm", "36.5 + 22.5 + 22.5 = 81.5 cm")}),
+ ("An equilateral playground has sides of 15.5 m", {
+   "31 m": say("31 m is only 2 sides. Add all 3: 15.5 + 15.5 + 15.5 = 46.5 m.", "31 m คือ 2 ด้านเท่านั้น ต้องบวกทั้ง 3 ด้าน: 15.5 + 15.5 + 15.5 = 46.5 m"),
+   "45.5 m": check("45.5 m", "15.5 + 15.5 + 15.5 = 46.5 m"),
+   "46.5 m²": say("The number is right but the unit is wrong. Perimeter is a length: 46.5 m.", "ตัวเลขถูก แต่หน่วยผิด ความยาวรอบรูปเป็นความยาว: 46.5 m")}),
+ ("An isosceles field has perimeter 96 m", {
+   "62 m": say("62 m is the 2 equal sides together. Halve it: 62 ÷ 2 = 31 m.", "62 m คือด้านที่เท่ากัน 2 ด้านรวมกัน ต้องหารครึ่ง: 62 ÷ 2 = 31 m"),
+   "65 m": check("65 m", "96 - 34 = 62, 62 ÷ 2 = 31 m"),
+   "48 m": say("48 m is 96 ÷ 2. Take away the different side first: 96 - 34 = 62, 62 ÷ 2 = 31 m.", "48 m คือ 96 ÷ 2 ต้องลบด้านที่ไม่เท่าก่อน: 96 - 34 = 62, 62 ÷ 2 = 31 m")}),
+ ("Part B is a triangle with base 37 m", {"888 m²": nohalf("888 m²", "444 m²"),
+   "61 m²": say("61 is 37 + 24. Multiply, then halve: ½ × 37 × 24 = 444 m².", "61 คือ 37 + 24 ต้องคูณแล้วหารครึ่ง: ½ × 37 × 24 = 444 m²"),
+   "456 m²": check("456 m²", "½ × 37 × 24 = 444 m²")}),
+ ("A rectangle has area 80 cm² and length 10 cm", {
+   "70 cm": say("70 is 80 - 10. Width = area ÷ length: 80 ÷ 10 = 8 cm.", "70 คือ 80 - 10 ความกว้าง = พื้นที่ ÷ ความยาว: 80 ÷ 10 = 8 cm"),
+   "800 cm": say("800 is 80 × 10. Divide, do not multiply: 80 ÷ 10 = 8 cm.", "800 คือ 80 × 10 ต้องหาร ไม่ใช่คูณ: 80 ÷ 10 = 8 cm"),
+   "4 cm": check("4 cm", "80 ÷ 10 = 8 cm")}),
+ ("A scarf has sides 1.2 m, 0.8 m and 0.8 m", {
+   "2.8 cm": say("2.8 is in metres. Change to cm: 2.8 × 100 = 280 cm.", "2.8 เป็นเมตร ต้องเปลี่ยนเป็น cm: 2.8 × 100 = 280 cm"),
+   "28 cm": say("28 cm multiplies by 10. 1 m = 100 cm: 2.8 × 100 = 280 cm.", "28 cm คูณด้วย 10 แต่ 1 m = 100 cm: 2.8 × 100 = 280 cm"),
+   "200 cm": say("200 cm forgets the 0.8. 1.2 + 0.8 + 0.8 = 2.8 m = 280 cm.", "200 cm ลืม 0.8 1.2 + 0.8 + 0.8 = 2.8 m = 280 cm")}),
+ ("A big square has area 64 cm²", {
+   "32 cm²": say("32 cm² is half. A quarter is 64 ÷ 4 = 16 cm².", "32 cm² คือครึ่งหนึ่ง หนึ่งในสี่คือ 64 ÷ 4 = 16 cm²"),
+   "256 cm²": say("256 is 64 × 4. A quarter means divide: 64 ÷ 4 = 16 cm².", "256 คือ 64 × 4 หนึ่งในสี่หมายถึงหาร: 64 ÷ 4 = 16 cm²"),
+   "8 cm²": say("8 cm² is an eighth. A quarter is 64 ÷ 4 = 16 cm².", "8 cm² คือหนึ่งในแปด หนึ่งในสี่คือ 64 ÷ 4 = 16 cm²")}),
+ ("A big square has area 100 cm²", {
+   "25 cm": say("25 cm is 100 ÷ 4. Which number times itself is 100? 10 × 10 = 100.", "25 cm คือ 100 ÷ 4 จำนวนใดคูณตัวเองได้ 100? 10 × 10 = 100"),
+   "50 cm": say("50 cm is 100 ÷ 2. Which number times itself is 100? 10 × 10 = 100.", "50 cm คือ 100 ÷ 2 จำนวนใดคูณตัวเองได้ 100? 10 × 10 = 100"),
+   "100 cm": say("100 is the area, not the side. 10 × 10 = 100, so the side is 10 cm.", "100 คือพื้นที่ ไม่ใช่ด้าน 10 × 10 = 100 ด้านจึงยาว 10 cm")}),
+ ("4 right triangles", {
+   "24 cm²": say("24 cm² is only 1 triangle. There are 4: 4 × 24 = 96 cm².", "24 cm² คือรูปสามเหลี่ยม 1 รูปเท่านั้น มี 4 รูป: 4 × 24 = 96 cm²"),
+   "192 cm²": say("192 cm² forgets the ½. One triangle is ½ × 6 × 8 = 24, so 4 × 24 = 96 cm².", "192 cm² ลืมคูณ ½ รูปเดียวคือ ½ × 6 × 8 = 24 จึงได้ 4 × 24 = 96 cm²"),
+   "48 cm²": say("48 cm² is only 2 triangles. There are 4: 4 × 24 = 96 cm².", "48 cm² คือรูปสามเหลี่ยม 2 รูปเท่านั้น มี 4 รูป: 4 × 24 = 96 cm²")}),
+]

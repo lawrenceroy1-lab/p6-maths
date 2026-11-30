@@ -90,8 +90,8 @@ async function Practice() {
     store.set(seenKey, [...seen]);
     const ans = q.opts.find(o => o.ok).o;
     document.getElementById("pfb").innerHTML = ok
-      ? `<div class="fb-box good">✅ <b>Correct!</b> ${q.why}</div>`
-      : `<div class="fb-box bad">❌ <b>Not quite.</b> The right answer is <b><u>${ans}</u></b>.${q.wrongWhy && q.wrongWhy[q.opts[k].o] ? `<div class="why wrongwhy">❌ ${U("Why your answer is wrong:", "ทำไมคำตอบของเธอผิด:")} ${q.wrongWhy[q.opts[k].o]}</div>` : ""}<div class="why">✅ ${U("Why the right answer is right:", "ทำไมคำตอบที่ถูกจึงถูก:")} ${q.why}</div></div>`;
+      ? `<div class="fb-box good">✅ <b>Correct!</b> ${q.why}${q.fig ? "" : whyFig(q.src)}</div>`
+      : `<div class="fb-box bad">❌ <b>Not quite.</b> The right answer is <b><u>${ans}</u></b>.${q.wrongWhy && q.wrongWhy[q.opts[k].o] ? `<div class="why wrongwhy">❌ ${U("Why your answer is wrong:", "ทำไมคำตอบของเธอผิด:")} ${q.wrongWhy[q.opts[k].o]}</div>` : ""}<div class="why">✅ ${U("Why the right answer is right:", "ทำไมคำตอบที่ถูกจึงถูก:")} ${q.why}</div>${q.fig ? "" : whyFig(q.src)}</div>`;
     document.getElementById("pfb").innerHTML += `<div class="btnrow"><button class="bigbtn" id="pNext">${round.some((_, j) => picks[j] === undefined) ? U("Next question ➡", "ข้อถัดไป") : U("See how I did 🏁", "ดูผล")}</button></div>`;
     document.getElementById("pNext").onclick = () => {
       const next = round.findIndex((_, j) => j > i && picks[j] === undefined);

@@ -23,8 +23,12 @@ const Diagram = (() => {
   function P(spec, p) { return Array.isArray(p) ? p : spec.pts[p]; }
   function f(n) { return Math.round(n * 10) / 10; }
 
+  // Labels placed so far in the picture being drawn: used to keep labels apart and inside the picture.
+  let PLACED = null;
+
   function render(spec) {
     if (!spec) return "";
+    PLACED = [];
     if (spec.img) return `<figure class="photo"><img class="diagram photo" src="${esc(spec.img)}" alt="${esc(spec.alt || "")}" loading="lazy">${spec.label ? `<figcaption>${esc(spec.label)}</figcaption>` : ""}</figure>`;
     const out = [], extra = [];   // extra = points of drawn tools, so the view grows to fit them
     const w = spec.w || 300, h = spec.h || 220;
@@ -227,6 +231,8 @@ const Diagram = (() => {
       if (it.t === "txt") grow(it.at[0], it.at[1], 20);
     }
     extra.forEach(p => grow(p[0], p[1], 6));
+    PLACED.forEach(b => { grow(b.x0, b.y0, 4); grow(b.x1, b.y1, 4); });   // every label fits inside the picture
+    PLACED = null;
     return `<svg class="diagram" viewBox="${f(x0)} ${f(y0)} ${f(x1 - x0)} ${f(y1 - y0)}" role="img" aria-label="diagram" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
   }
 
@@ -242,6 +248,19 @@ const Diagram = (() => {
   }
 
   function text(x, y, s, o) {
+    if (PLACED) {
+      // move a label that would sit on top of another label to the nearest free spot
+      const w = String(s).length * o.size * 0.62, h = o.size;
+      const box = (dx, dy) => {
+        const x0 = (o.anchor === "middle" ? x - w / 2 : o.anchor === "end" ? x - w : x) + dx;
+        return { x0, x1: x0 + w, y0: y + dy - h * 0.8, y1: y + dy + h * 0.25 };
+      };
+      const hits = b => PLACED.some(p => Math.min(p.x1, b.x1) - Math.max(p.x0, b.x0) > 2 && Math.min(p.y1, b.y1) - Math.max(p.y0, b.y0) > 2);
+      const tries = [[0, 0], [0, -h], [0, h], [w * 0.6, 0], [-w * 0.6, 0], [0, -2 * h], [0, 2 * h], [w * 0.6, -h], [-w * 0.6, h], [w, h], [-w, -h]];
+      let pick = tries.find(([dx, dy]) => !hits(box(dx, dy))) || [0, 0];
+      x += pick[0]; y += pick[1];
+      PLACED.push(box(0, 0));
+    }
     return `<text x="${f(x)}" y="${f(y)}" font-size="${o.size}" fill="${o.color}" text-anchor="${o.anchor}" font-weight="${o.bold ? 800 : 600}" font-family="inherit" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${esc(s)}</text>`;
   }
 
