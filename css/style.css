@@ -388,3 +388,4 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 @keyframes st-spin { to { transform: rotate(360deg); } }
 @keyframes st-float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(3px, -4px) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .sticker { animation: none !important; } }
+.why.wrongwhy { background: #ffebee; border-left: 4px solid #e53935; padding: 4px 8px; border-radius: 6px; }

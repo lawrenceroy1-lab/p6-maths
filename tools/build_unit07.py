@@ -1794,6 +1794,65 @@ sections.append({"id": "7-ch", "title": "Unit 7 Challenge", "short": "⭐ Challe
                  ],
                  "questions": qch, "flash": flash_ch, "match": match_ch, "quiz": quiz_ch})
 
+# ---- A picture on every teaching card (idea from the tutoring site). Word labels in English and Thai. ----
+def _with(fig, *items):
+    fig = dict(fig)
+    fig["items"] = fig["items"] + list(items)
+    return fig
+
+
+def _label(fig, vertex, text):
+    """Change the angle label at one corner (for '?')."""
+    for it in fig["items"]:
+        if it.get("t") == "ang" and it.get("v") == vertex:
+            it["s"] = text
+    return fig
+
+
+def T_(x, y, s_, size=15, color="#0D2B6B"):
+    return {"t": "txt", "at": [x, y], "s": s_, "size": size, "color": color, "bold": True}
+
+
+for a_, b_, c_ in ((60, 60, 60), (40, 70, 70), (50, 60, 70), (55, 65, 60), (110, 40, 30), (80, 45, 55)):
+    check(a_ + b_ + c_, 180, "Learn picture angles")
+check(180 - 80 - 45, 55, "Learn picture missing angle")
+check((180 - 40) / 2, 70, "Learn picture isosceles")
+CARD_FIGS = {
+    "Equilateral triangle": _with(angles_fig("ABC", [60, 60, 60], PINK), {"t": "tick", "p": ["A", "B"]}, {"t": "tick", "p": ["B", "C"]}, {"t": "tick", "p": ["C", "A"]}),
+    "Isosceles triangle": _with(angles_fig("PQR", [40, 70, 70], GREEN), {"t": "tick", "p": ["P", "Q"]}, {"t": "tick", "p": ["P", "R"]}),
+    "Scalene triangle": _with(angles_fig("DEF", [50, 60, 70], ORANGE), {"t": "tick", "p": ["D", "E"], "n": 1}, {"t": "tick", "p": ["E", "F"], "n": 2}, {"t": "tick", "p": ["F", "D"], "n": 3}),
+    "Right triangle": right_fig(30),
+    "Acute triangle": angles_fig("ABC", [55, 65, 60], GREEN),
+    "Obtuse triangle": angles_fig("DEF", [110, 40, 30], ORANGE),
+    "Angles of a triangle add up to 180°": _with(angles_fig("ABC", [50, 60, 70], YELLOW), T_(160, 225, "50° + 60° + 70° = 180°", 16, "#c2185b")),
+    "Finding a missing angle": _with(_label(angles_fig("ABC", [55, 80, 45], BLUE), "A", "?"), T_(160, 225, "? = 180° - 80° - 45°", 16, "#c2185b")),
+    "Angles in an isosceles triangle": _with(_label(_label(angles_fig("PQR", [40, 70, 70], GREEN), "Q", "?"), "R", "?"),
+                                             {"t": "tick", "p": ["P", "Q"]}, {"t": "tick", "p": ["P", "R"]}, T_(160, 225, "? = (180° - 40°) ÷ 2", 16, "#c2185b")),
+    "Your drawing tools": F(340, 270, {"r0": [20, 30], "r1": [200, 30], "pv": [275, 95], "pa": [335, 95], "sv": [30, 235], "sa": [130, 235], "cc": [200, 250]}, [
+        {"t": "ruler", "p": ["r0", "r1"], "cm": 30}, T_(110, 82, "ruler · ไม้บรรทัด"),
+        {"t": "protractor", "v": "pv", "a": "pa", "r": 55}, T_(275, 117, "protractor · ไม้โปรแทรกเตอร์", 13),
+        {"t": "setsq", "v": "sv", "a": "sa", "size": 80}, T_(60, 258, "set square · ไม้ฉาก", 13),
+        {"t": "compass", "c": "cc", "r": 70, "deg": 0}, T_(240, 272, "compass · วงเวียน", 13)]),
+    "Using a set square for a right angle": F(320, 220, {"A": [40, 190], "B": [280, 190], "V": [140, 190], "T": [140, 40]}, [
+        {"t": "seg", "p": ["A", "B"]}, {"t": "setsq", "v": "V", "a": "B", "size": 120}, {"t": "seg", "p": ["V", "T"], "color": "#e65100", "width": 4},
+        {"t": "ra", "v": "V", "a": "B", "b": "T", "size": 16}, T_(200, 120, "90°", 18, "#c2185b")]),
+    "Radius and diameter": F(320, 230, {"O": [160, 115], "L": [70, 115], "R": [250, 115]}, [
+        {"t": "circle", "c": "O", "r": 90, "fill": "#F3E5F5"}, {"t": "seg", "p": ["L", "R"]}, {"t": "dot", "p": "O"},
+        T_(115, 105, "radius", 14, "#1565c0"), T_(205, 105, "radius", 14, "#1565c0"),
+        T_(160, 140, "diameter · เส้นผ่านศูนย์กลาง", 13, "#c2185b"), T_(160, 225, "radius · รัศมี", 13, "#1565c0")]),
+    "Given the diameter? Find the radius first!": F(320, 230, {"O": [160, 130], "L": [80, 130], "R": [240, 130]}, [
+        {"t": "circle", "c": "O", "r": 80, "fill": "#F3E5F5"}, {"t": "seg", "p": ["L", "R"], "dash": True}, {"t": "dot", "p": "O"},
+        {"t": "compass", "c": "O", "r": 80, "deg": -35}, T_(160, 150, "diameter ÷ 2 = radius", 14, "#c2185b")]),
+    "A string and a pin": F(320, 230, {"O": [160, 120], "P": [229, 80]}, [
+        {"t": "circle", "c": "O", "r": 80, "dash": True}, {"t": "seg", "p": ["O", "P"], "color": "#8d6e63", "width": 3},
+        {"t": "dot", "p": "O", "r": 6, "color": "#c62828"}, {"t": "dot", "p": "P", "r": 5, "color": "#e65100"},
+        T_(160, 145, "pin · หมุด", 14), T_(262, 78, "pencil · ดินสอ", 13), T_(160, 225, "string = radius · เชือก = รัศมี", 14, "#1565c0")]),
+}
+for sec_ in sections:
+    for card in sec_["learn"]:
+        if not card.get("fig") and not card.get("stepFigs") and card["title"] in CARD_FIGS:
+            card["fig"] = CARD_FIGS[card["title"]]
+
 unit = {"unit": "07", "title": "2D Shapes", "pages": "p.1 to 46", "sections": sections}
 
 # ------------------------------------------------------------------

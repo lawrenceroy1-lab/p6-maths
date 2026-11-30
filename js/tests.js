@@ -10,7 +10,15 @@ async function loadBank() {
   if (BANK) return BANK;
   const r = await fetch(`content/bank${UNIT_ID}.json`, { cache: "no-cache" });
   if (!r.ok) throw new Error("no bank");
-  BANK = thaiBank((await r.json()).questions).map((q, i) => ({ ...q, id: i }));
+  const raw = (await r.json()).questions;
+  // content/wrongXX.json (from tools/build_wrongwhy.py): why each wrong option is wrong. Missing file = no reasons.
+  const ww = await fetch(`content/wrong${UNIT_ID}.json`, { cache: "no-cache" }).then(x => x.ok ? x.json() : []).catch(() => []);
+  BANK = thaiBank(JSON.parse(JSON.stringify(raw))).map((q, i) => {
+    const w = ww[i] && raw[i].q.replace(/<[^>]+>/g, "").startsWith(ww[i].q) ? ww[i].wrong : null;
+    const wrongWhy = {};
+    if (w) q.options.forEach((o, j) => { const r_ = w[raw[i].options[j]]; if (r_) wrongWhy[o] = U(r_[0], r_[1]); });
+    return { ...q, id: i, wrongWhy };
+  });
   return BANK;
 }
 
@@ -83,7 +91,7 @@ async function Practice() {
     const ans = q.opts.find(o => o.ok).o;
     document.getElementById("pfb").innerHTML = ok
       ? `<div class="fb-box good">✅ <b>Correct!</b> ${q.why}</div>`
-      : `<div class="fb-box bad">❌ <b>Not quite.</b> The right answer is <b><u>${ans}</u></b>.<div class="why">💡 ${q.why}</div></div>`;
+      : `<div class="fb-box bad">❌ <b>Not quite.</b> The right answer is <b><u>${ans}</u></b>.${q.wrongWhy && q.wrongWhy[q.opts[k].o] ? `<div class="why wrongwhy">❌ ${U("Why your answer is wrong:", "ทำไมคำตอบของเธอผิด:")} ${q.wrongWhy[q.opts[k].o]}</div>` : ""}<div class="why">✅ ${U("Why the right answer is right:", "ทำไมคำตอบที่ถูกจึงถูก:")} ${q.why}</div></div>`;
     document.getElementById("pfb").innerHTML += `<div class="btnrow"><button class="bigbtn" id="pNext">${round.some((_, j) => picks[j] === undefined) ? U("Next question ➡", "ข้อถัดไป") : U("See how I did 🏁", "ดูผล")}</button></div>`;
     document.getElementById("pNext").onclick = () => {
       const next = round.findIndex((_, j) => j > i && picks[j] === undefined);
@@ -206,6 +214,7 @@ async function UnitTest() {
           <div class="rq"><b>${k + 1}.</b> ${q.q} <span class="badge">📖 ${esc(q.src)}</span></div>${fig(q.fig, "small")}
           <div>Your answer: <b>${mine ? mine.o : "(no answer)"}</b> ${ok ? "✅" : "❌"}</div>
           ${ok ? "" : `<div>Right answer: <b><u>${right}</u></b></div>`}
+          ${!ok && mine && q.wrongWhy && q.wrongWhy[mine.o] ? `<div class="why wrongwhy">❌ ${q.wrongWhy[mine.o]}</div>` : ""}
           <div class="why">💡 ${q.why}</div></div>`;
       }).join("")}</div>`;
     document.getElementById("tAgain").onclick = () => { go(); };
