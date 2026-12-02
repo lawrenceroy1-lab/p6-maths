@@ -128,7 +128,7 @@ const SLIDE_TH = [
 const SEC_TH = ["7.1 ชนิดของรูปสามเหลี่ยม", "7.2 มุมของรูปสามเหลี่ยม", "7.3 การสร้างรูปสามเหลี่ยม", "7.4 ส่วนต่าง ๆ ของวงกลม", "7.5 การสร้างวงกลม"];
 const OPT_TH = { Equilateral: "ด้านเท่า", Isosceles: "หน้าจั่ว", Scalene: "ด้านไม่เท่า", Acute: "มุมแหลม", Right: "มุมฉาก", Obtuse: "มุมป้าน",
   Center: "จุดศูนย์กลาง", Radius: "รัศมี", Diameter: "เส้นผ่านศูนย์กลาง", Chord: "คอร์ด", "👍 True": "จริง", "👎 False": "เท็จ" };
-const TH = (en, th) => (th ? `${en}<span class="th">${th}</span>` : en);
+const TH = (en, th) => (th ? `${en}<span class="th" lang="th">${th}</span>` : en);
 
 let cur = 0;
 function lesson() {
@@ -138,7 +138,7 @@ function lesson() {
     <div class="slide">
       <span class="sec">${SECS[sl.s]} · ${SEC_TH[sl.s]}</span> <span class="badge">📖 p.${sl.p}</span>
       <h2>${sl.e} ${TH(sl.t, T.t)}</h2>
-      <div class="two"><div class="big">${sl.html}<p class="th">${T.h}</p></div>${sl.fig ? pic(sl.fig) : "<div></div>"}</div>
+      <div class="two"><div class="big">${sl.html}<p class="th" lang="th">${T.h}</p></div>${sl.fig ? pic(sl.fig) : "<div></div>"}</div>
       ${sl.ask ? `<div class="turn">🙋 Your turn: ${TH(sl.ask, "ถึงตาเธอ: " + T.a)}<div class="reveal"><button class="bigbtn" id="reveal">${TH("👀 Show answer", "ดูคำตอบ")}</button></div></div>` : ""}
     </div>
     <div class="slide-nav">
@@ -272,7 +272,7 @@ function drawQ() {
   view().innerHTML = `${board()}
     <div class="turnbar team t${G.turn}">🎯 ${esc(team.name)}'s turn · Question ${G.n + 1} of ${G.total}</div>
     <div class="battle-q">${esc(q.q)}${q.fig ? pic(q.fig) : ""}</div>
-    <div class="opts" style="margin-top:12px">${q.options.map((o, i) => `<button class="opt c${i}" data-o="${esc(o)}"><span class="shape">${shapes[i]}</span> <span>${esc(o)}${OPT_TH[o] ? `<span class="th">${OPT_TH[o]}</span>` : ""}</span></button>`).join("")}</div>
+    <div class="opts" style="margin-top:12px">${q.options.map((o, i) => `<button class="opt c${i}" data-o="${esc(o)}"><span class="shape">${shapes[i]}</span> <span>${esc(o)}${OPT_TH[o] ? `<span class="th" lang="th">${OPT_TH[o]}</span>` : ""}</span></button>`).join("")}</div>
     <div id="res"></div>
     <div class="btnrow"><button class="linkbtn" id="quitG">⬅ Back to the game list</button></div>`;
   view().querySelectorAll(".opt").forEach(b => b.onclick = () => answer(b.dataset.o));

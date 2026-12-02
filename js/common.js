@@ -141,7 +141,7 @@ function askName(force) {
   function drawClass() {
     screen = "class";
     wrap.innerHTML = `<div class="modal-box">
-      <h2>Welcome! 👋</h2><p><b>Step 1:</b> Pick your class.</p>
+      <h2>Welcome! 👋<span class="th" lang="th">ยินดีต้อนรับ!</span></h2><p><b>Step 1:</b> Pick your class.<span class="th" lang="th">ขั้นที่ 1: เลือกห้องของเธอ</span></p>
       <div class="cls-row">${CLASSES.map(c => `<button class="clsbtn big" data-c="${c}">${c}</button>`).join("")}</div>
       <p class="small" style="margin-top:14px">Are you the teacher? <button class="linkbtn dark" id="tBtn">Teacher login</button></p></div>`;
     wrap.querySelectorAll(".clsbtn").forEach(b => b.onclick = () => { cls = b.dataset.c; drawPick(); });
@@ -152,7 +152,7 @@ function askName(force) {
     const list = (lists && lists[cls]) || [];
     screen = "pick";
     wrap.innerHTML = `<div class="modal-box">
-      <h2>Class ${esc(cls)} 👋</h2><p><b>Step 2:</b> Type your <b>nickname</b>.</p>
+      <h2>Class ${esc(cls)} 👋</h2><p><b>Step 2:</b> Type your <b>nickname</b>.<span class="th" lang="th">ขั้นที่ 2: พิมพ์ชื่อเล่นของเธอ</span></p>
       <input id="nmInput" maxlength="20" placeholder="Nickname" autocomplete="off">
       <div id="nmSug" class="sug"></div>
       ${list.length ? `<button class="linkbtn dark" id="nmAll">I can't find my name: show the whole class</button>` : `<p class="small">Class list not loaded (no internet?). Type your nickname and press Go.</p>`}
@@ -188,9 +188,9 @@ function askName(force) {
   function drawConfirm(name) {
     screen = "confirm";
     wrap.innerHTML = `<div class="modal-box">
-      <h2>Is this you? 🤔</h2>
+      <h2>Is this you? 🤔<span class="th" lang="th">ใช่เธอไหม?</span></h2>
       <p style="font-size:1.4em;font-weight:900;color:var(--title)">${esc(name)}<br><span class="small">Class ${esc(cls)}</span></p>
-      <div class="btnrow"><button class="bigbtn green" id="cYes">✅ Yes, that's me</button><button class="bigbtn grey" id="cNo">❌ No</button></div></div>`;
+      <div class="btnrow"><button class="bigbtn green" id="cYes">✅ Yes, that's me<span class="th" lang="th">ใช่ นี่คือฉัน</span></button><button class="bigbtn grey" id="cNo">❌ No<span class="th" lang="th">ไม่ใช่</span></button></div></div>`;
     wrap.querySelector("#cYes").onclick = () => { store.set("student", { name, cls, v: 2 }); wrap.remove(); renderStudentBar(); };
     wrap.querySelector("#cNo").onclick = drawPick;
   }

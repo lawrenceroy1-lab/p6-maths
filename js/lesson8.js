@@ -3,7 +3,7 @@
 
 const view = () => document.getElementById("view");
 const pic = spec => (spec ? `<div class="pic">${Diagram.render(spec)}</div>` : "");
-const TH = (en, th) => (th ? `${en}<span class="th">${th}</span>` : en);
+const TH = (en, th) => (th ? `${en}<span class="th" lang="th">${th}</span>` : en);
 let U8 = null;
 // "L0.4" = section 0, Learn card 4. "Q0.6" = section 0, question 6.
 function fg(ref) {
@@ -99,7 +99,7 @@ function lesson() {
     <div class="slide">
       <span class="sec">${SECS[sl.s]} · ${SEC_TH[sl.s]}</span> <span class="badge">📖 p.${sl.p}</span>
       <h2>${sl.e} ${TH(sl.t, sl.tt)}</h2>
-      <div class="two"><div class="big">${sl.h}<p class="th">${sl.th}</p></div>${sl.f ? pic(fg(sl.f)) : "<div></div>"}</div>
+      <div class="two"><div class="big">${sl.h}<p class="th" lang="th">${sl.th}</p></div>${sl.f ? pic(fg(sl.f)) : "<div></div>"}</div>
       ${sl.a ? `<div class="turn">🙋 Your turn: ${TH(sl.a, "ถึงตาเธอ: " + sl.at)}<div class="reveal"><button class="bigbtn" id="reveal">${TH("👀 Show answer", "ดูคำตอบ")}</button></div></div>` : ""}
     </div>
     <div class="slide-nav">
@@ -241,7 +241,7 @@ function drawQ() {
   view().innerHTML = `${board()}
     <div class="turnbar team t${G.turn}">🎯 ${esc(team.name)}'s turn · Question ${G.n + 1} of ${G.total}</div>
     <div class="battle-q">${esc(q.q)}${q.fig ? pic(q.fig) : ""}</div>
-    <div class="opts" style="margin-top:12px">${q.options.map((o, i) => `<button class="opt c${i}" data-o="${esc(o)}"><span class="shape">${shapes[i]}</span> <span>${esc(o)}${OPT_TH[o] ? `<span class="th">${OPT_TH[o]}</span>` : ""}</span></button>`).join("")}</div>
+    <div class="opts" style="margin-top:12px">${q.options.map((o, i) => `<button class="opt c${i}" data-o="${esc(o)}"><span class="shape">${shapes[i]}</span> <span>${esc(o)}${OPT_TH[o] ? `<span class="th" lang="th">${OPT_TH[o]}</span>` : ""}</span></button>`).join("")}</div>
     <div id="res"></div>
     <div class="btnrow"><button class="linkbtn" id="quitG">⬅ Back to the game list</button></div>`;
   view().querySelectorAll(".opt").forEach(b => b.onclick = () => answer(b.dataset.o));

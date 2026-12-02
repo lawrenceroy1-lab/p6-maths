@@ -5,7 +5,7 @@ const Explore = (() => {
   const R2D = 180 / Math.PI;
   const f1 = n => (Math.round(n * 10) / 10).toFixed(1).replace(/\.0$/, "");
   const COL = { A: "#E53935", B: "#1E88E5", C: "#2E7D32" };
-  const T = (en, th) => (typeof thaiOn === "function" && !thaiOn() ? en : `${en}<span class="th">${th}</span>`);
+  const T = (en, th) => (typeof thaiOn === "function" && !thaiOn() ? en : `${en}<span class="th" lang="th">${th}</span>`);
 
   function svgPoint(svg, e) {
     const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;

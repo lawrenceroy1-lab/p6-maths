@@ -233,7 +233,7 @@ const Diagram = (() => {
     extra.forEach(p => grow(p[0], p[1], 6));
     PLACED.forEach(b => { grow(b.x0, b.y0, 4); grow(b.x1, b.y1, 4); });   // every label fits inside the picture
     PLACED = null;
-    return `<svg class="diagram" viewBox="${f(x0)} ${f(y0)} ${f(x1 - x0)} ${f(y1 - y0)}" role="img" aria-label="diagram" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
+    return `<svg class="diagram" viewBox="${f(x0)} ${f(y0)} ${f(x1 - x0)} ${f(y1 - y0)}" role="img" aria-label="${esc(spec.alt || "diagram")}" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
   }
 
   function centre(spec) {

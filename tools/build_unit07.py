@@ -130,7 +130,7 @@ check(90 + 45 + 45, 180, "Learn 7.1 right isosceles example")
 
 learn71 = [
     L("Idea", "Parts of a triangle",
-      "<p>The <b>base</b> is the side at the bottom. The <b>vertex angle</b> is the angle opposite the base. "
+      "<p>The <b>base</b> is the side we choose to work from. It is often drawn at the bottom, but any side can be the base. The <b>vertex angle</b> is the angle opposite the base. "
       "The 2 angles on the base are the <b>base angles</b>. The <b>height</b> is a line from the vertex that meets the base at a right angle (90°).</p>",
       fig_parts, 2),
     L("Example", "Name the parts of triangle ABC",

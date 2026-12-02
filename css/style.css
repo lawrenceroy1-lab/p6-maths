@@ -390,3 +390,35 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 @media (prefers-reduced-motion: reduce) { .sticker { animation: none !important; } }
 .why.wrongwhy { background: #ffebee; border-left: 4px solid #e53935; padding: 4px 8px; border-radius: 6px; }
 .whyfig { margin-top: 8px; font-size: .85em; font-weight: 700; } .whyfig .diagram { width: 240px; }
+
+/* ---- Guided lesson pilot (js/pilot.js) ---- */
+.pilotbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; background: #e8f5e9; border: 3px solid #43a047; border-radius: 16px; padding: 12px 16px; margin: 10px 0 14px; }
+.pilotbar > div:first-child { flex: 1 1 260px; }
+.pilotbar .pilotsub { flex-basis: 100%; margin: -4px 0 0; }
+.pilot .ptitle { margin: 10px 0 6px; color: var(--title, #0D2B6B); }
+.pilot .pq { margin: 6px 0 10px; }
+.pilot .pt { font-size: 1.05em; margin: 8px 0; }
+.pstrip { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 4px; }
+.pstrip button { min-width: 44px; height: 44px; border-radius: 22px; border: 2px solid #90a4ae; background: #fff; font-weight: 800; font-size: 1em; cursor: pointer; }
+.pstrip button.on { background: #1565c0; color: #fff; border-color: #1565c0; }
+.pstrip button.done:not(.on) { background: #e8f5e9; border-color: #43a047; color: #2e7d32; }
+.pstrip button:disabled { opacity: .4; cursor: default; }
+.ppart { border: 2px solid #e0e0e0; border-radius: 14px; padding: 10px 12px; margin: 10px 0; }
+.plabel { font-weight: 800; margin: 4px 0; }
+.prow, .pclues { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+.pclues { flex-direction: column; }
+.pchip { min-height: 48px; padding: 8px 14px; border-radius: 12px; border: 2px solid #90a4ae; background: #fff; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.pchip.big { font-size: 1.1em; }
+.pchip.sel { border-color: #1565c0; background: #e3f2fd; }
+.pchip.right { border-color: #2e7d32; background: #c8e6c9; }
+.pchip.wrong { border-color: #c62828; background: #ffcdd2; }
+.pwhy { border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+.pwhy.good { background: #e8f5e9; border-left: 6px solid #43a047; }
+.pwhy.bad { background: #fff8e1; border-left: 6px solid #ffb300; }
+.pstep { background: #e3f2fd; border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+.pscore { font-weight: 800; }
+.preview { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 8px 0; }
+.pend p { font-size: 1.1em; font-weight: 700; margin: 6px 0; }
+.pilot button:focus-visible, .pilotbar button:focus-visible, .act:focus-visible, .tab:focus-visible, .ubtn:focus-visible { outline: 4px solid #ff9800; outline-offset: 2px; }
+@media (max-width: 420px) { .pchip { width: 100%; } .pilotbar .bigbtn { width: 100%; } }
+.pilot .diagram { width: 520px; }

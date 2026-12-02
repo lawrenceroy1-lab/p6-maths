@@ -47,15 +47,15 @@ function readHash() {
   const s = parseInt(h.get("s"), 10);
   if (!isNaN(s) && DATA.sections[s]) secIdx = s;
   if (ACTS.some(a => a.id === h.get("a"))) act = h.get("a");
-  if (["practice", "test"].includes(h.get("m"))) mode = h.get("m");
+  if (["practice", "test", "lesson"].includes(h.get("m"))) mode = h.get("m");
 }
 function writeHash() { history.replaceState(null, "", mode ? `#m=${mode}` : `#s=${secIdx}&a=${act}`); }
 
 function renderTabs() {
   document.getElementById("unitBar").innerHTML = `
-    <button class="ubtn practice ${mode === "practice" ? "on" : ""}" data-m="practice">✏️ Practice</button>
-    <button class="ubtn test ${mode === "test" ? "on" : ""}" data-m="test">📝 Unit Test</button>
-    <a class="ubtn board" href="leaderboard.html?u=${UNIT_ID}">🏅 Leaderboard</a>${thaiSwitch()}`;
+    <button class="ubtn practice ${mode === "practice" ? "on" : ""}" data-m="practice">✏️ ${U("Practice", "ฝึกทำ")}</button>
+    <button class="ubtn test ${mode === "test" ? "on" : ""}" data-m="test">📝 ${U("Unit Test", "ทดสอบท้ายบท")}</button>
+    <a class="ubtn board" href="leaderboard.html?u=${UNIT_ID}">🏅 ${U("Leaderboard", "อันดับคะแนน")}</a>${thaiSwitch()}`;
   document.getElementById("thSw").onclick = () => {
     if (window.TEST_RUNNING) return alert("Please finish the Unit Test first.");
     store.set("thai", !thaiOn()); DATA = thaiUnit(RAW); if (typeof BANK !== "undefined") BANK = null; renderTabs(); go();
@@ -63,7 +63,7 @@ function renderTabs() {
   const leaveOk = () => !window.TEST_RUNNING || confirm("Leave the Unit Test? Your answers will be lost.");
   document.querySelectorAll(".ubtn[data-m]").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = b.dataset.m; renderTabs(); go(); });
   document.getElementById("tabs").innerHTML = DATA.sections.map((s, i) =>
-    `<button class="tab ${!mode && i === secIdx ? "on" : ""}" data-i="${i}">${esc(s.short || s.title)}${s.thTitle ? `<span class="th">${s.thTitle}</span>` : ""}</button>`).join("");
+    `<button class="tab ${!mode && i === secIdx ? "on" : ""}" data-i="${i}">${esc(s.short || s.title)}${s.thTitle ? `<span class="th" lang="th">${s.thTitle}</span>` : ""}</button>`).join("");
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = ""; secIdx = +b.dataset.i; renderTabs(); go(); });
   const acts = document.getElementById("acts");
   acts.style.display = mode ? "none" : "";
@@ -74,6 +74,7 @@ function renderTabs() {
   acts.innerHTML = ACTS.filter(a => (a.id !== "battle" || isTeacher()) && (a.id !== "explore" || hasEx)).map(a =>
     `<button class="act ${a.id === act ? "on" : ""} ${seen.has(secId + ":" + a.id) ? "seen" : ""}" data-a="${a.id}"><span class="e">${a.e}</span>${U(a.name, a.th)}</button>`).join("");
   document.querySelectorAll(".act").forEach(b => b.onclick = () => { act = b.dataset.a; renderTabs(); go(); });
+  if (typeof renderPilotBar === "function") renderPilotBar();
 }
 
 function go() {
@@ -81,6 +82,7 @@ function go() {
   writeHash();
   if (mode === "practice") Practice();
   else if (mode === "test") UnitTest();
+  else if (mode === "lesson") PilotLesson();
   else {
     const sec = DATA.sections[secIdx];
     const seen = new Set(store.get(`seen_${UNIT_ID}`, [])); seen.add(sec.id + ":" + act); store.set(`seen_${UNIT_ID}`, [...seen]);
@@ -166,7 +168,7 @@ function Learn(sec) {
         <button class="bigbtn grey" id="lp" ${i === 0 ? "disabled" : ""}>${U("⬅ Back", "ย้อนกลับ")}</button>
         <button class="bigbtn" id="ln">${i === cards.length - 1 ? U("Done ✅", "เสร็จแล้ว") : U("Next ➡", "ถัดไป")}</button>
       </div>
-      <div class="dots">Card ${i + 1} of ${cards.length}</div>`, sideList(thaiOn() ? "📘 All cards · ทุกบัตร" : "📘 All cards", cards.map(c => plain(c.title)), i))}</div>`;
+      <div class="dots">${U(`Card ${i + 1} of ${cards.length}`, `บัตรที่ ${i + 1} จาก ${cards.length}`)}</div>`, sideList(thaiOn() ? "📘 All cards · ทุกบัตร" : "📘 All cards", cards.map(c => plain(c.title)), i))}</div>`;
     onJump(k => { i = k; ls = 0; draw(); });
     const b1 = document.getElementById("lsn"), b2 = document.getElementById("lsb");
     if (b1) b1.onclick = () => { ls++; draw(); };
@@ -185,7 +187,7 @@ function Learn(sec) {
 function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 async function ExploreTab(sec) {
   const x = EXTRA[sec.id];
-  const th = (en, t) => (thaiOn() && t ? `${en}<span class="th">${t}</span>` : en);
+  const th = (en, t) => (thaiOn() && t ? `${en}<span class="th" lang="th">${t}</span>` : en);
   view().innerHTML = `<div class="panel">${header(sec, U("🔬 Explore", "สำรวจ"), `<button class="bigbtn dark no-print" id="exPrint">${U("🖨️ Print key facts", "พิมพ์สรุป")}</button>`)}
     <div id="exBox" class="ex-box"><p>Loading…</p></div>
     <div class="ex-cards">
@@ -197,7 +199,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=39");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=41");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -221,7 +223,7 @@ function stepView(steps, figs, shown) {
 }
 
 // Picture for the BACK of a flashcard (seen only after flipping): the Learn card of the same section with the same name.
-const enOnly = h => plain(String(h || "").split('<span class="th">')[0]).toLowerCase();
+const enOnly = h => plain(String(h || "").split('<span class="th" lang="th">')[0]).toLowerCase();
 const STOPW = new Set(["the", "what", "with", "your", "from", "that", "this", "find", "does", "have", "when", "which"]);
 function backFig(sec, front) {
   const f = enOnly(front).replace(/[?.]+$/, "");
@@ -247,12 +249,12 @@ function Guided(sec) {
   const qs = sec.questions;
   let i = 0, shown = 0, hint = false, ans = false;
   // The answer is never shown by itself: the last step hides its final result as "?" until "Show answer" is pressed.
-  const maskLast = h => h.split('<span class="th">').map(part => {
+  const maskLast = h => h.split('<span class="th" lang="th">').map(part => {
     const k = part.lastIndexOf("<b>");
     if (k < 0) return part;
     const e = part.indexOf("</b>", k);
     return e < 0 ? part : part.slice(0, k) + '<b class="mask">?</b>' + part.slice(e + 4);
-  }).join('<span class="th">');
+  }).join('<span class="th" lang="th">');
   function draw() {
     const q = qs[i];
     const stepped = !!q.stepFigs;
@@ -280,7 +282,7 @@ function Guided(sec) {
         <button class="bigbtn grey" id="gp" ${i === 0 ? "disabled" : ""}>${U("⬅ Previous question", "ข้อก่อนหน้า")}</button>
         <button class="bigbtn orange" id="gn" ${i === qs.length - 1 ? "disabled" : ""}>${U("Next question ➡", "ข้อถัดไป")}</button>
       </div>
-      <div class="dots">Question ${i + 1} of ${qs.length}</div>
+      <div class="dots">${U(`Question ${i + 1} of ${qs.length}`, `ข้อ ${i + 1} จาก ${qs.length}`)}</div>
       ${i === qs.length - 1 ? understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
     on("gh", () => { hint = true; draw(); });

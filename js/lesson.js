@@ -5,7 +5,7 @@
 const UID = new URLSearchParams(location.search).get("u") || "09";
 const view = () => document.getElementById("view");
 const pic = spec => (spec ? `<div class="pic">${Diagram.render(spec)}</div>` : "");
-const TH = (en, th) => (th ? `${en}<span class="th">${th}</span>` : en);
+const TH = (en, th) => (th ? `${en}<span class="th" lang="th">${th}</span>` : en);
 const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const rnd = (a, b, step = 1) => a + step * Math.floor(Math.random() * (Math.floor((b - a) / step) + 1));
 const fmt = n => (Math.round(n * 100) / 100).toLocaleString("en-US");
@@ -32,7 +32,7 @@ function lesson() {
     <div class="slide">
       <span class="sec">${LES.secs[sl.s][0]} · ${LES.secs[sl.s][1]}</span> <span class="badge">📖 p.${sl.p}</span>
       <h2>${sl.e} ${TH(sl.t, sl.tt)}</h2>
-      <div class="two"><div class="big">${sl.h}<p class="th">${sl.th}</p></div>${sl.f ? pic(fg(sl.f)) : "<div></div>"}</div>
+      <div class="two"><div class="big">${sl.h}<p class="th" lang="th">${sl.th}</p></div>${sl.f ? pic(fg(sl.f)) : "<div></div>"}</div>
       ${sl.a ? `<div class="turn">🙋 Your turn: ${TH(sl.a, "ถึงตาเธอ: " + sl.at)}<div class="reveal"><button class="bigbtn" id="reveal">${TH("👀 Show answer", "ดูคำตอบ")}</button></div></div>` : ""}
     </div>
     <div class="slide-nav">
@@ -165,7 +165,7 @@ function drawQ() {
   view().innerHTML = `${board()}
     <div class="turnbar team t${G.turn}">🎯 ${esc(team.name)}'s turn · Question ${G.n + 1} of ${G.total}</div>
     <div class="battle-q">${esc(q.q)}${q.fig ? pic(q.fig) : ""}</div>
-    <div class="opts" style="margin-top:12px">${q.options.map((o, i) => `<button class="opt c${i}" data-i="${i}"><span class="shape">${shapes[i]}</span> <span>${esc(o)}${OPT_TH(o) ? `<span class="th">${esc(OPT_TH(o).replace(/<[^>]+>/g, ""))}</span>` : ""}</span></button>`).join("")}</div>
+    <div class="opts" style="margin-top:12px">${q.options.map((o, i) => `<button class="opt c${i}" data-i="${i}"><span class="shape">${shapes[i]}</span> <span>${esc(o)}${OPT_TH(o) ? `<span class="th" lang="th">${esc(OPT_TH(o).replace(/<[^>]+>/g, ""))}</span>` : ""}</span></button>`).join("")}</div>
     <div id="res"></div>
     <div class="btnrow"><button class="linkbtn" id="quitG">⬅ Back to the game list</button></div>`;
   view().querySelectorAll(".opt").forEach(b => b.onclick = () => answer(q.options[+b.dataset.i]));
@@ -211,6 +211,6 @@ Promise.all([get(`lesson${UID}.json`), get(`unit${UID}.json`), get(`bank${UID}.j
   if (!les || !unit) { view().innerHTML = `<div class="panel"><p>This lesson is coming soon 🙂</p></div>`; return; }
   LES = les; UNIT = unit; BANKQ = bank ? bank.questions : []; THD = th || {};
   document.title = `Unit ${Number(UID)} Lesson and Games | P.6 Maths with T. Roy`;
-  document.getElementById("lTitle").innerHTML = `${les.icon} Unit ${Number(UID)}: ${esc(unit.title)}, Lesson and Games<span class="th">บทที่ ${Number(UID)}: ${les.th_title} บทเรียนและเกม</span>`;
+  document.getElementById("lTitle").innerHTML = `${les.icon} Unit ${Number(UID)}: ${esc(unit.title)}, Lesson and Games<span class="th" lang="th">บทที่ ${Number(UID)}: ${les.th_title} บทเรียนและเกม</span>`;
   setMode(location.hash === "#games" ? "games" : "lesson");
 });

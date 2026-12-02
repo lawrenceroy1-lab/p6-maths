@@ -24,9 +24,9 @@ function thLabel(s) {
 }
 
 function thOf(s) { return thaiOn() && s ? (TH_DICT[s] || "") : ""; }
-function tb(s) { const t = thOf(s); return t ? `${s}<span class="th">${t}</span>` : s; }        // text + Thai line
-function tlab(s) { const t = thaiOn() ? thLabel(s) : ""; return t ? `${s}<span class="th">${t}</span>` : s; }
-function U(en, th) { return thaiOn() ? `${en}<span class="th">${th}</span>` : en; }               // buttons and headings
+function tb(s) { const t = thOf(s); return t ? `${s}<span class="th" lang="th">${t}</span>` : s; }        // text + Thai line
+function tlab(s) { const t = thaiOn() ? thLabel(s) : ""; return t ? `${s}<span class="th" lang="th">${t}</span>` : s; }
+function U(en, th) { return thaiOn() ? `${en}<span class="th" lang="th">${th}</span>` : en; }               // buttons and headings
 
 // Adds the Thai to a whole unit (a copy, so the English data stays as it was).
 function thaiUnit(d) {
