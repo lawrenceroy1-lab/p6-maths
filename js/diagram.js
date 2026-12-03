@@ -25,14 +25,18 @@ const Diagram = (() => {
 
   // Labels placed so far in the picture being drawn: used to keep labels apart and inside the picture.
   let PLACED = null;
+  let MARKS = null;     // label texts to highlight in this picture (a step talks about them)
+
 
   function render(spec) {
     if (!spec) return "";
     PLACED = [];
+    MARKS = new Set((spec.focus && spec.focus.marks) || []);
+    const spans = [];   // which output strings belong to which item (for the spotlight)
     if (spec.img) return `<figure class="photo"><img class="diagram photo" src="${esc(spec.img)}" alt="${esc(spec.alt || "")}" loading="lazy">${spec.label ? `<figcaption>${esc(spec.label)}</figcaption>` : ""}</figure>`;
     const out = [], extra = [];   // extra = points of drawn tools, so the view grows to fit them
     const w = spec.w || 300, h = spec.h || 220;
-    for (const it of spec.items || []) {
+    for (const it of spec.items || []) { const i0 = out.length;
       const pt = q => P(spec, q);
       switch (it.t) {
         case "grid": {
@@ -218,7 +222,9 @@ const Diagram = (() => {
           break;
         }
       }
+      spans.push([i0, out.length, it]);
     }
+    const zoom = spec.focus && spec.focus.panels && spec.focus.panels.length ? spotlight(spec, out, spans, extra) : null;
     // grow the view so nothing is cut off at the edges
     let x0 = 0, y0 = 0, x1 = w, y1 = h;
     const grow = (x, y, pad) => { x0 = Math.min(x0, x - pad); y0 = Math.min(y0, y - pad); x1 = Math.max(x1, x + pad); y1 = Math.max(y1, y + pad); };
@@ -233,6 +239,8 @@ const Diagram = (() => {
     extra.forEach(p => grow(p[0], p[1], 6));
     PLACED.forEach(b => { grow(b.x0, b.y0, 4); grow(b.x1, b.y1, 4); });   // every label fits inside the picture
     PLACED = null;
+    MARKS = null;
+    if (zoom) { x0 = zoom.x; y0 = zoom.y; x1 = zoom.x + zoom.w; y1 = zoom.y + zoom.h; }
     return `<svg class="diagram" viewBox="${f(x0)} ${f(y0)} ${f(x1 - x0)} ${f(y1 - y0)}" role="img" aria-label="${esc(spec.alt || "diagram")}" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
   }
 
@@ -245,6 +253,81 @@ const Diagram = (() => {
   function unit(v, a) {
     const dx = a[0] - v[0], dy = a[1] - v[1], L = Math.hypot(dx, dy) || 1;
     return [dx / L, dy / L];
+  }
+
+  // Spotlight: the picture has several labelled parts (nets E, F, G...). The parts a step talks about stay bright
+  // with an orange frame (and a tick or cross); every other part fades.
+  function spotlight(spec, out, spans, extra) {
+    const isPanel = it => it.t === "txt" && /^[A-Za-z0-9]$|^[a-z]+$/i.test(String(it.s)) && !/\d\s*[a-z]/i.test(String(it.s));
+    const labels = spans.filter(([, , it]) => isPanel(it)).map(([, , it]) => ({ s: String(it.s), at: it.at }));
+    const singles = labels.filter(l => l.s.length === 1);
+    if (singles.length < 2) return null;
+    // a part further from every label than the gap between two labels belongs to no label (it stays as it is)
+    let gap = Infinity;
+    singles.forEach((a, i) => singles.slice(i + 1).forEach(b => { gap = Math.min(gap, Math.hypot(a.at[0] - b.at[0], a.at[1] - b.at[1])); }));
+    const ptsOf = it => {
+      const q = x => P(spec, x);
+      if (["poly", "seg", "tick", "len"].includes(it.t)) return it.p.map(q).filter(Boolean);
+      if (["circle", "ell", "sector"].includes(it.t)) { const c = q(it.c), r = it.r || it.rx || 10, ry = it.r || it.ry || 10; return [[c[0] - r, c[1] - ry], [c[0] + r, c[1] + ry]]; }
+      if (it.t === "txt") return [it.at];
+      if (["pl", "dot"].includes(it.t)) return [q(it.p)];
+      if (["ang", "ra"].includes(it.t)) return [q(it.v)];
+      return [];
+    };
+    const near = ps => {
+      if (!ps.length) return null;
+      const cx = ps.reduce((a, p) => a + p[0], 0) / ps.length, cy = ps.reduce((a, p) => a + p[1], 0) / ps.length;
+      // a part's label sits above it (or level with it): prefer the nearest label that is not below the part
+      const top = Math.min(...ps.map(p => p[1]));
+      let best = null, bd = Infinity;
+      for (const pass of [l => l.s.length > 1 || l.at[1] <= top + 6, () => true]) {   // word captions ("prism") may sit below
+        labels.filter(pass).forEach(l => { const d = Math.hypot(l.at[0] - cx, (l.at[1] - cy) * 0.7); if (d < bd) { bd = d; best = l.s; } });
+        if (best !== null) break;
+      }
+      return bd <= gap * 0.9 ? best : null;
+    };
+    const want = new Set(spec.focus.panels.map(String));
+    // options that are PLACES on one picture (lowercase a, b, c): keep everything bright and ring the place itself
+    if (singles.every(l => /^[a-z]$/.test(l.s))) {
+      const pos = singles.filter(l => want.has(l.s));
+      if (!pos.length) return null;
+      const near2 = (p, l) => Math.hypot(p[0] - l.at[0], p[1] - l.at[1]);
+      const bx = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+      for (const [, , it] of spans) {
+        if (it.t !== "poly") continue;
+        const ps = ptsOf(it), c = [ps.reduce((a, p) => a + p[0], 0) / ps.length, ps.reduce((a, p) => a + p[1], 0) / ps.length];
+        // the shape the option letter sits in
+        if (pos.some(l => singles.every(o => near2(c, l) <= near2(c, o)) && near2(c, l) < gap * 0.6)) ps.forEach(p => { bx.x0 = Math.min(bx.x0, p[0]); bx.y0 = Math.min(bx.y0, p[1]); bx.x1 = Math.max(bx.x1, p[0]); bx.y1 = Math.max(bx.y1, p[1]); });
+      }
+      if (bx.x0 === Infinity) pos.forEach(l => { bx.x0 = Math.min(bx.x0, l.at[0] - 14); bx.x1 = Math.max(bx.x1, l.at[0] + 14); bx.y0 = Math.min(bx.y0, l.at[1] - 18); bx.y1 = Math.max(bx.y1, l.at[1] + 8); });
+      const x = bx.x0 - 8, y = bx.y0 - 8, w = bx.x1 - bx.x0 + 16, h = bx.y1 - bx.y0 + 16;
+      out.push(`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="8" fill="#ffeb3b" fill-opacity="0.35" stroke="#ff9800" stroke-width="3.5"/>`);
+      if (spec.focus.badge) { const ok = spec.focus.badge === "✓"; out.push(`<circle cx="${f(x + w)}" cy="${f(y)}" r="13" fill="${ok ? "#2e7d32" : "#c62828"}"/><text x="${f(x + w)}" y="${f(y + 6)}" font-size="17" font-weight="900" fill="#fff" text-anchor="middle">${ok ? "✓" : "✗"}</text>`); }
+      extra.push([x - 4, y - 16], [x + w + 16, y + h + 4]);
+      return null;
+    }
+    const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    let shapes = 0;   // how many shapes the spotlighted part has
+    for (const [a, b, it] of spans) {
+      const ps = ptsOf(it), g = isPanel(it) ? String(it.s) : near(ps);
+      if (g === null) continue;
+      if (want.has(g) && ["poly", "circle", "ell", "sector"].includes(it.t)) shapes++;
+      if (want.has(g)) ps.forEach(p => { box.x0 = Math.min(box.x0, p[0]); box.y0 = Math.min(box.y0, p[1]); box.x1 = Math.max(box.x1, p[0]); box.y1 = Math.max(box.y1, p[1]); });
+      else if (g.length === 1 || !want.size) for (let k = a; k < b; k++) out[k] = `<g opacity="0.18">${out[k]}</g>`;
+    }
+    if (box.x0 === Infinity) return null;
+    const pad = 14, x = box.x0 - pad, y = box.y0 - pad - 8, w = box.x1 - box.x0 + 2 * pad, h = box.y1 - box.y0 + 2 * pad + 8;
+    out.push(`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="10" fill="none" stroke="#ff9800" stroke-width="3.5" stroke-dasharray="8 5"/>`);
+    extra.push([x, y], [x + w, y + h]);
+    const badge = spec.focus.badge;
+    if (badge) {
+      const ok = badge === "✓";
+      out.push(`<circle cx="${f(x + w)}" cy="${f(y)}" r="14" fill="${ok ? "#2e7d32" : "#c62828"}"/><text x="${f(x + w)}" y="${f(y + 6)}" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">${ok ? "✓" : "✗"}</text>`);
+      extra.push([x + w + 16, y - 16]);
+    }
+    // the slide zooms in on this part, but only when it is a real shape (2 or more pieces):
+    // a single mark such as a place on a net (option c) is shown in the whole picture instead
+    return shapes >= 2 ? { x: x - 10, y: y - 22, w: w + 36, h: h + 32 } : null;
   }
 
   function text(x, y, s, o) {
@@ -261,7 +344,13 @@ const Diagram = (() => {
       x += pick[0]; y += pick[1];
       PLACED.push(box(0, 0));
     }
-    return `<text x="${f(x)}" y="${f(y)}" font-size="${o.size}" fill="${o.color}" text-anchor="${o.anchor}" font-weight="${o.bold ? 800 : 600}" font-family="inherit" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${esc(s)}</text>`;
+    // a label the current step talks about gets a yellow highlighter behind it
+    let hl = "";
+    if (MARKS && MARKS.has(String(s))) {
+      const w = String(s).length * o.size * 0.62 + 8, x0 = o.anchor === "middle" ? x - w / 2 : o.anchor === "end" ? x - w : x - 4;
+      hl = `<rect x="${f(x0)}" y="${f(y - o.size * 0.95)}" width="${f(w)}" height="${f(o.size * 1.3)}" rx="5" fill="#ffeb3b"/>`;
+    }
+    return `${hl}<text x="${f(x)}" y="${f(y)}" font-size="${o.size}" fill="${o.color}" text-anchor="${o.anchor}" font-weight="${o.bold ? 800 : 600}" font-family="inherit" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${esc(s)}</text>`;
   }
 
   return { render };

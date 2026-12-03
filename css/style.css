@@ -422,3 +422,6 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 .pilot button:focus-visible, .pilotbar button:focus-visible, .act:focus-visible, .tab:focus-visible, .ubtn:focus-visible { outline: 4px solid #ff9800; outline-offset: 2px; }
 @media (max-width: 420px) { .pchip { width: 100%; } .pilotbar .bigbtn { width: 100%; } }
 .pilot .diagram { width: 520px; }
+.step.slide { font-size: 1.08em; min-height: 3em; animation: slidein .25s ease-out; }
+@keyframes slidein { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .step.slide { animation: none; } }
