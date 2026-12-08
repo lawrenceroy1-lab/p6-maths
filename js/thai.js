@@ -13,7 +13,7 @@ async function loadThai(uid) {
 
 // Words used in question labels and book sources ("Exercise 2 (a)", "Review Q27, p.261")
 const TH_WORDS = [
-  ["Do and Learn", "ลงมือทำและเรียนรู้"], ["Exercise", "แบบฝึกหัด"], ["Let's Recall", "ทบทวน"], ["Let's Think Along", "คิดไปด้วยกัน"],
+  ["Do and Learn", "ลงมือทำและเรียนรู้"], ["Exercise", "แบบฝึกหัด"], ["Let's Recall", "ทบทวน"], ["Let's Think Along", "คิดไปด้วยกัน"], ["Performance Task", "งานปฏิบัติ"],
   ["Problem Solving", "การแก้โจทย์ปัญหา"], ["Math Journal", "บันทึกคณิตศาสตร์"], ["See and Learn", "ดูและเรียนรู้"], ["Hands-On Activity", "กิจกรรมลงมือปฏิบัติ"], ["Pair Share", "ทำงานเป็นคู่"], ["Hands-On", "ลงมือปฏิบัติ"],
   ["Challenge", "ท้าทาย"], ["Review", "ทบทวน"], ["New", "ใหม่"],
 ];

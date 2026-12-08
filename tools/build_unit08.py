@@ -547,14 +547,17 @@ prism_net_fig = F(prism_net, 260, 220)
 sq_pyr_net = [rect(110, 80, 70, 70, PINK), poly([[110, 80], [180, 80], [145, 20]], PINK), poly([[180, 80], [180, 150], [240, 115]], PINK),
               poly([[110, 150], [180, 150], [145, 210]], PINK), poly([[110, 80], [110, 150], [50, 115]], PINK)]
 sq_pyr_net_fig = F(sq_pyr_net, 300, 230)
-cyl_net_fig = F([rect(90, 70, 150, 90, PURPLE), {"t": "circle", "c": [165, 42], "r": 28, "fill": PURPLE}, {"t": "circle", "c": [165, 188], "r": 28, "fill": PURPLE}], 320, 230)
-cone_net_fig = F([{"t": "circle", "c": [90, 70], "r": 40, "fill": ORANGE},
-                  {"t": "seg", "p": [[150, 200], [150, 60]]}, {"t": "seg", "p": [[150, 200], [270, 140]]},
-                  txt(220, 110, "curved face", 14), txt(90, 76, "base", 14)], 320, 230)
-# draw the sector as a polygon approximation
+cyl_net_fig = F([rect(77, 70, 176, 90, PURPLE),  # 176 = 2 x 22/7 x 28: the rectangle wraps exactly once round the circle
+                  {"t": "circle", "c": [165, 42], "r": 28, "fill": PURPLE}, {"t": "circle", "c": [165, 188], "r": 28, "fill": PURPLE}], 320, 230)
+# cone net: the arc of the curved face must be exactly as long as the edge of the base circle
 import math  # noqa: E402
-sector = [[150, 200]] + [[150 + 140 * math.cos(math.radians(a)), 200 - 140 * math.sin(math.radians(a))] for a in range(26, 91, 4)]
-cone_net_fig["items"].insert(0, poly(sector, ORANGE))
+CONE_R, CONE_L = 36, 130                     # base radius, slant length
+CONE_ANG = 360 * CONE_R / CONE_L             # about 99.7 degrees
+check(round(CONE_L * math.radians(CONE_ANG), 6), round(2 * math.pi * CONE_R, 6), "cone net arc = base circumference")
+_a0 = 90 - CONE_ANG
+sector = [[150, 200]] + [[round(150 + CONE_L * math.cos(math.radians(_a0 + CONE_ANG * k / 24)), 1), round(200 - CONE_L * math.sin(math.radians(_a0 + CONE_ANG * k / 24)), 1)] for k in range(25)]
+cone_net_fig = F([poly(sector, ORANGE), {"t": "circle", "c": [88, 66], "r": CONE_R, "fill": ORANGE},
+                  txt(205, 125, "curved face", 14), txt(88, 72, "base", 14)], 320, 240)
 hex_pyr_net = []
 for k in range(6):
     a1, a2 = math.radians(60 * k), math.radians(60 * (k + 1))
@@ -679,14 +682,24 @@ q82.append(per_figure("Do and Learn 2", 60, "Which of the following are the nets
            "Look at net {lab}. Find the 3 rectangles and the 2 triangles. Can it fold into this prism?",
            DL2, "So the nets of the prism are <b>P and Q</b>.", "P and Q", "P and Q have 3 rectangles that make a tube and a triangle at each end.", fig60b))
 
+# Do and Learn 3 nets drawn like the book (p.60): (a) square with a triangle on top and a strip of 3 triangles to the left,
+# (b) fan touching its circle, (d) 2 rectangles, a triangle at each end, the 3rd rectangle hanging from the right triangle.
+_s, _h = 50, 25 * math.sqrt(3)
+_A, _B, _C, _D = [100, 60], [150, 60], [150, 110], [100, 110]
+_ap = [100 - _h, 85]
+sqpyr_dl3a = [rect(100, 60, 50, 50, PINK), poly([_A, _B, [125, 60 - _h]], PINK), poly([_A, _ap, _D], PINK),
+              poly([_ap, [_ap[0], 135], _D], PINK), poly([_ap, [_ap[0] - _h, 110], [_ap[0], 135]], PINK)]
+netDL3d = strip(40, 30, 2) + [tri_l(40, 30), tri_r(120, 70), flap([120 + htri, 90], [120, 110], [40, 2 * htri])]
+_t = math.radians(80)
+dl3b = shift([poly(sector, ORANGE)], 0, 30) + [{"t": "circle", "c": [round(150 + (CONE_L + CONE_R) * math.cos(_t), 1), round(230 - (CONE_L + CONE_R) * math.sin(_t), 1)], "r": CONE_R, "fill": ORANGE}]
 dl3 = [
-    ("(a)", sq_pyr_net_fig, "Pyramid",
+    ("(a)", F(shift(sqpyr_dl3a, 70, 30), 320, 230), "Pyramid",
      ["The net has a flat base with triangles joined to it.", "When you fold up the triangles, they meet at one point.", "So it makes a <b>pyramid</b>."]),
-    ("(b)", F([{"t": "circle", "c": [100, 60], "r": 38, "fill": ORANGE}] + [poly(sector, ORANGE)], 320, 240), "Cone",
+    ("(b)", F(dl3b, 320, 260), "Cone",
      ["The net has a fan shape and a circle.", "The fan rolls into a curved face and the circle is the base.", "So it makes a <b>cone</b>."]),
     ("(c)", cyl_net_fig, "Cylinder",
      ["The net has a rectangle and 2 circles.", "The rectangle rolls into a tube. The circles close the top and bottom.", "So it makes a <b>cylinder</b>."]),
-    ("(d)", F(shift(netQ, 60, 10), 320, 160), "Prism",
+    ("(d)", F(shift(netDL3d, 60, 10), 320, 200), "Prism",
      ["The net has 3 rectangles and 2 triangles.", "The rectangles make the sides and the triangles make the 2 ends.", "So it makes a <b>prism</b>."]),
 ]
 for part, fg, ans, steps in dl3:
@@ -812,7 +825,7 @@ for part, pink in ex3:
     fg = F([{"t": "grid", "x": 20, "y": 20, "cols": 7, "rows": 7, "size": 26}] + cells_fig(blue, BLUE, 26, 20, 20) + cells_fig(pink, "#F48FB1", 26, 20, 20), 230, 230)
     solution = fg
     fg = F([{ "t": "grid", "x": 20, "y": 20, "cols": 7, "rows": 7, "size": 26}] + cells_fig(blue, BLUE, 26, 20, 20), 230, 230)
-    q82.append(Q(f"Exercise 3 {part}", 64, "Color 2 more squares in the grid to complete a net of a cube. (The blue squares are given.)",
+    q82.append(Q(f"Exercise 3 {part}", 64, "Six incomplete nets of a cube are shown below. Color 2 more squares in each grid to complete 6 different nets of a cube. (The blue squares are given.)",
                  "A column of 4 squares makes the 4 sides around the cube. You need a top and a bottom.",
                  ["The 4 blue squares in a column fold round into a ring: front, top, back, bottom.",
                   "You still need the 2 side faces: <b>one square on the left</b> of the column and <b>one on the right</b>.",
@@ -884,6 +897,32 @@ fig67 = F([rect(x0, y0 + s3, s10, s12, BLUE), rect(x0, y0, s10, s3, BLUE), rect(
            txt(x0 + s10 + s3, y0 + s3 + s12 + s3 + 38, "26 cm", 15, color="#1565c0")], 300, 240)
 fig69 = F(square_pyramid(110, 200, 160, 180, PINK) + [seg([62, 120], [150, 120], True, 1.5), seg([62, 120], [101, 103], True, 1.5),
                                                      seg([101, 103], [145, 104])], 320, 230)
+# p.66 Performance Task: the book's cuboid (8 x 4 x 3 units) and its net; the answer shows another net (answers vary).
+def _cells(rs, g, x0, y0, fill):
+    return [rect(x0 + x * g, y0 + y * g, w * g, h * g, fill) for x, y, w, h in rs]
+PERF_GIVEN = [(0, 3, 3, 4), (3, 3, 8, 4), (11, 3, 3, 4), (14, 3, 8, 4), (3, 0, 8, 3), (3, 7, 8, 3)]
+PERF_ANSWER = [(3, 0, 4, 3), (3, 3, 4, 8), (3, 11, 4, 3), (3, 14, 4, 8), (0, 3, 3, 8), (7, 3, 3, 8)]
+for _net in (PERF_GIVEN, PERF_ANSWER):
+    assert sorted(tuple(sorted((w, h))) for _, _, w, h in _net) == sorted([(4, 8), (4, 8), (3, 8), (3, 8), (3, 4), (3, 4)]), "p.66 net faces"
+    check(sum(w * h for _, _, w, h in _net), 2 * (8 * 4 + 8 * 3 + 4 * 3), "p.66 net area")
+perf_given = _cells(PERF_GIVEN, 1, 0, 0, ORANGE)       # unit squares, folded by tools/check_nets.py
+perf_answer = _cells(PERF_ANSWER, 1, 0, 0, PINK)
+fig66 = F(_cells(PERF_GIVEN, 12, 24, 34, ORANGE) + [txt(90, 26, "8 units", 14), txt(12, 82, "3 units", 13), txt(90, 166, "4 units", 13)], 320, 180)
+fig66["alt"] = "A net of the cuboid: a row of 4 faces with 1 face above and 1 face below. Sizes 8 units, 4 units and 3 units."
+fig66_ans = F(_cells(PERF_ANSWER, 10, 110, 10, PINK) + [txt(60, 130, "3 units", 13), txt(150, 250, "4 units", 13), txt(260, 130, "8 units", 13)], 320, 260)
+fig66_ans["alt"] = "Another net of the same cuboid: a column of 4 faces with 1 face on each side."
+perf = Q("Performance Task", 66,
+      "Activity: Draw a net to make a cuboid. A cuboid and one of its nets are shown below. "
+      "Draw another net of the cuboid in the square grid based on the dimensions given. Shade the faces.",
+      "List the sizes of the 6 faces first. A cuboid has 3 pairs of faces that are the same size.",
+      ["The cuboid is <b>8 units</b> long, <b>4 units</b> wide and <b>3 units</b> high.",
+       "It has <b>6 faces</b> in 3 pairs: 2 faces of 8 × 4, 2 faces of 8 × 3 and 2 faces of 4 × 3.",
+       "Draw a column, one face under the other: 4 × 3, then 4 × 8, then 4 × 3, then 4 × 8. Each face is 4 units wide.",
+       "Next to the first 4 × 8 face, draw a 3 × 8 face on the left and a 3 × 8 face on the right.",
+       "Check: 6 faces, each pair the same size, and the 2 faces of a pair never touch side by side. Then <b>shade the faces</b>."],
+      "Answers vary. One possible net is shown.",
+      "Any net works if it has the 6 faces (2 of 8 × 4, 2 of 8 × 3, 2 of 4 × 3) and folds into the cuboid with no gaps and no overlaps.", fig66)
+perf["answerFig"] = fig66_ans
 qch = [
     Q("Let's Think Along", 65,
       "Find the number of faces (F), vertices (V) and edges (E) of a cube, a cuboid, a prism and a pyramid. "
@@ -895,6 +934,7 @@ qch = [
        "<b>Square pyramid</b>: F = 5 (1 square + 4 triangles), V = 5, E = 8. 5 + 5 - 8 = <b>2</b>",
        "Every answer is 2!"],
       "F + V - E = 2 for all of them", "For these solids, faces + vertices - edges always equals 2.", fig65),
+    perf,
     Q("Problem Solving", 67, "The figure shows a net of a cuboid. Find the volume of the cuboid.",
       "The 26 cm is made of 4 sides: 10 cm, the short side, 10 cm, the short side.",
       ["<b>Understand:</b> The net is a cuboid. We know 10 cm, 12 cm and 26 cm. We must find the volume.",
@@ -934,7 +974,7 @@ check(2 * 3 * 4, 24, "challenge example")
 check(6 + 8 - 2, 12, "quiz edges")
 
 unit = {"unit": "08", "title": "3D Shapes", "pages": "p.47 to 70", "sections": sections,
-        "expectedPages": {"8-1": [51, 52, 53], "8-2": [60, 61, 62, 63, 64], "8-ch": [65, 67, 69]}}
+        "expectedPages": {"8-1": [51, 52, 53], "8-2": [60, 61, 62, 63, 64], "8-ch": [65, 66, 67, 69]}}
 
 if PROBLEMS:
     print("MATHS CHECK FAILED. Nothing was written. Add these to content/CHECK-ME.md:")

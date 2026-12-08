@@ -49,3 +49,4 @@ Notes for T. Roy:
 - p.193 Q3(b) says "the volume of the shaded face is 64 m³". It should say "the volume of the cube". The site uses "the volume of the cube is 64 m³".
 - p.196 Q7 has many right answers. The site shows the key's one (add 260 cm³ to make 424 cm³) and says that other answers work too.
 - The Learn cards use English names (Emma) in place of Mrs Loh.
+- Unit 8 p.70 "Math in Real Life" (rice dumplings: (a) name of the festival, (b) prism or pyramid, and why). The answer key gives no answers for this page, so it is not on the site yet. Tell me the answers you want (and send a picture of a rice dumpling if you like), and I will add it.

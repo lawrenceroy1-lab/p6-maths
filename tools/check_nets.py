@@ -22,7 +22,7 @@ def fold(polys,mode):
    for j,p in enumerate(polys):
     if j in maps:continue
     if not any(rounded(a)==rounded(d) and rounded(b)==rounded(c) for c,d in edges(p)):continue
-    theta=math.acos(-1/3) if mode=='tetra' else (2*math.pi/3 if mode=='prism' and len(polys[i])==len(p)==4 else math.pi/2)
+    theta=(math.pi-math.acos(1/math.sqrt(3)) if 4 in (len(polys[i]),len(p)) else math.acos(1/3)) if mode=='sqpyr' else math.acos(-1/3) if mode=='tetra' else (2*math.pi/3 if mode=='prism' and len(polys[i])==len(p)==4 else math.pi/2)
     origin=T(a);axis=sub(T(b),origin);axis=mul(axis,1/math.sqrt(dot(axis,axis)))
     def N(p,T=T,o=origin,k=axis,t=theta):
      v=sub(T(p),o);return add(o,add(add(mul(v,math.cos(t)),mul(cross(k,v),math.sin(t))),mul(k,dot(k,v)*(1-math.cos(t)))))
@@ -49,7 +49,13 @@ def main():
         for name, valid in verdicts.items():
             mode = 'prism' if name.startswith('net') else 'tetra' if name in ['strip4', 'four_fan'] else 'box'
             assert fold(D[name], mode)[0] == valid, (where, name)
-    print('PASS: 20 net cases checked by 3D folding and paired closed edges; every per-figure answer matches.')
+    # Do and Learn 3 (a) and (d) are drawn like the book: they must really fold up
+    assert fold(D['sqpyr_dl3a'], 'sqpyr')[0], 'DL3 (a) square pyramid net'
+    assert fold(D['netDL3d'], 'prism')[0], 'DL3 (d) prism net'
+    assert not fold(D['sqpyr_dl3a'][:4] + [D['sqpyr_dl3a'][0]], 'sqpyr')[0]
+    # p.66 Performance Task: the given net and the sample answer net both fold into the 8 x 4 x 3 cuboid
+    assert fold(D['perf_given'], 'box')[0] and fold(D['perf_answer'], 'box')[0], 'p.66 nets'
+    print('PASS: 24 net cases checked by 3D folding and paired closed edges; every per-figure answer matches.')
 
 if __name__ == '__main__':
     main()
