@@ -308,14 +308,19 @@ const Diagram = (() => {
     }
     const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
     let shapes = 0;   // how many shapes the spotlighted part has
+    const others = [];   // parts that are not the chosen figure: [from, to, fade when not zoomed]
     for (const [a, b, it] of spans) {
-      const ps = ptsOf(it), g = isPanel(it) ? String(it.s) : near(ps);
-      if (g === null) continue;
-      if (want.has(g) && ["poly", "circle", "ell", "sector"].includes(it.t)) shapes++;
-      if (want.has(g)) ps.forEach(p => { box.x0 = Math.min(box.x0, p[0]); box.y0 = Math.min(box.y0, p[1]); box.x1 = Math.max(box.x1, p[0]); box.y1 = Math.max(box.y1, p[1]); });
-      else if (g.length === 1 || !want.size) for (let k = a; k < b; k++) out[k] = `<g opacity="0.18">${out[k]}</g>`;
+      // a part can say which figure it belongs to (it.grp); otherwise the nearest label decides
+      const ps = ptsOf(it), g = it.grp != null ? String(it.grp) : isPanel(it) ? String(it.s) : near(ps);
+      if (g !== null && want.has(g)) {
+        if (["poly", "circle", "ell", "sector"].includes(it.t)) shapes++;
+        ps.forEach(p => { box.x0 = Math.min(box.x0, p[0]); box.y0 = Math.min(box.y0, p[1]); box.x1 = Math.max(box.x1, p[0]); box.y1 = Math.max(box.y1, p[1]); });
+      } else others.push([a, b, g !== null && (g.length === 1 || !want.size)]);
     }
     if (box.x0 === Infinity) return null;
+    // zoomed in: every other figure is hidden completely, so nothing from a neighbour shows at the edges
+    const zoomed = shapes >= 2 || (shapes >= 1 && spec.items.some(it => it.grp != null));   // figures tagged with grp always zoom
+    for (const [a, b, fade] of others) if (zoomed || fade) for (let k = a; k < b; k++) out[k] = `<g opacity="${zoomed ? 0 : 0.18}">${out[k]}</g>`;
     const pad = 14, x = box.x0 - pad, y = box.y0 - pad - 8, w = box.x1 - box.x0 + 2 * pad, h = box.y1 - box.y0 + 2 * pad + 8;
     out.push(`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="10" fill="none" stroke="#ff9800" stroke-width="3.5" stroke-dasharray="8 5"/>`);
     extra.push([x, y], [x + w, y + h]);
@@ -327,7 +332,7 @@ const Diagram = (() => {
     }
     // the slide zooms in on this part, but only when it is a real shape (2 or more pieces):
     // a single mark such as a place on a net (option c) is shown in the whole picture instead
-    return shapes >= 2 ? { x: x - 10, y: y - 22, w: w + 36, h: h + 32 } : null;
+    return zoomed ? { x: x - 10, y: y - 22, w: w + 36, h: h + 32 } : null;
   }
 
   function text(x, y, s, o) {

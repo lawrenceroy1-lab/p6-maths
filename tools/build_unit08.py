@@ -595,6 +595,11 @@ learn82 = [
 q82 = []
 
 
+def G(items, g):
+    """Mark which figure each part belongs to, so the zoomed slide shows that figure only."""
+    return [dict(it, grp=g) for it in items]
+
+
 def per_figure(label, page, q, hint, intro, ask, parts, outro, answer, why, fig):
     """One slide per figure: the slide asks about that figure only, and its own Show-the-answer explains that figure only.
     parts = [(figure label, works?, the reason for THAT figure)]."""
@@ -627,9 +632,9 @@ def shift(items, dx, dy):
     return out
 
 
-fig60a = F(shift(fE, 10, 40) + [txt(80, 30, "E", 20)] + shift(fF, 190, 40) + [txt(260, 30, "F", 20)]
-           + shift(fG, 10, 230) + [txt(80, 220, "G", 20)] + shift(fH, 200, 230) + [txt(270, 220, "H", 20)]
-           + cuboid(380, 120, 80, 20, 40, YELLOW) + [txt(420, 175, "cuboid", 15)], 480, 380)
+fig60a = F(G(shift(fE, 10, 40), "E") + [txt(80, 30, "E", 20)] + G(shift(fF, 190, 40), "F") + [txt(260, 30, "F", 20)]
+           + G(shift(fG, 10, 230), "G") + [txt(80, 220, "G", 20)] + G(shift(fH, 200, 230), "H") + [txt(270, 220, "H", 20)]
+           + G(cuboid(380, 120, 80, 20, 40, YELLOW) + [txt(420, 175, "cuboid", 15)], "ref"), 480, 380)
 DL1 = [("E", True, "E has all 6 faces: 2 big faces, 2 long faces and 2 small end faces. The row of 4 (end, long, end, long) folds into a ring for the 4 sides, and the 2 big faces fold over to close the top and the bottom. Every face lands in its own place: no gaps and no overlaps."),
        ("F", False, "F has the right 6 faces, but in the wrong places. The 2 small end faces are joined to each other, and so are the 2 long faces and the 2 big faces. Matching faces must be opposite each other on a cuboid, so they can never be joined side by side. When you fold F, faces land on top of each other and some sides stay open."),
        ("G", False, "G has 6 faces, but the 2 long faces are joined to each other in the middle of the strip. On a cuboid the 2 long faces are opposite each other, so they can never touch. When you fold G, the box comes out the wrong shape and the end faces do not fit."),
@@ -668,9 +673,9 @@ netR = strip(40,30,2) + [tri_l(40,30), tri_l(40,70),
     flap([40-htri,90],[40,110],[-40,2*htri])]
 netS = strip(40,30,2) + [tri_l(40,70), tri_r(120,30),
     flap([120+htri,50],[120,70],[40,2*htri])]
-fig60b = F(shift(netP, 0, 30) + [txt(80, 20, "P", 20)] + shift(netQ, 190, 30) + [txt(270, 20, "Q", 20)]
-           + shift(netR, 0, 260) + [txt(80, 250, "R", 20)] + shift(netS, 190, 260) + [txt(270, 250, "S", 20)]
-           + tri_prism(390, 120, 70, 60, 90, BLUE) + [txt(440, 210, "prism", 15)], 500, 460)
+fig60b = F(G(shift(netP, 0, 30), "P") + [txt(80, 20, "P", 20)] + G(shift(netQ, 190, 30), "Q") + [txt(270, 20, "Q", 20)]
+           + G(shift(netR, 0, 260), "R") + [txt(80, 250, "R", 20)] + G(shift(netS, 190, 260), "S") + [txt(270, 250, "S", 20)]
+           + G(tri_prism(390, 120, 70, 60, 90, BLUE) + [txt(440, 210, "prism", 15)], "ref"), 500, 460)
 DL2 = [("P", True, "P has 3 rectangles and 2 triangles. The middle rectangle has a triangle at each end. The other 2 rectangles hang from the right triangle and fold round the triangles to make the tube. Every edge meets exactly one other edge: no gaps and no overlaps."),
        ("Q", True, "Q has a strip of 3 rectangles that rolls into a tube. One triangle is on the left of the middle rectangle and the other is on the right of the bottom rectangle, so they close the 2 opposite ends."),
        ("R", False, "R has both triangles on the left side of the net. When you fold it, both triangles go to the same end of the tube. They lie on top of each other there, and the other end stays open."),
@@ -723,7 +728,7 @@ for k, cells in enumerate(cube_choices):
     check(is_cube_net(cells), key_ticks[k], f"p.61 Q1(a) net {k + 1}")
     x0 = 20 + (k % 2) * 200
     y0 = 30 + (k // 2) * 200
-    items += cells_fig(cells, cols[k], 28, x0, y0) + [txt(x0 - 6, y0 - 8, str(k + 1), 18)]
+    items += G(cells_fig(cells, cols[k], 28, x0, y0), str(k + 1)) + [txt(x0 - 6, y0 - 8, str(k + 1), 18)]
 fig61 = F(items, 400, 600)
 CUBE_PARTS = [
     ("1", True, "Net 1 has 2 squares on top, 3 in the middle and 1 at the bottom right. Folded, the squares become the bottom, right, front, top, back and left: 6 different faces. No gaps, no overlaps."),
@@ -755,8 +760,8 @@ four_fan = [poly(t, BLUE) for t in [
     [[230,250],[273.3,275],[273.3,225]],
     [[273.3,275],[316.6,250],[273.3,225]],
     [[316.6,250],[316.6,200],[273.3,225]]]]
-fig62 = F(strip4 + [txt(20, 15, "1", 18)] + big + [txt(220, 15, "2", 18)] + sqnet + [txt(20, 185, "3", 18)] + four_fan + [txt(220, 190, "4", 18)]
-          + shift(tri_pyramid(160, 0, 140, 110, GREEN), 300, 130), 560, 400)
+fig62 = F(G(strip4, "1") + [txt(20, 15, "1", 18)] + G(big, "2") + [txt(220, 15, "2", 18)] + G(sqnet, "3") + [txt(20, 185, "3", 18)] + G(four_fan, "4") + [txt(220, 190, "4", 18)]
+          + G(shift(tri_pyramid(160, 0, 140, 110, GREEN), 300, 130), "ref"), 560, 400)
 TRI_PARTS = [
     ("1", True, "Net 1 is a strip of 4 triangles, pointing up and down in turn. When you fold it, the first and the last triangles meet and close the pyramid: 4 faces, and 3 faces meet at every corner."),
     ("2", True, "Net 2 is a big triangle cut into 4 small triangles. The middle one is the base. The 3 corner triangles fold up and meet at the top point."),
@@ -783,8 +788,8 @@ def faces_of(a, b, c):
 choices = [("1", (1, 1, 1)), ("2", (4, 3, 1)), ("3", (1, 1, 4)), ("4", (3, 1, 4))]
 for k, dims in choices:
     check(faces_of(*dims) == sorted(tuple(sorted(x, reverse=True)) for x in net_faces), k == "3", f"p.63 cuboid {k}")
-fig63 = F(net_c + cuboid(20, 260, 30, 30, 20, PURPLE) + [txt(40, 330, "1", 18)] + cuboid(90, 270, 110, 25, 70, ORANGE) + [txt(140, 330, "2", 18)]
-          + cuboid(240, 190, 30, 110, 20, BLUE) + [txt(255, 330, "3", 18)] + cuboid(320, 200, 30, 100, 70, GREEN) + [txt(345, 330, "4", 18)], 420, 340)
+fig63 = F(G(net_c, "ref") + G(cuboid(20, 260, 30, 30, 20, PURPLE), "1") + [txt(40, 330, "1", 18)] + G(cuboid(90, 270, 110, 25, 70, ORANGE), "2") + [txt(140, 330, "2", 18)]
+          + G(cuboid(240, 190, 30, 110, 20, BLUE), "3") + [txt(255, 330, "3", 18)] + G(cuboid(320, 200, 30, 100, 70, GREEN), "4") + [txt(345, 330, "4", 18)], 420, 340)
 SOLID_PARTS = [
     ("1", False, "Solid 1 is a cube: all 6 faces are squares. The net has 4 long rectangles, so it cannot make a cube."),
     ("2", False, "Solid 2 is wide and flat. Its faces are big rectangles and it has no square ends, but the net has 2 square ends."),
