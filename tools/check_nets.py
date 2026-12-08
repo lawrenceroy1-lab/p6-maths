@@ -44,7 +44,12 @@ def main():
         assert fold(faces, 'box')[0] == valid, cells
     for _, extra in D['ex3']:
         assert fold([D['rect'](x,y,1,1,'blue') for x,y in D['blue']+extra], 'box')[0]
-    print('PASS: 20 net cases checked by 3D folding and paired closed edges.')
+    # every per-figure answer shown on the site (Show the answer on each figure's slide) must match the folding
+    for where, verdicts in D['PART_VERDICTS'].items():
+        for name, valid in verdicts.items():
+            mode = 'prism' if name.startswith('net') else 'tetra' if name in ['strip4', 'four_fan'] else 'box'
+            assert fold(D[name], mode)[0] == valid, (where, name)
+    print('PASS: 20 net cases checked by 3D folding and paired closed edges; every per-figure answer matches.')
 
 if __name__ == '__main__':
     main()

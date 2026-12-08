@@ -38,6 +38,7 @@ function thaiUnit(d) {
     s.questions.forEach(q => {
       q.label = tlab(q.label); q.q = tb(q.q); q.hint = tb(q.hint);
       q.steps = q.steps.map(tb); q.answer = tb(q.answer); q.why = tb(q.why);
+      if (q.stepAnswers) q.stepAnswers = q.stepAnswers.map(a => (a ? Object.assign({}, a, { answer: tb(a.answer), why: tb(a.why) }) : a));
     });
     s.flash.forEach(f => { f.front = tb(f.front); f.back = tb(f.back); });
     s.match = s.match.map(m => m.map(tb));

@@ -199,7 +199,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=42");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=44");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -255,8 +255,8 @@ function stepFocus(stepHtml, spec) {
   if (panels.size >= 2) {
     const head = en.indexOf(":") > 0 && en.indexOf(":") < 30 ? en.slice(0, en.indexOf(":")) : "";
     (head.match(/[A-Za-z0-9]+/g) || []).forEach(t => { if (panels.has(t)) found.add(t); });
-    const nets = en.match(/\b(?:Nets?|Solids?|Options?)\s+([0-9A-Za-z](?:\s*(?:,|and)\s*[0-9A-Za-z])*)/);
-    if (nets) (nets[1].match(/[0-9A-Za-z]/g) || []).forEach(t => { if (panels.has(t)) found.add(t); });
+    const nets = en.match(/\b(?:nets?|solids?|options?|places?)\s+([0-9A-Za-z](?![0-9A-Za-z])(?:\s*(?:,|and|or)\s*[0-9A-Za-z](?![0-9A-Za-z]))*)/i);
+    if (nets) (nets[1].replace(/\b(?:and|or)\b/g, " ").match(/[0-9A-Za-z]/g) || []).forEach(t => { if (panels.has(t)) found.add(t); });
     for (const m of en.matchAll(/(?:^|[.!?]\s+)([0-9A-Z])\s+is\b/g)) if (panels.has(m[1])) found.add(m[1]);
   }
   const marks = spec.items.filter(it => ["txt", "len", "ang"].includes(it.t) && it.s && String(it.s).length > 1 && /\d/.test(it.s) && en.includes(String(it.s))).map(it => String(it.s));
@@ -285,7 +285,11 @@ function Guided(sec) {
     const q = qs[i];
     const stepped = true;                                  // every question: one step per slide
     const drawn = !!q.stepFigs;                            // drawn step by step (its own picture for each step)
-    const figs = q.stepFigs || autoStepFigs(q);
+    const figs = (q.stepFigs || autoStepFigs(q)).slice();
+    // a slide about ONE figure has its own answer (stepAnswers): Show the answer explains that figure only
+    const cur = q.stepAnswers && shown > 0 ? q.stepAnswers[shown - 1] : null;
+    if (cur && !ans && figs[shown - 1] && figs[shown - 1].focus) figs[shown - 1] = Object.assign({}, figs[shown - 1], { focus: Object.assign({}, figs[shown - 1].focus, { badge: "" }) });
+    if (cur && ans && figs[shown - 1] && figs[shown - 1].focus) figs[shown - 1] = Object.assign({}, figs[shown - 1], { focus: Object.assign({}, figs[shown - 1].focus, { badge: cur.ok ? "✓" : "✗" }) });
     const texts = q.steps.map((s, k) => (k === q.steps.length - 1 && !ans && !drawn ? maskLast(s) : s));
     const steps = stepView(texts, figs, shown);
     const done = shown >= q.steps.length;
@@ -302,8 +306,9 @@ function Guided(sec) {
           ${drawn || shown === 0 || !figs[shown - 1] ? fig(q.fig) : ""}
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}
-          ${ans ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${q.answer}</span></div>${q.answerFig ? fig(q.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${q.why}</div></div>` : ""}
-          <div class="btnrow">${btns}<button class="bigbtn ansbtn ${ans ? "grey" : "green"}" id="ga">${ans ? U("🙈 Hide the answer", "ซ่อนคำตอบ") : U("👀 Show the answer", "ดูคำตอบ")}</button></div>
+          ${ans && cur ? `<div class="answer-box"><div>${U("Answer for this one:", "คำตอบของรูปนี้")} <span class="final">${cur.answer}</span></div><div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${cur.why}</div></div>`
+            : ans ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${q.answer}</span></div>${q.answerFig ? fig(q.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${q.why}</div></div>` : ""}
+          <div class="btnrow">${btns}<button class="bigbtn ansbtn ${ans ? "grey" : "green"}" id="ga">${ans ? U("🙈 Hide the answer", "ซ่อนคำตอบ") : cur ? U("👀 Show the answer for this one", "ดูคำตอบของรูปนี้") : U("👀 Show the answer", "ดูคำตอบ")}</button></div>
           <div class="workspace no-print">✏️ ${U("Working space", "พื้นที่ทดเลข")}</div>
         </div>
       </div>
@@ -315,9 +320,10 @@ function Guided(sec) {
       ${i === qs.length - 1 ? understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
     on("gh", () => { hint = true; draw(); });
-    on("gs", () => { shown++; draw(); });
-    on("gb", () => { shown--; draw(); });
-    wireStepIndex(k => { shown = k; draw(); });
+    const hideEach = () => { if (q.stepAnswers) ans = false; };   // a new figure: think first, then show its answer
+    on("gs", () => { shown++; hideEach(); draw(); });
+    on("gb", () => { shown--; hideEach(); draw(); });
+    wireStepIndex(k => { shown = k; hideEach(); draw(); });
     on("ga", () => { ans = !ans; draw(); });
     on("gp", () => { i--; reset(); });
     on("gn", () => { i++; reset(); });

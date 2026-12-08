@@ -590,6 +590,23 @@ learn82 = [
 ]
 
 q82 = []
+
+
+def per_figure(label, page, q, hint, intro, ask, parts, outro, answer, why, fig):
+    """One slide per figure: the slide asks about that figure only, and its own Show-the-answer explains that figure only.
+    parts = [(figure label, works?, the reason for THAT figure)]."""
+    steps, answers = [intro], [None]
+    for lab, ok, reason in parts:
+        steps.append(ask.format(lab=f"<b>{lab}</b>"))
+        answers.append({"answer": f"<b>{lab}</b>: " + ("✓ Yes, it works." if ok else "✗ No, it does not work."), "why": reason, "ok": ok})
+    steps.append(outro)
+    answers.append(None)
+    x = Q(label, page, q, hint, steps, answer, why, fig)
+    x["stepAnswers"] = answers
+    return x
+
+
+PART_VERDICTS = {}   # checked against 3D folding by tools/check_nets.py
 # Book p.60: preserve the actual face arrangement of each choice.
 u = 20
 fE = [rect(10,70,20,10,YELLOW), rect(30,70,60,10,YELLOW), rect(90,70,20,10,YELLOW), rect(110,70,60,10,YELLOW), rect(110,50,60,20,YELLOW), rect(110,80,60,20,YELLOW)]
@@ -610,14 +627,16 @@ def shift(items, dx, dy):
 fig60a = F(shift(fE, 10, 40) + [txt(80, 30, "E", 20)] + shift(fF, 190, 40) + [txt(260, 30, "F", 20)]
            + shift(fG, 10, 230) + [txt(80, 220, "G", 20)] + shift(fH, 200, 230) + [txt(270, 220, "H", 20)]
            + cuboid(380, 120, 80, 20, 40, YELLOW) + [txt(420, 175, "cuboid", 15)], 480, 380)
-q82.append(Q("Do and Learn 1", 60, "Which of the following are the nets of a cuboid?",
-             "The cuboid needs 6 faces in 3 matching pairs: 2 big tops, 2 long sides, 2 small ends.",
-             ["The cuboid needs: 2 big rectangles, 2 long thin rectangles and 2 small end rectangles. That is 6 faces.",
-              "<b>E</b>: 6 faces, 3 matching pairs, and the ends are on opposite sides ✓",
-              "<b>F</b>: the long faces would not make the wide top and bottom of the given cuboid ✗",
-              "<b>G</b>: the wide faces are next to each other around the strip. They must be opposite faces ✗",
-              "<b>H</b>: only 5 faces. The other large face is missing ✗"],
-             "E", "Only E has exactly the 6 faces of the cuboid, in the right places.", fig60a))
+DL1 = [("E", True, "E has all 6 faces: 2 big faces, 2 long faces and 2 small end faces. The row of 4 (end, long, end, long) folds into a ring for the 4 sides, and the 2 big faces fold over to close the top and the bottom. Every face lands in its own place: no gaps and no overlaps."),
+       ("F", False, "F has the right 6 faces, but in the wrong places. The 2 small end faces are joined to each other, and so are the 2 long faces and the 2 big faces. Matching faces must be opposite each other on a cuboid, so they can never be joined side by side. When you fold F, faces land on top of each other and some sides stay open."),
+       ("G", False, "G has 6 faces, but the 2 long faces are joined to each other in the middle of the strip. On a cuboid the 2 long faces are opposite each other, so they can never touch. When you fold G, the box comes out the wrong shape and the end faces do not fit."),
+       ("H", False, "H has only 5 faces: 1 big face, 2 long faces and 2 small ends. A cuboid needs 6 faces. The second big face (the top) is missing, so the box stays open.")]
+PART_VERDICTS["p.60 Q1"] = {"fE": True, "fF": False, "fG": False, "fH": False}
+q82.append(per_figure("Do and Learn 1", 60, "Which of the following are the nets of a cuboid?",
+           "Match the faces in pairs: 2 big, 2 long, 2 small ends. The 2 faces of a pair must be opposite each other.",
+           "A cuboid has <b>6 faces in 3 matching pairs</b>: 2 big faces (top and bottom), 2 long faces (front and back) and 2 small end faces. <b>Rule:</b> the 2 faces of a pair are opposite each other, so in a net they are never joined side by side.",
+           "Look at net {lab}. Count its faces and check where each face goes. Can it fold into this cuboid?",
+           DL1, "So only net <b>E</b> is a net of this cuboid.", "E", "Only E has all 6 faces of the cuboid, each in the right place.", fig60a))
 
 # Do and Learn 2: nets of a prism P, Q, R, S
 def tri_l(x, y):
@@ -649,14 +668,16 @@ netS = strip(40,30,2) + [tri_l(40,70), tri_r(120,30),
 fig60b = F(shift(netP, 0, 30) + [txt(80, 20, "P", 20)] + shift(netQ, 190, 30) + [txt(270, 20, "Q", 20)]
            + shift(netR, 0, 260) + [txt(80, 250, "R", 20)] + shift(netS, 190, 260) + [txt(270, 250, "S", 20)]
            + tri_prism(390, 120, 70, 60, 90, BLUE) + [txt(440, 210, "prism", 15)], 500, 460)
-q82.append(Q("Do and Learn 2", 60, "Which of the following are the nets of a prism?",
-             "A triangular prism needs 3 rectangles and 2 triangles. The triangles must end up at opposite ends.",
-             ["The prism needs <b>3 rectangles</b> and <b>2 triangles</b>, one triangle at each end.",
-              "<b>P</b>: 3 rectangles, 1 triangle on the left and 1 on the right ✓",
-              "<b>Q</b>: 3 rectangles, triangles on opposite sides ✓",
-              "<b>R</b>: both triangles are on the same side. When you fold it, they cover the same end ✗",
-              "<b>S</b>: the sloping rectangle folds onto a rectangle already there. Another side stays open ✗"],
-             "P and Q", "P and Q have 3 rectangles and a triangle at each end.", fig60b))
+DL2 = [("P", True, "P has 3 rectangles and 2 triangles. The middle rectangle has a triangle at each end. The other 2 rectangles hang from the right triangle and fold round the triangles to make the tube. Every edge meets exactly one other edge: no gaps and no overlaps."),
+       ("Q", True, "Q has a strip of 3 rectangles that rolls into a tube. One triangle is on the left of the middle rectangle and the other is on the right of the bottom rectangle, so they close the 2 opposite ends."),
+       ("R", False, "R has both triangles on the left side of the net. When you fold it, both triangles go to the same end of the tube. They lie on top of each other there, and the other end stays open."),
+       ("S", False, "In S the third rectangle hangs from the right triangle in the wrong place. When you fold it, it lands on top of a rectangle that is already there, so 2 faces overlap and one side of the tube stays open.")]
+PART_VERDICTS["p.60 Q2"] = {"netP": True, "netQ": True, "netR": False, "netS": False}
+q82.append(per_figure("Do and Learn 2", 60, "Which of the following are the nets of a prism?",
+           "A triangular prism needs 3 rectangles and 2 triangles, with the triangles at opposite ends.",
+           "This triangular prism has <b>5 faces</b>: <b>3 rectangles</b> that make a tube, and <b>2 triangles</b>, one at each end. <b>Rule:</b> the 2 triangles must close opposite ends of the tube.",
+           "Look at net {lab}. Find the 3 rectangles and the 2 triangles. Can it fold into this prism?",
+           DL2, "So the nets of the prism are <b>P and Q</b>.", "P and Q", "P and Q have 3 rectangles that make a tube and a triangle at each end.", fig60b))
 
 dl3 = [
     ("(a)", sq_pyr_net_fig, "Pyramid",
@@ -691,13 +712,20 @@ for k, cells in enumerate(cube_choices):
     y0 = 30 + (k // 2) * 200
     items += cells_fig(cells, cols[k], 28, x0, y0) + [txt(x0 - 6, y0 - 8, str(k + 1), 18)]
 fig61 = F(items, 400, 600)
-q82.append(Q("Exercise 1 (a)", 61, "Tick (✓) all the nets that form the given solid.<br>(a) Cube",
-             "Imagine folding each net. If 2 squares land on the same face, it is not a cube net.",
-             ["Each net has 6 squares. Now check how they fold.",
-              "Nets 1, 2, 4, 5 and 6: fold them in your mind. Every square becomes a different face ✓",
-              "Net 3: a row of 4 squares with 2 squares <b>under the same side</b>. The 2 squares underneath fold onto the <b>same face</b>, and one face stays open ✗",
-              "So tick nets <b>1, 2, 4, 5 and 6</b>."],
-             "Nets 1, 2, 4, 5 and 6 (not net 3)", "Net 3 has two squares that fold onto the same face, so the cube cannot close.", fig61))
+CUBE_PARTS = [
+    ("1", True, "Net 1 has 2 squares on top, 3 in the middle and 1 at the bottom right. Folded, the squares become the bottom, right, front, top, back and left: 6 different faces. No gaps, no overlaps."),
+    ("2", True, "Net 2 has 1 square on top, 3 in the middle and 2 at the bottom left. Folded, the squares become the bottom, right, back, top, front and left: 6 different faces. No gaps, no overlaps."),
+    ("3", False, "Net 3 is a row of 4 with 2 squares underneath, under the 2nd and 3rd squares. The square under the 3rd square folds onto the same face as the 3rd square (both become the top). So 2 squares cover one face, and one face (the back) stays open."),
+    ("4", True, "Net 4 is a row of 4 with 1 square above and 1 square below, on different squares. The row folds into a ring of 4 sides, and the 2 extra squares close the 2 open ends: 6 different faces."),
+    ("5", True, "Net 5 is 3 squares going down, then 3 more squares going down next to them, like a staircase. Folded, the squares become the bottom, front, top, right, back and left: 6 different faces."),
+    ("6", True, "Net 6 is a row of 3 with 1 square above the first square and 2 squares below the middle square. Folded, they become the bottom, front, right, back, top and left: 6 different faces.")]
+for k, (lab, ok, _) in enumerate(CUBE_PARTS):
+    check(is_cube_net(cube_choices[k]), ok, f"p.61 Q1(a) net {lab} reason")
+q82.append(per_figure("Exercise 1 (a)", 61, "Tick (✓) all the nets that form the given solid.<br>(a) Cube",
+           "Imagine folding each net. If 2 squares land on the same face, it is not a cube net.",
+           "A cube has <b>6 faces</b>. Fold each net in your mind: every square must land on a <b>different face</b> (bottom, top, front, back, left, right). If 2 squares land on the same face, one face stays open.",
+           "Look at net {lab}. Fold it in your mind. Does every square land on a different face?",
+           CUBE_PARTS, "So tick nets <b>1, 2, 4, 5 and 6</b>.", "Nets 1, 2, 4, 5 and 6 (not net 3)", "Net 3 has two squares that fold onto the same face, so the cube cannot close.", fig61))
 
 # Exercise 1 (b): triangular pyramid nets
 s = 50
@@ -716,13 +744,17 @@ four_fan = [poly(t, BLUE) for t in [
     [[316.6,250],[316.6,200],[273.3,225]]]]
 fig62 = F(strip4 + [txt(20, 15, "1", 18)] + big + [txt(220, 15, "2", 18)] + sqnet + [txt(20, 185, "3", 18)] + four_fan + [txt(220, 190, "4", 18)]
           + shift(tri_pyramid(160, 0, 140, 110, GREEN), 300, 130), 560, 400)
-q82.append(Q("Exercise 1 (b)", 62, "Tick (✓) all the nets that form the given solid.<br>(b) Pyramid (a triangular pyramid)",
-             "This pyramid has 4 faces, and all 4 are triangles.",
-             ["The triangular pyramid has a triangle base and 3 triangle sides: <b>4 triangles</b>.",
-              "Net 1: a strip of 4 triangles ✓", "Net 2: a big triangle made of 4 triangles ✓",
-              "Net 3: it has a square base. That makes a square pyramid, not this one ✗",
-              "Net 4: all 4 triangles meet at one point. Only 3 faces can meet at a corner of this pyramid, so it cannot fold correctly ✗"],
-             "Nets 1 and 2", "Nets 1 and 2 fold into the pyramid without overlapping faces.", fig62))
+TRI_PARTS = [
+    ("1", True, "Net 1 is a strip of 4 triangles, pointing up and down in turn. When you fold it, the first and the last triangles meet and close the pyramid: 4 faces, and 3 faces meet at every corner."),
+    ("2", True, "Net 2 is a big triangle cut into 4 small triangles. The middle one is the base. The 3 corner triangles fold up and meet at the top point."),
+    ("3", False, "Net 3 has a square in the middle with 4 triangles around it. That folds into a square pyramid (5 faces), not this triangular pyramid (4 faces)."),
+    ("4", False, "In net 4 all 4 triangles meet at one point. On this pyramid only 3 faces meet at a corner, so the 4th triangle has nowhere to go: faces overlap and a gap stays open.")]
+PART_VERDICTS["p.62 Q1(b)"] = {"strip4": True, "four_fan": False}
+q82.append(per_figure("Exercise 1 (b)", 62, "Tick (✓) all the nets that form the given solid.<br>(b) Pyramid (a triangular pyramid)",
+           "This pyramid has 4 faces, and all 4 are triangles.",
+           "This triangular pyramid has <b>4 faces, all triangles</b>: a triangle base and 3 triangle sides. At every corner exactly <b>3 faces</b> meet.",
+           "Look at net {lab}. Count the triangles and check how they meet. Can it fold into this pyramid?",
+           TRI_PARTS, "So tick nets <b>1 and 2</b>.", "Nets 1 and 2", "Nets 1 and 2 fold into the pyramid without overlapping faces.", fig62))
 
 # Exercise 1 (c): cuboid with square ends, length 4
 u = 22
@@ -740,13 +772,18 @@ for k, dims in choices:
     check(faces_of(*dims) == sorted(tuple(sorted(x, reverse=True)) for x in net_faces), k == "3", f"p.63 cuboid {k}")
 fig63 = F(net_c + cuboid(20, 260, 30, 30, 20, PURPLE) + [txt(40, 330, "1", 18)] + cuboid(90, 270, 110, 25, 70, ORANGE) + [txt(140, 330, "2", 18)]
           + cuboid(240, 190, 30, 110, 20, BLUE) + [txt(255, 330, "3", 18)] + cuboid(320, 200, 30, 100, 70, GREEN) + [txt(345, 330, "4", 18)], 420, 340)
-q82.append(Q("Exercise 1 (c)", 63, "Tick (✓) the solid that the given net forms.<br>(c) Cuboid",
-             "Look at the faces in the net: 2 small squares and 4 long rectangles.",
-             ["The net has <b>2 small squares</b> (the ends) and <b>4 long thin rectangles</b> (the sides).",
-              "So the cuboid must be <b>long and thin with square ends</b>.",
-              "1 is a small cube (6 squares) ✗. 2 is wide and flat ✗. 4 is tall but its ends are not squares ✗.",
-              "3 is tall and thin with square ends ✓"],
-             "Solid 3 (the tall, thin cuboid)", "Its faces match the net: 2 squares and 4 long rectangles.", fig63))
+SOLID_PARTS = [
+    ("1", False, "Solid 1 is a cube: all 6 faces are squares. The net has 4 long rectangles, so it cannot make a cube."),
+    ("2", False, "Solid 2 is wide and flat. Its faces are big rectangles and it has no square ends, but the net has 2 square ends."),
+    ("3", True, "Solid 3 is long and thin with 2 square ends. Its 6 faces are 2 small squares and 4 long rectangles, exactly like the net."),
+    ("4", False, "Solid 4 is tall, but its ends are rectangles, not squares. The net has 2 square ends, so it does not match.")]
+for lab, ok, _ in SOLID_PARTS:
+    check(faces_of(*dict(choices)[lab]) == sorted(tuple(sorted(x, reverse=True)) for x in net_faces), ok, f"p.63 solid {lab} reason")
+q82.append(per_figure("Exercise 1 (c)", 63, "Tick (✓) the solid that the given net forms.<br>(c) Cuboid",
+           "Look at the faces in the net: 2 small squares and 4 long rectangles.",
+           "Look at the net first. It has <b>2 small squares</b> (the ends) and <b>4 long rectangles</b> (the sides). So the cuboid is <b>long and thin with square ends</b>.",
+           "Look at solid {lab}. Does it have 2 square ends and 4 long rectangle sides?",
+           SOLID_PARTS, "So tick solid <b>3</b>.", "Solid 3 (the tall, thin cuboid)", "Its faces match the net: 2 squares and 4 long rectangles.", fig63))
 
 # Exercise 2: prism net positions a, b, c
 fig64 = F([rect(110, 80, 110, 40, BLUE), rect(110, 120, 110, 40, BLUE), poly([[110, 80], [110, 120], [70, 100]], BLUE),
@@ -757,13 +794,15 @@ fig64 = F([rect(110, 80, 110, 40, BLUE), rect(110, 120, 110, 40, BLUE), poly([[1
 for it in fig64["items"]:
     if it.get("fill") == "none":
         it["fill"] = "#ffffff"
-q82.append(Q("Exercise 2", 64, "Janice wants to make a prism from a net. What are the possible positions, a, b or c, that she should place the rectangular face to complete the net of the prism?",
-             "The net needs 3 rectangles in a ring. The new rectangle must join on to make the third side of the tube.",
-             ["The net has 2 rectangles and 2 triangles. A triangular prism needs <b>3 rectangles</b>.",
-              "<b>c</b>: below the bottom rectangle. The 3 rectangles make a strip that folds into a tube ✓",
-              "<b>a</b>: joined to the slanted side of the left triangle. It folds round to become the third side ✓",
-              "<b>b</b>: next to the top rectangle on the right. It would stick out past the end and cover the triangle's place ✗"],
-             "a or c", "Positions a and c both make the 3 rectangles join edge to edge around the triangles.", fig64))
+POS_PARTS = [
+    ("a", True, "Place a is on the slanted side of the left triangle. That edge has no face yet. The new rectangle folds round and becomes the third side of the tube, so the tube closes."),
+    ("b", False, "Place b is joined to the short end of the top rectangle. When you fold it, it lands on the end of the tube where the right triangle already is. They overlap, and one long side of the tube stays open."),
+    ("c", True, "Place c is below the bottom rectangle. The 3 rectangles make a strip that rolls into a tube, and the 2 triangles close the 2 ends.")]
+q82.append(per_figure("Exercise 2", 64, "Janice wants to make a prism from a net. What are the possible positions, a, b or c, that she should place the rectangular face to complete the net of the prism?",
+           "The net needs 3 rectangles in a ring. The new rectangle must join on to make the third side of the tube.",
+           "The net has <b>2 rectangles</b> and <b>2 triangles</b>. A triangular prism needs <b>3 rectangles</b>, so one more is needed. It must join on so the 3 rectangles go round the triangles and make a closed tube.",
+           "Look at place {lab}. If the rectangle goes there, does the net fold into the prism?",
+           POS_PARTS, "So Janice can use place <b>a or c</b>.", "a or c", "Positions a and c both make the 3 rectangles join edge to edge around the triangles.", fig64))
 
 # Exercise 3: complete cube nets on a 7 x 7 grid
 blue = [(3, 1), (3, 2), (3, 3), (3, 4)]

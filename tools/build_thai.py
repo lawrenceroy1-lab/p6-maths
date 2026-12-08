@@ -36,6 +36,9 @@ def texts(u):
             for st in q["steps"]:
                 add(st)
             add(q["answer"]); add(q["why"])
+            for a in q.get("stepAnswers") or []:
+                if a:
+                    add(a["answer"]); add(a["why"])
         for f in s["flash"]:
             add(f["front"]); add(f["back"])
         for m in s["match"]:
