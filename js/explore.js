@@ -318,16 +318,17 @@ const Explore = (() => {
     const v = sub(p, a), c = Math.cos(t), s = Math.sin(t), d = dot(u, v), cr = cross(u, v);
     return [a[0] + v[0] * c + cr[0] * s + u[0] * d * (1 - c), a[1] + v[1] * c + cr[1] * s + u[1] * d * (1 - c), a[2] + v[2] * c + cr[2] * s + u[2] * d * (1 - c)];
   }
-  function net(el, groups) {
+  function net(el, groups, only) {
+    // only = one net key ("1-2"): a small folder for one Guided Answers slide, with no list of nets
     // groups (from content/extraXX.json): [{ g: [en, th], nets: [{ n, s, ok, note?, faces: [[pts, parent, deg, colour, soft]] }] }]
     const LIST = groups ? Object.fromEntries(groups.flatMap((G, a) => G.nets.map((N, b) => [`${a}-${b}`, N]))) : NETS;
-    const st = { yaw: 0.5, pitch: 0.9, auto: false, key: groups ? "0-0" : "cube1", t: 0, playing: false };
+    const st = { yaw: 0.5, pitch: 0.9, auto: false, key: only || (groups ? "0-0" : "cube1"), t: 0, playing: false };
     const chip = (k, s) => `<button class="chip ${k === st.key ? "on" : ""}" data-k="${k}">${s.n[1] === s.n[0] ? s.n[0] : T(s.n[0], s.n[1])}</button>`;
     const chips = groups ? groups.map((G, a) => `<div class="ex-btns ex-grp"><b class="ex-glab">${T(G.g[0], G.g[1])}</b>${G.nets.map((N, b) => chip(`${a}-${b}`, N)).join("")}</div>`).join("")
       : `<div class="ex-btns">${Object.entries(NETS).map(([k, s]) => chip(k, s)).join("")}</div>`;
     el.innerHTML = `<div class="ex">
-      <p class="ex-tip">${T("Pick a net. Press ▶ Fold, or move the slider. Drag the picture to turn it.", "เลือกรูปคลี่ กด ▶ พับ หรือเลื่อนแถบ ลากรูปเพื่อหมุน")}</p>
-      ${chips}
+      ${only ? `<p class="ex-tip">🔬 <b>${T(`Fold it in 3D and check: ${/net/i.test(LIST[only].n[0]) ? LIST[only].n[0] : "net " + LIST[only].n[0]}`, `พับแบบ 3 มิติ แล้วตรวจดู: รูปคลี่ ${LIST[only].n[1]}`)}</b></p>`
+        : `<p class="ex-tip">${T("Pick a net. Press ▶ Fold, or move the slider. Drag the picture to turn it.", "เลือกรูปคลี่ กด ▶ พับ หรือเลื่อนแถบ ลากรูปเพื่อหมุน")}</p>${chips}`}
       <div class="ex-btns"><button class="bigbtn green" id="exPlay">${T("▶ Fold", "พับ")}</button>
         <label class="ex-slider">${T("Flat", "แบน")} <input type="range" min="0" max="100" value="0"> ${T("Folded", "พับแล้ว")}</label></div>
       <svg class="ex-svg ex-3d" viewBox="0 0 400 300"></svg><div class="ex-info"></div></div>`;

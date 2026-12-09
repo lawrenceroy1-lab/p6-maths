@@ -157,6 +157,25 @@ def big_tetra():
 SOLID = {'cube': ("cube", "ลูกบาศก์"), 'cuboid': ("cuboid", "ทรงสี่เหลี่ยมมุมฉาก"), 'prism': ("triangular prism", "ปริซึมสามเหลี่ยม"),
          'sqpyr': ("square pyramid", "พีระมิดฐานสี่เหลี่ยมจัตุรัส"), 'hexpyr': ("hexagonal pyramid", "พีระมิดฐานหกเหลี่ยม"),
          'tetra': ("triangular pyramid", "พีระมิดฐานสามเหลี่ยม"), 'cyl': ("cylinder", "ทรงกระบอก"), 'cone': ("cone", "กรวย")}
+def ex2_net(place):
+    """p.64 Exercise 2: the book's prism net (2 rectangles, 2 triangles) with the 3rd rectangle at place a, b or c.
+    Drawn with equal-sided triangles so the folded prism is exact."""
+    import math
+    h = 40 * math.sqrt(3) / 2
+    r1, r2 = [[110, 80], [220, 80], [220, 120], [110, 120]], [[110, 120], [220, 120], [220, 160], [110, 160]]
+    tl, tr = [[110, 80], [110, 120], [110 - h, 100]], [[220, 120], [220, 160], [220 + h, 140]]
+    if place == "a":   # on the slanted top edge of the left triangle, away from the triangle
+        A, B = [110 - h, 100], [110, 80]
+        ex, ey = B[0] - A[0], B[1] - A[1]
+        nx, ny = ey / 40 * 110, -ex / 40 * 110          # outward (up and to the left)
+        new = [A, B, [B[0] + nx, B[1] + ny], [A[0] + nx, A[1] + ny]]
+    elif place == "b":  # on the short end of the top rectangle
+        new = [[220, 80], [330, 80], [330, 120], [220, 120]]
+    else:               # below the bottom rectangle
+        new = [[110, 160], [220, 160], [220, 200], [110, 200]]
+    return [r1, r2, tl, tr, new]
+
+
 GROUPS = [
     ("Learn", "บทเรียน", [
         ("Cube", "ลูกบาศก์", 'cube', True, cells(D['cross']), 'box', 0),
@@ -178,6 +197,7 @@ GROUPS = [
         ("1", "1", 'tetra', True, pts(D['strip4']), 'tetra', 0), ("2", "2", 'tetra', True, big_tetra(), 'tetra', 0),
         ("3", "3", 'sqpyr', True, pts(D['sqnet']), 'pyr', 0), ("4", "4", 'tetra', False, pts(D['four_fan']), 'tetra', 0)]),
     ("📖 p.63 Exercise 1 (c)", "📖 หน้า 63 แบบฝึกหัด 1 (c)", [("Net", "รูปคลี่", 'cuboid', True, pts(D['net_c']), 'box', 1)]),
+    ("📖 p.64 Exercise 2", "📖 หน้า 64 แบบฝึกหัด 2", [(k, k, 'prism', ok, ex2_net(k), 'prism', 0) for k, ok in (("a", True), ("b", False), ("c", True))]),
     ("📖 p.64 Exercise 3", "📖 หน้า 64 แบบฝึกหัด 3", [(p, p, 'cube', True, cells(D['blue'] + extra), 'box', 1) for p, extra in D['ex3']]),
     ("📖 p.66 Performance Task", "📖 หน้า 66 งานปฏิบัติ", [
         ("Given net", "รูปคลี่ที่ให้มา", 'cuboid', True, rects(D['PERF_GIVEN']), 'box', 1),

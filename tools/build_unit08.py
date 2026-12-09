@@ -632,9 +632,26 @@ def shift(items, dx, dy):
     return out
 
 
-fig60a = F(G(shift(fE, 10, 40), "E") + [txt(80, 30, "E", 20)] + G(shift(fF, 190, 40), "F") + [txt(260, 30, "F", 20)]
-           + G(shift(fG, 10, 230), "G") + [txt(80, 220, "G", 20)] + G(shift(fH, 200, 230), "H") + [txt(270, 220, "H", 20)]
-           + G(cuboid(380, 120, 80, 20, 40, YELLOW) + [txt(420, 175, "cuboid", 15)], "ref"), 480, 380)
+def book_shades(items, s=1.0, dx=0, dy=0):
+    """Bigger copy of a book net, coloured like the book: big faces pale, long faces yellow, small end faces gold."""
+    out = []
+    for it in items:
+        ps = [[p[0] * s + dx, p[1] * s + dy] for p in it["p"]]
+        xs, ys = [p[0] for p in it["p"]], [p[1] for p in it["p"]]
+        dims = sorted([max(xs) - min(xs), max(ys) - min(ys)])
+        fill = "#FFF59D" if dims == [20, 60] else "#FFD54F" if dims == [10, 60] else "#FFB300"
+        out.append(dict(it, p=ps, fill=fill))
+    return out
+
+
+_cub = cuboid(205, 50, 96, 24, 40, YELLOW)
+for _it, _c in zip(_cub, ("#FFD54F", "#FFF59D", "#FFB300")):
+    _it["fill"] = _c
+fig60a = F(G(book_shades(fE, 1.5, -5, 60), "E") + [txt(130, 122, "E", 22)]
+           + G(book_shades(fF, 1.5, 310, 110), "F") + [txt(400, 112, "F", 22)]
+           + G(book_shades(fG, 1.5, 40, 230), "G") + [txt(130, 250, "G", 22)]
+           + G(book_shades(fH, 1.5, 310, 230), "H") + [txt(400, 262, "H", 22)]
+           + G(_cub + [txt(253, 100, "cuboid", 16)], "ref"), 500, 360)
 DL1 = [("E", True, "E has all 6 faces: 2 big faces, 2 long faces and 2 small end faces. The row of 4 (end, long, end, long) folds into a ring for the 4 sides, and the 2 big faces fold over to close the top and the bottom. Every face lands in its own place: no gaps and no overlaps."),
        ("F", False, "F has the right 6 faces, but in the wrong places. The 2 small end faces are joined to each other, and so are the 2 long faces and the 2 big faces. Matching faces must be opposite each other on a cuboid, so they can never be joined side by side. When you fold F, faces land on top of each other and some sides stay open."),
        ("G", False, "G has 6 faces, but the 2 long faces are joined to each other in the middle of the strip. On a cuboid the 2 long faces are opposite each other, so they can never touch. When you fold G, the box comes out the wrong shape and the end faces do not fit."),
@@ -986,6 +1003,31 @@ if PROBLEMS:
     for p in PROBLEMS:
         print("  -", p)
     sys.exit(1)
+# Guided Answers: the slide about a net gets the 3D folder for that net (keys = group-net in extra08.json "nets",
+# made by tools/build_folds08.py: 1 = p.60 DL1, 2 = DL2, 3 = DL3, 4 = p.61, 5 = p.62, 6 = p.63, 7 = p.64 Ex 2, 8 = p.64 Ex 3, 9 = p.66)
+N = None
+STEP_NETS = {
+    (60, "Do and Learn 1"): [N, "1-0", "1-1", "1-2", "1-3", N],
+    (60, "Do and Learn 2"): [N, "2-0", "2-1", "2-2", "2-3", N],
+    (60, "Do and Learn 3 (a)"): ["3-0"] * 3, (60, "Do and Learn 3 (b)"): ["3-1"] * 3,
+    (60, "Do and Learn 3 (c)"): ["3-2"] * 3, (60, "Do and Learn 3 (d)"): ["3-3"] * 3,
+    (61, "Exercise 1 (a)"): [N] + [f"4-{i}" for i in range(6)] + [N],
+    (62, "Exercise 1 (b)"): [N] + [f"5-{i}" for i in range(4)] + [N],
+    (63, "Exercise 1 (c)"): ["6-0"] * 6,
+    (64, "Exercise 2"): [N, "7-0", "7-1", "7-2", N],
+    (64, "Exercise 3 (a)"): [N, N, N, "8-0"], (64, "Exercise 3 (b)"): [N, N, N, "8-1"],
+    (64, "Exercise 3 (c)"): [N, N, N, "8-2"], (64, "Exercise 3 (d)"): [N, N, N, "8-3"],
+    (66, "Performance Task"): ["9-0", "9-0", "9-1", "9-1", "9-1"],
+}
+_used = set()
+for _s in sections:
+    for _q in _s["questions"]:
+        _k = (_q["page"], _q["label"])
+        if _k in STEP_NETS:
+            assert len(STEP_NETS[_k]) == len(_q["steps"]), (_k, len(_q["steps"]))
+            _q["stepNets"] = STEP_NETS[_k]
+            _used.add(_k)
+assert _used == set(STEP_NETS), set(STEP_NETS) - _used
 out = os.path.join(os.path.dirname(__file__), "..", "content", "unit08.json")
 with open(out, "w", encoding="utf-8") as fh:
     json.dump(unit, fh, ensure_ascii=False, separators=(",", ":"))
