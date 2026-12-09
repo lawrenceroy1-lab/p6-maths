@@ -199,7 +199,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=54");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=55");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box, x.nets), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -229,11 +229,11 @@ function backFig(sec, front) {
   const f = enOnly(front).replace(/[?.]+$/, "");
   if (f.length < 3) return null;
   const words = (f.match(/[a-z]{4,}/g) || []).filter(w => !STOPW.has(w)).slice(0, 2);
-  const c = sec.learn.find(l => {
-    if (!l.fig || l.fig.img) return false;
-    const t = enOnly(l.title), all = t + " " + enOnly(l.html);
-    return t.includes(f) || f.includes(t) || (words.length && words.every(w => all.includes(w)));
-  });
+  // a Learn card whose title matches wins; only then fall back to matching words (so "Net of a cone"
+  // gets the cone picture, not the "cylinders and cones" card)
+  const ok = l => l.fig && !l.fig.img;
+  const c = sec.learn.find(l => { if (!ok(l)) return false; const t = enOnly(l.title); return t.includes(f) || f.includes(t); })
+    || sec.learn.find(l => { if (!ok(l)) return false; const all = enOnly(l.title) + " " + enOnly(l.html); return words.length && words.every(w => all.includes(w)); });
   return c ? c.fig : null;
 }
 // Picture for the "why" box after answering a Practice / Test question: a Learn card from the same book page.
@@ -335,7 +335,7 @@ function Guided(sec) {
       <div class="dots">${U(`Question ${i + 1} of ${qs.length}`, `ข้อ ${i + 1} จาก ${qs.length}`)}</div>
       ${i === qs.length - 1 ? understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
     if (foldKey) (async () => {
-      if (typeof Explore === "undefined") await loadScript("js/explore.js?v=54");
+      if (typeof Explore === "undefined") await loadScript("js/explore.js?v=55");
       [].concat(foldKey).forEach((k, j) => { const box = document.getElementById("gfold" + j); if (box) Explore.net(box, NETS3D, k); });
     })();
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
