@@ -318,11 +318,16 @@ const Explore = (() => {
     const v = sub(p, a), c = Math.cos(t), s = Math.sin(t), d = dot(u, v), cr = cross(u, v);
     return [a[0] + v[0] * c + cr[0] * s + u[0] * d * (1 - c), a[1] + v[1] * c + cr[1] * s + u[1] * d * (1 - c), a[2] + v[2] * c + cr[2] * s + u[2] * d * (1 - c)];
   }
-  function net(el) {
-    const st = { yaw: 0.5, pitch: 0.9, auto: false, key: "cube1", t: 0, playing: false };
+  function net(el, groups) {
+    // groups (from content/extraXX.json): [{ g: [en, th], nets: [{ n, s, ok, note?, faces: [[pts, parent, deg, colour, soft]] }] }]
+    const LIST = groups ? Object.fromEntries(groups.flatMap((G, a) => G.nets.map((N, b) => [`${a}-${b}`, N]))) : NETS;
+    const st = { yaw: 0.5, pitch: 0.9, auto: false, key: groups ? "0-0" : "cube1", t: 0, playing: false };
+    const chip = (k, s) => `<button class="chip ${k === st.key ? "on" : ""}" data-k="${k}">${s.n[1] === s.n[0] ? s.n[0] : T(s.n[0], s.n[1])}</button>`;
+    const chips = groups ? groups.map((G, a) => `<div class="ex-btns ex-grp"><b class="ex-glab">${T(G.g[0], G.g[1])}</b>${G.nets.map((N, b) => chip(`${a}-${b}`, N)).join("")}</div>`).join("")
+      : `<div class="ex-btns">${Object.entries(NETS).map(([k, s]) => chip(k, s)).join("")}</div>`;
     el.innerHTML = `<div class="ex">
       <p class="ex-tip">${T("Pick a net. Press ▶ Fold, or move the slider. Drag the picture to turn it.", "เลือกรูปคลี่ กด ▶ พับ หรือเลื่อนแถบ ลากรูปเพื่อหมุน")}</p>
-      <div class="ex-btns">${Object.entries(NETS).map(([k, s]) => `<button class="chip ${k === st.key ? "on" : ""}" data-k="${k}">${T(s.n[0], s.n[1])}</button>`).join("")}</div>
+      ${chips}
       <div class="ex-btns"><button class="bigbtn green" id="exPlay">${T("▶ Fold", "พับ")}</button>
         <label class="ex-slider">${T("Flat", "แบน")} <input type="range" min="0" max="100" value="0"> ${T("Folded", "พับแล้ว")}</label></div>
       <svg class="ex-svg ex-3d" viewBox="0 0 400 300"></svg><div class="ex-info"></div></div>`;
@@ -336,7 +341,7 @@ const Explore = (() => {
     };
     viewDrag(svg, st, () => draw());
     function draw() {
-      const N = NETS[st.key], F = N.faces;
+      const N = LIST[st.key], F = N.faces;
       // centre the net
       const all = F.flatMap(f => f[0]); const cx = (Math.min(...all.map(p => p[0])) + Math.max(...all.map(p => p[0]))) / 2, cy = (Math.min(...all.map(p => p[1])) + Math.max(...all.map(p => p[1]))) / 2;
       const base3 = F.map(f => f[0].map(p => [p[0] - cx, 0, p[1] - cy]));
@@ -356,12 +361,26 @@ const Explore = (() => {
         }
         return pts;
       });
-      const V = face3.map(f => f.map(p => rot([p[0], p[1] - 0.3, p[2]], st.yaw, st.pitch)));
-      const sc = 74;
+      let V, sc = 74;
+      if (groups) { // book nets: keep the shape in the middle and zoom in as it folds up, so a long net does not end up tiny
+        const P = face3.flat(), mid = [0, 1, 2].map(k => (Math.min(...P.map(p => p[k])) + Math.max(...P.map(p => p[k]))) / 2);
+        const R = Math.max(...P.map(p => Math.hypot(p[0] - mid[0], p[1] - mid[1], p[2] - mid[2])));
+        sc = Math.min(120, 150 / R);
+        V = face3.map(f => f.map(p => rot([p[0] - mid[0], p[1] - mid[1], p[2] - mid[2]], st.yaw, st.pitch)).map(p => [p[0], p[1] + 10 / sc, p[2]]));
+      } else V = face3.map(f => f.map(p => rot([p[0], p[1] - 0.3, p[2]], st.yaw, st.pitch)));
+      const lit = (c, f) => { // soft (curved) faces: darker when turned away, so the roll looks round
+        const u = sub(f[1], f[0]), v = sub(f[2], f[0]), n = norm(cross(u, v)), k = 0.62 + 0.38 * Math.abs(dot(n, norm([0.4, 0.6, 0.7])));
+        return "#" + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * k).toString(16).padStart(2, "0")).join("");
+      };
       const order = V.map((f, i) => [i, f.reduce((a, p) => a + p[2], 0) / f.length]).sort((a, b) => a[1] - b[1]);
-      svg.innerHTML = order.map(([i]) => `<polygon points="${V[i].map(p => [200 + p[0] * sc, 160 - p[1] * sc]).join(" ")}" fill="${SHADE[i % SHADE.length]}" fill-opacity=".85" stroke="#1f2a44" stroke-width="2.5" stroke-linejoin="round"/>`).join("");
-      const msg = st.t < 0.98 ? T("Keep folding…", "พับต่อไป…") : N.ok ? `<span class="result ok">✅ ${T(`It closes up into a ${N.n[0].replace(/ net.*$/, "").toLowerCase()}!`, "พับแล้วปิดได้พอดี!")}</span>` : `<span class="result no">❌ ${T("Two squares land on the same face and one side is left open. This is NOT a cube net.", "มีสี่เหลี่ยม 2 รูปทับหน้าเดียวกัน และมีด้านหนึ่งเปิดอยู่ จึงไม่ใช่รูปคลี่ของลูกบาศก์")}</span>`;
-      info.innerHTML = `<div class="ex-row">${T(`${F.length} faces in this net.`, `รูปคลี่นี้มี ${F.length} หน้า`)}</div><div class="ex-row">${msg}</div>`;
+      svg.innerHTML = order.map(([i]) => { const soft = F[i][4], c = soft ? lit(SHADE[F[i][3] % SHADE.length], V[i]) : SHADE[(F[i][3] ?? i) % SHADE.length];
+        return `<polygon points="${V[i].map(p => [200 + p[0] * sc, 160 - p[1] * sc]).join(" ")}" fill="${c}" fill-opacity="${soft ? 1 : 0.85}" stroke="${soft ? c : "#1f2a44"}" stroke-width="${soft ? 1 : 2.5}" stroke-linejoin="round"/>`; }).join("");
+      const curved = F.some(f => f[4]);
+      const msg = st.t < 0.98 ? T("Keep folding…", "พับต่อไป…") : N.note ? `<span class="result no">❌ ${T(N.note[0], N.note[1])}</span>`
+        : N.s && N.ok ? `<span class="result ok">✅ ${T(`It closes up into a ${N.s[0]}!`, `พับแล้วปิดได้พอดี เป็น${N.s[1]}!`)}</span>`
+        : N.s ? `<span class="result no">❌ ${T(`Faces overlap or a side is left open. This is NOT a net of a ${N.s[0]}.`, `มีหน้าทับกันหรือมีด้านเปิดอยู่ จึงไม่ใช่รูปคลี่ของ${N.s[1]}`)}</span>` : N.ok ? `<span class="result ok">✅ ${T(`It closes up into a ${N.n[0].replace(/ net.*$/, "").toLowerCase()}!`, "พับแล้วปิดได้พอดี!")}</span>` : `<span class="result no">❌ ${T("Two squares land on the same face and one side is left open. This is NOT a cube net.", "มีสี่เหลี่ยม 2 รูปทับหน้าเดียวกัน และมีด้านหนึ่งเปิดอยู่ จึงไม่ใช่รูปคลี่ของลูกบาศก์")}</span>`;
+      const what = curved ? T("The flat shape rolls round to make the curved face.", "รูปแบนม้วนไปเป็นหน้าโค้ง") : T(`${F.length} faces in this net.`, `รูปคลี่นี้มี ${F.length} หน้า`);
+      info.innerHTML = `<div class="ex-row">${what}</div><div class="ex-row">${msg}</div>`;
     }
     draw();
   }
