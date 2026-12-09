@@ -427,3 +427,4 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 .step.slide { font-size: 1.08em; min-height: 3em; animation: slidein .25s ease-out; }
 @keyframes slidein { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .step.slide { animation: none; } }
+.fold-box { margin: 14px 0; }

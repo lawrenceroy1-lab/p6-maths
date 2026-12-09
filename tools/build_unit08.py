@@ -1025,8 +1025,29 @@ for _s in sections:
         _k = (_q["page"], _q["label"])
         if _k in STEP_NETS:
             assert len(STEP_NETS[_k]) == len(_q["steps"]), (_k, len(_q["steps"]))
-            _q["stepNets"] = STEP_NETS[_k]
+            _q["stepNets"] = list(STEP_NETS[_k])
             _used.add(_k)
+            _sa = _q.get("stepAnswers")
+            if _sa:
+                # the summary slide: the whole picture (no zoom), a big tick or cross beside every figure,
+                # and the 3D folder for each net that works
+                _last = len(_q["steps"]) - 1
+                _ok = [(a["answer"].split("</b>")[0].replace("<b>", ""), a["ok"], STEP_NETS[_k][j]) for j, a in enumerate(_sa) if a]
+                _good = []
+                for _lab, _okv, _key in _ok:
+                    if _okv and _key and _key not in _good:
+                        _good.append(_key)
+                _q["stepNets"][_last] = _good or None
+                _q["stepNoFocus"] = [False] * _last + [True]
+                _marks = []
+                for _lab, _okv, _key in _ok:
+                    _t = next((it for it in _q["fig"]["items"] if it["t"] == "txt" and str(it["s"]) == _lab), None)
+                    assert _t, (_k, _lab, "no label on the picture")
+                    _marks.append({"t": "txt", "at": [_t["at"][0] + 24, _t["at"][1] + 2], "s": "✓" if _okv else "✗", "size": 28,
+                                   "bold": True, "color": "#2e7d32" if _okv else "#c62828"})
+                _sf = _q.get("slideFigs") or [None] * len(_q["steps"])
+                _sf[_last] = {"add": _marks}
+                _q["slideFigs"] = _sf
 assert _used == set(STEP_NETS), set(STEP_NETS) - _used
 out = os.path.join(os.path.dirname(__file__), "..", "content", "unit08.json")
 with open(out, "w", encoding="utf-8") as fh:

@@ -199,7 +199,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=51");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=52");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box, x.nets), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -277,7 +277,7 @@ function autoStepFigs(q) {
   if (!q.fig) return q.steps.map(() => null);
   if (q.fig.img) return q.steps.map(() => q.fig);
   // slideFigs: a step can bring its own marked-up picture (equal sides highlighted, a reason box)
-  return q.steps.map((st, k) => { const sf = slideOverlay(q.fig, q.slideFigs && q.slideFigs[k]), base = sf || q.fig, fc = stepFocus(st, base); return fc ? Object.assign({}, base, { focus: fc }) : base; });
+  return q.steps.map((st, k) => { const sf = slideOverlay(q.fig, q.slideFigs && q.slideFigs[k]), base = sf || q.fig, fc = q.stepNoFocus && q.stepNoFocus[k] ? null : stepFocus(st, base); return fc ? Object.assign({}, base, { focus: fc }) : base; });
 }
 
 // =============== 2. GUIDED ANSWERS ===============
@@ -301,7 +301,10 @@ function Guided(sec) {
     if (cur && !ans && figs[shown - 1] && figs[shown - 1].focus) figs[shown - 1] = Object.assign({}, figs[shown - 1], { focus: Object.assign({}, figs[shown - 1].focus, { badge: "" }) });
     if (cur && ans && figs[shown - 1] && figs[shown - 1].focus) figs[shown - 1] = Object.assign({}, figs[shown - 1], { focus: Object.assign({}, figs[shown - 1].focus, { badge: cur.ok ? "✓" : "✗" }) });
     // nets: the slide gets the 3D folder for its net (q.stepNets[k] = key in EXTRA.nets)
-    const NETS3D = (Object.values(EXTRA).find(v => v && v.nets) || {}).nets, foldKey = q.stepNets && shown > 0 && NETS3D ? q.stepNets[shown - 1] : null;
+    // the summary slide keeps its ticks, crosses and folders hidden until "Show the answer"
+    const hideSummary = q.stepNoFocus && q.stepNoFocus[shown - 1] && !ans;
+    if (hideSummary) figs[shown - 1] = q.fig;
+    const NETS3D = (Object.values(EXTRA).find(v => v && v.nets) || {}).nets, foldKey = q.stepNets && shown > 0 && NETS3D && !hideSummary ? q.stepNets[shown - 1] : null;
     const texts = q.steps.map((s, k) => (k === q.steps.length - 1 && !ans && !drawn ? maskLast(s) : s));
     const steps = stepView(texts, figs, shown);
     const done = shown >= q.steps.length;
@@ -318,7 +321,7 @@ function Guided(sec) {
           ${drawn || shown === 0 || !figs[shown - 1] ? fig(q.fig) : ""}
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}
-          ${foldKey ? `<div class="fold-box no-print" id="gfold"></div>` : ""}
+          ${foldKey ? [].concat(foldKey).map((k, j) => `<div class="fold-box no-print" id="gfold${j}"></div>`).join("") : ""}
           ${ans && cur ? `<div class="answer-box"><div>${U("Answer for this one:", "คำตอบของรูปนี้")} <span class="final">${cur.answer}</span></div><div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${cur.why}</div></div>`
             : ans ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${q.answer}</span></div>${q.answerFig ? fig(q.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${q.why}</div></div>` : ""}
           <div class="btnrow">${btns}<button class="bigbtn ansbtn ${ans ? "grey" : "green"}" id="ga">${ans ? U("🙈 Hide the answer", "ซ่อนคำตอบ") : cur ? U("👀 Show the answer for this one", "ดูคำตอบของรูปนี้") : U("👀 Show the answer", "ดูคำตอบ")}</button></div>
@@ -332,9 +335,8 @@ function Guided(sec) {
       <div class="dots">${U(`Question ${i + 1} of ${qs.length}`, `ข้อ ${i + 1} จาก ${qs.length}`)}</div>
       ${i === qs.length - 1 ? understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
     if (foldKey) (async () => {
-      if (typeof Explore === "undefined") await loadScript("js/explore.js?v=51");
-      const box = document.getElementById("gfold");
-      if (box) Explore.net(box, NETS3D, foldKey);
+      if (typeof Explore === "undefined") await loadScript("js/explore.js?v=52");
+      [].concat(foldKey).forEach((k, j) => { const box = document.getElementById("gfold" + j); if (box) Explore.net(box, NETS3D, k); });
     })();
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
     on("gh", () => { hint = true; draw(); });
