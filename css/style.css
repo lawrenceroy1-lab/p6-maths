@@ -433,3 +433,8 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 .ex-turn { align-items: center; }
 .ex-turn .chip { min-width: 54px; font-size: 1.1em; }
 .ex-hint { font-size: .8em; color: #555; }
+/* Guided Answers buttons: one neat row of equal buttons (2 per row on phones) */
+.gbtns { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; align-items: stretch; }
+.gbtns .bigbtn { margin: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 8px; font-size: .98em; line-height: 1.15; }
+.gbtns .ansbtn { margin-left: 0; }
+@media (max-width: 520px) { .gbtns { grid-template-columns: 1fr 1fr; } .gbtns .bigbtn { font-size: .95em; } }

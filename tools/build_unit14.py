@@ -57,7 +57,8 @@ def pie(slices, r=92, cx=None, cy=None, start=-90, ra=(), w=None, h=None, title=
     cy = cy if cy is not None else r + top
     items, a = [], start
     if title:
-        items.append(t(cx, 20, title, 15, "#0D2B6B"))
+        # the pie's name sits at its top-left corner, clear of labels above the pie
+        items.append(dict(t(cx - r * 0.82, cy - r * 0.82, title, 17, "#0D2B6B"), anchor="end"))
     angles = []
     for lines, v, fill in slices:
         sweep = Fr(v) / Fr(total) * 360
@@ -70,15 +71,34 @@ def pie(slices, r=92, cx=None, cy=None, start=-90, ra=(), w=None, h=None, title=
         if abs(sw - 90) > 1e-9:
             PROBLEMS.append(f"pie: right-angle mark on a slice of {sw}°")
         p = lambda d: [cx + 40 * math.cos(math.radians(d)), cy + 40 * math.sin(math.radians(d))]
-        items.append({"t": "ra", "v": [cx, cy], "a": p(a0), "b": p(a1), "size": 11})
+        items.append({"t": "ra", "v": [cx, cy], "a": p(a0), "b": p(a1), "size": 15})
     for (lines, v, fill), (a0, a1, sw) in zip(slices, angles):
         mid = math.radians((a0 + a1) / 2)
         lines = [lines] if isinstance(lines, str) else lines
-        rr = r * (0.6 if sw >= 34 + 12 * (len(lines) - 1) else 1.3)
-        x, y = cx + rr * math.cos(mid), cy + rr * math.sin(mid)
         n = len(lines)
+        size = 13 if n > 2 else 14
+        gap = size + 4
+        tw = max(len(str(s)) for s in lines) * size * 0.6
+        # inside the slice when the words fit across it at 0.6 of the radius, else outside with a leader line
+        room = 2 * 0.6 * r * math.sin(math.radians(min(sw, 180) / 2))
+        cs, sn = math.cos(mid), math.sin(mid)
+        if room >= tw + 10 and sw >= 30:
+            x, y, anchor = cx + 0.6 * r * cs, cy + 0.6 * r * sn, "middle"
+            top = y - (n - 1) * gap / 2
+        else:
+            items.append({"t": "seg", "p": [[round(cx + 0.78 * r * cs, 1), round(cy + 0.78 * r * sn, 1)],
+                                            [round(cx + (r + 12) * cs, 1), round(cy + (r + 12) * sn, 1)]],
+                          "color": "#455a64", "width": 2})
+            x, y = cx + (r + 16) * cs, cy + (r + 16) * sn
+            anchor = "start" if cs > 0.25 else "end" if cs < -0.25 else "middle"
+            # stack the lines away from the circle
+            top = y + 5 if sn > 0.25 else y - (n - 1) * gap - 2 if sn < -0.25 else y - (n - 1) * gap / 2
         for k, s in enumerate(lines):
-            items.append(t(x, y + 5 + (k - (n - 1) / 2) * 16, s, 13 if n > 2 else 14))
+            it = t(x, top + 5 + k * gap, s, size)
+            it["halo"] = 0
+            if anchor != "middle":
+                it["anchor"] = anchor
+            items.append(it)
     return {"w": w or 2 * cx, "h": h or cy + r + 22, "pts": {}, "items": items}
 
 

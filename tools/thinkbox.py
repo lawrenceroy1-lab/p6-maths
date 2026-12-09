@@ -162,6 +162,15 @@ def glow_txt(fig, step_en, nums=None):
     for it in fig["items"]:
         if it["t"] == "txt" and lab_value(it["s"]) in nums and re.search(r"\d", str(it["s"])):
             size = it.get("size", 18)
+            if any(x["t"] == "sector" for x in fig["items"]):
+                if not re.match(r"^[\d.,/%]+$", str(it["s"]).strip()):
+                    continue   # a name like "Primary 6" is not a number to highlight
+                # pie labels are stacked (name above value): a tight badge that does not cover the name
+                out.append({"t": "box", "at": [it["at"][0] if it.get("anchor", "middle") == "middle" else
+                                               it["at"][0] + (1 if it.get("anchor") == "start" else -1) * len(str(it["s"])) * size * 0.31,
+                                               it["at"][1] - size - 1], "lines": [str(it["s"])], "size": size,
+                            "fill": ORANGE, "color": "#FB8C00", "tight": True})
+                continue
             out.append({"t": "box", "at": [it["at"][0], it["at"][1] - size - 7], "lines": [str(it["s"])], "size": size,
                         "fill": ORANGE, "color": "#FB8C00"})
     return out

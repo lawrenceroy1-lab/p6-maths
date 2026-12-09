@@ -96,17 +96,18 @@ const Diagram = (() => {
         }
         case "box": {
           // reason box written on the picture: lines of text in a rounded box, top centre at "at". Thai lines in green.
-          const size = it.size || 15, lh = size + 7, lines = it.lines || [];
-          const wd = Math.max(...lines.map(t => [...String(t)].length * size * (/[\u0E00-\u0E7F]/.test(t) ? 0.5 : 0.58))) + 26, ht = lines.length * lh + 12;
+          // tight: a small badge sitting right on a label (no spare room above it)
+          const size = it.size || 15, lh = it.tight ? size + 4 : size + 7, lines = it.lines || [];
+          const wd = Math.max(...lines.map(t => [...String(t)].length * size * (/[\u0E00-\u0E7F]/.test(t) ? 0.5 : 0.58))) + (it.tight ? 14 : 26), ht = lines.length * lh + (it.tight ? 4 : 12);
           const x = it.at[0] - wd / 2, y = it.at[1];
           out.push(`<rect x="${f(x)}" y="${f(y)}" width="${f(wd)}" height="${f(ht)}" rx="10" fill="${it.fill || "#FFF8E1"}" stroke="${it.color || "#FB8C00"}" stroke-width="3"/>`);
-          lines.forEach((t, k) => out.push(`<text x="${f(it.at[0])}" y="${f(y + 6 + (k + 1) * lh - 6)}" font-size="${/[\u0E00-\u0E7F]/.test(t) ? size - 1 : size}" font-weight="800" text-anchor="middle" fill="${/[\u0E00-\u0E7F]/.test(t) ? "#2e7d32" : COLORS.line}">${esc(String(t))}</text>`));
+          lines.forEach((t, k) => out.push(`<text x="${f(it.at[0])}" y="${f(it.tight ? y + (k + 1) * lh - 3 : y + 6 + (k + 1) * lh - 6)}" font-size="${/[\u0E00-\u0E7F]/.test(t) ? size - 1 : size}" font-weight="800" text-anchor="middle" fill="${/[\u0E00-\u0E7F]/.test(t) ? "#2e7d32" : COLORS.line}">${esc(String(t))}</text>`));
           if (PLACED) PLACED.push({ x0: x, x1: x + wd, y0: y, y1: y + ht });
           if (BOXES) BOXES.push({ x0: x, x1: x + wd, y0: y, y1: y + ht });
           break;
         }
         case "txt":
-          out.push(text(it.at[0], it.at[1], it.s, { size: it.size || 18, color: it.color || COLORS.line, bold: it.bold, anchor: it.anchor || "middle" }));
+          out.push(text(it.at[0], it.at[1], it.s, { size: it.size || 18, color: it.color || COLORS.line, bold: it.bold, anchor: it.anchor || "middle", halo: it.halo }));
           break;
         case "len": {
           const [a, b] = it.p.map(pt);
@@ -374,7 +375,7 @@ const Diagram = (() => {
       const w = String(s).length * o.size * 0.62 + 8, x0 = o.anchor === "middle" ? x - w / 2 : o.anchor === "end" ? x - w : x - 4;
       hl = `<rect x="${f(x0)}" y="${f(y - o.size * 0.95)}" width="${f(w)}" height="${f(o.size * 1.3)}" rx="5" fill="#ffeb3b"/>`;
     }
-    return `${hl}<text x="${f(x)}" y="${f(y)}" font-size="${o.size}" fill="${o.color}" text-anchor="${o.anchor}" font-weight="${o.bold ? 800 : 600}" font-family="inherit" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">${esc(s)}</text>`;
+    return `${hl}<text x="${f(x)}" y="${f(y)}" font-size="${o.size}" fill="${o.color}" text-anchor="${o.anchor}" font-weight="${o.bold ? 800 : 600}" font-family="inherit" ${o.halo === 0 ? "" : `paint-order="stroke" stroke="#fff" stroke-width="${o.halo || 4}" stroke-linejoin="round"`}>${esc(s)}</text>`;
   }
 
   return { render };
