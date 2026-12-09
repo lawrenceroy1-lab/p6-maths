@@ -213,7 +213,7 @@ const Explore = (() => {
   function viewDrag(svg, state, redraw) {
     let p0 = null;
     svg.addEventListener("pointerdown", e => { if (e.target.closest(".ex-h")) return; p0 = [e.clientX, e.clientY, state.yaw, state.pitch]; state.auto = false; svg.setPointerCapture(e.pointerId); });
-    svg.addEventListener("pointermove", e => { if (!p0) return; state.yaw = p0[2] + (e.clientX - p0[0]) / 90; state.pitch = clamp(p0[3] + (e.clientY - p0[1]) / 90, -1.4, 1.4); redraw(); });
+    svg.addEventListener("pointermove", e => { if (!p0) return; state.yaw = p0[2] + (e.clientX - p0[0]) / 90; state.pitch = clamp(p0[3] + (e.clientY - p0[1]) / 90, -1.5, 1.5); redraw(); });
     const up = () => { p0 = null; };
     svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
   }
@@ -331,16 +331,36 @@ const Explore = (() => {
         : `<p class="ex-tip">${T("Pick a net. Press ▶ Fold, or move the slider. Drag the picture to turn it.", "เลือกรูปคลี่ กด ▶ พับ หรือเลื่อนแถบ ลากรูปเพื่อหมุน")}</p>${chips}`}
       <div class="ex-btns"><button class="bigbtn green" id="exPlay">${T("▶ Fold", "พับ")}</button>
         <label class="ex-slider">${T("Flat", "แบน")} <input type="range" min="0" max="100" value="0"> ${T("Folded", "พับแล้ว")}</label></div>
+      <div class="ex-btns ex-turn"><b>🔄 ${T("Turn it:", "หมุน:")}</b>
+        <button class="chip" data-turn="-1,0">⬅</button><button class="chip" data-turn="1,0">➡</button>
+        <button class="chip" data-turn="0,-1">⬆</button><button class="chip" data-turn="0,1">⬇</button>
+        <button class="chip" data-spin="1">${T("▶ Spin", "หมุนเอง")}</button>
+        <span class="ex-hint">${T("or drag the shape with your finger", "หรือใช้นิ้วลากรูปเพื่อหมุน")}</span></div>
       <svg class="ex-svg ex-3d" viewBox="0 0 400 300"></svg><div class="ex-info"></div></div>`;
     const svg = el.querySelector(".ex-svg"), info = el.querySelector(".ex-info"), sl = el.querySelector("input"), play = el.querySelector("#exPlay");
     el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { st.key = b.dataset.k; st.t = 0; sl.value = 0; el.querySelectorAll("[data-k]").forEach(x => x.classList.toggle("on", x === b)); draw(); });
     sl.oninput = () => { st.t = sl.value / 100; draw(); };
     play.onclick = () => {
       const target = st.t < 0.99 ? 1 : 0, from = st.t, t0 = performance.now();
-      const step = () => { const k = Math.min(1, (performance.now() - t0) / 1600); st.t = from + (target - from) * (1 - Math.cos(Math.PI * k)) / 2; sl.value = Math.round(st.t * 100); draw(); if (k < 1 && el.isConnected) setTimeout(step, 30); };
+      const step = () => { const k = Math.min(1, (performance.now() - t0) / 1600); st.t = from + (target - from) * (1 - Math.cos(Math.PI * k)) / 2; sl.value = Math.round(st.t * 100); draw(); if (k < 1 && el.isConnected) setTimeout(step, 30); else if (target === 1) setSpin(true); };
       step();
     };
-    viewDrag(svg, st, () => draw());
+    viewDrag(svg, st, () => { setSpin(false); draw(); });
+    // turning the folded shape: arrow buttons turn it a bit, Spin turns it round and round
+    const spinBtn = el.querySelector("[data-spin]");
+    function setSpin(on) {
+      if (on && st.auto) return;   // already spinning: never start a second spinner
+      st.auto = on;
+      spinBtn.classList.toggle("on", on);
+      spinBtn.innerHTML = on ? T("⏸ Stop", "หยุด") : T("▶ Spin", "หมุนเอง");
+      if (on) { const go = () => { if (!st.auto || !el.isConnected) return; st.yaw += 0.04; draw(); setTimeout(go, 40); }; go(); }
+    }
+    spinBtn.onclick = () => setSpin(!st.auto);
+    el.querySelectorAll("[data-turn]").forEach(b => b.onclick = () => {
+      const [dy, dp] = b.dataset.turn.split(",").map(Number);
+      setSpin(false);
+      st.yaw += dy * 0.35; st.pitch = clamp(st.pitch + dp * 0.3, -1.5, 1.5); draw();
+    });
     function draw() {
       const N = LIST[st.key], F = N.faces;
       // centre the net

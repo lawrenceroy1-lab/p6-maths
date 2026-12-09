@@ -428,3 +428,8 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 @keyframes slidein { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .step.slide { animation: none; } }
 .fold-box { margin: 14px 0; }
+.ex-3d { touch-action: none; cursor: grab; }
+.ex-3d:active { cursor: grabbing; }
+.ex-turn { align-items: center; }
+.ex-turn .chip { min-width: 54px; font-size: 1.1em; }
+.ex-hint { font-size: .8em; color: #555; }
