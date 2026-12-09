@@ -26,12 +26,14 @@ const Diagram = (() => {
 
   // Labels placed so far in the picture being drawn: used to keep labels apart and inside the picture.
   let PLACED = null;
-  let MARKS = null;     // label texts to highlight in this picture (a step talks about them)
+  let MARKS = null;
+  let BOXES = null;     // reason boxes in this picture: always shown, even when a part is zoomed     // label texts to highlight in this picture (a step talks about them)
 
 
   function render(spec) {
     if (!spec) return "";
     PLACED = [];
+    BOXES = [];
     MARKS = new Set((spec.focus && spec.focus.marks) || []);
     const spans = [];   // which output strings belong to which item (for the spotlight)
     if (spec.img) return `<figure class="photo"><img class="diagram photo" src="${esc(spec.img)}" alt="${esc(spec.alt || "")}" loading="lazy">${spec.label ? `<figcaption>${esc(spec.label)}</figcaption>` : ""}</figure>`;
@@ -100,6 +102,7 @@ const Diagram = (() => {
           out.push(`<rect x="${f(x)}" y="${f(y)}" width="${f(wd)}" height="${f(ht)}" rx="10" fill="${it.fill || "#FFF8E1"}" stroke="${it.color || "#FB8C00"}" stroke-width="3"/>`);
           lines.forEach((t, k) => out.push(`<text x="${f(it.at[0])}" y="${f(y + 6 + (k + 1) * lh - 6)}" font-size="${/[\u0E00-\u0E7F]/.test(t) ? size - 1 : size}" font-weight="800" text-anchor="middle" fill="${/[\u0E00-\u0E7F]/.test(t) ? "#2e7d32" : COLORS.line}">${esc(String(t))}</text>`));
           if (PLACED) PLACED.push({ x0: x, x1: x + wd, y0: y, y1: y + ht });
+          if (BOXES) BOXES.push({ x0: x, x1: x + wd, y0: y, y1: y + ht });
           break;
         }
         case "txt":
@@ -251,7 +254,11 @@ const Diagram = (() => {
     PLACED.forEach(b => { grow(b.x0, b.y0, 4); grow(b.x1, b.y1, 4); });   // every label fits inside the picture
     PLACED = null;
     MARKS = null;
-    if (zoom) { x0 = zoom.x; y0 = zoom.y; x1 = zoom.x + zoom.w; y1 = zoom.y + zoom.h; }
+    if (zoom) {
+      x0 = zoom.x; y0 = zoom.y; x1 = zoom.x + zoom.w; y1 = zoom.y + zoom.h;
+      BOXES.forEach(b => { x0 = Math.min(x0, b.x0 - 4); y0 = Math.min(y0, b.y0 - 4); x1 = Math.max(x1, b.x1 + 4); y1 = Math.max(y1, b.y1 + 4); });
+    }
+    BOXES = null;
     return `<svg class="diagram" viewBox="${f(x0)} ${f(y0)} ${f(x1 - x0)} ${f(y1 - y0)}" role="img" aria-label="${esc(spec.alt || "diagram")}" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
   }
 
@@ -322,6 +329,7 @@ const Diagram = (() => {
     const others = [];   // parts that are not the chosen figure: [from, to, fade when not zoomed]
     for (const [a, b, it] of spans) {
       // a part can say which figure it belongs to (it.grp); otherwise the nearest label decides
+      if (it.t === "box") continue;   // reason boxes and glowing labels stay bright
       const ps = ptsOf(it), g = it.grp != null ? String(it.grp) : isPanel(it) ? String(it.s) : near(ps);
       if (g !== null && want.has(g)) {
         if (["poly", "circle", "ell", "sector"].includes(it.t)) shapes++;

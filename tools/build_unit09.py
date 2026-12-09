@@ -3,6 +3,7 @@
 Every perimeter and area is calculated here and compared with the answer key using check().
 Run:  python3 tools/build_unit09.py
 """
+import thinkbox
 import json
 import os
 import sys
@@ -147,13 +148,23 @@ def area_steps(base, height, unit, base_name="base", height_name="height", note_
     return steps, prod / 2
 
 
-def area_q(label, page, fig, base, height, key, unit="cm", q=None, hint=None, note_base=None, note_height=None, pre=None):
-    steps, val = area_steps(base, height, unit, note_base=note_base, note_height=note_height)
+def area_q(label, page, fig, base, height, key, unit="cm", q=None, hint=None, note_base=None, note_height=None, pre=None, segs=()):
+    """2 slides: (1) base and height glow on the picture, (2) the sum, every value shown."""
+    st, val = area_steps(base, height, unit, note_base=note_base, note_height=note_height)
     check(val, key, f"p.{page} {label}")
-    return Q(label, page, q or "Find the area of the shaded triangle.",
-             hint or "Find a base and the height that meets it at a right angle. Area = ½ × base × height.",
-             (pre or []) + steps, f"Area = {num(key)} {unit}{SQ}",
-             f"The triangle is half of a {num(base)} by {num(height)} rectangle.", fig)
+    steps = [st[0] + "<br>" + st[1], st[2] + "<br>" + st[3] + "<br>" + st[4]]
+    prod = base * height
+    sf = [thinkbox.slide(fig, "", [], extra_hl=segs, nums={num(base).replace(",", ""), num(height).replace(",", "")},
+                         lines=[f"Base = {num(base)} {unit}, height = {num(height)} {unit}", "The height meets the base at a right angle",
+                                "ส่วนสูงตั้งฉากกับฐาน"]),
+          thinkbox.slide(fig, "", [], nums=set(), lines=["Area = ½ × base × height", f"½ × {num(base)} × {num(height)} = {num(prod)} ÷ 2 = {num(key)} {unit}{SQ}",
+                                                         "พื้นที่สามเหลี่ยม = ½ × ฐาน × สูง"])]
+    x = Q(label, page, q or "Find the area of the shaded triangle.",
+          hint or "Find a base and the height that meets it at a right angle. Area = ½ × base × height.",
+          (pre or []) + steps, f"Area = {num(key)} {unit}{SQ}",
+          f"The triangle is half of a {num(base)} by {num(height)} rectangle.", fig)
+    x["slideFigs"] = [None] * len(pre or []) + sf
+    return x
 
 
 sections = []
@@ -339,7 +350,7 @@ learn92 = [
 q92 = []
 q92.append(area_q("Do and Learn 1", 82, grid_fig(8, 6, {"A": (2, 0), "B": (8, 6), "C": (0, 6)}, ["A", "B", "C"]), 8, 6, 24,
                   hint="Count squares. Each square is 1 cm. Count the base along the bottom and the height straight up.",
-                  note_base="Count the squares from C to B: 8.", note_height="Count the squares from the base straight up to A: 6."))
+                  note_base="Count the squares from C to B: 8.", note_height="Count the squares from the base straight up to A: 6.", segs=[("C", "B"), ([72, 20], [72, 176])]))
 q92.append(area_q("Do and Learn 2 (a)", 82, FIG({"A": [80, 30], "B": [80, 190], "C": [200, 190]}, [poly(["A", "B", "C"], PURPLE), ra("B", "A", "C"), lab("A", "B", "8 cm"), lab("B", "C", "6 cm")], names=False),
                   6, 8, 24, q="Find the area of the triangle."))
 q92.append(area_q("Do and Learn 2 (b)", 82, FIG({"A": [80, 90], "B": [190, 40], "C": [290, 150]}, [poly(["A", "B", "C"], PINK), ra("B", "A", "C"), lab("B", "A", "5 cm"), lab("B", "C", "12 cm"), lab("A", "C", "13 cm")], names=False),
@@ -347,9 +358,9 @@ q92.append(area_q("Do and Learn 2 (b)", 82, FIG({"A": [80, 90], "B": [190, 40], 
                   hint="Use the 2 sides that make the right angle. The 13 cm side is not the height.",
                   note_base="It is one of the 2 sides at the right angle.", note_height="The 13 cm side is not used: it does not meet a side at a right angle."))
 q92.append(area_q("Exercise 1 (a)", 83, grid_fig(11, 7, {"P": (0, 7), "Q": (11, 1), "R": (7, 7)}, ["P", "Q", "R"]), 7, 6, 21,
-                  note_base="Count from P to R along the bottom: 7 squares.", note_height="Count from the base line straight up to Q: 6 squares. (The height is outside the triangle.)"))
+                  note_base="Count from P to R along the bottom: 7 squares.", note_height="Count from the base line straight up to Q: 6 squares. (The height is outside the triangle.)", segs=[("P", "R"), ([306, 46], [306, 202])]))
 q92.append(area_q("Exercise 1 (b)", 83, grid_fig(10, 6, {"R": (0, 1), "S": (8, 1), "T": (10, 6)}, ["R", "S", "T"]), 8, 5, 20,
-                  note_base="Count from R to S along the top: 8 squares.", note_height="Count from the line RS straight down to T: 5 squares."))
+                  note_base="Count from R to S along the top: 8 squares.", note_height="Count from the line RS straight down to T: 5 squares.", segs=[("R", "S"), ([280, 176], [280, 46])]))
 
 # Exercise 2 (a): rectangle ACDE 5 x 4, B at (2,0), F at (0,2)
 check(5 * 4, 20, "p.84 rect"); check(Fraction(1, 2) * 2 * 2, 2, "p.84 ABF"); check(Fraction(1, 2) * 3 * 4, 6, "p.84 BCD"); check(Fraction(1, 2) * 5 * 2, 5, "p.84 DEF")
@@ -700,6 +711,7 @@ if PROBLEMS:
     for p in PROBLEMS:
         print("  -", p)
     sys.exit(1)
+print("show-the-thinking:", thinkbox.merge_sums(unit), "sum steps joined,", thinkbox.apply(unit, thinkbox.COMMON), "pictures marked")
 out = os.path.join(os.path.dirname(__file__), "..", "content", "unit09.json")
 with open(out, "w", encoding="utf-8") as fh:
     json.dump(unit, fh, ensure_ascii=False, separators=(",", ":"))

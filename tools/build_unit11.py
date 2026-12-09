@@ -444,6 +444,9 @@ if PROBLEMS:
     for p in PROBLEMS:
         print("  -", p)
     sys.exit(1)
+sys.path.insert(0, os.path.dirname(__file__))
+import thinkbox  # noqa: E402
+print("show-the-thinking:", thinkbox.merge_sums(unit), "sum steps joined,", thinkbox.apply(unit, thinkbox.COMMON), "pictures marked")
 out = os.path.join(os.path.dirname(__file__), "..", "content", "unit11.json")
 with open(out, "w", encoding="utf-8") as fh:
     json.dump(unit, fh, ensure_ascii=False, separators=(",", ":"))

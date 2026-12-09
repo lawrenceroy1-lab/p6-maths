@@ -199,7 +199,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=48");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=50");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box, x.nets), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -264,11 +264,20 @@ function stepFocus(stepHtml, spec) {
   const badge = found.size === 1 ? (en.includes("✓") ? "✓" : en.includes("✗") ? "✗" : "") : "";
   return { panels: [...found], marks, badge };
 }
+// A slide picture can be a whole picture, or a small overlay {hl, add} on the question's picture:
+// hl = orange glow drawn under the lines (after the fills), add = reason box drawn on top.
+function slideOverlay(fig, o) {
+  if (!o || o.items) return o || null;
+  const its = fig.items.slice();
+  let k = 0;
+  while (k < its.length && ["grid", "poly", "circle", "sector", "ell"].includes(its[k].t)) k++;
+  return Object.assign({}, fig, { items: its.slice(0, k).concat(o.hl || [], its.slice(k), o.add || []) });
+}
 function autoStepFigs(q) {
   if (!q.fig) return q.steps.map(() => null);
   if (q.fig.img) return q.steps.map(() => q.fig);
   // slideFigs: a step can bring its own marked-up picture (equal sides highlighted, a reason box)
-  return q.steps.map((st, k) => { const sf = q.slideFigs && q.slideFigs[k], base = sf || q.fig, fc = stepFocus(st, base); return fc ? Object.assign({}, base, { focus: fc }) : base; });
+  return q.steps.map((st, k) => { const sf = slideOverlay(q.fig, q.slideFigs && q.slideFigs[k]), base = sf || q.fig, fc = stepFocus(st, base); return fc ? Object.assign({}, base, { focus: fc }) : base; });
 }
 
 // =============== 2. GUIDED ANSWERS ===============
