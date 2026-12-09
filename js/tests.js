@@ -215,7 +215,7 @@ async function UnitTest() {
           <div>Your answer: <b>${mine ? mine.o : "(no answer)"}</b> ${ok ? "✅" : "❌"}</div>
           ${ok ? "" : `<div>Right answer: <b><u>${right}</u></b></div>`}
           ${!ok && mine && q.wrongWhy && q.wrongWhy[mine.o] ? `<div class="why wrongwhy">❌ ${q.wrongWhy[mine.o]}</div>` : ""}
-          <div class="why">💡 ${q.why}</div></div>`;
+          <div class="why">💡 ${q.why}</div>${q.fig ? "" : whyFig(q.src)}</div>`;
       }).join("")}</div>`;
     document.getElementById("tAgain").onclick = () => { go(); };
     window.scrollTo({ top: document.getElementById("unitBar").offsetTop - 10, behavior: "smooth" });
