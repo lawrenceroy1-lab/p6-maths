@@ -271,3 +271,76 @@ async function flushScores() {
 
 window.addEventListener("online", flushScores);
 document.addEventListener("DOMContentLoaded", () => { flushScores(); });
+
+// Format only rendered mathematics, not the source answers/keys, controls for
+// name selection, score strings, links, or image metadata. Authored fractions
+// use unspaced "22/7"; status strings intentionally use "2 / 10".
+function stackMathFractions(root) {
+  const vulgar = {
+    "½": ["1", "2"], "⅓": ["1", "3"], "⅔": ["2", "3"], "¼": ["1", "4"], "¾": ["3", "4"],
+    "⅕": ["1", "5"], "⅖": ["2", "5"], "⅗": ["3", "5"], "⅘": ["4", "5"],
+    "⅙": ["1", "6"], "⅚": ["5", "6"], "⅐": ["1", "7"], "⅛": ["1", "8"], "⅜": ["3", "8"],
+    "⅝": ["5", "8"], "⅞": ["7", "8"], "⅑": ["1", "9"], "⅒": ["1", "10"],
+  };
+  const pattern = /(?:(\d+)\s+)?(\d+)\/([1-9]\d*)(?![\w/]|\.\d)|(?:(\d+)\s*)?([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅐⅛⅜⅝⅞⅑⅒])/g;
+  const skip = "a, input, textarea, select, script, style, svg, [contenteditable], .math-fraction, .math-mixed, .scoreboard, .winner, .sidelist";
+  const scan = node => {
+    if (node.nodeType === Node.ELEMENT_NODE && node.closest(skip)) return;
+    if (node.nodeType !== Node.TEXT_NODE && node.nodeType !== Node.ELEMENT_NODE) return;
+    const format = text => {
+      if (!text.parentElement || text.parentElement.closest(skip)) return;
+      const value = text.data;
+      const matches = [...value.matchAll(pattern)].filter(m => {
+        // A preceding slash/dot/word character can mark a URL, date or decimal.
+        // Do this check in JS (not regex lookbehind) for older school iPads.
+        return m.index === 0 || !/[\w./:]/.test(value[m.index - 1]);
+      });
+      if (!matches.length) return;
+      const fragment = document.createDocumentFragment();
+      let end = 0;
+      for (const m of matches) {
+        fragment.append(value.slice(end, m.index));
+        const [numerator, denominator] = m[5] ? vulgar[m[5]] : [m[2], m[3]];
+        const frac = document.createElement("span");
+        frac.className = "math-fraction";
+        const spoken = document.createElement("span");
+        spoken.className = "math-sr";
+        spoken.textContent = numerator + " over " + denominator;
+        frac.append(spoken);
+        for (const [className, n] of [["math-numerator", numerator], ["math-denominator", denominator]]) {
+          const part = document.createElement("span");
+          part.className = className;
+          part.setAttribute("aria-hidden", "true");
+          part.textContent = n;
+          frac.append(part);
+        }
+        const whole = m[1] || m[4];
+        if (whole) {
+          const mixed = document.createElement("span");
+          mixed.className = "math-mixed";
+          mixed.append(whole + " ", frac);
+          fragment.append(mixed);
+        } else fragment.append(frac);
+        end = m.index + m[0].length;
+      }
+      fragment.append(value.slice(end));
+      text.replaceWith(fragment);
+    };
+    if (node.nodeType === Node.TEXT_NODE) return format(node);
+    const walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    for (let item = walk.nextNode(); item; item = walk.nextNode()) nodes.push(item);
+    nodes.forEach(format);
+  };
+  scan(root);
+  // Activity cards and quiz answers are drawn again after each click. The
+  // observer formats newly inserted text without replacing interactive nodes.
+  new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === "characterData") scan(record.target);
+      for (const node of record.addedNodes) scan(node);
+    }
+  }).observe(root, { childList: true, characterData: true, subtree: true });
+}
+const mathView = document.getElementById("view");
+if (mathView) stackMathFractions(mathView);

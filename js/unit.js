@@ -194,12 +194,12 @@ async function ExploreTab(sec) {
       <div class="ex-card facts"><h3>📌 ${U("Key facts", "สรุปสาระสำคัญ")}</h3><ul>${x.facts.map(f => `<li>${th(f[0], f[1])}</li>`).join("")}</ul></div>
       <div class="ex-card warn"><h3>⚠️ ${U("Watch out! Common mistakes", "ระวัง! ข้อผิดพลาดที่พบบ่อย")}</h3><ul>${x.mistakes.map(f => `<li>${th(f[0], f[1])}</li>`).join("")}</ul></div>
       <div class="ex-card words"><h3>🗣️ ${U("Word bank", "คลังคำศัพท์")}</h3>
-        <table class="t wordbank"><tr><th>English</th><th>ไทย</th><th>${U("Meaning", "ความหมาย")}</th></tr>
-        ${x.words.map(w => `<tr><td><b>${w[0]}</b></td><td><b>${w[1]}</b></td><td>${th(w[2], w[3])}</td></tr>`).join("")}</table></div>
+        <div class="card-table" role="region" tabindex="0" aria-label="Word bank"><table class="t wordbank"><tr><th>English</th><th>ไทย</th><th>${U("Meaning", "ความหมาย")}</th></tr>
+        ${x.words.map(w => `<tr><td><b>${w[0]}</b></td><td><b>${w[1]}</b></td><td>${th(w[2], w[3])}</td></tr>`).join("")}</table></div></div>
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=55");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=56");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box, x.nets), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -335,7 +335,7 @@ function Guided(sec) {
       <div class="dots">${U(`Question ${i + 1} of ${qs.length}`, `ข้อ ${i + 1} จาก ${qs.length}`)}</div>
       ${i === qs.length - 1 ? understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
     if (foldKey) (async () => {
-      if (typeof Explore === "undefined") await loadScript("js/explore.js?v=55");
+      if (typeof Explore === "undefined") await loadScript("js/explore.js?v=56");
       [].concat(foldKey).forEach((k, j) => { const box = document.getElementById("gfold" + j); if (box) Explore.net(box, NETS3D, k); });
     })();
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };

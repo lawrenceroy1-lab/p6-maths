@@ -34,3 +34,10 @@
 .battle-q .pic { max-width: 280px; margin: 4px auto 0; }
 .battle-q { padding: 12px 16px; }
 @media (min-width: 900px) { .opts { grid-template-columns: 1fr 1fr; } }
+
+.slide .two, .games, .opts, .popts { min-width: 0; }
+.slide .two > *, .gcard { min-width: 0; overflow-wrap: anywhere; }
+@media (min-width: 760px) {
+  .slide .two { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .games { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

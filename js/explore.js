@@ -732,14 +732,17 @@ const Explore = (() => {
       <div class="ex-btns">${SETS.map((s, i) => `<button class="chip${i ? "" : " on"}" data-set="${i}">${T(s.en, s.th)}</button>`).join("")}</div>
       <div class="ex-btns">${[["n", "Numbers", "จำนวน"], ["f", "Fractions", "เศษส่วน"], ["p", "Percentages", "ร้อยละ"]].map(([k, e, t], i) => `<button class="chip${i ? "" : " on"}" data-show="${k}">${T(e, t)}</button>`).join("")}</div>
       <div class="ex-pm"></div>
-      <svg class="ex-svg" viewBox="0 0 600 260"></svg><div class="ex-info"></div></div>`;
-    const svg = el.querySelector(".ex-svg"), info = el.querySelector(".ex-info"), pm = el.querySelector(".ex-pm");
+      <div class="pie-charts">
+        <figure><figcaption>${T("Pie chart", "แผนภูมิรูปวงกลม")}</figcaption><svg class="ex-svg" data-pie role="img" aria-label="Pie chart" viewBox="0 0 280 260"></svg></figure>
+        <figure><figcaption>${T("Bar graph", "กราฟแท่ง")}</figcaption><svg class="ex-svg" data-bars role="img" aria-label="Bar graph" viewBox="280 0 320 260"></svg></figure>
+      </div><div class="ex-info"></div></div>`;
+    const pieChart = el.querySelector("[data-pie]"), barGraph = el.querySelector("[data-bars]"), info = el.querySelector(".ex-info"), pm = el.querySelector(".ex-pm");
     el.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { set = +b.dataset.set; vals = SETS[set].v.slice(); el.querySelectorAll("[data-set]").forEach(x => x.classList.toggle("on", x === b)); controls(); draw(); });
     el.querySelectorAll("[data-show]").forEach(b => b.onclick = () => { show = b.dataset.show; el.querySelectorAll("[data-show]").forEach(x => x.classList.toggle("on", x === b)); draw(); });
     function controls() {
       pm.innerHTML = SETS[set].names.map((n, i) => `<span class="ex-slider" style="display:inline-flex;align-items:center;gap:6px;margin:4px 10px 4px 0">
         <span style="display:inline-block;width:16px;height:16px;border:2px solid #1f2a44;border-radius:4px;background:${PIE_COL[i]}"></span><b>${n[0]}</b>
-        <button class="chip" data-i="${i}" data-d="-5">-</button><b class="pv${i}" style="min-width:2.2em;text-align:center"></b><button class="chip" data-i="${i}" data-d="5">+</button></span>`).join("");
+        <button class="chip" data-i="${i}" data-d="-5" aria-label="Subtract 5 from ${n[0]}">−</button><b class="pv${i}" style="min-width:2.2em;text-align:center"></b><button class="chip" data-i="${i}" data-d="5" aria-label="Add 5 to ${n[0]}">+</button></span>`).join("");
       pm.querySelectorAll("button").forEach(b => b.onclick = () => { const i = +b.dataset.i; vals[i] = Math.max(0, Math.min(100, vals[i] + +b.dataset.d)); draw(); });
     }
     function draw() {
@@ -758,10 +761,20 @@ const Explore = (() => {
         }
         const m = (a + sw / 2) * Math.PI / 180, rr = sw < 40 ? r * 0.78 : r * 0.58;
         const lab = show === "n" ? v : show === "f" ? frac(v, tot) : pct(v, tot) + "%";
-        o += `<text x="${f1(cx + rr * Math.cos(m))}" y="${f1(cy + rr * Math.sin(m) + 6)}" class="ex-lab" style="font-size:${sw < 40 ? 13 : 16}px">${lab}</text>`;
+        const x = f1(cx + rr * Math.cos(m)), y = f1(cy + rr * Math.sin(m));
+        const size = sw < 40 ? 13 : 16;
+        const label = String(lab).match(/^(\d+)\/(\d+)$/);
+        o += label
+          ? `<g transform="translate(${x} ${y})"><title>${label[1]} over ${label[2]}</title>
+              <text class="ex-lab" y="-4" style="font-size:${size}px">${label[1]}</text>
+              <path d="M-9 0H9" stroke="#1f2a44" stroke-width="1.5"/>
+              <text class="ex-lab" y="${size}" style="font-size:${size}px">${label[2]}</text></g>`
+          : `<text x="${x}" y="${f1(+y + 6)}" class="ex-lab" style="font-size:${size}px">${lab}</text>`;
         a += sw;
       });
-      // bar graph from the same numbers
+      pieChart.innerHTML = o;
+      // Build the bar graph separately so that both graphics remain readable on small screens.
+      o = "";
       const bx = 320, by = 230, bh = 190, bw = 260 / names.length, mx = Math.max(10, ...vals);
       const step = mx <= 50 ? 10 : 20, top = Math.ceil(mx / step) * step;
       for (let k = 0; k <= top; k += step) o += `<line x1="${bx}" y1="${f1(by - bh * k / top)}" x2="590" y2="${f1(by - bh * k / top)}" stroke="#cfd8dc"/><text x="${bx - 6}" y="${f1(by - bh * k / top + 5)}" text-anchor="end" style="font-size:12px;font-weight:700;fill:#37474f">${k}</text>`;
@@ -771,10 +784,10 @@ const Explore = (() => {
           <text x="${f1(x + bw / 2 - 8)}" y="${by + 20}" text-anchor="middle" style="font-size:13px;font-weight:700;fill:#37474f">${names[i][0]}</text>`;
       });
       o += `<line x1="${bx}" y1="30" x2="${bx}" y2="${by}" stroke="#1f2a44" stroke-width="2.5"/><line x1="${bx}" y1="${by}" x2="590" y2="${by}" stroke="#1f2a44" stroke-width="2.5"/>`;
-      svg.innerHTML = o;
+      barGraph.innerHTML = o;
       const rows = names.map((n, i) => `<tr><td>${T(n[0], n[1])}</td><td>${vals[i]}</td><td>${tot ? `${vals[i]}/${tot} = <b>${frac(vals[i], tot)}</b>` : "-"}</td><td>${tot ? `<b>${pct(vals[i], tot)}%</b>` : "-"}</td></tr>`).join("");
-      info.innerHTML = `<table class="t"><tr><th></th><th>${T("Number", "จำนวน")}</th><th>${T("Fraction", "เศษส่วน")}</th><th>${T("Percentage", "ร้อยละ")}</th></tr>${rows}
-        <tr><th>${T("Total", "รวม")}</th><th>${tot}</th><th>1</th><th>100%</th></tr></table>
+      info.innerHTML = `<div class="card-table" role="region" tabindex="0" aria-label="Chart values"><table class="t"><tr><th></th><th>${T("Number", "จำนวน")}</th><th>${T("Fraction", "เศษส่วน")}</th><th>${T("Percentage", "ร้อยละ")}</th></tr>${rows}
+        <tr><th>${T("Total", "รวม")}</th><th>${tot}</th><th>1</th><th>100%</th></tr></table></div>
         <div class="ex-row">${T("Fraction = part ÷ total. Percentage = fraction × 100%. Bigger number = bigger slice = taller bar.", "เศษส่วน = ส่วนย่อย ÷ ทั้งหมด ร้อยละ = เศษส่วน × 100% จำนวนมากกว่า = ชิ้นใหญ่กว่า = แท่งสูงกว่า")}</div>`;
     }
     controls(); draw();
