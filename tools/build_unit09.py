@@ -100,20 +100,39 @@ def add_steps(nums, unit):
     return steps, total
 
 
-def perim_q(label, page, fig, sides, key, unit="cm", intro=None, q=None, hint=None, extra_first=None):
+def mark(fig, sides=(), box=None, labels=()):
+    """A copy of a picture for one slide: sides highlighted in orange, extra length labels, a reason box underneath."""
+    import copy
+    f = copy.deepcopy(fig)
+    for a, b in reversed(list(sides)):
+        f["items"].insert(1, {"t": "seg", "p": [a, b], "color": "#FFB74D", "width": 10})
+    for a, b, t in labels:
+        f["items"].append(lab(a, b, t))
+    if box:
+        f["items"].append({"t": "box", "at": [f["w"] / 2, max(q[1] for q in f["pts"].values()) + 40], "lines": box})
+    return f
+
+
+ADD_BOX = lambda expr: ["Perimeter = add all 3 sides", expr, "ความยาวรอบรูป = บวกทั้ง 3 ด้าน"]
+EQ2_BOX = lambda a, b, v: ["Same tick marks = equal sides", f"Isosceles: {a} = {b} = {v}", "ขีดเหมือนกัน = ด้านยาวเท่ากัน"]
+EQ3_BOX = lambda v: ["All 3 sides have the same tick mark", f"Equilateral: every side = {v}", "ขีดเหมือนกันทั้ง 3 ด้าน = ด้านยาวเท่ากันหมด"]
+
+
+def perim_q(label, page, fig, sides, key, unit="cm", q=None, hint=None, first=None, first_fig=None, labels=()):
+    """first = the thinking step before adding (equal sides, measuring) with its marked-up picture.
+    Then ONE adding step: all 3 sides added together, with the sum written in a box on the picture."""
     check(sum(sides), key, f"p.{page} {label}")
     expr = " + ".join(num(s) for s in sides)
-    steps = []
-    if extra_first:
-        steps += extra_first
-    steps += [intro or "The perimeter is the distance all the way around: add the 3 sides.",
-              f"Perimeter = {expr}"]
-    more, total = add_steps(sides, unit)
-    more[-1] = more[-1].rsplit("=", 1)[0] + f"= <b>{num(total)} {unit}</b>"
-    steps += more
-    return Q(label, page, q or "Find the perimeter of the triangle.",
-             hint or "Add the lengths of all 3 sides.", steps, f"Perimeter = {num(key)} {unit}",
-             f"{expr} = {num(key)} {unit}", fig)
+    steps, figs = [], []
+    if first:
+        steps.append(first); figs.append(first_fig)
+    steps.append(f"Add all 3 sides: Perimeter = {expr} = <b>{num(key)} {unit}</b>")
+    figs.append(mark(fig, box=ADD_BOX(expr), labels=labels))
+    x = Q(label, page, q or "Find the perimeter of the triangle.",
+          hint or "Add the lengths of all 3 sides.", steps, f"Perimeter = {num(key)} {unit}",
+          f"{expr} = {num(key)} {unit}", fig)
+    x["slideFigs"] = figs
+    return x
 
 
 def area_steps(base, height, unit, base_name="base", height_name="height", note_base=None, note_height=None):
@@ -164,7 +183,7 @@ learn91 = [
       "<p>Imagine an ant 🐜 walking along every side of the triangle and back to the start. The distance it walks is the perimeter.</p>"
       "<p><b>Perimeter of a triangle = side + side + side</b></p>", None, 72),
     L("Example", "Equilateral triangle ABC", "<p>Each side is 15 cm.</p><p>Perimeter = 15 + 15 + 15 = <b>45 cm</b></p>", f72, 72),
-    L("Example", "Triangle STU", "<p>Perimeter = 12 + 26 + 19</p><p>12 + 26 = 38, 38 + 19 = <b>57 cm</b></p>", f73, 73),
+    L("Example", "Triangle STU", "<p>Add all 3 sides:</p><p>Perimeter = 12 + 26 + 19 = <b>57 cm</b></p>", f73, 73),
     L("Idea", "Finding a missing side", "<p>If you know the perimeter and 2 sides:</p><p><b>Missing side = perimeter - the 2 sides you know</b></p>", None, 73),
     L("Example", "Find side GE. Perimeter = 69 cm", "<p>The 2 known sides: 21 + 25 = 46 cm.</p><p>GE = 69 - 46 = <b>23 cm</b></p>"
       "<p>Check: 21 + 25 + 23 = 69 ✓</p>", f73c, 73),
@@ -174,17 +193,19 @@ q91 = []
 q91.append(perim_q("Do and Learn (a)", 74, tri({"A": [80, 20], "B": [270, 190], "C": [80, 190]}, YELLOW,
                                                  [("A", "B", "23 cm"), ("B", "C", "20 cm"), ("C", "A", "19 cm")], rights=[("C", "A", "B")]),
                    [23, 20, 19], 62))
-q91.append(perim_q("Do and Learn (b)", 74, tri({"E": [160, 20], "F": [215, 200], "G": [105, 200]}, PINK,
-                                                 [("E", "F", "19 cm"), ("F", "G", "7 cm")], ticks=[("E", "F", 1), ("G", "E", 1)]),
-                   [19, 7, 19], 45, extra_first=["EG and EF have the same tick mark, so EG = EF = <b>19 cm</b>."],
-                   hint="The tick marks show 2 equal sides."))
+fDLb = tri({"E": [160, 20], "F": [215, 200], "G": [105, 200]}, PINK,
+                                                 [("E", "F", "19 cm"), ("F", "G", "7 cm")], ticks=[("E", "F", 1), ("G", "E", 1)])
+q91.append(perim_q("Do and Learn (b)", 74, fDLb, [19, 7, 19], 45, first="EG and EF have the same tick mark, so they are equal: EG = EF = <b>19 cm</b>.",
+                   first_fig=mark(fDLb, [("E", "F"), ("G", "E")], EQ2_BOX("EG", "EF", "19 cm"), [("G", "E", "19 cm")]),
+                   labels=[("G", "E", "19 cm")], hint="The tick marks show 2 equal sides."))
 q91.append(perim_q("Do and Learn (c)", 74, tri({"M": [140, 40], "N": [290, 190], "O": [30, 190]}, ORANGE,
                                                  [("M", "N", "24 cm"), ("N", "O", "27 cm"), ("O", "M", "22 cm")], rights=[("M", "O", "N")]),
                    [24, 27, 22], 73))
-q91.append(perim_q("Do and Learn (d)", 74, tri({"S": [120, 30], "T": [220, 110], "U": [90, 190]}, BLUE,
-                                                 [("S", "T", "12 cm")], ticks=[("S", "T", 1), ("T", "U", 1), ("U", "S", 1)]),
-                   [12, 12, 12], 36, extra_first=["All 3 sides have the same tick mark, so every side is <b>12 cm</b>."],
-                   hint="The tick marks show that all 3 sides are equal."))
+fDLd = tri({"S": [120, 30], "T": [220, 110], "U": [90, 190]}, BLUE,
+                                                 [("S", "T", "12 cm")], ticks=[("S", "T", 1), ("T", "U", 1), ("U", "S", 1)])
+q91.append(perim_q("Do and Learn (d)", 74, fDLd, [12, 12, 12], 36, first="All 3 sides have the same tick mark, so all 3 sides are equal: every side is <b>12 cm</b>.",
+                   first_fig=mark(fDLd, [("S", "T"), ("T", "U"), ("U", "S")], EQ3_BOX("12 cm"), [("T", "U", "12 cm"), ("U", "S", "12 cm")]),
+                   labels=[("T", "U", "12 cm"), ("U", "S", "12 cm")], hint="The tick marks show that all 3 sides are equal."))
 
 ex1 = [("(a)", {"A": [40, 140], "B": [280, 50], "C": [220, 150]}, ORANGE, [("A", "B", "28 cm"), ("B", "C", "11 cm"), ("C", "A", "22 cm")], [28, 11, 22], 61, (), ()),
        ("(b)", {"Q": [110, 60], "U": [290, 150], "V": [40, 100]}, YELLOW, [("V", "Q", "10 cm"), ("Q", "U", "21 cm"), ("U", "V", "27 cm")], [10, 21, 27], 58, (), ()),
@@ -194,15 +215,17 @@ ex1 = [("(a)", {"A": [40, 140], "B": [280, 50], "C": [220, 150]}, ORANGE, [("A",
        ("(f)", {"S": [50, 30], "T": [230, 90], "U": [240, 200]}, PURPLE, [("S", "T", "24 cm"), ("T", "U", "18 cm"), ("U", "S", "32 cm")], [24, 18, 32], 74, (), ())]
 for part, pts, fill, sides, nums_, key, rights, ticks in ex1:
     order = {"(a)": [28, 11, 22], "(b)": [10, 21, 27], "(c)": [25, 12, 28], "(d)": [13, 13, 13], "(e)": [23, 31, 23], "(f)": [24, 18, 32]}[part]
-    first = None
-    hint = None
+    fg = tri(pts, fill, sides, rights=rights, ticks=ticks)
+    kw = {}
     if part == "(d)":
-        first = ["All 3 sides have the same tick mark, so all 3 sides are <b>13 cm</b>."]
-        hint = "Equal tick marks mean equal sides."
+        more = [("L", "J", "13 cm"), ("J", "I", "13 cm")]
+        kw = dict(first="All 3 sides have the same tick mark, so all 3 sides are equal: every side is <b>13 cm</b>.",
+                  first_fig=mark(fg, [("I", "L"), ("L", "J"), ("J", "I")], EQ3_BOX("13 cm"), more), labels=more, hint="Equal tick marks mean equal sides.")
     if part == "(e)":
-        first = ["ZX and XW have the same tick mark, so ZX = XW = <b>23 cm</b>."]
-        hint = "Equal tick marks mean equal sides."
-    q91.append(perim_q(f"Exercise 1 {part}", 75, tri(pts, fill, sides, rights=rights, ticks=ticks), order, key, extra_first=first, hint=hint))
+        more = [("Z", "X", "23 cm")]
+        kw = dict(first="ZX and XW have the same tick mark, so they are equal: ZX = XW = <b>23 cm</b>.",
+                  first_fig=mark(fg, [("X", "W"), ("Z", "X")], EQ2_BOX("ZX", "XW", "23 cm"), more), labels=more, hint="Equal tick marks mean equal sides.")
+    q91.append(perim_q(f"Exercise 1 {part}", 75, fg, order, key, **kw))
 
 ex2 = [("(a)", {"A": [40, 40], "B": [280, 30], "C": [160, 170]}, ORANGE, [5, 4.5, 3], 12.5, "AB = 5 cm, BC = 4.5 cm, CA = 3 cm"),
        ("(b)", {"E": [80, 40], "F": [230, 40], "G": [80, 200]}, YELLOW, [3, 5, 4], 12, "EF = 3 cm, FG = 5 cm, GE = 4 cm"),
@@ -211,10 +234,15 @@ ex2 = [("(a)", {"A": [40, 40], "B": [280, 30], "C": [160, 170]}, ORANGE, [5, 4.5
        ("(e)", {"N": [40, 40], "O": [280, 40], "P": [160, 190]}, BLUE, [5.8, 4.3, 4.3], 14.4, "NO = 5.8 cm, OP = 4.3 cm, PN = 4.3 cm"),
        ("(f)", {"Q": [160, 30], "R": [210, 200], "S": [110, 200]}, PURPLE, [4.3, 4.3, 2.2], 10.8, "QR = 4.3 cm, QS = 4.3 cm, SR = 2.2 cm")]
 for part, pts, fill, sides, key, meas in ex2:
-    q91.append(perim_q(f"Exercise 2 {part}", 76, tri(pts, fill), sides, key,
+    labs = [(m[0], m[1], m.split(" = ")[1]) for m in meas.split(", ")]   # "QR = 4.3 cm" -> Q, R, "4.3 cm"
+    check(sum(float(t.split()[0]) for _, _, t in labs), key, f"p.76 Q2{part} labels")
+    fg = tri(pts, fill)
+    q91.append(perim_q(f"Exercise 2 {part}", 76, fg, sides, key,
                        q="Measure all sides of the triangle and find its perimeter. (Measure the triangle in your book with a ruler.)",
                        hint="Measure each side in cm with your ruler. Then add the 3 lengths.",
-                       extra_first=[f"Measure each side in your book: {meas}."]))
+                       first=f"Measure each side in your book: {meas}.",
+                       first_fig=mark(fg, [(a, b) for a, b, _ in labs], ["Measure each side with a ruler", "วัดแต่ละด้านด้วยไม้บรรทัด"], labs),
+                       labels=labs))
 
 ex3 = [("(a)", 47, [15, 13], "AC", tri({"A": [40, 50], "B": [230, 60], "C": [210, 190]}, ORANGE, [("A", "B", "15 cm"), ("B", "C", "13 cm"), ("C", "A", "?")]), 19),
        ("(b)", 32, [8, 11], "ON", tri({"M": [160, 40], "N": [290, 180], "O": [40, 180]}, YELLOW, [("O", "M", "8 cm"), ("M", "N", "11 cm"), ("N", "O", "?")]), 13),
@@ -222,25 +250,31 @@ ex3 = [("(a)", 47, [15, 13], "AC", tri({"A": [40, 50], "B": [230, 60], "C": [210
 for part, per, known, side, fg, key in ex3:
     s2 = known[0] + known[1]
     check(per - s2, key, f"p.77 Q3{part}")
-    q91.append(Q(f"Exercise 3 {part}", 77, f"Find the unknown side of the triangle.<br>Perimeter = {per} cm",
-                 "Add the 2 sides you know. Take that away from the perimeter.",
-                 [f"The perimeter is all 3 sides added: {num(known[0])} + {num(known[1])} + {side} = {per}",
-                  f"Add the 2 known sides: {known[0]} + {known[1]} = {s2} cm",
-                  f"So {s2} + {side} = {per}",
-                  f"{side} = {per} - {s2} = <b>{per - s2} cm</b>",
-                  f"Check: {known[0]} + {known[1]} + {per - s2} = {per} ✓"],
-                 f"{side} = {key} cm", f"The 3 sides must add up to the perimeter, {per} cm.", fg))
+    kn = [(a, b) for a, b, t in [(it["p"][0], it["p"][1], it["s"]) for it in fg["items"] if it["t"] == "len"] if t != "?"]
+    miss = [(it["p"][0], it["p"][1]) for it in fg["items"] if it["t"] == "len" and it["s"] == "?"]
+    x = Q(f"Exercise 3 {part}", 77, f"Find the unknown side of the triangle.<br>Perimeter = {per} cm",
+          "Add the 2 sides you know. Take that away from the perimeter.",
+          [f"The 3 sides add up to {per} cm. Add the 2 sides you know: {known[0]} + {known[1]} = <b>{s2} cm</b>",
+           f"{side} = {per} - {s2} = <b>{per - s2} cm</b>",
+           f"Check: {known[0]} + {known[1]} + {per - s2} = {per} ✓"],
+          f"{side} = {key} cm", f"The 3 sides must add up to the perimeter, {per} cm.", fg)
+    x["slideFigs"] = [mark(fg, kn, ["Add the 2 sides you know", f"{known[0]} + {known[1]} = {s2} cm", "บวก 2 ด้านที่รู้ความยาว"]),
+                      mark(fg, miss, ["Missing side = perimeter - known sides", f"{per} - {s2}", "ด้านที่หายไป = ความยาวรอบรูป - ด้านที่รู้"]),
+                      mark(fg, box=["All 3 sides must make the perimeter", f"{known[0]} + {known[1]} + {per - s2} = {per}", "ทั้ง 3 ด้านรวมกันต้องเท่ากับความยาวรอบรูป"])]
+    q91.append(x)
 check(36 / 3, 12, "p.77 Q3(d)")
 q91.append(Q("Exercise 3 (d)", 77, "Find the unknown side of the triangle.<br>Perimeter = 36 cm",
              "The tick marks show that all 3 sides are equal.",
-             ["All 3 sides have the same tick mark. So IJ = JK = KI. It is an equilateral triangle.",
-              "The 3 equal sides add up to 36 cm: IJ + IJ + IJ = 36",
-              "So 3 groups of IJ make 36. IJ = 36 ÷ 3",
-              "IJ = <b>12 cm</b>",
+             ["All 3 sides have the same tick mark, so IJ = JK = KI. It is an equilateral triangle.",
+              "3 equal sides make 36 cm, so each side is 36 ÷ 3. IJ = <b>12 cm</b>",
               "Check: 12 + 12 + 12 = 36 ✓"],
              "IJ = 12 cm", "3 equal sides share the perimeter equally: 36 ÷ 3 = 12.",
              tri({"I": [160, 30], "J": [270, 190], "K": [50, 190]}, PURPLE, [("I", "J", "?"), ("J", "K", "?"), ("K", "I", "?")],
                  ticks=[("I", "J", 1), ("J", "K", 1), ("K", "I", 1)])))
+_f = q91[-1]["fig"]; _all = [("I", "J"), ("J", "K"), ("K", "I")]
+q91[-1]["slideFigs"] = [mark(_f, _all, ["All 3 sides have the same tick mark", "Equilateral: IJ = JK = KI", "ขีดเหมือนกันทั้ง 3 ด้าน = ด้านยาวเท่ากันหมด"]),
+                        mark(_f, _all, ["3 equal sides share 36 cm", "36 ÷ 3", "3 ด้านที่เท่ากันแบ่ง 36 ซม. เท่า ๆ กัน"]),
+                        mark(_f, box=["All 3 sides must make the perimeter", "12 + 12 + 12 = 36", "ทั้ง 3 ด้านรวมกันต้องเท่ากับความยาวรอบรูป"])]
 
 flash91 = [
     {"front": "Perimeter", "back": "The distance all the way around a shape"},
@@ -461,12 +495,16 @@ learn93 = [
 
 q93 = []
 check(46.5 - 14.5 - 14.5, 17.5, "p.93 Q1")
+f93a = FIG({"V": [160, 30], "_B": [250, 190], "_C": [70, 190]}, [poly(["V", "_B", "_C"], PINK), lab("_C", "V", "14.5 cm"), lab("V", "_B", "14.5 cm"), lab("_B", "_C", "?"),
+                                                              tick("_C", "V"), tick("V", "_B")], names=False)
 q93.append(Q("Do and Learn 1", 93, "Alex cut a piece of paper into an isosceles triangle. Its perimeter is 46.5 cm. If the adjacent sides to the vertex are 14.5 cm each, what is its base?",
              "The 2 sides next to the vertex are equal (14.5 cm each). The base is what is left of the perimeter.",
-             ["The 2 equal sides: 14.5 + 14.5 = <b>29 cm</b>", "Base = perimeter - the 2 equal sides = 46.5 - 29",
-              "46.5 - 29 = <b>17.5 cm</b>", "Check: 14.5 + 14.5 + 17.5 = 46.5 ✓"],
-             "17.5 cm", "The 3 sides must add up to 46.5 cm.",
-             FIG({"V": [160, 30], "_B": [250, 190], "_C": [70, 190]}, [poly(["V", "_B", "_C"], PINK), lab("_C", "V", "14.5 cm"), lab("V", "_B", "14.5 cm"), lab("_B", "_C", "?")], names=False)))
+             ["Isosceles: the 2 sides next to the vertex are equal. Together: 14.5 + 14.5 = <b>29 cm</b>",
+              "Base = perimeter - the 2 equal sides = 46.5 - 29 = <b>17.5 cm</b>", "Check: 14.5 + 14.5 + 17.5 = 46.5 ✓"],
+             "17.5 cm", "The 3 sides must add up to 46.5 cm.", f93a))
+q93[-1]["slideFigs"] = [mark(f93a, [("_C", "V"), ("V", "_B")], ["Isosceles: these 2 sides are equal", "14.5 + 14.5 = 29 cm", "หน้าจั่ว: 2 ด้านนี้ยาวเท่ากัน"]),
+                        mark(f93a, [("_B", "_C")], ["Base = perimeter - the 2 equal sides", "46.5 - 29", "ฐาน = ความยาวรอบรูป - 2 ด้านที่เท่ากัน"]),
+                        mark(f93a, box=["All 3 sides must make the perimeter", "14.5 + 14.5 + 17.5 = 46.5", "ทั้ง 3 ด้านรวมกันต้องเท่ากับความยาวรอบรูป"])]
 check(10 - 6, 4, "p.93 Q2 base"); check(Fraction(1, 2) * 4 * 15, 30, "p.93 Q2")
 f93 = FIG({"A": [40, 40], "B": [250, 40], "C": [250, 180], "D": [40, 180], "_G": [250, 96]},
           [poly(["A", "B", "C", "D"], "#ffffff"), poly(["D", "B", "_G"], ORANGE), lab("A", "B", "15 cm", -14), lab("D", "A", "10 cm", 16), lab("C", "_G", "6 cm", -16)])
@@ -478,11 +516,15 @@ q93.append(Q("Do and Learn 2", 93, "Marvin cut out the orange triangle from the 
               "Area = ½ × 4 × 15: 4 × 15 = 60, 60 ÷ 2 = <b>30 cm²</b>"],
              "30 cm²", "The orange triangle has base 4 cm on BC and height 15 cm.", f93))
 check(36.5 + 22.5 + 22.5, 81.5, "p.94 Q1")
+f94a = FIG({"V": [160, 40], "_B": [270, 180], "_C": [50, 180]}, [poly(["V", "_B", "_C"], GREEN), lab("_C", "V", "22.5 cm"), lab("V", "_B", "22.5 cm"),
+                                                              lab("_B", "_C", "36.5 cm"), tick("_C", "V"), tick("V", "_B")], names=False)
 q93.append(Q("Exercise 1", 94, "An aluminum sheet in the shape of an isosceles triangle has a base of 36.5 cm. If each adjacent side to the vertex of this triangle is 22.5 cm, what is its perimeter?",
              "An isosceles triangle has 2 equal sides. Add all 3 sides.",
-             ["The 3 sides are 36.5 cm, 22.5 cm and 22.5 cm.", "Perimeter = 36.5 + 22.5 + 22.5",
-              "36.5 + 22.5 = 59, 59 + 22.5 = <b>81.5 cm</b>"],
-             "81.5 cm", "36.5 + 22.5 + 22.5 = 81.5"))
+             ["Isosceles: the 2 sides next to the vertex are equal, <b>22.5 cm</b> each. The base is 36.5 cm.",
+              "Add all 3 sides: Perimeter = 36.5 + 22.5 + 22.5 = <b>81.5 cm</b>"],
+             "81.5 cm", "36.5 + 22.5 + 22.5 = 81.5", f94a))
+q93[-1]["slideFigs"] = [mark(f94a, [("_C", "V"), ("V", "_B")], ["Isosceles: these 2 sides are equal", "22.5 cm and 22.5 cm", "หน้าจั่ว: 2 ด้านนี้ยาวเท่ากัน"]),
+                        mark(f94a, box=ADD_BOX("36.5 + 22.5 + 22.5"))]
 check(Fraction(1, 2) * 7 * 9, 31.5, "p.94 Q2")
 q93.append(Q("Exercise 2", 94, "The floor pattern of a room is as shown below. What is the area of the green part?",
              "Use EG as the base (count the squares down). The height goes across to F.",
@@ -492,18 +534,27 @@ q93.append(Q("Exercise 2", 94, "The floor pattern of a room is as shown below. W
              "31.5 cm²", "The green triangle EFG has base 7 cm and height 9 cm.",
              grid_fig(9, 7, {"E": (0, 0), "F": (9, 1), "G": (0, 7)}, ["E", "F", "G"], fill=GREEN)))
 check(15.5 * 3, 46.5, "p.95 Q3")
+f95a = FIG({"A": [160, 30], "B": [260, 200], "C": [60, 200]}, [poly(["A", "B", "C"], ORANGE), lab("A", "B", "15.5 m"), lab("B", "C", "15.5 m"), lab("C", "A", "15.5 m"),
+                                                            tick("A", "B"), tick("B", "C"), tick("C", "A")], names=False)
 q93.append(Q("Exercise 3", 95, "The length of a playground in the shape of an equilateral triangle is 15.5 m. What is its perimeter?",
              "An equilateral triangle has 3 equal sides.",
-             ["All 3 sides are 15.5 m.", "Perimeter = 15.5 + 15.5 + 15.5", "15.5 + 15.5 = 31, 31 + 15.5 = <b>46.5 m</b>"],
-             "46.5 m", "3 sides of 15.5 m: 3 × 15.5 = 46.5"))
+             ["Equilateral: all 3 sides are equal, <b>15.5 m</b> each.", "Add all 3 sides: Perimeter = 15.5 + 15.5 + 15.5 = <b>46.5 m</b>"],
+             "46.5 m", "3 sides of 15.5 m: 3 × 15.5 = 46.5", f95a))
+q93[-1]["slideFigs"] = [mark(f95a, [("A", "B"), ("B", "C"), ("C", "A")], EQ3_BOX("15.5 m")), mark(f95a, box=ADD_BOX("15.5 + 15.5 + 15.5"))]
 check((96 - 34) / 2, 31, "p.95 Q4")
+f95b = FIG({"V": [160, 40], "_B": [270, 180], "_C": [50, 180]}, [poly(["V", "_B", "_C"], YELLOW), lab("_C", "V", "?"), lab("V", "_B", "?"),
+                                                              lab("_B", "_C", "34 m"), tick("_C", "V"), tick("V", "_B")], names=False)
 q93.append(Q("Exercise 4", 95, "Jaden owns a land in the shape of an isosceles triangle. Its perimeter is 96 m. If one of the non-identical sides of the land is 34 m, what are the lengths of the other two sides?",
              "The other 2 sides are the same length. Take away 34 m, then share what is left equally.",
              ["An isosceles triangle has 2 sides the same length. The 34 m side is the different one.",
               "The 2 equal sides together = 96 - 34 = <b>62 m</b>",
               "Each equal side = 62 ÷ 2 = <b>31 m</b>",
               "Check: 34 + 31 + 31 = 96 ✓"],
-             "31 m each", "The 2 equal sides share the 62 m: 31 + 31 = 62."))
+             "31 m each", "The 2 equal sides share the 62 m: 31 + 31 = 62.", f95b))
+q93[-1]["slideFigs"] = [mark(f95b, [("_C", "V"), ("V", "_B")], ["Isosceles: these 2 sides are equal", "34 m is the different side", "หน้าจั่ว: 2 ด้านนี้ยาวเท่ากัน"]),
+                        mark(f95b, [("_C", "V"), ("V", "_B")], ["2 equal sides together", "96 - 34 = 62 m", "2 ด้านที่เท่ากันรวมกัน"]),
+                        mark(f95b, [("_C", "V"), ("V", "_B")], ["Share equally between 2 sides", "62 ÷ 2", "แบ่ง 2 ด้านเท่า ๆ กัน"]),
+                        mark(f95b, box=["All 3 sides must make the perimeter", "34 + 31 + 31 = 96", "ทั้ง 3 ด้านรวมกันต้องเท่ากับความยาวรอบรูป"])]
 check(28 + 9, 37, "p.96 Q5 base"); check(Fraction(1, 2) * 37 * 24, 444, "p.96 Q5")
 f96a = FIG({"_A": [40, 40], "_T": [210, 40], "_B": [270, 40], "_C": [270, 180], "_D": [40, 180]},
            [poly(["_A", "_B", "_C", "_D"], "#ffffff"), poly(["_D", "_T", "_C"], ORANGE), lab("_A", "_T", "28 m", -14), lab("_T", "_B", "9 m", -14), lab("_D", "_A", "24 m", 18),

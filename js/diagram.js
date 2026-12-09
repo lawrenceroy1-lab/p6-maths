@@ -10,6 +10,7 @@
 //   ang    v a b s r               angle arc at vertex v between rays to a and b, label s
 //   ra     v a b                   right angle mark
 //   tick   p:[a,b] n               equal-side tick marks
+//   box    at:[x,y] lines size     reason box written on the picture (top centre at x,y)
 //   len    p:[a,b] s off           length label beside a side
 //   grid   x y cols rows size      square grid
 //   ruler  p:[a,b] cm side         see-through ruler along a to b (drawing tool)
@@ -89,6 +90,16 @@ const Diagram = (() => {
         case "pl": {
           const c = pt(it.p), d = it.d || [0, -10];
           out.push(text(c[0] + d[0], c[1] + d[1], it.s || it.p, { size: it.size || 20, color: COLORS.label, bold: true, anchor: "middle" }));
+          break;
+        }
+        case "box": {
+          // reason box written on the picture: lines of text in a rounded box, top centre at "at". Thai lines in green.
+          const size = it.size || 15, lh = size + 7, lines = it.lines || [];
+          const wd = Math.max(...lines.map(t => [...String(t)].length * size * (/[\u0E00-\u0E7F]/.test(t) ? 0.5 : 0.58))) + 26, ht = lines.length * lh + 12;
+          const x = it.at[0] - wd / 2, y = it.at[1];
+          out.push(`<rect x="${f(x)}" y="${f(y)}" width="${f(wd)}" height="${f(ht)}" rx="10" fill="${it.fill || "#FFF8E1"}" stroke="${it.color || "#FB8C00"}" stroke-width="3"/>`);
+          lines.forEach((t, k) => out.push(`<text x="${f(it.at[0])}" y="${f(y + 6 + (k + 1) * lh - 6)}" font-size="${/[\u0E00-\u0E7F]/.test(t) ? size - 1 : size}" font-weight="800" text-anchor="middle" fill="${/[\u0E00-\u0E7F]/.test(t) ? "#2e7d32" : COLORS.line}">${esc(String(t))}</text>`));
+          if (PLACED) PLACED.push({ x0: x, x1: x + wd, y0: y, y1: y + ht });
           break;
         }
         case "txt":

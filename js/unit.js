@@ -199,7 +199,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=47");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=48");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box, x.nets), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -267,7 +267,8 @@ function stepFocus(stepHtml, spec) {
 function autoStepFigs(q) {
   if (!q.fig) return q.steps.map(() => null);
   if (q.fig.img) return q.steps.map(() => q.fig);
-  return q.steps.map(st => { const fc = stepFocus(st, q.fig); return fc ? Object.assign({}, q.fig, { focus: fc }) : q.fig; });
+  // slideFigs: a step can bring its own marked-up picture (equal sides highlighted, a reason box)
+  return q.steps.map((st, k) => { const sf = q.slideFigs && q.slideFigs[k], base = sf || q.fig, fc = stepFocus(st, base); return fc ? Object.assign({}, base, { focus: fc }) : base; });
 }
 
 // =============== 2. GUIDED ANSWERS ===============
