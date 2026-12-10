@@ -527,9 +527,9 @@ r = lambda x, y: [o18b[0] + x * S18b, o18b[1] + y * S18b]
 pA, pB, pC, pD, pE, pF, pG, pH = r(0, 0), r(21, 0), r(21, 7), r(14, 7), r(14, 14), r(7, 14), r(7, 24), r(0, 24)
 fig18b = F([poly([pA, pB, pC, pD, pE, pF, pG, pH], BLUE), seg(r(0, 7), pD, dash=True), seg(r(0, 14), pF, dash=True),
             lab(pA, pB, "21 cm", -14), lab(pA, pH, "24 cm", 30), tick(pC, pD), tick(pE, pF), tick(pG, pH),
-            t(*r(10.5, 4.6), "A", 17, "#0D2B6B"), t(*r(7, 11.6), "B", 17, "#0D2B6B"), t(*r(3.5, 20), "C", 17, "#0D2B6B")]
-           + [name(p_, n_, dx, dy) for p_, n_, dx, dy in [(pA, "A", -12, -4), (pB, "B", 12, -4), (pC, "C", 12, 12), (pD, "D", -10, -6),
-                                                           (pE, "E", 12, 12), (pF, "F", -10, -6), (pG, "G", 12, 14), (pH, "H", -12, 14)]], 280, 240)
+            t(*r(10.5, 3.8), "A", 17, "#0D2B6B"), t(*r(7, 10.8), "B", 17, "#0D2B6B"), t(*r(3.5, 20), "C", 17, "#0D2B6B")]
+           + [name(p_, n_, dx, dy) for p_, n_, dx, dy in [(pA, "A", -12, -4), (pB, "B", 12, -4), (pC, "C", 12, 12), (pD, "D", 12, 14),
+                                                           (pE, "E", 12, 12), (pF, "F", 12, 14), (pG, "G", 12, 14), (pH, "H", -12, 14)]], 280, 240)
 hg = check(21 / 3, 7, "Review Q18(b) HG")
 fg = check(24 - 7 - 7, 10, "Review Q18(b) FG")
 rA, rB, rC = check(21 * 7, 147, "Review Q18(b) A"), check(14 * 7, 98, "Review Q18(b) B"), check(10 * 7, 70, "Review Q18(b) C")

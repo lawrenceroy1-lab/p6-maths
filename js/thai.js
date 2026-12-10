@@ -23,7 +23,21 @@ function thLabel(s) {
   return hit ? t.replace(/\bQ(\d)/g, "ข้อ $1").replace(/\bp\.(\d)/g, "หน้า $1") : "";
 }
 
-function thOf(s) { return thaiOn() && s ? (TH_DICT[s] || "") : ""; }
+// Titles that tools/build_thai.py skips (they start with "Review", "Hands-On" or "Problem Solving").
+const TH_EXTRA = {
+  "Problem Solving Involving Patterns": "การแก้โจทย์ปัญหาเกี่ยวกับแบบรูป",
+  "Hands-On: tiles in 2 colours": "ลงมือปฏิบัติ: กระเบื้อง 2 สี",
+  "Hands-On: make your own pie chart": "ลงมือปฏิบัติ: สร้างแผนภูมิรูปวงกลมของตัวเอง",
+  "Review: 2D Shapes": "ทบทวน: รูปเรขาคณิต 2 มิติ",
+  "Review: 3D Shapes": "ทบทวน: รูปเรขาคณิต 3 มิติ",
+  "Review: Perimeter and Area of Triangles": "ทบทวน: ความยาวรอบรูปและพื้นที่ของรูปสามเหลี่ยม",
+  "Review: Area and Perimeter of Polygons": "ทบทวน: พื้นที่และความยาวรอบรูปของรูปหลายเหลี่ยม",
+  "Review: Circumference and Area of Circles": "ทบทวน: เส้นรอบวงและพื้นที่ของวงกลม",
+  "Review: Volume and Capacity": "ทบทวน: ปริมาตรและความจุ",
+  "Review: Patterns": "ทบทวน: แบบรูป",
+  "Review: Presentation of Data": "ทบทวน: การนำเสนอข้อมูล"
+};
+function thOf(s) { return thaiOn() && s ? (TH_DICT[s] || TH_EXTRA[s] || "") : ""; }
 function tb(s) { const t = thOf(s); return t ? `${s}<span class="th" lang="th">${t}</span>` : s; }        // text + Thai line
 function tlab(s) { const t = thaiOn() ? thLabel(s) : ""; return t ? `${s}<span class="th" lang="th">${t}</span>` : s; }
 function U(en, th) { return thaiOn() ? `${en}<span class="th" lang="th">${th}</span>` : en; }               // buttons and headings

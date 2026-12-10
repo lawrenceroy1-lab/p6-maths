@@ -107,7 +107,8 @@ function withSide(main, side) { return `<div class="with-side"><div class="side-
 function onJump(f) {
   view().querySelectorAll(".sidelist button").forEach(b => b.onclick = () => { f(+b.dataset.j); window.scrollTo({ top: 0, behavior: "smooth" }); });
   const on = view().querySelector(".sidelist button.on");
-  if (on && on.parentElement.scrollHeight > on.parentElement.clientHeight) on.parentElement.scrollTop = on.offsetTop - 80;
+  const box = on && on.parentElement;      // keep the list's title and the current item in view (offsetTop is measured from the page, not the list)
+  if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 80);
 }
 
 // =============== 1. LEARN ===============
@@ -446,6 +447,8 @@ function Flash(sec) {
 }
 
 // =============== 4. MATCH GAME ===============
+// Long words (Parallelogram, Circumference) get a soft hyphen in the middle, so a narrow phone tile breaks them neatly with "-".
+const softBreak = h => String(h).split(/(<[^>]+>)/).map(p => p.startsWith("<") ? p : p.replace(/[A-Za-z]{12,}/g, w => w.slice(0, Math.ceil(w.length / 2)) + "\u00AD" + w.slice(Math.ceil(w.length / 2)))).join("");
 function Match(sec) {
   const key = `best_${DATA.unit}_${sec.id}`;
   let timer = null;
@@ -457,7 +460,7 @@ function Match(sec) {
     view().innerHTML = `<div class="panel">${header(sec, "🧩 Match Game")}
       <div class="timer" id="mt">0.0 s</div>
       <p class="tapnote">Tap two cards that go together. A wrong match adds 1 second.</p>
-      <div class="match-grid">${tiles.map((t, i) => `<button class="tile" data-i="${i}">${t.s}</button>`).join("")}</div></div>`;
+      <div class="match-grid">${tiles.map((t, i) => `<button class="tile" data-i="${i}"><span class="tile-in">${softBreak(t.s)}</span></button>`).join("")}</div></div>`;
     const mt = document.getElementById("mt");
     timer = setInterval(() => { mt.textContent = (((Date.now() - t0) / 1000) + penalty).toFixed(1) + " s"; }, 100);
     view().querySelectorAll(".tile").forEach(b => b.onclick = () => {

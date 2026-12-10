@@ -299,7 +299,9 @@ function stackMathFractions(root) {
       const fragment = document.createDocumentFragment();
       let end = 0;
       for (const m of matches) {
-        fragment.append(value.slice(end, m.index));
+        // "(22/7)": keep the brackets on the same line as the fraction
+        const inBrackets = !(m[1] || m[4]) && value[m.index - 1] === "(" && value[m.index + m[0].length] === ")" && m.index - 1 >= end;
+        fragment.append(value.slice(end, m.index - (inBrackets ? 1 : 0)));
         const [numerator, denominator] = m[5] ? vulgar[m[5]] : [m[2], m[3]];
         const frac = document.createElement("span");
         frac.className = "math-fraction";
@@ -320,8 +322,13 @@ function stackMathFractions(root) {
           mixed.className = "math-mixed";
           mixed.append(whole + " ", frac);
           fragment.append(mixed);
+        } else if (inBrackets) {
+          const keep = document.createElement("span");
+          keep.className = "math-mixed";
+          keep.append("(", frac, ")");
+          fragment.append(keep);
         } else fragment.append(frac);
-        end = m.index + m[0].length;
+        end = m.index + m[0].length + (inBrackets ? 1 : 0);
       }
       fragment.append(value.slice(end));
       text.replaceWith(fragment);

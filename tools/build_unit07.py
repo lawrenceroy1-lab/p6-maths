@@ -321,21 +321,21 @@ def add(name, P, fill, extras, lab):
 
 add("A", [[30, 20], [100, 25], [25, 120]], YELLOW, [{"t": "ra", "v": 0, "a": 1, "b": 2, "size": 9}], [50, 55])
 add("B", [[110, 90], [230, 50], [270, 130]], PURPLE, [{"t": "tick", "p": [0, 1]}, {"t": "tick", "p": [1, 2]}], [205, 95])
-add("C", [[335, 20], [370, 30], [300, 170]], PINK, [{"t": "len", "p": [0, 1], "s": "6 cm", "off": -12, "size": 13},
+add("C", [[360, 20], [395, 30], [325, 170]], PINK, [{"t": "len", "p": [0, 1], "s": "6 cm", "off": -12, "size": 13},
                                                    {"t": "len", "p": [2, 0], "s": "15 cm", "off": -18, "size": 13},
-                                                   {"t": "len", "p": [1, 2], "s": "15 cm", "off": -22, "size": 13}], [335, 85])
+                                                   {"t": "len", "p": [1, 2], "s": "15 cm", "off": -22, "size": 13}], [360, 85])
 add("D", [[30, 180], [110, 210], [40, 255]], BLUE, [{"t": "ang", "v": 0, "a": 1, "b": 2, "s": "60°", "r": 14, "size": 12, "lr": 12},
                                                    {"t": "ang", "v": 1, "a": 0, "b": 2, "s": "60°", "r": 14, "size": 12, "lr": 14},
-                                                   {"t": "ang", "v": 2, "a": 0, "b": 1, "s": "60°", "r": 14, "size": 12, "lr": 12}], [60, 220])
+                                                   {"t": "ang", "v": 2, "a": 0, "b": 1, "s": "60°", "r": 14, "size": 12, "lr": 12}], [54, 222])
 add("E", [[150, 160], [200, 235], [160, 280]], ORANGE, [{"t": "ra", "v": 1, "a": 0, "b": 2, "size": 9}], [168, 230])
 add("F", [[255, 210], [350, 180], [330, 280]], GREEN, [{"t": "tick", "p": [0, 1]}, {"t": "tick", "p": [1, 2]}, {"t": "tick", "p": [2, 0]}], [315, 230])
 add("G", [[80, 280], [50, 335], [80, 395]], PINK, [{"t": "ang", "v": 0, "a": 1, "b": 2, "s": "30°", "r": 18, "size": 12, "lr": 10},
                                                   {"t": "ang", "v": 1, "a": 0, "b": 2, "s": "120°", "r": 10, "size": 12, "lr": 18},
-                                                  {"t": "ang", "v": 2, "a": 0, "b": 1, "s": "30°", "r": 18, "size": 12, "lr": 10}], [70, 350])
+                                                  {"t": "ang", "v": 2, "a": 0, "b": 1, "s": "30°", "r": 18, "size": 12, "lr": 10}], [98, 342])
 add("H", [[140, 360], [250, 320], [235, 380]], PURPLE, [{"t": "ra", "v": 2, "a": 0, "b": 1, "size": 9},
-                                                       {"t": "len", "p": [0, 1], "s": "10 cm", "off": 14, "size": 13},
-                                                       {"t": "len", "p": [1, 2], "s": "6 cm", "off": 22, "size": 13},
-                                                       {"t": "len", "p": [2, 0], "s": "8 cm", "off": 16, "size": 13}], [205, 360])
+                                                       {"t": "len", "p": [0, 1], "s": "10 cm", "off": -14, "size": 13},
+                                                       {"t": "len", "p": [1, 2], "s": "6 cm", "off": -16, "size": 13},
+                                                       {"t": "len", "p": [2, 0], "s": "8 cm", "off": -14, "size": 13}], [205, 360])
 for e in it:
     for f_ in ("v", "a", "b"):
         pass
@@ -1649,10 +1649,10 @@ s6 = 2 * 45
 f40b = F(320, 240, {"O": [160, 120], "P": [160, 120 - s6], "Q": [160 + s6, 120], "R": [160, 120 + s6], "S": [160 - s6, 120]}, [
     {"t": "circle", "c": "O", "r": s6, "fill": "#F3E5F5"}, {"t": "poly", "p": ["P", "Q", "R", "S"], "fill": "#FFE0B2"},
     {"t": "seg", "p": ["P", "R"]}, {"t": "seg", "p": ["S", "Q"]}, {"t": "dot", "p": "O"},
-    {"t": "len", "p": ["S", "Q"], "s": "4 cm", "off": 16}, {"t": "pl", "p": "O", "d": [12, -6]}])
+    {"t": "len", "p": ["S", "Q"], "s": "4 cm", "off": 16, "pos": 0.25}, {"t": "pl", "p": "O", "d": [12, -6]}])
 c6 = [170, 160]
 d = Drawing({"P": [c6[0], c6[1] - s6], "Q": [c6[0] + s6, c6[1]], "R": [c6[0], c6[1] + s6], "S": [c6[0] - s6, c6[1]], "O": c6}, 45, w=340, h=280)
-d.ruler_line("S", "Q", "Take out the <b>ruler</b>. Draw a straight line SQ = 4 cm. This is the first diagonal.", show_len="4 cm", name=("S", "Q"))
+d.ruler_line("S", "Q", "Take out the <b>ruler</b>. Draw a straight line SQ = 4 cm. This is the first diagonal.", show_len="4 cm", name=("S", "Q"), len_pos=0.25)
 d.mark_point("O", "Use the <b>ruler</b>. Measure 2 cm from S. Make a dot and name it O. It is the middle.", along="S", length_cm=2)
 d.set_square("O", "Q", "P", "Put the <b>set square</b> on SQ with its square corner on O. Draw a line straight up from O.")
 d.set_square("O", "Q", "R", "Turn the <b>set square</b> over. Draw a line straight down from O.")

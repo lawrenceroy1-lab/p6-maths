@@ -162,6 +162,7 @@ table.t th { background: var(--teach-bg); color: var(--title); }
   min-height: 110px; border: 3px solid var(--line); border-radius: 14px; background: #fff;
   font-weight: 800; font-size: .8em; padding: 8px; color: var(--ink); display: flex; align-items: center; justify-content: center; text-align: center;
 }
+.tile-in { display: block; min-width: 0; max-width: 100%; hyphens: auto; -webkit-hyphens: auto; }   /* one block, so fractions sit inside the sentence instead of in their own column */
 .tile.sel { border-color: var(--teach); background: var(--teach-bg); }
 .tile.bad { border-color: #e53935; background: #ffebee; animation: shake .3s; }
 .tile.gone { visibility: hidden; }
@@ -484,7 +485,7 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
   .featured-lesson { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .featured-lesson > svg { width: min(100%, 152px); justify-self: start; }
   .tabs .tab { flex: 1 1 calc(50% - 8px); }
-  .tile { padding: 6px; }
+  .tile { padding: 6px; font-size: .74em; }
   .cls-row { flex-wrap: wrap; }
   .clsbtn.big { padding: 8px 13px; }
   .slide-nav .count { flex-basis: 100%; text-align: center; order: -1; }

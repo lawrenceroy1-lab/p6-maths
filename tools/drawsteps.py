@@ -100,11 +100,11 @@ class Drawing:
             self.done.append(it)
 
     # ---- the 4 kinds of step ------------------------------------------------------------------
-    def ruler_line(self, a, b, text, show_len=None, name=(), side=1):
+    def ruler_line(self, a, b, text, show_len=None, name=(), side=1, len_pos=None):
         """Draw the straight line a-b with a ruler (both a and b are named points)."""
         new = [{"t": "seg", "p": [a, b]}] + [self.label(n) for n in name]
         if show_len:
-            new.append({"t": "len", "p": [a, b], "s": show_len})
+            new.append({"t": "len", "p": [a, b], "s": show_len, **({"pos": len_pos} if len_pos is not None else {})})
         # put the ruler body on the inside (towards the middle), so it never covers the length label outside
         A, B = self.pts[a], self.pts[b]
         ps = [self.pts[k] for k in self.corners]

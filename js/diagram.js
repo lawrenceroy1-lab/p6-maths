@@ -11,7 +11,7 @@
 //   ra     v a b                   right angle mark
 //   tick   p:[a,b] n               equal-side tick marks
 //   box    at:[x,y] lines size     reason box written on the picture (top centre at x,y)
-//   len    p:[a,b] s off           length label beside a side
+//   len    p:[a,b] s off pos       length label beside a side (pos 0 to 1 along it, default 0.5)
 //   grid   x y cols rows size      square grid
 //   ruler  p:[a,b] cm side         see-through ruler along a to b (drawing tool)
 //   protractor v a mark side r     protractor centred on v, 0° along v to a, orange dot at mark°
@@ -34,6 +34,8 @@ const Diagram = (() => {
     if (!spec) return "";
     PLACED = [];
     BOXES = [];
+    SEGS = lineSegs(spec);
+    RESERVED = pointLabelBoxes(spec);
     MARKS = new Set((spec.focus && spec.focus.marks) || []);
     const spans = [];   // which output strings belong to which item (for the spotlight)
     if (spec.img) return `<figure class="photo"><img class="diagram photo" src="${esc(spec.img)}" alt="${esc(spec.alt || "")}" loading="lazy">${spec.label ? `<figcaption>${esc(spec.label)}</figcaption>` : ""}</figure>`;
@@ -111,17 +113,24 @@ const Diagram = (() => {
           break;
         case "len": {
           const [a, b] = it.p.map(pt);
-          const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+          const k = it.pos === undefined ? 0.5 : it.pos;     // where along the side (0.5 = the middle)
+          const mx = a[0] + (b[0] - a[0]) * k, my = a[1] + (b[1] - a[1]) * k;
           let nx = -(b[1] - a[1]), ny = b[0] - a[0];
           const L = Math.hypot(nx, ny) || 1;
           let off = it.off;
+          const sz = it.size || 17, tw = String(it.s).length * sz * 0.62, th = sz * 1.05;
+          const need = Math.abs(nx / L) * tw / 2 + Math.abs(ny / L) * th / 2 + 9;   // far enough (and past the tick marks) that the whole label clears the side
+          if (off !== undefined && off !== 0 && Math.abs(off) < need) off = Math.sign(off) * need;
           if (off === undefined) {
             // put the label on the outside: away from the middle of the shape
-            const c = centre(spec);
-            const side = (c[0] - mx) * nx + (c[1] - my) * ny;
-            off = side > 0 ? -16 : 16;
+            // (for a side of a filled shape: test which side of the line is inside that shape, so L shapes work too)
+            const inShape = insideSide(spec, a, b, mx + nx / L * 3, my + ny / L * 3);
+            let side;
+            if (inShape !== null) side = inShape ? 1 : -1;
+            else { const c = centre(spec); side = (c[0] - mx) * nx + (c[1] - my) * ny; }
+            off = (side > 0 ? -1 : 1) * Math.max(16, need);
           }
-          out.push(text(mx + nx / L * off, my + ny / L * off + 6, it.s, { size: it.size || 17, color: COLORS.len, bold: true, anchor: "middle" }));
+          out.push(text(mx + nx / L * off, my + ny / L * off + 6, it.s, { size: it.size || 17, color: COLORS.len, bold: true, anchor: "middle", avoidLines: true }));
           break;
         }
         case "tick": {
@@ -263,6 +272,25 @@ const Diagram = (() => {
     return `<svg class="diagram" viewBox="${f(x0)} ${f(y0)} ${f(x1 - x0)} ${f(y1 - y0)}" role="img" aria-label="${esc(spec.alt || "diagram")}" xmlns="http://www.w3.org/2000/svg">${out.join("")}</svg>`;
   }
 
+  // Is point (x, y) inside the filled shape that has a-b as one of its sides? null = no such shape.
+  function insideSide(spec, a, b, x, y) {
+    const same = (p, q) => p && q && Math.abs(p[0] - q[0]) < 0.01 && Math.abs(p[1] - q[1]) < 0.01;
+    for (const it of spec.items || []) {
+      if (it.t !== "poly") continue;
+      const ps = it.p.map(q => P(spec, q));
+      if (ps.some(p => !p)) continue;
+      const n = ps.length;
+      if (!ps.some((p, i) => (same(p, a) && same(ps[(i + 1) % n], b)) || (same(p, b) && same(ps[(i + 1) % n], a)))) continue;
+      let inside = false;
+      for (let i = 0, j = n - 1; i < n; j = i++) {
+        const [xi, yi] = ps[i], [xj, yj] = ps[j];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    }
+    return null;
+  }
+
   function centre(spec) {
     const ps = Object.values(spec.pts || {});
     if (!ps.length) return [(spec.w || 300) / 2, (spec.h || 220) / 2];
@@ -355,6 +383,44 @@ const Diagram = (() => {
     return zoomed ? { x: x - 10, y: y - 22, w: w + 36, h: h + 32 } : null;
   }
 
+  // The outlines and lines of the picture, so a length label is not written across a line.
+  let SEGS = null, RESERVED = null;
+  // Where the point names (A, B, C...) will be written, so a length label never takes their place.
+  function pointLabelBoxes(spec) {
+    const R = [];
+    for (const it of spec.items || []) if (it.t === "pl") {
+      const c = P(spec, it.p); if (!c) continue;
+      const d = it.d || [0, -10], size = it.size || 20, w = String(it.s || it.p).length * size * 0.62;
+      const x = c[0] + d[0], y = c[1] + d[1];
+      R.push({ x0: x - w / 2, x1: x + w / 2, y0: y - size * 0.8, y1: y + size * 0.25 });
+    }
+    return R;
+  }
+  function lineSegs(spec) {
+    const S = [];
+    for (const it of spec.items || []) {
+      try {
+        if (it.t === "poly") { const ps = it.p.map(q => P(spec, q)); ps.forEach((a, i) => S.push([a, ps[(i + 1) % ps.length]])); }
+        else if (it.t === "seg") S.push(it.p.map(q => P(spec, q)));
+        else if (it.t === "tick") {     // the little equal-side marks
+          const [a, b] = it.p.map(q => P(spec, q)), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1;
+          const ux = dx / L, uy = dy / L, n = it.n || 1;
+          for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 6, cx = (a[0] + b[0]) / 2 + ux * o, cy = (a[1] + b[1]) / 2 + uy * o; S.push([[cx + uy * 7, cy - ux * 7], [cx - uy * 7, cy + ux * 7]]); }
+        }
+      } catch (e) { /* a point that does not exist: skip it */ }
+    }
+    return S.filter(([a, b]) => a && b);
+  }
+  function segBox([a, b], r) {      // does the segment a-b cross the box r (shrunk a little)?
+    const L = r.x0 + 2, R = r.x1 - 2, T = r.y0 + 2, B = r.y1 - 1;
+    let t0 = 0, t1 = 1; const dx = b[0] - a[0], dy = b[1] - a[1];
+    for (const [p, q] of [[-dx, a[0] - L], [dx, R - a[0]], [-dy, a[1] - T], [dy, B - a[1]]]) {
+      if (p === 0) { if (q < 0) return false; }
+      else { const t = q / p; if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; } }
+    }
+    return true;
+  }
+
   function text(x, y, s, o) {
     if (PLACED) {
       // move a label that would sit on top of another label to the nearest free spot
@@ -364,8 +430,13 @@ const Diagram = (() => {
         return { x0, x1: x0 + w, y0: y + dy - h * 0.8, y1: y + dy + h * 0.25 };
       };
       const hits = b => PLACED.some(p => Math.min(p.x1, b.x1) - Math.max(p.x0, b.x0) > 2 && Math.min(p.y1, b.y1) - Math.max(p.y0, b.y0) > 2);
+      const onRes = b => o.avoidLines && RESERVED && RESERVED.some(p => Math.min(p.x1, b.x1) - Math.max(p.x0, b.x0) > 0 && Math.min(p.y1, b.y1) - Math.max(p.y0, b.y0) > 0);
+      const onLine = b => o.avoidLines && ((SEGS && SEGS.some(sg => segBox(sg, b))) || onRes(b));
       const tries = [[0, 0], [0, -h], [0, h], [w * 0.6, 0], [-w * 0.6, 0], [0, -2 * h], [0, 2 * h], [w * 0.6, -h], [-w * 0.6, h], [w, h], [-w, -h]];
-      let pick = tries.find(([dx, dy]) => !hits(box(dx, dy))) || [0, 0];
+      // a length label may only step a little off a line, so it stays next to its own side
+      const near = tries.slice(0, 5);
+      let pick = (o.avoidLines && (near.find(([dx, dy]) => !hits(box(dx, dy)) && !onLine(box(dx, dy))) || near.find(([dx, dy]) => !hits(box(dx, dy)) && !onRes(box(dx, dy)))))
+        || tries.find(([dx, dy]) => !hits(box(dx, dy))) || [0, 0];
       x += pick[0]; y += pick[1];
       PLACED.push(box(0, 0));
     }
