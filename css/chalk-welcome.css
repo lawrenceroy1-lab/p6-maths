@@ -1,0 +1,43 @@
+/* Original smartboard-inspired margin sketches; the content and controls stay on a clear surface. */
+main .hero.chalk-welcome { position: relative; isolation: isolate; }
+.chalk-welcome .chalk-frame { display: none; }
+@media (min-width: 660px) {
+  main .hero.chalk-welcome {
+    --chalk-edge: clamp(94px, 13vw, 174px);
+    min-block-size: 153px;
+    padding-inline: calc(var(--chalk-edge) + 17px);
+  }
+  .chalk-welcome .chalk-frame {
+    position: absolute;
+    z-index: 0;
+    inset: 6px 0;
+    display: block;
+    opacity: .76;
+    pointer-events: none;
+  }
+  .chalk-welcome .chalk-frame img {
+    position: absolute;
+    inline-size: var(--chalk-edge);
+    block-size: auto;
+    max-block-size: 100%;
+    object-fit: contain;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+  }
+  .chalk-welcome .chalk-left { inset-inline-start: 8px; }
+  .chalk-welcome .chalk-right { inset-inline-end: 8px; }
+  .chalk-welcome > :not(.chalk-frame) { position: relative; z-index: 1; }
+}
+@media print {
+  .chalk-welcome .chalk-frame { display: none !important; }
+  main .hero.chalk-welcome { min-block-size: auto; padding-inline: 0; }
+}
+/* The seasonal ribbon and greeting remain. Use one illustration treatment per hero,
+   and keep the existing compact-phone artwork as the small-screen variant. */
+@media (min-width: 660px) {
+  html:is(.season-xmas,.season-ny) main .hero.chalk-welcome {
+    text-align: center;
+    align-items: center;
+  }
+  html:is(.season-xmas,.season-ny) main .hero.chalk-welcome::after { display: none; }
+}
