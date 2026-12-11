@@ -1,0 +1,53 @@
+/* ===== Design polish (11 Dec 2026): type scale, soft depth, 3D icons, calmer buttons. Loaded last. ===== */
+:root {
+  --font: "Plus Jakarta Sans", "Noto Sans Thai", ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --shadow-s: 0 1px 2px rgba(16,32,80,.06), 0 4px 12px rgba(16,32,80,.06);
+  --shadow-m: 0 2px 4px rgba(16,32,80,.06), 0 10px 28px rgba(16,32,80,.10);
+  --shadow-l: 0 4px 8px rgba(16,32,80,.08), 0 18px 44px rgba(16,32,80,.16);
+  --edge: rgba(16,32,80,.08);
+  --acc: #2563eb; --acc2: #0ea5a4;
+}
+body { font-family: var(--font); letter-spacing: -.005em; -webkit-font-smoothing: antialiased; line-height: 1.55; }
+h1, h2, h3 { letter-spacing: -.015em; }
+.hero h1, .panel-title h2 { text-wrap: balance; }
+.wrap { padding-top: 6px; }
+
+/* 3D icons (img.fx made by js/icons.js) */
+img.fx { width: 1.3em; height: 1.3em; vertical-align: -.28em; margin-right: .32em; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(16,32,80,.18)); }
+.tab .e, .act .e { display: block; line-height: 1; }
+.tab .e img.fx, .act .e img.fx, .e > img.fx { width: 1.15em; height: 1.15em; margin: 0; vertical-align: top; }
+h1 img.fx, h2 img.fx { width: 1.15em; height: 1.15em; }
+.backbtn img.fx, .tbtn img.fx { width: 1.1em; height: 1.1em; margin-right: .25em; }
+
+/* Cards: soft depth instead of hard outlines */
+.panel, .unit-card, .act, .tab { border: 1.5px solid var(--edge) !important; box-shadow: var(--shadow-s); }
+.panel { border-radius: 22px; box-shadow: var(--shadow-m); }
+.unit-card { border-radius: 22px; box-shadow: var(--shadow-m); transition: transform .18s ease, box-shadow .18s ease; background-image: linear-gradient(180deg, #fff 55%, color-mix(in srgb, var(--acc) 6%, #fff)); }
+.unit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-l); border-color: color-mix(in srgb, var(--acc) 40%, transparent) !important; }
+.unit-card .num { color: var(--acc); }
+.unit-card h2 { font-size: 1.12em; }
+
+/* Tabs and activity tiles */
+.tab, .act { border-radius: 18px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.tab:hover, .act:hover { transform: translateY(-2px); box-shadow: var(--shadow-m); }
+.tab.on { background: linear-gradient(135deg, var(--acc), var(--acc2)) !important; border-color: transparent !important; color: #fff; box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 40%, transparent); }
+.act.on { background: color-mix(in srgb, var(--acc) 9%, #fff) !important; border-color: color-mix(in srgb, var(--acc) 55%, transparent) !important; box-shadow: 0 6px 18px color-mix(in srgb, var(--acc) 22%, transparent); }
+
+/* Buttons */
+.ubtn, .bigbtn, .backbtn { box-shadow: 0 2px 0 rgba(0,0,0,.12), 0 8px 18px rgba(16,32,80,.14); transition: transform .12s ease, box-shadow .12s ease, filter .12s ease; }
+.ubtn:hover, .bigbtn:hover, .backbtn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.ubtn:active, .bigbtn:active, .backbtn:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(0,0,0,.15); }
+.ubtn.practice, .ubtn.practice:link { background: linear-gradient(135deg, #2f8cf0, #1769d8); }
+.ubtn.test { background: linear-gradient(135deg, #f78a2c, #e2630a); }
+.ubtn.board { background: linear-gradient(135deg, #1a3b86, #0d2b6b); }
+.backbtn { background: #fff; border: 1.5px solid var(--edge) !important; }
+
+/* Top bar and greeting: a little glass */
+.topbar { box-shadow: 0 6px 22px rgba(60,10,10,.25); }
+.fest-greet { text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.fest-greet .quote, .fest-quote { box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), 0 6px 18px rgba(0,0,0,.15); backdrop-filter: blur(4px); }
+
+/* Answer buttons and options feel tappable */
+.opt, .optbtn { box-shadow: var(--shadow-s); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.tabs { padding: 6px 8px 24px; margin: 0 -8px -14px; }
