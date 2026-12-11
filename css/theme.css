@@ -116,10 +116,6 @@ html.season-xmas[data-u="review"] .unit-head::after{background-image:url("../img
 html.season-ny[data-u="review"] .unit-head::after{background-image:url("../img/season/trophy.webp")}
 
 
-/* New Year banner pictures are added before 31 Dec; until then the New Year hero is text only */
-html.season-ny .hero { padding-right: 30px; min-height: 0; }
-html.season-ny .hero::after { display: none; }
-@media (max-width: 720px) { html.season-ny .hero { padding: 26px 18px 20px; } }
 
 /* Arts: units already taught in Semester 1 are not shown, so every card on the page opens */
 .unit-card.done { display: none !important; }
