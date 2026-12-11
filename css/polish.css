@@ -51,3 +51,18 @@ h1 img.fx, h2 img.fx { width: 1.15em; height: 1.15em; }
 .opt, .optbtn { box-shadow: var(--shadow-s); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .tabs { padding: 6px 8px 24px; margin: 0 -8px -14px; }
+
+/* ===== Bolder pass ===== */
+.unit-card:nth-child(8n+1){--c:#ef4444}.unit-card:nth-child(8n+2){--c:#f59e0b}.unit-card:nth-child(8n+3){--c:#10b981}.unit-card:nth-child(8n+4){--c:#06b6d4}
+.unit-card:nth-child(8n+5){--c:#3b82f6}.unit-card:nth-child(8n+6){--c:#8b5cf6}.unit-card:nth-child(8n+7){--c:#ec4899}.unit-card:nth-child(8n+8){--c:#14b8a6}
+.unit-card { overflow: hidden; padding-top: 28px; background-image: linear-gradient(180deg, color-mix(in srgb, var(--c, var(--acc)) 14%, #fff), #fff 62%) !important; }
+.unit-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 12px; background: linear-gradient(90deg, var(--c, var(--acc)), color-mix(in srgb, var(--c, var(--acc)) 60%, #fff)); }
+.unit-card .icon { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 16px; background: #fff; box-shadow: var(--shadow-m); font-size: 2.1em; }
+.unit-card .icon img.fx { margin: 0; width: 1.1em; height: 1.1em; vertical-align: 0; }
+.unit-card .num { color: var(--c, var(--acc)); font-weight: 800; }
+.unit-card:hover { border-color: var(--c, var(--acc)) !important; }
+html.season-xmas .hero, html.season-ny .hero { background-image: linear-gradient(120deg, #fff 0%, #eaf2ff 55%, #ffe9e9 100%) !important; box-shadow: var(--shadow-l); }
+.hero h1 { font-size: 2.3em !important; font-weight: 800; background: linear-gradient(90deg, #0d2b6b, var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { font-size: 1.05em; }
+h2.sec, .wrap > h2 { position: relative; padding-left: 16px; }
+.wrap > h2::before { content: ""; position: absolute; left: 0; top: .15em; bottom: .15em; width: 6px; border-radius: 6px; background: linear-gradient(var(--acc), var(--acc2)); }
