@@ -1,4 +1,4 @@
-// Unit 7 lesson slides (very simple steps) and easy class games for the projector.
+// Unit 7 lesson slides (very simple steps) and easy class games for the smart board.
 // Every game question is made by code, and its answer is worked out by code, so it is always right.
 
 const RED = "#E53935";

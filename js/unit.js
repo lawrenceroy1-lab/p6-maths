@@ -67,7 +67,7 @@ function renderTabs() {
   document.querySelectorAll(".tab").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = ""; secIdx = +b.dataset.i; renderTabs(); go(); });
   const acts = document.getElementById("acts");
   acts.style.display = mode ? "none" : "";
-  if (act === "battle" && !isTeacher()) act = "learn";       // Class Battle is for the teacher's projector
+  if (act === "battle" && !isTeacher()) act = "learn";       // Class Battle is for the teacher's smart board
   const secId = DATA.sections[secIdx].id, hasEx = !!EXTRA[secId];
   if (act === "explore" && !hasEx) act = "learn";
   const seen = new Set(store.get(`seen_${UNIT_ID}`, []));
@@ -591,7 +591,7 @@ function Quiz(sec) {
   document.getElementById("qs").onclick = start;
 }
 
-// =============== 6. CLASS BATTLE (teacher, projector) ===============
+// =============== 6. CLASS BATTLE (teacher, smart board) ===============
 function Battle(sec) {
   const pool = (sec.battle && sec.battle.length ? sec.battle : sec.quiz.map(q => ({ q: q.q, a: q.options[0], fig: q.fig })));
   const DEFAULT = ["Red Team", "Blue Team", "Yellow Team", "Green Team"];
@@ -599,7 +599,7 @@ function Battle(sec) {
 
   function setup() {
     view().innerHTML = `<div class="panel team-setup">${header(sec, "🏆 Class Battle")}
-      <p>For the projector. Teams answer, then the teacher clicks the team that got it right.</p>
+      <p>For the smart board. Teams answer, then the teacher clicks the team that got it right.</p>
       <p><b>How many teams?</b></p>
       <div class="cls-row">${[2, 3, 4].map(k => `<button class="clsbtn ${k === n ? "on" : ""}" data-n="${k}">${k}</button>`).join("")}</div>
       <div>${names.slice(0, n).map((nm, k) => `<div><input data-k="${k}" value="${esc(nm)}" maxlength="18"></div>`).join("")}</div>

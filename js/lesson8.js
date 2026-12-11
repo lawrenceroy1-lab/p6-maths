@@ -1,4 +1,4 @@
-// Unit 8 lesson slides (very simple steps, English and Thai) and easy class games for the projector.
+// Unit 8 lesson slides (very simple steps, English and Thai) and easy class games for the smart board.
 // The pictures come from content/unit08.json, so they are the same pictures as the Unit 8 page.
 
 const view = () => document.getElementById("view");

@@ -189,7 +189,7 @@ table.t th { background: var(--teach-bg); color: var(--title); }
 .feedback.good { color: var(--answer); } .feedback.bad { color: #c62828; }
 .bigscore { font-size: 3em; font-weight: 900; color: var(--title); text-align: center; }
 
-/* ===== Class battle (projector) ===== */
+/* ===== Class battle (smart board) ===== */
 .battle-q { font-size: 1.5em; font-weight: 900; text-align: center; background: #fff; border: 5px solid var(--question); border-radius: var(--radius); padding: 20px; }
 .battle-a { font-size: 1.4em; font-weight: 900; text-align: center; color: var(--answer); background: var(--answer-bg); border: 4px solid var(--answer); border-radius: var(--radius); padding: 12px; margin-top: 12px; }
 .scoreboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0; }
