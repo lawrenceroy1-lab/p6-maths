@@ -137,7 +137,7 @@ async function UnitTest() {
         <li><b>${n} questions</b> from the whole unit</li>
         <li><b>${TEST_MIN} minutes</b> ⏱️ (the test ends by itself when time is up)</li>
         <li>You can go back and change answers before you press <b>Submit</b></li>
-        <li>Each right answer = <b>10 points</b>. Your score goes on the 🏅 Leaderboard</li>
+        <li>Each right answer = <b>10 points</b>. Your score is saved for your teacher</li>
       </ul>
       ${s ? `<p>Taking the test as <b>${esc(s.name)}</b> (${esc(s.cls)})</p>` : ""}
       ${best ? `<p class="pill">🏅 Your best: <b>${best.score} / ${best.total}</b> in ${fmtTime(best.time)}</p>` : ""}
@@ -203,7 +203,7 @@ async function UnitTest() {
       <div class="bigscore">${score} / ${n}</div>
       <p style="text-align:center;font-weight:900;font-size:1.2em">⭐ ${score * 10} points · ⏱️ ${fmtTime(time)}</p>
       <p style="text-align:center;font-weight:800">${msg}${isBest ? "<br>🏅 Your best score so far!" : ""}</p>
-      <div class="btnrow"><a class="bigbtn dark" href="leaderboard.html?u=${UNIT_ID}">🏅 See the leaderboard</a>
+      <div class="btnrow"><a class="bigbtn dark staff-only" href="leaderboard.html?u=${UNIT_ID}">🏅 See the leaderboard</a>
         <button class="bigbtn green" id="tAgain">Take a new test</button></div>
       <h3 style="margin-top:20px">Check your answers</h3>
       ${qs.map((q, k) => {

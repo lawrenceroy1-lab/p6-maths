@@ -98,4 +98,11 @@ function render() {
 function fmtT(sec) { const m = Math.floor(sec / 60), s = sec % 60; return `${m}:${String(s).padStart(2, "0")}`; }
 
 askName(false);
-loadRows().then(r => { ROWS = r; render(); });
+if (isTeacher()) loadRows().then(r => { ROWS = r; render(); });
+else {
+  // Students never see each other's scores: only teachers and staff can open the leaderboard.
+  document.getElementById("lbUnits").innerHTML = ""; document.getElementById("lbClass").innerHTML = "";
+  document.getElementById("lbView").innerHTML = `<p>🔒 The leaderboard is for teachers only.<span class="th" lang="th">กระดานคะแนนสำหรับคุณครูเท่านั้น</span></p><div class="btnrow"><a class="bigbtn green" href="index.html">⬅ Back to the units</a> <button class="bigbtn dark" id="lbLogin">👩‍🏫 Teacher login</button></div>`;
+  document.getElementById("lbLogin").onclick = () => askName(true);
+}
+function onTeacherLogin() { location.reload(); }

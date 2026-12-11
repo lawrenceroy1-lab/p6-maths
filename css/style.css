@@ -512,3 +512,6 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 }
 /* Some practice sources include the full Thai citation. Let it wrap, not clip. */
 .q-head .badge { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+/* Only teachers and staff see leaderboards and other students' scores */
+html:not(.is-staff) .staff-only { display: none !important; }

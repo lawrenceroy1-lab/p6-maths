@@ -55,7 +55,7 @@ function renderTabs() {
   document.getElementById("unitBar").innerHTML = `
     <button class="ubtn practice ${mode === "practice" ? "on" : ""}" data-m="practice">✏️ ${U("Practice", "ฝึกทำ")}</button>
     <button class="ubtn test ${mode === "test" ? "on" : ""}" data-m="test">📝 ${U("Unit Test", "ทดสอบท้ายบท")}</button>
-    <a class="ubtn board" href="leaderboard.html?u=${UNIT_ID}">🏅 ${U("Leaderboard", "อันดับคะแนน")}</a>${thaiSwitch()}`;
+    <a class="ubtn board staff-only" href="leaderboard.html?u=${UNIT_ID}">🏅 ${U("Leaderboard", "อันดับคะแนน")}</a>${thaiSwitch()}`;
   document.getElementById("thSw").onclick = () => {
     if (window.TEST_RUNNING) return alert("Please finish the Unit Test first.");
     store.set("thai", !thaiOn()); DATA = thaiUnit(RAW); if (typeof BANK !== "undefined") BANK = null; renderTabs(); go();

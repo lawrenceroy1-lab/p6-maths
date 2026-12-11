@@ -61,6 +61,7 @@ function renderStudentBar() {
   const bar = document.getElementById("studentBar");
   if (!bar) return;
   const s = getStudent();
+  document.documentElement.classList.toggle("is-staff", !!(s && s.teacher));
   if (s && s.teacher) {
     bar.innerHTML = `👩‍🏫 <b>${esc(s.name || "T. Roy")}</b> (Teacher) <a class="linkbtn" href="teacher.html">Teacher page</a> <button class="linkbtn" id="changeName">Log out</button>`;
   } else {
