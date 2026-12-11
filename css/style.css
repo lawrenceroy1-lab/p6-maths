@@ -515,3 +515,14 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 
 /* Only teachers and staff see leaderboards and other students' scores */
 html:not(.is-staff) .staff-only { display: none !important; }
+
+/* Back buttons: Back to main page, Back to unit */
+.backbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.backbar.bottom { margin-top: 20px; justify-content: center; }
+.backbtn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0; border: 3px solid var(--line); background: #fff; color: var(--title); border-radius: 999px; padding: 8px 18px; font: inherit; font-size: .8em; font-weight: 900; line-height: 1.25; text-decoration: none; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.08); }
+.backbtn:hover { border-color: var(--teach); }
+.backbtn .th { font-size: .78em; margin-top: 0; }
+.backbtn.unit { background: var(--teach-bg); border-color: var(--teach); }
+@media print { .backbar { display: none !important; } }
+
+.backbtn.try { background: #FFF3E0; border-color: var(--question); }

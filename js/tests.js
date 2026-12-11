@@ -108,11 +108,13 @@ async function Practice() {
       <div class="bigscore">${right} / ${round.length}</div><p style="text-align:center;font-weight:800">${msg}</p>
       <div class="btnrow">
         ${wrong.length ? `<button class="bigbtn orange" id="pWrong">🔁 Try my wrong ones again (${wrong.length})</button>` : ""}
+        <button class="bigbtn" id="pSame">🔁 Try these ${round.length} again</button>
         <button class="bigbtn green" id="pMore">Next ${PRACTICE_N} questions ▶</button>
         <button class="bigbtn dark" id="pTest">📝 I'm ready for the Unit Test</button>
       </div></div>`;
     const w = document.getElementById("pWrong");
     if (w) w.onclick = () => start(shuffle(wrong.map(x => bank[x.id])));
+    document.getElementById("pSame").onclick = () => start(shuffle(round.map(x => bank[x.id])));
     document.getElementById("pMore").onclick = () => start(pickRound());
     document.getElementById("pTest").onclick = () => { mode = "test"; renderTabs(); go(); };
   }

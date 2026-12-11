@@ -59,7 +59,7 @@ Do this once. It takes about 5 minutes.
 - The PIN is remembered only until the browser is closed.
 
 ## Staff logins (code v7, added 25 Nov 2026)
-Jaa, Aor, Kong, Lookpat and Yo tap "Teacher login", type their name, then the staff password.
+Jaa, Aor, Paew, Kong, Lookpat and Yo tap "Teacher login", type their name, then the staff password.
 1. In the sheet, open the **Settings** tab. Type `Staff PIN` in cell A3 and the staff password in cell **B3**.
 2. Extensions > Apps Script. Select all the old code, delete it, paste the whole new `Code.gs`, then Save.
 3. Deploy > Manage deployments > pencil (Edit) > Version: **New version** > Deploy. The link stays the same, so config.js does not change.

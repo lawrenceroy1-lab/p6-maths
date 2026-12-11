@@ -75,6 +75,18 @@ function renderTabs() {
     `<button class="act ${a.id === act ? "on" : ""} ${seen.has(secId + ":" + a.id) ? "seen" : ""}" data-a="${a.id}"><span class="e">${a.e}</span>${U(a.name, a.th)}</button>`).join("");
   document.querySelectorAll(".act").forEach(b => b.onclick = () => { act = b.dataset.a; renderTabs(); go(); });
   if (typeof renderPilotBar === "function") renderPilotBar();
+  renderBackBars();
+}
+// Back to main page (always) and Back to unit (when inside Practice, Unit Test, a lesson or an activity other than Learn)
+function renderBackBars() {
+  const inside = !!mode || act !== "learn";
+  const canRetry = mode === "practice" || (!mode && ["guided", "flash", "match", "quiz"].includes(act));   // not the Unit Test, that is one go
+  const bar = bottom => `<div class="backbar no-print${bottom ? " bottom" : ""}"><a class="backbtn" href="index.html" data-main>⬅ ${U("All units", "ทุกหน่วย")}</a>${inside ? `<button class="backbtn unit" data-unit>⬅ ${U("Back to unit", "กลับหน้าบทเรียน")}</button>` : ""}${canRetry ? `<button class="backbtn try" data-try>🔁 ${U("Try again", "ลองอีกครั้ง")}</button>` : ""}</div>`;
+  document.getElementById("backTop").innerHTML = bar(false);
+  document.getElementById("backBottom").innerHTML = bar(true);
+  document.querySelectorAll("[data-main]").forEach(a => a.onclick = e => { if (window.TEST_RUNNING && !confirm("Leave the Unit Test? Your answers will be lost.")) e.preventDefault(); });
+  document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => go());   // starts this activity again from the beginning
+  document.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => { if (window.TEST_RUNNING && !confirm("Leave the Unit Test? Your answers will be lost.")) return; mode = ""; act = "learn"; renderTabs(); go(); });
 }
 
 function go() {

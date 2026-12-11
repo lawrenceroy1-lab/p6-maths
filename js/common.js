@@ -35,7 +35,7 @@ function getStudent() {
 function isTeacher() { const s = getStudent(); return !!(s && s.teacher); }
 function teacherPin() { try { return sessionStorage.getItem("tpin") || ""; } catch (e) { return ""; } }
 function teacherWho() { try { return sessionStorage.getItem("twho") || ""; } catch (e) { return ""; } }
-// Staff (Jaa, Aor, Kong, Lookpat, Yo) use the Teacher login button: their name + the staff password.
+// Staff (Jaa, Aor, Paew, Kong, Lookpat, Yo) use the Teacher login button: their name + the staff password.
 // The password is checked by Google (Code.gs v7), never stored in this file.
 
 async function loadClassLists() {
@@ -201,7 +201,7 @@ function askName(force) {
     screen = "teacher";
     wrap.innerHTML = `<div class="modal-box">
       <h2>👩‍🏫 Teacher login</h2><p>Type your name and password.</p>
-      <input id="tWho" maxlength="20" placeholder="Your name (Kong, Lookpat, Yo…)" autocomplete="off" autocapitalize="words">
+      <input id="tWho" maxlength="20" placeholder="Your name (Paew, Kong, Lookpat, Yo…)" autocomplete="off" autocapitalize="words">
       <input id="tPin" type="password" maxlength="20" placeholder="Password" autocomplete="off">
       <div class="btnrow"><button class="bigbtn dark" id="tGo">Log in</button></div>
       <p class="err" id="tErr"></p>
@@ -269,6 +269,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
   const names = { index: "Home", leaderboard: "Leaderboard", teacher: "Teacher page", unit: "", lesson: "Lesson", lesson7: "Lesson", lesson8: "Lesson", activity: "" };
   if (names[page]) trackUse(names[page]);
+});
+
+// ---------- Back buttons ----------
+// "Back to main page" on every page; "Back to unit" where a unit is known. Unit pages build their own (unit.js).
+function backT(en, th) { return (typeof thaiOn === "function" && !thaiOn()) ? en : `${en}<span class="th" lang="th">${th}</span>`; }
+function backBarHtml(unitHref, bottom) {
+  return `<div class="backbar no-print${bottom ? " bottom" : ""}"><a class="backbtn" href="index.html">⬅ ${backT("All units", "ทุกหน่วย")}</a>${unitHref ? `<a class="backbtn unit" href="${unitHref}">⬅ ${backT("Back to unit", "กลับหน้าบทเรียน")}</a>` : ""}</div>`;
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
+  if (!["leaderboard", "teacher", "activity", "lesson", "lesson7", "lesson8"].includes(page)) return;
+  const u = page === "lesson7" ? "07" : page === "lesson8" ? "08" : (new URLSearchParams(location.search).get("u") || "");
+  const href = /^(\d\d|review)$/.test(u) ? `unit.html?u=${u}` : "";
+  const head = document.querySelector(".unit-head"), wrap = document.querySelector("main.wrap");
+  if (head) head.insertAdjacentHTML("beforebegin", backBarHtml(href, false));
+  const foot = document.querySelector(".footer");
+  if (wrap && foot) foot.insertAdjacentHTML("beforebegin", backBarHtml(href, true));
 });
 
 // ---------- Scores ----------
