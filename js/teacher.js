@@ -36,7 +36,7 @@ function bestTests(rows) {
 }
 
 function draw() {
-  const rows = T_ROWS.filter(r => r.cls === tClass);
+  const rows = T_ROWS.filter(r => r.cls === tClass && r.activity !== "Login");
   const best = bestTests(rows);
   const names = (T_LISTS[tClass] || []).map(itemName);
   rows.forEach(r => { if (!names.includes(r.name)) names.push(r.name); });   // anyone not on the list still shows

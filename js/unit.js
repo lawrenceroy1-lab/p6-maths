@@ -80,6 +80,7 @@ function renderTabs() {
 function go() {
   if (cleanup) { cleanup(); cleanup = null; }
   writeHash();
+  { const a = ACTS.find(x => x.id === act); trackUse(`U${Number(UNIT_ID) || "R"} ` + (mode === "practice" ? "Practice" : mode === "test" ? "Unit Test" : mode === "lesson" ? "Lesson" : (a ? a.name : act))); }
   if (mode === "practice") Practice();
   else if (mode === "test") UnitTest();
   else if (mode === "lesson") PilotLesson();

@@ -63,10 +63,11 @@ function renderStudentBar() {
   const s = getStudent();
   document.documentElement.classList.toggle("is-staff", !!(s && s.teacher));
   if (s && s.teacher) {
-    bar.innerHTML = `👩‍🏫 <b>${esc(s.name || "T. Roy")}</b> (Teacher) <a class="linkbtn" href="teacher.html">Teacher page</a> <button class="linkbtn" id="changeName">Log out</button>`;
+    bar.innerHTML = `👩‍🏫 <b>${esc(s.name || "T. Roy")}</b> (Teacher) <a class="linkbtn" href="teacher.html">Teacher page</a> ${s.name === "T. Roy" ? `<a class="linkbtn" href="activity.html">Activity log</a> ` : ""}<button class="linkbtn" id="changeName">Log out</button>`;
   } else {
     bar.innerHTML = s ? `👋 Hi <b>${esc(s.name)}</b> (${esc(s.cls)}) <button class="linkbtn" id="changeName">Not you? Change name</button>` : "";
   }
+  logStudentLogin();
   const btn = document.getElementById("changeName");
   if (btn) btn.onclick = () => {
     if (s && s.teacher) { try { sessionStorage.removeItem("tpin"); sessionStorage.removeItem("twho"); } catch (e) { } store.set("student", null); location.href = "index.html"; return; }
@@ -218,6 +219,7 @@ function askName(force) {
       if (!r.ok) { err.textContent = r.error || "Wrong password."; return; }
       try { sessionStorage.setItem("tpin", pin.value.trim()); sessionStorage.setItem("twho", w); } catch (e) { }
       store.set("student", { name: r.name || "T. Roy", cls: "Teacher", teacher: true, v: 2 });
+      if ((r.name || "T. Roy") !== "T. Roy") logEvent({ name: r.name, cls: "Staff", activity: "Staff Login", section: SITE_LABEL });
       wrap.remove(); renderStudentBar();
       if (typeof onTeacherLogin === "function") onTeacherLogin(r);
     };
@@ -229,12 +231,56 @@ function askName(force) {
   drawClass();
 }
 
+// ---------- Activity log (only T. Roy can read it, on activity.html) ----------
+// Every student login, every staff login, how long staff stay and what they use, and staff quiz scores.
+// They are sent to the same Google Sheet as the scores, as rows with their own activity names.
+const SITE_LABEL = "Maths";
+function isRoy() { const s = getStudent(); return !!(s && s.teacher && s.name === "T. Roy"); }
+function isStaffNotRoy() { const s = getStudent(); return !!(s && s.teacher && s.name !== "T. Roy"); }
+function logEvent(row) {
+  if (!SHEET_URL) return;
+  const full = Object.assign({ datetime: new Date().toLocaleString("en-GB"), unit: "", section: "", score: 0, total: 0, time: 0 }, row);
+  const body = JSON.stringify(full);
+  try { if (navigator.sendBeacon && navigator.sendBeacon(SHEET_URL, new Blob([body], { type: "text/plain;charset=utf-8" }))) return; } catch (e) { }
+  try { fetch(SHEET_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }); } catch (e) { }
+}
+function logStudentLogin() {
+  const s = getStudent(); if (!s || s.teacher) return;
+  try { if (sessionStorage.getItem("loggedIn") === "1") return; sessionStorage.setItem("loggedIn", "1"); } catch (e) { }
+  logEvent({ name: s.name, cls: s.cls, activity: "Login", section: SITE_LABEL });
+}
+const useSet = [];
+let visibleSince = document.visibilityState === "visible" ? Date.now() : 0, activeMs = 0;
+function trackUse(label) { if (isStaffNotRoy() && label && !useSet.includes(label)) useSet.push(label); }
+function flushStaffVisit() {
+  if (!isStaffNotRoy()) return;
+  if (visibleSince) { activeMs += Date.now() - visibleSince; visibleSince = 0; }
+  const secs = Math.round(activeMs / 1000);
+  if (secs < 3 && !useSet.length) return;
+  const s = getStudent();
+  logEvent({ name: s.name, cls: "Staff", activity: "Staff Visit", section: (SITE_LABEL + ": " + useSet.join(", ")).slice(0, 60), time: secs });
+  activeMs = 0; useSet.length = 0;
+  if (document.visibilityState === "visible") visibleSince = Date.now();
+}
+setInterval(() => { if (document.visibilityState === "visible") flushStaffVisit(); }, 60000);   // so nothing is lost if a tab is closed suddenly
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushStaffVisit(); else if (!visibleSince) visibleSince = Date.now(); });
+window.addEventListener("pagehide", flushStaffVisit);
+document.addEventListener("DOMContentLoaded", () => {
+  const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
+  const names = { index: "Home", leaderboard: "Leaderboard", teacher: "Teacher page", unit: "", lesson: "Lesson", lesson7: "Lesson", lesson8: "Lesson", activity: "" };
+  if (names[page]) trackUse(names[page]);
+});
+
 // ---------- Scores ----------
 // Every result is saved in the browser first, then sent to the Google Sheet.
 // If sending fails, it stays in the queue and is tried again next time.
 function saveScore(r) {
   const s = getStudent() || { name: "Guest", cls: "-" };
-  if (s.teacher) return;               // the teacher's own practice does not go on the leaderboard
+  if (s.teacher && s.name === "T. Roy") return;   // T. Roy's own practice is not recorded
+  if (s.teacher) {                                 // staff results go in the activity log, never on the leaderboard
+    logEvent({ name: s.name, cls: "Staff", unit: r.unit, section: r.section, activity: ("Staff: " + r.activity).slice(0, 30), score: r.score, total: r.total, time: r.time });
+    return;
+  }
   const row = {
     datetime: new Date().toLocaleString("en-GB"),
     name: s.name, cls: s.cls,
