@@ -22,7 +22,7 @@
   const COLORS = ["#E53935", "#1E88E5", "#1f2a44", "#2E7D32", "#FB8C00"];
   bar.innerHTML = COLORS.map((c, i) => `<button data-c="${c}" class="${i === 0 ? "on" : ""}" title="Pen"><span class="dp-dot" style="background:${c}"></span></button>`).join("")
     + `<button data-w="4" title="Thin">✒️</button><button data-w="9" class="on" title="Thick">🖍️</button>`
-    + `<button data-e="1" title="Eraser">🧽</button><button data-pass="1" title="Click buttons on the page, keep the writing">👆 Click page</button><button data-undo="1" title="Undo the last line">↩ Undo</button><button data-clear="1" title="Clear all">🧹 Clear</button><button data-close="1" title="Stop drawing">✖ Close</button>`;
+    + `<button data-e="1" title="Eraser">🧽</button><button data-pass="1" title="Click buttons on the page, keep the writing">👆 Click page</button><button data-undo="1" title="Undo the last mark or restore a cleared drawing">↩ Undo</button><button data-clear="1" title="Clear all">🧹 Clear</button><button data-close="1" title="Stop drawing">✖ Close</button>`;
   const launch = document.createElement("div");
   launch.className = "dp-launch no-print";
   launch.append(btn);
@@ -33,7 +33,7 @@
 
   const ctx = cv.getContext("2d");
   let color = COLORS[0], width = 9, erase = false, down = false, last = null;
-  let strokes = [], cur = null;   // every line is remembered so Undo can take back the last one
+  let strokes = [], cur = null, beforeClear = null;   // every line is remembered so Undo can take back the last one
   function size() {
     const r = window.devicePixelRatio || 1, img = cv.width ? ctx.getImageData(0, 0, cv.width, cv.height) : null;
     cv.width = innerWidth * r; cv.height = innerHeight * r;
@@ -54,10 +54,17 @@
   function line(a, b) { style(); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
   function dot(p) { style(); ctx.beginPath(); ctx.arc(p[0], p[1], (erase ? 34 : width) / 2, 0, Math.PI * 2); ctx.fill(); }
   function wipe() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); ctx.restore(); }
-  function clear() { wipe(); strokes = []; cur = null; }
+  function clear() { wipe(); strokes = []; cur = null; beforeClear = null; }
+  // The visible Clear button is reversible; lesson/overlay teardown still performs a hard clear.
+  function clearByUser() {
+    if (strokes.length) beforeClear = strokes;
+    wipe(); strokes = []; cur = null;
+  }
   function undo() {
-    if (!strokes.length) return;
-    strokes.pop(); wipe();
+    if (strokes.length) strokes.pop();
+    else if (beforeClear) { strokes = beforeClear; beforeClear = null; }
+    else return;
+    wipe();
     const keep = [color, width, erase];
     strokes.forEach(s => { color = s.c; width = s.w; erase = s.e; dot(s.p[0]); for (let i = 1; i < s.p.length; i++) line(s.p[i - 1], s.p[i]); });
     [color, width, erase] = keep;
@@ -72,7 +79,7 @@
     if (b.dataset.e) { erase = true; bar.querySelectorAll("[data-c],[data-e]").forEach(x => x.classList.toggle("on", x === b)); }
     if (b.dataset.pass) { const p = document.body.classList.toggle("dp-pass"); b.classList.toggle("on", p); b.textContent = p ? "✏️ Write again" : "👆 Click page"; }
     if (b.dataset.undo) undo();
-    if (b.dataset.clear) clear();
+    if (b.dataset.clear) clearByUser();
     if (b.dataset.close) { document.body.classList.remove("dp-on", "dp-pass"); const pb = bar.querySelector("[data-pass]"); pb.classList.remove("on"); pb.textContent = "👆 Click page"; clear(); }
   });
   window.DrawPad = { clear };

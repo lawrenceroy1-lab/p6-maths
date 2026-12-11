@@ -81,7 +81,7 @@ function renderTabs() {
 function renderBackBars() {
   const inside = !!mode || act !== "learn";
   const canRetry = mode === "practice" || (!mode && ["guided", "flash", "match", "quiz"].includes(act));   // not the Unit Test, that is one go
-  const bar = bottom => `<div class="backbar no-print${bottom ? " bottom" : ""}"><a class="backbtn" href="index.html" data-main>⬅ ${U("All units", "ทุกหน่วย")}</a>${inside ? `<button class="backbtn unit" data-unit>⬅ ${U("Back to unit", "กลับหน้าบทเรียน")}</button>` : ""}${canRetry ? `<button class="backbtn try" data-try>🔁 ${U("Try again", "ลองอีกครั้ง")}</button>` : ""}</div>`;
+  const bar = bottom => `<div class="backbar no-print${bottom ? " bottom" : ""}"><a class="backbtn" href="index.html#all-units" data-main>⬅ ${U("All units", "ทุกหน่วย")}</a>${inside ? `<button class="backbtn unit" data-unit>⬅ ${U("Back to unit", "กลับหน้าบทเรียน")}</button>` : ""}${canRetry ? `<button class="backbtn try" data-try>🔁 ${U("Try again", "ลองอีกครั้ง")}</button>` : ""}</div>`;
   document.getElementById("backTop").innerHTML = bar(false);
   document.getElementById("backBottom").innerHTML = bar(true);
   document.querySelectorAll("[data-main]").forEach(a => a.onclick = e => { if (window.TEST_RUNNING && !confirm("Leave the Unit Test? Your answers will be lost.")) e.preventDefault(); });
