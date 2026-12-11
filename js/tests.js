@@ -32,7 +32,7 @@ function unitHead(title, sub) {
 }
 
 function noBank() {
-  view().innerHTML = `<div class="panel"><p>Practice and the Unit Test for this unit are coming soon 🙂</p></div>`;
+  view().innerHTML = `<div class="panel"><p>Could not load the Practice and Unit Test. Please refresh the page 🙂</p></div>`;
 }
 
 // =============== PRACTICE ===============

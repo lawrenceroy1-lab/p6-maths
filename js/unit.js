@@ -36,7 +36,7 @@ fetch(`content/unit${UNIT_ID}.json`, { cache: "no-cache" })
     go();
   })
   .catch(() => {
-    document.getElementById("unitTitle").textContent = "This unit is coming soon 🙂";
+    document.getElementById("unitTitle").textContent = "Could not load this unit. Please check your internet and refresh the page 🙂";
   });
 askName(false);
 

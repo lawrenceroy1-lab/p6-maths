@@ -120,3 +120,7 @@ html.season-ny[data-u="review"] .unit-head::after{background-image:url("../img/s
 html.season-ny .hero { padding-right: 30px; min-height: 0; }
 html.season-ny .hero::after { display: none; }
 @media (max-width: 720px) { html.season-ny .hero { padding: 26px 18px 20px; } }
+
+/* Arts: units already taught in Semester 1 are not shown, so every card on the page opens */
+.unit-card.done { display: none !important; }
+html.season-xmas .hero h1, html.season-ny .hero h1 { text-wrap: balance; }

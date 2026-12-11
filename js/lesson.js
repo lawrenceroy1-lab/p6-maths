@@ -208,7 +208,7 @@ document.addEventListener("keydown", e => {
 renderStudentBar();
 const get = f => fetch(`content/${f}`, { cache: "no-cache" }).then(r => (r.ok ? r.json() : null)).catch(() => null);
 Promise.all([get(`lesson${UID}.json`), get(`unit${UID}.json`), get(`bank${UID}.json`), get(`th${UID}.json`)]).then(([les, unit, bank, th]) => {
-  if (!les || !unit) { view().innerHTML = `<div class="panel"><p>This lesson is coming soon 🙂</p></div>`; return; }
+  if (!les || !unit) { view().innerHTML = `<div class="panel"><p>Could not load this lesson. Please refresh the page 🙂</p></div>`; return; }
   LES = les; UNIT = unit; BANKQ = bank ? bank.questions : []; THD = th || {};
   document.title = `Unit ${Number(UID)} Lesson and Games | P.6 Maths with T. Roy`;
   document.getElementById("lTitle").innerHTML = `${les.icon} Unit ${Number(UID)}: ${esc(unit.title)}, Lesson and Games<span class="th" lang="th">บทที่ ${Number(UID)}: ${les.th_title} บทเรียนและเกม</span>`;
