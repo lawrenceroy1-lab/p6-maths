@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" font-family="Arial, sans-serif" font-size="17" font-weight="700">
+<rect width="600" height="470" fill="#fff"/>
+<g transform="translate(300 230)" fill="none" stroke-width="46">
+<path d="M0 -160 A160 160 0 0 1 160 0" stroke="#e57373"/>
+<path d="M160 0 A160 160 0 0 1 0 160" stroke="#81c784"/>
+<path d="M0 160 A160 160 0 0 1 -99.8 125.1" stroke="#ffb74d"/>
+<path d="M-99.8 125.1 A160 160 0 0 1 0 -160" stroke="#9fa8da"/>
+</g>
+<g text-anchor="middle" fill="#1f2a5a">
+<text x="300" y="225" font-size="24">About 28 days</text><text x="300" y="252" font-size="15" font-weight="400">(about 1 month)</text>
+<text x="480" y="40">Menstrual phase</text><text x="480" y="60" font-size="14" font-weight="400">period, 3 to 7 days</text>
+<text x="500" y="420">Follicular phase</text><text x="500" y="440" font-size="14" font-weight="400">egg ripens, about 7 days</text>
+<text x="250" y="440">Ovulation</text><text x="250" y="460" font-size="14" font-weight="400">egg released, about 3 days</text>
+<text x="85" y="60">Luteal phase</text><text x="85" y="80" font-size="14" font-weight="400">about 11 days</text>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" font-family="Arial, sans-serif" font-size="18" font-weight="700">
+<rect width="600" height="270" fill="#fff"/>
+<g text-anchor="middle">
+<ellipse cx="100" cy="100" rx="62" ry="58" fill="#d9534f"/><ellipse cx="100" cy="100" rx="28" ry="25" fill="#b5303f"/>
+<text x="100" y="200" fill="#b5303f">Red blood cell</text><text x="100" y="225" fill="#1f2a5a" font-size="15" font-weight="400">carries oxygen</text>
+<circle cx="300" cy="100" r="78" fill="#eef0f7" stroke="#8c93b0" stroke-width="3"/><path d="M265 80 q20 -30 45 -5 q25 -15 30 15 q5 30 -25 30 q-15 20 -35 0 q-30 -5 -15 -40z" fill="#8e6cc7"/>
+<text x="300" y="215" fill="#5d4593">White blood cell</text><text x="300" y="240" fill="#1f2a5a" font-size="15" font-weight="400">fights germs</text>
+<g fill="#e8a33d"><ellipse cx="480" cy="90" rx="14" ry="8"/><ellipse cx="515" cy="110" rx="12" ry="7"/><ellipse cx="490" cy="125" rx="13" ry="7"/></g>
+<text x="500" y="200" fill="#b8741a">Platelets</text><text x="500" y="225" fill="#1f2a5a" font-size="15" font-weight="400">stop bleeding</text>
+</g>
+</svg>

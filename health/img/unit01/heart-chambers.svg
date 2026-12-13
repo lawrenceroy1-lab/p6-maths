@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" font-family="Arial, sans-serif" font-size="18" font-weight="700">
+<rect width="560" height="470" fill="#fff"/>
+<text x="280" y="28" text-anchor="middle" fill="#1f2a5a" font-size="16" font-weight="400">(Like looking at a person facing you: their right side is on YOUR left.)</text>
+<path d="M280 395 C140 330 70 250 70 160 C70 95 120 55 175 55 C225 55 260 85 280 115 C300 85 335 55 385 55 C440 55 490 95 490 160 C490 250 420 330 280 395z" fill="#fbe4e4" stroke="#b5303f" stroke-width="4"/>
+<line x1="280" y1="115" x2="280" y2="385" stroke="#b5303f" stroke-width="4"/>
+<line x1="85" y1="185" x2="475" y2="185" stroke="#b5303f" stroke-width="4"/>
+<g text-anchor="middle">
+<rect x="110" y="105" width="150" height="62" rx="12" fill="#5b8fd9"/><text x="185" y="132" fill="#fff">Right atrium</text><text x="185" y="155" fill="#fff" font-size="14" font-weight="400">used blood in</text>
+<rect x="300" y="105" width="150" height="62" rx="12" fill="#d9534f"/><text x="375" y="132" fill="#fff">Left atrium</text><text x="375" y="155" fill="#fff" font-size="14" font-weight="400">blood from lungs</text>
+<rect x="110" y="215" width="150" height="62" rx="12" fill="#3f6fb8"/><text x="185" y="242" fill="#fff">Right ventricle</text><text x="185" y="265" fill="#fff" font-size="14" font-weight="400">pumps to lungs</text>
+<rect x="300" y="215" width="150" height="62" rx="12" fill="#b5303f"/><text x="375" y="242" fill="#fff">Left ventricle</text><text x="375" y="265" fill="#fff" font-size="14" font-weight="400">pumps to body</text>
+</g>
+<g fill="#1f2a5a" font-size="15" font-weight="400">
+<rect x="40" y="425" width="20" height="20" rx="4" fill="#3f6fb8"/><text x="68" y="441">blue = carbon dioxide-rich blood</text>
+<rect x="320" y="425" width="20" height="20" rx="4" fill="#b5303f"/><text x="348" y="441">red = oxygen-rich blood</text>
+</g>
+</svg>

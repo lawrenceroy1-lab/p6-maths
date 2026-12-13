@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" font-family="Arial, sans-serif" font-size="17" font-weight="700">
+<rect width="520" height="440" fill="#fff"/>
+<!-- head -->
+<path d="M200 30 q60 -30 120 0 q20 20 18 60 q-4 30 -25 50 l0 25 h-106 l0 -25 q-21 -20 -25 -50 q-2 -40 18 -60z" fill="#fde3cf" stroke="#c98b63" stroke-width="3"/>
+<path d="M260 62 l-12 34 h24z" fill="#f6c9a8" stroke="#c98b63" stroke-width="3"/>
+<!-- body -->
+<path d="M150 170 q110 -18 220 0 l20 250 h-260z" fill="#fff4ec" stroke="#c98b63" stroke-width="3"/>
+<!-- trachea -->
+<rect x="250" y="110" width="20" height="120" rx="8" fill="#9ad0f5" stroke="#2b7bb9" stroke-width="3"/>
+<path d="M260 228 l-36 30 M260 228 l36 30" stroke="#2b7bb9" stroke-width="10" stroke-linecap="round" fill="none"/>
+<!-- lungs -->
+<path d="M222 205 q-70 10 -72 120 q0 45 40 40 q40 -5 44 -40z" fill="#f7a6b6" stroke="#c0395b" stroke-width="3"/>
+<path d="M298 205 q70 10 72 120 q0 45 -40 40 q-40 -5 -44 -40z" fill="#f7a6b6" stroke="#c0395b" stroke-width="3"/>
+<!-- alveoli dots -->
+<g fill="#e0607e"><circle cx="190" cy="300" r="5"/><circle cx="202" cy="320" r="5"/><circle cx="182" cy="330" r="5"/><circle cx="330" cy="300" r="5"/><circle cx="318" cy="320" r="5"/><circle cx="338" cy="330" r="5"/></g>
+<!-- diaphragm -->
+<path d="M150 385 q110 -45 220 0" stroke="#7a4fc4" stroke-width="7" fill="none" stroke-linecap="round"/>
+<!-- labels -->
+<g fill="#1f2a5a">
+<line x1="275" y1="80" x2="400" y2="60" stroke="#1f2a5a" stroke-width="2"/><text x="405" y="65">Nose</text>
+<line x1="270" y1="150" x2="400" y2="140" stroke="#1f2a5a" stroke-width="2"/><text x="405" y="145">Trachea</text>
+<line x1="360" y1="270" x2="420" y2="250" stroke="#1f2a5a" stroke-width="2"/><text x="425" y="255">Lung</text>
+<line x1="338" y1="330" x2="420" y2="320" stroke="#1f2a5a" stroke-width="2"/><text x="425" y="318">Alveoli</text><text x="425" y="338" font-size="14" font-weight="400">(tiny air sacs)</text>
+<line x1="160" y1="380" x2="60" y2="410" stroke="#1f2a5a" stroke-width="2"/><text x="10" y="432">Diaphragm</text>
+</g>
+</svg>

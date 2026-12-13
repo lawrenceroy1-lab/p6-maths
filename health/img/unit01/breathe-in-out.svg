@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 380" font-family="Arial, sans-serif" font-size="17" font-weight="700">
+<rect width="620" height="380" fill="#fff"/>
+<g>
+<text x="155" y="32" text-anchor="middle" fill="#1f7a3e" font-size="21">Breathing IN</text>
+<rect x="148" y="50" width="14" height="70" rx="6" fill="#9ad0f5" stroke="#2b7bb9" stroke-width="3"/>
+<path d="M155 30" />
+<path d="M148 120 q-95 5 -95 120 q0 50 50 45 q45 -5 45 -45z" fill="#f7a6b6" stroke="#c0395b" stroke-width="3"/>
+<path d="M162 120 q95 5 95 120 q0 50 -50 45 q-45 -5 -45 -45z" fill="#f7a6b6" stroke="#c0395b" stroke-width="3"/>
+<path d="M40 315 q115 -10 230 0" stroke="#7a4fc4" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M155 295 v40 m-10 -12 l10 12 l10 -12" stroke="#7a4fc4" stroke-width="4" fill="none"/>
+<path d="M120 60 l25 0 m-10 -8 l10 8 l-10 8" stroke="#1f7a3e" stroke-width="4" fill="none"/>
+<text x="20" y="66" fill="#1f7a3e" font-size="15">oxygen in</text>
+<text x="155" y="362" text-anchor="middle" fill="#1f2a5a" font-size="15">Lungs get bigger. Diaphragm moves down.</text>
+</g>
+<line x1="310" y1="20" x2="310" y2="360" stroke="#d9dde8" stroke-width="2" stroke-dasharray="6 6"/>
+<g transform="translate(310 0)">
+<text x="155" y="32" text-anchor="middle" fill="#b23b2c" font-size="21">Breathing OUT</text>
+<rect x="148" y="50" width="14" height="90" rx="6" fill="#9ad0f5" stroke="#2b7bb9" stroke-width="3"/>
+<path d="M148 140 q-65 5 -65 95 q0 40 35 36 q30 -4 30 -36z" fill="#f7a6b6" stroke="#c0395b" stroke-width="3"/>
+<path d="M162 140 q65 5 65 95 q0 40 -35 36 q-30 -4 -30 -36z" fill="#f7a6b6" stroke="#c0395b" stroke-width="3"/>
+<path d="M60 300 q95 -50 190 0" stroke="#7a4fc4" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M155 320 v-40 m-10 12 l10 -12 l10 12" stroke="#7a4fc4" stroke-width="4" fill="none"/>
+<path d="M145 60 l-25 0 m10 -8 l-10 8 l10 8" stroke="#b23b2c" stroke-width="4" fill="none"/>
+<text x="112" y="66" fill="#b23b2c" font-size="15" text-anchor="end">CO₂ out</text>
+<text x="155" y="362" text-anchor="middle" fill="#1f2a5a" font-size="15">Lungs get smaller. Diaphragm moves up.</text>
+</g>
+</svg>

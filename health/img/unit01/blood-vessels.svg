@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" font-family="Arial, sans-serif" font-size="18" font-weight="700">
+<rect width="600" height="300" fill="#fff"/>
+<g text-anchor="middle">
+<circle cx="100" cy="110" r="70" fill="#d9534f"/><circle cx="100" cy="110" r="38" fill="#ffd9d9"/>
+<text x="100" y="215" fill="#b5303f">Artery</text><text x="100" y="240" fill="#1f2a5a" font-size="15" font-weight="400">thick wall</text><text x="100" y="262" fill="#1f2a5a" font-size="15" font-weight="400">FROM the heart</text>
+<circle cx="300" cy="110" r="62" fill="#5b8fd9"/><circle cx="300" cy="110" r="48" fill="#dce8fa"/>
+<text x="300" y="215" fill="#3f6fb8">Vein</text><text x="300" y="240" fill="#1f2a5a" font-size="15" font-weight="400">thin wall</text><text x="300" y="262" fill="#1f2a5a" font-size="15" font-weight="400">BACK to the heart</text>
+<circle cx="500" cy="110" r="12" fill="#a24d93"/><circle cx="500" cy="110" r="7" fill="#f2dbef"/>
+<text x="500" y="215" fill="#a24d93">Capillary</text><text x="500" y="240" fill="#1f2a5a" font-size="15" font-weight="400">very tiny</text><text x="500" y="262" fill="#1f2a5a" font-size="15" font-weight="400">reaches every cell</text>
+</g>
+</svg>
