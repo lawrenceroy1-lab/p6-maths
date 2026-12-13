@@ -1,0 +1,290 @@
+/* ==========================================================
+   T. Roy class sites: ONE shared look (13 Dec 2026).
+   The same file is used by Maths, Arts, English and Health.
+   Load it LAST on every page. It only changes the look:
+   no scripts, scores or logins depend on it.
+
+   Blend: the clean Apple-style English site (glass top bar,
+   big headlines, white space, rounded tiles, black leaderboard
+   band) + the Maths site (Plus Jakarta Sans, colourful unit
+   cards, 3D icons, festive greeting, back buttons).
+
+   Colour meanings never change:
+   orange = question, yellow = hint, green = answer,
+   blue = teaching, dark blue = titles.
+
+   Each subject has its own accent colour (set on <html data-subject>):
+   Maths blue, Arts pink, English purple, Health teal.
+   ========================================================== */
+
+:root {
+  --question: #e8590c;  --question-bg: #fff4ec;
+  --hint: #f5b800;      --hint-bg: #fff9e0;
+  --answer: #248a3d;    --answer-bg: #effaf2;
+  --teach: #1e6fe0;     --teach-bg: #eef5ff;
+  --title: #0d2b6b;
+  --ink: #1d2433;
+  --muted: #667085;
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --line: #e4e7ee;
+  --radius: 22px;
+  --font: "Plus Jakarta Sans", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --shadow-s: 0 1px 2px rgba(16,24,40,.05), 0 4px 14px rgba(16,24,40,.06);
+  --shadow-m: 0 2px 6px rgba(16,24,40,.05), 0 12px 32px rgba(16,24,40,.09);
+  --shadow-l: 0 4px 10px rgba(16,24,40,.07), 0 22px 50px rgba(16,24,40,.14);
+  --acc: #2563eb; --acc2: #06b6d4; --acc-ink: #1d4ed8; --acc-bg: #eef4ff;
+}
+html[data-subject="maths"]   { --acc: #2563eb; --acc2: #06b6d4; --acc-ink: #1d4ed8; --acc-bg: #eef4ff; }
+html[data-subject="arts"]    { --acc: #db2777; --acc2: #f59e0b; --acc-ink: #be185d; --acc-bg: #fdf0f6; }
+html[data-subject="english"] { --acc: #7c3aed; --acc2: #2563eb; --acc-ink: #6d28d9; --acc-bg: #f4efff; }
+html[data-subject="health"]  { --acc: #0d9488; --acc2: #16a34a; --acc-ink: #0f766e; --acc-bg: #ecfaf7; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body {
+  font-family: var(--font); background: var(--bg); color: var(--ink);
+  -webkit-font-smoothing: antialiased; letter-spacing: -.005em; line-height: 1.5;
+}
+h1, h2, h3 { color: var(--title); font-weight: 800; letter-spacing: -.02em; font-family: var(--font); }
+a { color: var(--acc-ink); }
+:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+.th { color: #0b7a6c; font-weight: 600; }
+.wrap { max-width: 1100px; padding-top: 4px; }
+
+/* 3D icons (made by js/icons.js) */
+img.fx { width: 1.3em; height: 1.3em; vertical-align: -.28em; margin-right: .32em; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(16,32,80,.16)); }
+.tab .e img.fx, .act .e img.fx, .e > img.fx { width: 1.15em; height: 1.15em; margin: 0; vertical-align: top; }
+h1 img.fx, h2 img.fx { width: 1.1em; height: 1.1em; }
+.backbtn img.fx, .tbtn img.fx, .r-pill img.fx { width: 1.05em; height: 1.05em; margin-right: .25em; }
+
+/* ==========================================================
+   TOP BAR: the same on every page of every site.
+   Left: the subject name (tap = home page).
+   Right: who is using the site (and Change / Log out).
+   Nothing else lives here.
+   ========================================================== */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px;
+  min-height: 60px; padding: 8px max(16px, calc((100vw - 1100px) / 2));
+  background: rgba(251,251,253,.84) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  color: var(--ink); border-bottom: 1px solid rgba(0,0,0,.08) !important; box-shadow: none !important;
+}
+.topbar a { color: var(--ink); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: .86em; font-weight: 800; letter-spacing: -.015em; color: var(--title) !important; }
+.brand .logo {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--acc), var(--acc2)); box-shadow: 0 4px 12px color-mix(in srgb, var(--acc) 35%, transparent);
+  font-size: 1.05em; line-height: 1;
+}
+.brand .logo img.fx { width: 24px; height: 24px; margin: 0; vertical-align: 0; filter: none; }
+.brand .by { font-weight: 600; color: var(--muted); }
+#studentBar, .topbar #studentBar { font-size: .7em; color: var(--muted) !important; font-weight: 500; }
+#studentBar b { color: var(--ink); font-weight: 700; }
+.topbar .linkbtn, .topbar #studentBar .linkbtn {
+  display: inline-block; color: var(--acc-ink) !important; text-decoration: none; font-weight: 700;
+  background: var(--acc-bg); border-radius: 980px; padding: 6px 14px; margin-left: 6px; min-height: 36px; line-height: 24px;
+}
+.topbar .linkbtn:hover { filter: brightness(.96); }
+@media (max-width: 640px) {
+  .topbar { padding: 8px 12px; min-height: 56px; }
+  .brand { font-size: .8em; }
+  .brand .by { display: none; }
+  #studentBar { font-size: .66em; }
+}
+
+/* Festive greeting (js/season.js): one tidy band under the top bar, no snow over the page */
+.fest-snow { display: none !important; }
+.fest-greet {
+  position: relative; z-index: 1; max-width: 1100px; margin: 14px auto 0; width: calc(100% - 32px);
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+  padding: 22px 18px 14px; border-radius: 22px; color: #fff; font-size: .74em; line-height: 1.35;
+  background: linear-gradient(120deg, #14532d, #166534 55%, #1f6f45); box-shadow: var(--shadow-s); text-shadow: none;
+  overflow: hidden;
+}
+html.season-ny .fest-greet { background: linear-gradient(120deg, #2e1065, #5b21b6 55%, #a16207); }
+.fest-greet::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 10px; pointer-events: none;
+  background:
+    radial-gradient(circle at 10px 5px, #fde047 0 3.5px, transparent 4.5px) 0 0/80px 10px,
+    radial-gradient(circle at 30px 5px, #f87171 0 3.5px, transparent 4.5px) 0 0/80px 10px,
+    radial-gradient(circle at 50px 5px, #86efac 0 3.5px, transparent 4.5px) 0 0/80px 10px,
+    radial-gradient(circle at 70px 5px, #93c5fd 0 3.5px, transparent 4.5px) 0 0/80px 10px; }
+.fest-greet .fg-main b { display: block; font-size: 1.05em; font-weight: 800; }
+.fest-greet [lang="th"] { display: block; font-weight: 500; opacity: .92; }
+.fest-greet .fg-quote { margin-top: 6px; padding: 6px 16px; border-radius: 14px; background: rgba(255,255,255,.14); max-width: 760px; }
+.fest-greet .fg-label { display: block; font-size: .72em; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+
+/* ==========================================================
+   BACK BUTTONS: the same two buttons, same place, every page.
+   "Back to all units" goes to the home page.
+   "Back to unit" goes to the start of the unit you are in.
+   They sit at the top of the page and again at the bottom.
+   ========================================================== */
+.unit-return { display: none !important; }      /* old English link, replaced by the back bar */
+.backbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
+.backbar.bottom { margin: 28px 0 8px; justify-content: center; }
+.backbtn {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  min-height: 48px; padding: 8px 20px; border-radius: 980px; cursor: pointer;
+  border: 1.5px solid #d6dae3 !important; background: #fff !important; color: var(--title) !important;
+  font: inherit; font-size: .74em; font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center;
+  box-shadow: var(--shadow-s) !important; transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.backbtn:hover { border-color: var(--acc) !important; transform: translateY(-1px); }
+.backbtn .th { font-size: .8em; margin: 0; color: var(--muted); font-weight: 600; }
+.backbtn.unit { background: var(--acc-bg) !important; border-color: color-mix(in srgb, var(--acc) 40%, #fff) !important; color: var(--acc-ink) !important; }
+.backbtn.try { background: var(--question-bg) !important; border-color: #f7c9a8 !important; }
+.backbtn[hidden] { display: none; }
+@media print { .backbar { display: none !important; } }
+
+/* ==========================================================
+   UNIT PAGES
+   ========================================================== */
+.unit-head { padding: 10px 0 12px; }
+.unit-head h1 { font-size: clamp(1.5em, 4vw, 2.3em); line-height: 1.12; letter-spacing: -.03em; }
+.unit-head .small { color: var(--muted); font-weight: 600; }
+.unit-head .uchip { background: linear-gradient(135deg, var(--acc), var(--acc2)); border-radius: 980px; padding: 4px 14px; }
+
+/* Tools row: Practice, Unit Test, Thai, Draw. Flat pills with plain labels. */
+.unitbar { gap: 10px; margin: 6px 0 10px; }
+.ubtn { border-radius: 980px; font-weight: 700; padding: 12px 16px; min-height: 52px; box-shadow: var(--shadow-s) !important; transition: transform .15s, filter .15s; }
+.ubtn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.ubtn.practice { background: linear-gradient(135deg, #2f8cf0, #1769d8) !important; }
+.ubtn.test { background: linear-gradient(135deg, #f78a2c, #e2630a) !important; }
+.ubtn.board, .ubtn.battle { background: #1d1d1f !important; }
+.ubtn.thsw { background: #0b7a6c !important; }
+.ubtn.on { outline: 3px solid var(--acc); outline-offset: 3px; }
+.class-controls, .topbtns { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.class-controls { margin: 6px 0 10px; }
+.tbtn { border-radius: 980px !important; min-height: 48px; padding: 8px 16px !important; font-weight: 700 !important; border: 1.5px solid #d6dae3 !important; background: #fff !important; color: var(--title) !important; box-shadow: var(--shadow-s); }
+.tbtn.on { background: var(--acc-bg) !important; border-color: var(--acc) !important; color: var(--acc-ink) !important; }
+
+/* Draw button (js/draw.js) */
+.dp-launch { display: flex; justify-content: flex-end; margin: 4px 0 12px; }
+.dp-btn { background: #fff !important; color: var(--title) !important; border: 1.5px solid #d6dae3 !important; border-radius: 980px !important;
+  min-height: 48px; padding: 8px 18px !important; font-family: var(--font) !important; font-weight: 700 !important; font-size: 16px !important; box-shadow: var(--shadow-s) !important; }
+.dp-btn:hover { border-color: var(--acc) !important; }
+.dp-bar { border: 1px solid #d6dae3 !important; border-radius: 20px !important; box-shadow: 0 10px 40px rgba(0,0,0,.18) !important; }
+
+/* Lesson tabs and activity tiles */
+.tabs { gap: 10px; padding: 6px 4px 14px; }
+.tab { border: 0 !important; background: #e9ebf0; color: var(--title); font-weight: 700; border-radius: 980px; padding: 10px 18px; box-shadow: none; transition: background .15s, transform .15s; }
+.tab:hover { background: #dde1e8; }
+.tab.on { background: linear-gradient(135deg, var(--acc), var(--acc2)) !important; color: #fff !important; box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 32%, transparent); }
+.lesson-select select, .card-select select { border: 1px solid #d6dae3; border-radius: 14px; }
+.acts { gap: 12px; }
+.act { border: 0 !important; background: #fff; border-radius: 20px; box-shadow: var(--shadow-s); color: var(--title); font-weight: 700; min-height: 84px; transition: transform .15s, box-shadow .15s; }
+.act:hover { transform: translateY(-2px); box-shadow: var(--shadow-m); }
+.act.on { background: var(--acc-bg) !important; box-shadow: 0 0 0 2.5px var(--acc), var(--shadow-s); }
+
+/* Panels and cards */
+.panel { border: 0 !important; border-radius: 28px; box-shadow: var(--shadow-m); padding: 22px; background: #fff; }
+@media (min-width: 900px) { .panel { padding: 30px; } }
+.learn-card, .word-card, .speak-card, .q-card { border-width: 2px; border-radius: 24px; }
+.hint-box, .answer-box, .fb-box, .class-box, .review { border-width: 2px; border-radius: 18px; }
+.step { border-radius: 14px; }
+.quiz-q, .battle-q, .battle-a, .sort-item { border-width: 2px; border-radius: 22px; }
+.sidelist { border: 0 !important; box-shadow: var(--shadow-s); border-radius: 20px; }
+.workspace { border: 2px dashed #d6dae3; border-radius: 18px; }
+
+/* Buttons: rounded, big enough for small fingers */
+.bigbtn { border-radius: 980px; min-height: 52px; padding: 12px 24px; font-weight: 700; box-shadow: var(--shadow-s); transition: filter .15s, transform .15s; }
+.bigbtn:hover:not(:disabled) { filter: brightness(1.06); }
+.bigbtn:active { transform: scale(.97); }
+.bigbtn.dark { background: #1d1d1f; }
+.bigbtn.grey { background: #86868b; }
+.popt, .chbtn, .tile, .clsbtn, .namebtn, .lb-tabs button, .navgrid button, .q-pick button, .chip { font-weight: 700; }
+.lb-tabs button.on, .clsbtn.on, .chip.on { background: var(--title); border-color: var(--title); color: #fff; }
+
+/* Name picker */
+.modal { background: rgba(10,16,32,.38) !important; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.modal-box { border-radius: 28px; box-shadow: 0 30px 80px rgba(0,0,0,.25); padding: 32px 28px; }
+.modal-box h2 { font-weight: 800; }
+.modal-box input { border: 1.5px solid #d6dae3; border-radius: 16px; font-weight: 700; min-height: 56px; }
+.modal-box input:focus { outline: none; border-color: var(--acc); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acc) 20%, transparent); }
+.clsbtn { border-radius: 18px; min-height: 64px; }
+.modal .linkbtn, .linkbtn.dark { color: var(--acc-ink); }
+
+/* Leaderboard and teacher pages */
+table.lb th { border-bottom: 1px solid var(--line); }
+table.lb td { border-bottom: 1px solid var(--line); }
+table.lb tr.me td { background: var(--acc-bg); }
+.stat { border-radius: 18px; }
+.footer { color: var(--muted); font-size: .62em; }
+.footer::before { content: none !important; }
+
+/* ==========================================================
+   HOME PAGE (same layout on all four sites)
+   ========================================================== */
+.r-home { max-width: 1200px; margin: 0 auto; padding: 0 16px 40px; }
+.r-hero { text-align: center; padding: clamp(36px, 7vw, 84px) 8px clamp(22px, 4vw, 40px); }
+.r-eyebrow { display: inline-block; font-size: .72em; font-weight: 700; color: var(--acc-ink); background: var(--acc-bg); border-radius: 980px; padding: 6px 16px; margin: 0 0 16px; }
+.r-hero h1 {
+  font-size: clamp(2.3em, 6.6vw, 4.2em); line-height: 1.04; letter-spacing: -.045em; margin: 0 0 12px; text-wrap: balance;
+  background: linear-gradient(90deg, var(--title) 20%, var(--acc) 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.r-hero h1 .th { display: block; font-size: .42em; letter-spacing: 0; margin-top: 10px; color: #0b7a6c; -webkit-text-fill-color: #0b7a6c; }
+.r-hero .sub { font-size: clamp(1em, 2.2vw, 1.25em); color: var(--muted); margin: 0 auto; max-width: 30em; line-height: 1.4; font-weight: 500; text-wrap: balance; }
+.r-hero .sub .th { font-size: .82em; }
+.r-ctas { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 24px; }
+.r-pill {
+  display: inline-flex; align-items: center; justify-content: center; flex-direction: column;
+  min-height: 52px; padding: 10px 26px; border-radius: 980px; border: 0; cursor: pointer;
+  background: linear-gradient(135deg, var(--acc), var(--acc2)); color: #fff !important; text-decoration: none;
+  font: inherit; font-weight: 700; font-size: .8em; line-height: 1.2;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 28%, transparent); transition: filter .15s, transform .15s;
+}
+.r-pill:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.r-pill:active { transform: scale(.97); }
+.r-pill .th { color: inherit !important; opacity: .9; font-size: .78em; margin: 1px 0 0; font-weight: 600; }
+.r-pill.ghost { background: #fff; color: var(--acc-ink) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--acc) 55%, #fff), var(--shadow-s); }
+.r-pill.dark { background: #1d1d1f; box-shadow: var(--shadow-s); }
+
+.r-sec { display: flex; align-items: end; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 26px 4px 14px; scroll-margin-top: 80px; }
+.r-sec h2 { font-size: clamp(1.3em, 3vw, 1.8em); margin: 0; letter-spacing: -.03em; }
+.r-sec h2 .th { display: block; font-size: .55em; letter-spacing: 0; margin-top: 2px; }
+
+.r-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.r-card {
+  --c: var(--acc);
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden;
+  background: #fff; border-radius: 28px; padding: 26px 24px 22px; box-shadow: var(--shadow-m);
+  color: var(--ink); text-decoration: none; transition: transform .2s ease, box-shadow .2s ease;
+}
+.r-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 8px; background: linear-gradient(90deg, var(--c), color-mix(in srgb, var(--c) 45%, #fff)); }
+.r-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-l); }
+.r-grid > .r-card:nth-child(8n+1) { --c: #ef4444; } .r-grid > .r-card:nth-child(8n+2) { --c: #f59e0b; }
+.r-grid > .r-card:nth-child(8n+3) { --c: #10b981; } .r-grid > .r-card:nth-child(8n+4) { --c: #06b6d4; }
+.r-grid > .r-card:nth-child(8n+5) { --c: #3b82f6; } .r-grid > .r-card:nth-child(8n+6) { --c: #8b5cf6; }
+.r-grid > .r-card:nth-child(8n+7) { --c: #ec4899; } .r-grid > .r-card:nth-child(8n+8) { --c: #14b8a6; }
+.r-card .r-icon { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 20px; background: color-mix(in srgb, var(--c) 10%, #fff); font-size: 2.2em; line-height: 1; margin-bottom: 14px; }
+.r-card .r-icon img.fx { width: 46px; height: 46px; margin: 0; vertical-align: 0; }
+.r-card .r-pic { width: calc(100% + 48px); margin: -26px -24px 16px; aspect-ratio: 16 / 9; background: color-mix(in srgb, var(--c) 8%, #fafafa); display: grid; place-items: center; overflow: hidden; }
+.r-card .r-pic img { width: 100%; height: 100%; object-fit: cover; }
+.r-card .r-pic.contain img { object-fit: contain; mix-blend-mode: multiply; padding: 10px 10px 0; }
+.r-card .r-num { font-size: .66em; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c); margin: 0 0 4px; filter: brightness(.85); }
+.r-card h2 { font-size: 1.18em; line-height: 1.2; margin: 0 0 6px; letter-spacing: -.02em; }
+.r-card h2 .th { display: block; font-size: .7em; letter-spacing: 0; margin-top: 3px; }
+.r-card .r-line { font-size: .74em; color: var(--muted); margin: 0 0 8px; line-height: 1.4; }
+.r-card .r-pg { font-size: .66em; font-weight: 600; color: var(--muted); }
+.r-card .r-best { display: inline-block; margin-top: 10px; font-size: .64em; font-weight: 700; color: var(--answer); background: var(--answer-bg); border-radius: 980px; padding: 4px 12px; }
+.r-card .r-ctas { margin-top: auto; padding-top: 16px; justify-content: flex-start; gap: 10px; width: 100%; }
+.r-card .r-pill { flex: 1 1 120px; min-height: 50px; font-size: .74em; padding: 8px 16px; }
+.r-card .r-soon { margin-top: auto; padding-top: 14px; font-size: .68em; font-weight: 700; color: var(--muted); }
+.r-card.soon { opacity: .6; }
+
+.r-dark { background: #0b0b0f; color: #f5f5f7; text-align: center; border-radius: 30px; padding: clamp(44px, 7vw, 80px) 20px; margin: 30px 0 10px; }
+.r-dark h2 { color: #f5f5f7; font-size: clamp(1.8em, 4.5vw, 2.8em); margin: 0 0 10px; letter-spacing: -.035em; }
+.r-dark h2 .th { display: block; font-size: .5em; color: #7fe0cf; letter-spacing: 0; margin-top: 4px; }
+.r-dark p { color: #a1a1aa; margin: 0 auto; max-width: 26em; }
+.r-dark .trophy { font-size: 3em; margin-bottom: 6px; }
+.r-dark .trophy img.fx { width: 64px; height: 64px; margin: 0; }
+.r-foot { max-width: 1100px; margin: 18px auto 0; padding: 20px 20px 36px; color: var(--muted); font-size: .6em; text-align: center; border-top: 1px solid var(--line); }
+.r-foot .th { font-size: .95em; color: var(--muted); }
+
+@media print { .r-dark, .r-ctas, .fest-greet { display: none !important; } }
+
+/* The festive greeting shows on the home page only, so lesson pages stay calm */
+html:not([data-page="home"]) .fest-greet { display: none !important; }

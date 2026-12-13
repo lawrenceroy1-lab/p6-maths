@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-subject="maths" data-page="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,47 +10,51 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@700;900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Thai:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/theme.css?v=4">
-<link rel="stylesheet" href="css/polish.css?v=3">
 <script src="js/season.js?v=4"></script>
-<link rel="stylesheet" href="css/chalk-welcome.css?v=1">
+<link rel="stylesheet" href="css/roy.css?v=1">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="index.html">📐 P.6 Maths with T. Roy</a>
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">📐</span>P.6 Maths <span class="by">with T. Roy</span></a>
   <div id="studentBar"></div>
 </header>
-<main class="wrap">
-  <section class="hero chalk-welcome">
-    <span class="chalk-frame" aria-hidden="true">
-      <img class="chalk-left" src="img/chalk/left.svg" alt="" width="192" height="171" decoding="async">
-      <img class="chalk-right" src="img/chalk/right.svg" alt="" width="192" height="171" decoding="async">
-    </span>
-    <h1>P.6 Mathematics</h1>
-    <p>Learn, practise and play at your own pace.<span class="th" lang="th">เรียนรู้ ฝึกฝน และเล่นเกมตามจังหวะของตัวเอง</span></p>
+<main class="r-home">
+  <section class="r-hero">
+    <p class="r-eyebrow">Mathematics · Classes 6/1, 6/2 and 6/3</p>
+    <h1>P.6 Mathematics<span class="th" lang="th">คณิตศาสตร์ ป.6</span></h1>
+    <p class="sub">Learn, practise and play at your own pace.<span class="th" lang="th">เรียนรู้ ฝึกฝน และเล่นเกมตามจังหวะของตัวเอง</span></p>
+    <div class="r-ctas"><a class="r-pill" href="#all-units">Start learning<span class="th" lang="th">เริ่มเรียน</span></a></div>
   </section>
-  <section aria-labelledby="all-units">
-    <div class="units-heading">
-      <h2 id="all-units">All units <span class="th" lang="th">ทุกหน่วยการเรียนรู้</span></h2>
-      <a class="ubtn board staff-only" href="leaderboard.html">🏅 Leaderboard</a>
-    </div>
-    <div class="unit-grid" id="units"></div>
+  <div class="r-sec"><h2 id="all-units">All units<span class="th" lang="th">ทุกหน่วยการเรียนรู้</span></h2></div>
+  <div class="r-grid" id="units"></div>
+  <section class="r-dark staff-only">
+    <div class="trophy" aria-hidden="true">🏅</div>
+    <h2>Who is on top?<span class="th" lang="th">ใครได้คะแนนสูงสุด</span></h2>
+    <p>Best Unit Test scores for every class.</p>
+    <div class="r-ctas"><a class="r-pill" href="leaderboard.html">Leaderboard<span class="th" lang="th">อันดับคะแนน</span></a></div>
   </section>
-  <p class="footer">For educational purposes only · สำหรับการศึกษาเท่านั้น</p>
 </main>
+<p class="r-foot">Made by T. Roy for classes 6/1, 6/2 and 6/3 · For educational purposes only · <span class="th" lang="th">สำหรับการศึกษาเท่านั้น</span></p>
 <script src="js/config.js?v=66"></script>
 <script src="js/common.js?v=66"></script>
 <script>
-  document.getElementById("units").innerHTML = UNITS.map(u => `
-    <a class="unit-card ${u.ready ? "" : "soon"}" href="unit.html?u=${u.id}">
-      <div class="icon">${u.icon}</div>
-      <div class="num">${u.id === "review" ? "REVIEW" : "UNIT " + Number(u.id)}</div>
+  document.getElementById("units").innerHTML = UNITS.map(u => {
+    const best = store.get("testBest_" + u.id, null);
+    return `
+    <article class="r-card ${u.ready ? "" : "soon"}">
+      <div class="r-icon">${u.icon}</div>
+      <p class="r-num">${u.id === "review" ? "Review" : "Unit " + Number(u.id)}</p>
       <h2>${u.title}</h2>
-      <div class="pg">📖 ${u.pages}</div>
-      ${(b => b ? `<div class="done">🏅 Best test: ${b.score} / ${b.total}</div>` : "")(store.get("testBest_" + u.id, null))}
-    </a>`).join("");
+      <div class="r-pg">📖 Book ${u.pages}</div>
+      ${best ? `<div class="r-best">🏅 Best test: ${best.score} / ${best.total}</div>` : ""}
+      ${u.ready ? `<div class="r-ctas">
+        <a class="r-pill" href="unit.html?u=${u.id}">Learn<span class="th" lang="th">เรียนรู้</span></a>
+        <a class="r-pill ghost" href="unit.html?u=${u.id}#m=test">Unit Test<span class="th" lang="th">แบบทดสอบ</span></a>
+      </div>` : `<p class="r-soon">Coming soon · เร็ว ๆ นี้</p>`}
+    </article>`;
+  }).join("");
   askName(false);
 </script>
-<script src="js/icons.js?v=2"></script>
+<script src="js/icons.js?v=3"></script>
 </body>
 </html>

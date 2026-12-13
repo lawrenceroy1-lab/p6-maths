@@ -1,73 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-subject="maths" data-page="links">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>T. Roy's class websites</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Thai:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/roy.css?v=1">
 <style>
-  :root {
-    --bg: #f5f5f7; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73; --line: #d2d2d7;
-    --blue: #0071e3;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", "Sarabun", "Noto Sans Thai", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  header { text-align: center; padding: 64px 20px 28px; }
-  h1 { font-size: clamp(36px, 7vw, 56px); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
-  .sub { font-size: clamp(20px, 3.4vw, 26px); color: var(--muted); margin: 14px 0 0; line-height: 1.4; }
-  .th { display: block; font-size: 0.8em; color: var(--muted); font-weight: 500; margin-top: 4px; }
-  main { max-width: 980px; margin: 0 auto; padding: 12px 20px 56px; display: grid; gap: 20px;
-         grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-  a.site {
-    display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: inherit;
-    background: var(--card); border-radius: 22px; padding: 30px 28px 26px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05);
-    transition: transform .2s ease, box-shadow .2s ease;
-  }
-  a.site:hover, a.site:focus-visible { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(0,0,0,.05), 0 14px 34px rgba(0,0,0,.09); outline: none; }
-  .icon { font-size: 52px; line-height: 1; }
-  .name { font-size: 30px; font-weight: 700; letter-spacing: -0.01em; }
-  .who { font-size: 19px; color: var(--muted); }
-  .go { margin-top: auto; padding-top: 10px; font-size: 21px; font-weight: 600; color: var(--blue); }
-  footer { text-align: center; color: var(--muted); font-size: 17px; padding: 0 20px 40px; line-height: 1.6; }
+  body { margin: 0; }
+  .site { text-decoration: none; }
+  .site .r-icon { background: color-mix(in srgb, var(--c) 12%, #fff); }
+  .site .who { font-size: .72em; font-weight: 700; color: var(--muted); }
 </style>
 </head>
 <body>
-<header>
-  <h1>T. Roy's class websites</h1>
-  <p class="sub">Pick your subject. Then pick your own nickname.<span class="th" lang="th">เลือกวิชา แล้วเลือกชื่อเล่นของตัวเอง</span></p>
+<header class="topbar">
+  <a class="brand" href="links.html"><span class="logo" aria-hidden="true">🏫</span>T. Roy's class websites</a>
 </header>
-<main>
-  <a class="site" href="https://lawrenceroy1-lab.github.io/p6-maths/">
-    <div class="icon" aria-hidden="true">📐</div>
-    <div class="name">Maths<span class="th" lang="th">คณิตศาสตร์</span></div>
-    <div class="who">P.6/1, 6/2, 6/3</div>
-    <div class="go">Open ›</div>
-  </a>
-  <a class="site" href="https://lawrenceroy1-lab.github.io/p6-arts/">
-    <div class="icon" aria-hidden="true">🎨</div>
-    <div class="name">Arts<span class="th" lang="th">ศิลปะ</span></div>
-    <div class="who">P.6/1, 6/2, 6/3</div>
-    <div class="go">Open ›</div>
-  </a>
-  <a class="site" href="https://lawrenceroy1-lab.github.io/p6-english/">
-    <div class="icon" aria-hidden="true">💬</div>
-    <div class="name">English for Communication<span class="th" lang="th">ภาษาอังกฤษเพื่อการสื่อสาร</span></div>
-    <div class="who">P.6/1</div>
-    <div class="go">Open ›</div>
-  </a>
-  <a class="site" href="https://lawrenceroy1-lab.github.io/p6-english/health/">
-    <div class="icon" aria-hidden="true">💪</div>
-    <div class="name">Health and PE<span class="th" lang="th">สุขศึกษาและพลศึกษา</span></div>
-    <div class="who">P.6/1</div>
-    <div class="go">Open ›</div>
-  </a>
+<main class="r-home">
+  <section class="r-hero">
+    <p class="r-eyebrow">P.6 class websites</p>
+    <h1>Pick your subject.<span class="th" lang="th">เลือกวิชาของเธอ</span></h1>
+    <p class="sub">Then pick your own nickname.<span class="th" lang="th">แล้วเลือกชื่อเล่นของตัวเอง</span></p>
+  </section>
+  <div class="r-grid">
+    <a class="r-card site" style="--c:#2563eb" href="https://lawrenceroy1-lab.github.io/p6-maths/">
+      <div class="r-icon" aria-hidden="true">📐</div>
+      <h2>Maths<span class="th" lang="th">คณิตศาสตร์</span></h2>
+      <p class="who">Classes 6/1, 6/2 and 6/3</p>
+      <div class="r-ctas"><span class="r-pill" style="--acc:#2563eb;--acc2:#06b6d4">Open Maths</span></div>
+    </a>
+    <a class="r-card site" style="--c:#db2777" href="https://lawrenceroy1-lab.github.io/p6-arts/">
+      <div class="r-icon" aria-hidden="true">🎨</div>
+      <h2>Arts<span class="th" lang="th">ศิลปะ</span></h2>
+      <p class="who">Classes 6/1, 6/2 and 6/3</p>
+      <div class="r-ctas"><span class="r-pill" style="--acc:#db2777;--acc2:#f59e0b">Open Arts</span></div>
+    </a>
+    <a class="r-card site" style="--c:#7c3aed" href="https://lawrenceroy1-lab.github.io/p6-english/">
+      <div class="r-icon" aria-hidden="true">💬</div>
+      <h2>English for Communication<span class="th" lang="th">ภาษาอังกฤษเพื่อการสื่อสาร</span></h2>
+      <p class="who">Class 6/1</p>
+      <div class="r-ctas"><span class="r-pill" style="--acc:#7c3aed;--acc2:#2563eb">Open English</span></div>
+    </a>
+    <a class="r-card site" style="--c:#0d9488" href="https://lawrenceroy1-lab.github.io/p6-english/health/">
+      <div class="r-icon" aria-hidden="true">💪</div>
+      <h2>Health and PE<span class="th" lang="th">สุขศึกษาและพลศึกษา</span></h2>
+      <p class="who">Class 6/1</p>
+      <div class="r-ctas"><span class="r-pill" style="--acc:#0d9488;--acc2:#16a34a">Open Health and PE</span></div>
+    </a>
+  </div>
 </main>
-<footer>Made by T. Roy for P.6 · For educational purposes only<span class="th" lang="th">สำหรับการศึกษาเท่านั้น</span></footer>
+<p class="r-foot">Made by T. Roy for P.6 · For educational purposes only · <span class="th" lang="th">สำหรับการศึกษาเท่านั้น</span></p>
 </body>
 </html>
