@@ -149,40 +149,36 @@ function funBox(sec) {
   return `<div class="tipbox"><b>💡 ${U("Tip", "เคล็ดลับ")}</b><div>${t(f.tip)}</div></div>`;
 }
 
-// A picture on every teaching card: a card with none shows the nearest picture of its section (next card first).
-function nearFig(cards, i) {
-  for (let d = 1; d < cards.length; d++) {
-    for (const j of [i + d, i - d]) if (cards[j] && cards[j].fig) return cards[j].fig;
-  }
-  // no Learn picture in the section: use a question picture (question pictures never show an answer)
-  const s = typeof DATA !== "undefined" && DATA ? DATA.sections.find(x => x.learn === cards) : null;
-  const q = s && s.questions.filter(x => x.fig)[i % Math.max(1, s.questions.filter(x => x.fig).length)];
-  if (q) return q.fig;
-  const any = DATA && DATA.sections.flatMap(x => x.learn).find(l => l.fig);
-  return any ? any.fig : null;
-}
-
+// Learn shows only diagrams explicitly paired with the lesson; never borrow a nearby illustration.
 function Learn(sec) {
   let i = 0, ls = 0;
-  loadFun().then(() => { if (i === sec.learn.length - 1) draw(); });   // ls = how many drawing steps are shown on this card
+  loadFun().then(() => {
+    if (!mode && act === "learn" && DATA.sections[secIdx].id === sec.id && i === sec.learn.length - 1) {
+      const tips = view().querySelector("[data-learn-tip]");
+      if (tips) tips.innerHTML = funBox(sec);  // do not reset a worked example just to render a delayed tip
+    }
+  });
   const cards = sec.learn;
   function draw() {
-    const c = cards[i];
+    if (!view().isConnected || act !== "learn" || mode || DATA.sections[secIdx].id !== sec.id) return;
+    const c = cards[i], example = typeof Worked !== "undefined" && Worked.entry(sec.id, plain(RAW.sections[secIdx].learn[i].title));
     view().innerHTML = `<div class="panel">${header(sec, U("📘 Learn", "เรียนรู้"))}${withSide(`
       <div class="learn-card">
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
         <h3>${sticker(c, i)}${c.title}</h3>
-        ${fig(c.fig || (c.stepFigs ? null : nearFig(cards, i)))}
+        ${fig(c.fig)}
         <div>${c.html}</div>
+        ${example ? '<div data-worked></div>' : ""}
         ${c.stepFigs ? `${stepView(c.steps, c.stepFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
-      ${i === cards.length - 1 ? funBox(sec) : ""}
+      ${i === cards.length - 1 ? `<div data-learn-tip>${funBox(sec)}</div>` : ""}
       <div class="btnrow">
         <button class="bigbtn grey" id="lp" ${i === 0 ? "disabled" : ""}>${U("⬅ Back", "ย้อนกลับ")}</button>
         <button class="bigbtn" id="ln">${i === cards.length - 1 ? U("Done ✅", "เสร็จแล้ว") : U("Next ➡", "ถัดไป")}</button>
       </div>
       <div class="dots">${U(`Card ${i + 1} of ${cards.length}`, `บัตรที่ ${i + 1} จาก ${cards.length}`)}</div>`, sideList(thaiOn() ? "📘 All cards · ทุกบัตร" : "📘 All cards", cards.map(c => plain(c.title)), i))}</div>`;
+    if (example) Worked.mount(view().querySelector("[data-worked]"), example);
     onJump(k => { i = k; ls = 0; draw(); });
     const b1 = document.getElementById("lsn"), b2 = document.getElementById("lsb");
     if (b1) b1.onclick = () => { ls++; draw(); };
