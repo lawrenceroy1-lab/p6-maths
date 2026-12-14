@@ -31,7 +31,8 @@
 <script src="js/diagram.js?v=66"></script>
 <script src="js/gallery.js?v=1"></script>
 <script>
-(async () => {
+window.onerror=(m)=>{document.getElementById('sum').textContent='Error: '+m;};
+(async () => { try {
   const get = async u => (await fetch(u + (u.includes("?") ? "&" : "?") + "c=" + Date.now())).json();
   const out = document.getElementById("out"); let html = "", n = 0;
   const item = (site, title, list) => { n++; html += `<div class="item" data-site="${site}"><h3>${esc(site)}: ${esc(title)}</h3>${Gallery.html(list)}</div>`; };
@@ -57,7 +58,7 @@
   const art = await get(A + "content/unit04.json");
   const pic = (src, cap) => `<figure class="pic"><img src="${A + src}" alt="" decoding="async">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
   for (const g of art.guides || []) {
-    for (const [k, alts] of Object.entries(g.alts || {})) item("Arts", `${g.title && g.title[0] || g.id} step ${k}`, [pic(g.imgs[k - 1]), ...alts.map(a => pic(a))]);
+    for (const [k, alts] of Object.entries(g.alts || {})) if (g.imgs[k - 1]) item("Arts", `${g.title && g.title[0] || g.id} step ${k}`, [pic(g.imgs[k - 1]), ...alts.map(a => pic(a))]);
     if (g.goal && g.goal.alts) item("Arts", `${g.title && g.title[0] || g.id} finished`, [...g.goal.alts.map(a => pic(a, g.goal.cap && g.goal.cap[0])), pic(g.goal.img, g.goal.cap && g.goal.cap[0])]);
   }
   // Tutoring
@@ -84,6 +85,7 @@
   s.textContent = `${n} picture spots, ${imgs.length} picture files. Broken: ${bad.length}. ` + Object.entries(per).map(([k, v]) => `${k} ${v}`).join(", ");
   if (bad.length) { s.classList.add("bad"); s.title = bad.map(i => i.src).join("\n"); }
   window.BAD = bad.map(i => i.src);
+  } catch (e) { document.getElementById('sum').textContent = 'Error: ' + e.message; }
 })();
 </script>
 </body>
