@@ -35,7 +35,8 @@ window.onerror=(m)=>{document.getElementById('sum').textContent='Error: '+m;};
 (async () => { try {
   const get = async u => (await fetch(u + (u.includes("?") ? "&" : "?") + "c=" + Date.now())).json();
   const out = document.getElementById("out"); let html = "", n = 0;
-  const item = (site, title, list) => { n++; html += `<div class="item" data-site="${site}"><h3>${esc(site)}: ${esc(title)}</h3>${Gallery.html(list)}</div>`; };
+  const only = new URLSearchParams(location.search).get("site");
+  const item = (site, title, list) => { if (only && !site.toLowerCase().startsWith(only)) return; n++; html += `<div class="item" data-site="${site}"><h3>${esc(site)}: ${esc(title)}</h3>${Gallery.html(list)}</div>`; };
   const fig = f => f ? Diagram.render(f) : "";
   // Maths
   html += `<h2 class="site">P.6 Maths</h2>`;
