@@ -280,6 +280,7 @@ function backBarHtml(unitHref, bottom) {
 document.addEventListener("DOMContentLoaded", () => {
   const page = (location.pathname.split("/").pop() || "index.html").replace(".html", "");
   if (!["leaderboard", "teacher", "activity", "lesson", "lesson7", "lesson8"].includes(page)) return;
+  if (document.getElementById("backTop")) return;   // js/back.js already drew the back buttons
   const u = page === "lesson7" ? "07" : page === "lesson8" ? "08" : (new URLSearchParams(location.search).get("u") || "");
   const href = /^(\d\d|review)$/.test(u) ? `unit.html?u=${u}` : "";
   const head = document.querySelector(".unit-head"), wrap = document.querySelector("main.wrap");

@@ -288,3 +288,70 @@ table.lb tr.me td { background: var(--acc-bg); }
 
 /* The festive greeting shows on the home page only, so lesson pages stay calm */
 html:not([data-page="home"]) .fest-greet { display: none !important; }
+
+/* ==========================================================
+   FULL SCREEN ON WIDE SCREENS (classroom board, laptop)
+   Unit pages: all the buttons sit in one column on the left,
+   the lesson fills the rest of the screen on the right.
+   The lesson starts at the top, so there is almost no scrolling.
+   Phones and tablets keep the one-column layout above.
+   ========================================================== */
+.unit-side, .unit-main { min-width: 0; }
+@media (min-width: 1100px) {
+  .topbar { padding-left: max(24px, calc((100vw - 1600px) / 2)); padding-right: max(24px, calc((100vw - 1600px) / 2)); min-height: 58px; }
+
+  main.unit-wrap {
+    max-width: min(1600px, 100%); padding: 0 24px 32px;
+    display: grid; grid-template-columns: clamp(250px, 20vw, 310px) minmax(0, 1fr);
+    column-gap: 26px; align-items: start;
+  }
+  main.unit-wrap > #backBottom, main.unit-wrap > .footer { grid-column: 1 / -1; }
+  .unit-side {
+    position: sticky; top: 70px; max-height: calc(100vh - 80px); overflow-y: auto;
+    padding: 0 6px 14px 2px; scrollbar-width: thin;
+  }
+  .unit-main { padding-top: 12px; }
+
+  /* Left column: back buttons, unit name, tools, sections, activities */
+  .unit-side .backbar { flex-direction: column; gap: 8px; margin: 12px 0 4px; }
+  .unit-side .backbtn { width: 100%; min-height: 44px; }
+  .unit-side .unit-head { padding: 6px 0 6px; }
+  .unit-side .unit-head h1, .unit-side .unit-head .h1 { font-size: 1.3em; }
+  .unit-side .unitbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 10px; }
+  .unit-side .ubtn { flex: none; min-height: 46px; padding: 8px 8px; font-size: .7em; }
+  .unit-side .class-controls { margin: 4px 0 10px; gap: 8px; }
+  .unit-side .tbtn { min-height: 42px; font-size: .68em !important; }
+  .unit-side .tabs { display: flex; flex-direction: column; flex-wrap: nowrap; overflow: visible; gap: 6px; padding: 2px 0 10px; }
+  .unit-side .tab { width: 100%; text-align: left; padding: 9px 14px; font-size: .74em; line-height: 1.25; }
+  .unit-side .tab .th { display: block; font-size: .85em; opacity: .85; }
+  html[data-subject="arts"] .unit-side .tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  html[data-subject="arts"] .unit-side .tab { text-align: center; padding: 8px 4px; font-size: .64em; }
+  .unit-side .acts { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px; margin: 4px 0 10px; }
+  .unit-side .act { min-height: 62px; padding: 8px 6px; font-size: .7em; }
+  .unit-side .act .e { font-size: 1.35em; }
+
+  /* Right column: the lesson, using the full width */
+  .unit-main .panel { padding: 22px 26px; }
+  .unit-main .with-side { grid-template-columns: minmax(0, 1fr) 280px; }
+  /* Draw button floats in the corner instead of taking a whole row */
+  .unit-main .dp-launch { position: fixed; right: 22px; bottom: 22px; z-index: 60; margin: 0; }
+
+  /* Home pages: smaller welcome block, more unit cards on one screen */
+  .r-home { max-width: min(1600px, 100%); padding: 0 24px 32px; }
+  .r-hero { padding: 26px 8px 10px; }
+  .r-hero h1 { font-size: clamp(2.2em, 3.6vw, 3.1em); margin-bottom: 6px; }
+  .r-hero h1 .th { margin-top: 4px; }
+  .r-ctas { margin-top: 14px; }
+  .r-sec { margin: 16px 4px 10px; }
+  .r-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .r-card { padding: 20px 20px 18px; }
+  .fest-greet { max-width: min(1552px, calc(100% - 48px)); width: calc(100% - 48px); flex-direction: row; justify-content: space-between; text-align: left; gap: 18px; padding: 18px 22px 10px; margin-top: 10px; }
+  .fest-greet .fg-quote { margin-top: 0; text-align: right; }
+}
+@media print { .unit-side { position: static; max-height: none; overflow: visible; } }
+@media (min-width: 1100px) {
+  /* Smart-board lesson pages (Maths): same left column */
+  .unit-side .lb-tabs { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px; }
+  .unit-side .lb-tabs button { width: 100%; min-height: 48px; }
+  .lesson-wrap .unit-main .jump { margin-top: 0; }
+}
