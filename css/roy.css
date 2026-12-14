@@ -360,3 +360,9 @@ html:not([data-page="home"]) .fest-greet { display: none !important; }
   .lesson-wrap .unit-main .jump > * { font-size: .72em; padding-top: 6px; padding-bottom: 6px; }
   .lesson-wrap .unit-main .slide-nav { margin: 10px 0 6px; justify-content: center; gap: 28px; }
 }
+
+/* Class Battle: the whole team panel is the button (tap = +1 point) */
+.scoreboard .team:has(button) { cursor: pointer; transition: transform .12s ease, filter .12s ease; user-select: none; -webkit-user-select: none; }
+.scoreboard .team:has(button):hover { filter: brightness(1.08); }
+.scoreboard .team:has(button):active { transform: scale(.97); }
+.scoreboard .team button { pointer-events: none; }

@@ -611,7 +611,7 @@ function Battle(sec) {
   function board(clickable) {
     return `<div class="scoreboard">${scores.map((s, k) => `
       <div class="team t${k}"><div>${esc(names[k])}</div><div class="pts">${s}</div>
-      ${clickable ? `<button data-k="${k}">✅ Got it!</button>` : ""}</div>`).join("")}</div>`;
+      ${clickable ? `<button data-k="${k}">+1 point</button>` : ""}</div>`).join("")}</div>`;
   }
   function draw() {
     const q = qs[i];
@@ -619,7 +619,7 @@ function Battle(sec) {
       <div class="quiz-top"><span>🏆 Question ${i + 1} / ${qs.length}</span></div>
       <div class="battle-q">${q.q}${fig(q.fig)}</div>
       ${revealed ? `<div class="battle-a">✅ ${q.a}</div>` : ""}
-      ${board(revealed)}
+      ${board(true)}
       <div class="btnrow">
         ${revealed ? `<button class="bigbtn grey" id="bnone">Nobody got it ➡</button>` : `<button class="bigbtn orange" id="brev">Show answer 👀</button>`}
         <button class="bigbtn dark" id="bend">End battle 🏁</button>
@@ -629,7 +629,7 @@ function Battle(sec) {
     on("brev", () => { revealed = true; draw(); });
     on("bnone", next);
     on("bend", end);
-    view().querySelectorAll(".team button").forEach(b => b.onclick = () => { scores[+b.dataset.k]++; next(); });
+    view().querySelectorAll(".team").forEach((t, k) => t.onclick = () => { scores[k]++; next(); });   // tap anywhere on a team panel = +1 point
   }
   function end() {
     const top = Math.max(...scores);
