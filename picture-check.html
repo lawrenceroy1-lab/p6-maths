@@ -74,9 +74,9 @@
     };
     walk(b, "");
   }
-  out.innerHTML = html;
+  out.innerHTML = html.replace(/ loading="lazy"/g, "");
   const imgs = [...out.querySelectorAll("img")];
-  await Promise.all(imgs.map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  await Promise.all(imgs.map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; setTimeout(r, 20000); })));
   const bad = imgs.filter(im => !im.naturalWidth);
   bad.forEach(im => im.closest(".item").classList.add("broken"));
   const per = {}; out.querySelectorAll(".item").forEach(e => { per[e.dataset.site.split(" ")[0]] = (per[e.dataset.site.split(" ")[0]] || 0) + 1; });
