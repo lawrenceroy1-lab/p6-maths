@@ -159,16 +159,18 @@ function Learn(sec) {
     }
   });
   const cards = sec.learn;
+  const unitPhoto = secIdx === 0 && RAW.unitPhoto;
   function draw() {
     if (!view().isConnected || act !== "learn" || mode || DATA.sections[secIdx].id !== sec.id) return;
     const c = cards[i], example = typeof Worked !== "undefined" && Worked.entry(sec.id, plain(RAW.sections[secIdx].learn[i].title));
-    view().innerHTML = `<div class="panel">${header(sec, U("📘 Learn", "เรียนรู้"))}${withSide(`
+    view().innerHTML = `<div class="panel">${header(sec, U("📘 Learn", "เรียนรู้"))}${unitPhoto && i === 0 ? `<div class="geometry-unit-banner">${fig(unitPhoto)}</div>` : ""}${withSide(`
       <div class="learn-card">
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
         <h3>${sticker(c, i)}${c.title}</h3>
-        ${fig(c.fig)}
+        ${c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}</div>` : fig(c.fig)}
         <div>${c.html}</div>
+        ${c.lessonArt && c.fig ? `<details class="geometry-original"><summary>${U("Original diagram", "ภาพเดิม")}</summary>${fig(c.fig)}</details>` : ""}
         ${example ? '<div data-worked></div>' : ""}
         ${c.stepFigs ? `${stepView(c.steps, c.stepFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
