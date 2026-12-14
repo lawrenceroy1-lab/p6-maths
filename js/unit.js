@@ -330,6 +330,7 @@ function Guided(sec) {
         <div class="q-head"><span>${q.label}</span><span class="badge">📖 p.${q.page}</span></div>
         <div class="q-body">
           <div class="q-text">${q.q}</div>
+          ${shown === 0 && q.contextArt ? fig(q.contextArt) : ""}
           ${drawn || shown === 0 || !figs[shown - 1] ? fig(q.fig) : ""}
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}

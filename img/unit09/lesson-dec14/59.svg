@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
+<title id="title">Triangle area: find the perpendicular height</title>
+<desc id="desc">The formula is one half times base times height. In three example triangles the height is on a side, inside the triangle, or outside the triangle. Each height meets the blue base or its extension at 90 degrees.</desc>
+<rect width="1440" height="810" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#122844">
+<g font-weight="700" font-size="58">
+<text x="299" y="96">Area =</text><text x="593" y="96">× base × height</text>
+<text x="554" y="67" text-anchor="middle" font-size="36">1</text>
+<path d="M534 78H574" stroke="#122844" stroke-width="4"/>
+<text x="554" y="119" text-anchor="middle" font-size="36">2</text>
+</g>
+<text x="720" y="160" text-anchor="middle" font-size="33">The height meets the base line at 90°.</text>
+<g fill="#f5f8fd" stroke="#d5dfec" stroke-width="3">
+<rect x="48" y="217" width="432" height="521" rx="28"/><rect x="504" y="217" width="432" height="521" rx="28"/><rect x="960" y="217" width="432" height="521" rx="28"/>
+</g>
+<g font-size="34" font-weight="700" text-anchor="middle">
+<text x="264" y="285">Right triangle</text><text x="720" y="285">Acute triangle</text><text x="1176" y="285">Obtuse triangle</text>
+</g>
+<g fill="#e4eefc" stroke="#203b62" stroke-width="5" stroke-linejoin="round">
+<path d="M144 577H418L144 367Z"/><path d="M583 577H860L713 367Z"/><path d="M1101 577H1337L1018 367Z"/>
+</g>
+<path d="M144 577H418 M583 577H860 M1101 577H1337" stroke="#245fa8" stroke-width="9" stroke-linecap="round"/>
+<path d="M1018 577H1101" stroke="#245fa8" stroke-width="4" stroke-dasharray="11 9"/>
+<path d="M144 367V577" stroke="#ab382b" stroke-width="8" stroke-linecap="round"/>
+<path d="M713 367V577 M1018 367V577" stroke="#ab382b" stroke-width="7" stroke-dasharray="13 9"/>
+<path d="M144 550H171V577 M713 550H740V577 M1018 550H1045V577" stroke="#ab382b" stroke-width="4" fill="none"/>
+<g font-size="32" font-weight="700">
+<text x="166" y="514" font-size="27" fill="#982f24">height</text><text x="730" y="540" font-size="25" fill="#982f24">height</text><text x="1010" y="344" font-size="27" fill="#982f24">height</text>
+<text x="281" y="636" fill="#245fa8" text-anchor="middle">base</text><text x="720" y="636" fill="#245fa8" text-anchor="middle">base</text><text x="1219" y="636" fill="#245fa8" text-anchor="middle">base</text>
+</g>
+<g font-size="26" text-anchor="middle" fill="#405571">
+<text x="264" y="689">Height is a side</text><text x="720" y="689">Height is inside</text><text x="1176" y="689">Extend the base line</text>
+</g></g></svg>
