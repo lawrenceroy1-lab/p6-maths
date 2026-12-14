@@ -334,7 +334,7 @@ html:not([data-page="home"]) .fest-greet { display: none !important; }
   .unit-main .panel { padding: 22px 26px; }
   .unit-main .with-side { grid-template-columns: minmax(0, 1fr) 280px; }
   /* Draw button floats in the corner instead of taking a whole row */
-  .unit-main .dp-launch { position: fixed; left: 22px; bottom: 22px; z-index: 60; margin: 0; }
+  .unit-main .dp-launch { position: fixed; left: 22px; bottom: 22px; z-index: 45; margin: 0; }
 
   /* Home pages: smaller welcome block, more unit cards on one screen */
   .r-home { max-width: min(1600px, 100%); padding: 0 24px 32px; }
