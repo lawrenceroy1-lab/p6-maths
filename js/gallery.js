@@ -1,5 +1,5 @@
 // Picture gallery: one big hero picture + small tiles (15 Dec 2026).
-// Same file on every T. Roy site. Markup comes from Gallery.html(list):
+// Same file on every site. Markup comes from Gallery.html(list):
 // list = array of HTML strings, the first one is the hero.
 // Tap a tile (or swipe the big picture on a phone) to change the hero.
 const Gallery = (() => {

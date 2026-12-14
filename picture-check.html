@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-subject="maths">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Picture check | all sites</title>
+<link rel="stylesheet" href="css/style.css?v=66">
+<link rel="stylesheet" href="css/roy.css?v=7">
+<link rel="stylesheet" href="css/gallery.css?v=4">
+<style>
+.sample{max-width:980px;margin:18px auto;padding:0 14px}.sample h1{font-size:1.4em;margin:6px 0 4px}
+.sum{position:sticky;top:0;z-index:5;background:#fff;border:2px solid #2563eb;border-radius:12px;padding:10px 14px;margin:0 0 16px;font-weight:700}
+.sum.bad{border-color:#dc2626;color:#dc2626}.site{margin:28px 0 8px;font-size:1.2em}
+.item{border:1px solid #e4e7ee;border-radius:14px;padding:10px 12px;margin:0 0 14px;background:#fafbfd}
+.item h3{margin:0 0 4px;font-size:.95em}.broken{outline:4px solid #dc2626}
+/* tutoring page markup, as on the tutoring sites */
+.slide-img{margin:12px 0;text-align:center}.slide-img a{display:block}
+.slide-img img{width:100%;max-width:640px;height:auto;border-radius:14px;border:1px solid #e4e7ee;background:#fff}
+.slide-img figcaption{font-size:.9em;color:#5b6475;margin-top:6px}
+.pic img,.step-img{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<main class="sample">
+  <h1>Picture check: every hero and tile on all sites</h1>
+  <div id="sum" class="sum">Loading…</div>
+  <div id="out"></div>
+</main>
+<script>function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}</script>
+<script src="js/diagram.js?v=66"></script>
+<script src="js/gallery.js?v=1"></script>
+<script>
+(async () => {
+  const get = async u => (await fetch(u + (u.includes("?") ? "&" : "?") + "c=" + Date.now())).json();
+  const out = document.getElementById("out"); let html = "", n = 0;
+  const item = (site, title, list) => { n++; html += `<div class="item" data-site="${site}"><h3>${esc(site)}: ${esc(title)}</h3>${Gallery.html(list)}</div>`; };
+  const fig = f => f ? Diagram.render(f) : "";
+  // Maths
+  html += `<h2 class="site">P.6 Maths</h2>`;
+  for (const u of [8, 9, 10, 11, 12]) {
+    let d; try { d = await get(`content/unit${String(u).padStart(2, "0")}.json`); } catch (e) { continue; }
+    for (const s of d.sections || []) {
+      for (const c of s.learn || []) {
+        const l = c.origFig && c.fig ? [fig(c.origFig), fig(c.fig)] : c.lessonArt && c.fig ? [fig(c.fig), fig(c.lessonArt)] : null;
+        if (l) item(`Maths U${u}`, `${s.id || ""} ${c.title || ""}`, c.heroPick === "art" ? l.reverse() : l);
+      }
+      (s.questions || s.guided || []).forEach((q, i) => {
+        const l = q.origFig && q.fig ? [fig(q.origFig), fig(q.fig)] : q.contextArt && q.fig ? [fig(q.fig), fig(q.contextArt)] : null;
+        if (l) item(`Maths U${u}`, `${s.id || ""} question ${i + 1}`, q.heroPick === "art" ? l.reverse() : l);
+      });
+    }
+  }
+  // Arts
+  html += `<h2 class="site">P.6 Arts (clay)</h2>`;
+  const A = "../p6-arts/";
+  const art = await get(A + "content/unit04.json");
+  const pic = (src, cap) => `<figure class="pic"><img src="${A + src}" alt="" decoding="async">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
+  for (const g of art.guides || []) {
+    for (const [k, alts] of Object.entries(g.alts || {})) item("Arts", `${g.title && g.title[0] || g.id} step ${k}`, [pic(g.imgs[k - 1]), ...alts.map(a => pic(a))]);
+    if (g.goal && g.goal.alts) item("Arts", `${g.title && g.title[0] || g.id} finished`, [...g.goal.alts.map(a => pic(a, g.goal.cap && g.goal.cap[0])), pic(g.goal.img, g.goal.cap && g.goal.cap[0])]);
+  }
+  // Tutoring
+  const H = "../study-hub/";
+  const one = (src, cap) => `<figure class="slide-img"><a href="${H}assets/img/${src}" target="_blank" rel="noopener"><img src="${H}assets/img/${src}" alt=""></a>${cap ? `<figcaption>${esc(cap)}</figcaption>` : ""}</figure>`;
+  for (const who of ["daisy", "lyra", "issie"]) {
+    html += `<h2 class="site">Tutoring: ${who[0].toUpperCase() + who.slice(1)}</h2>`;
+    const b = await get(`${H}data/${who}/mainbook.json`);
+    const walk = (o, p) => {
+      if (Array.isArray(o)) return o.forEach((v, i) => walk(v, p + "/" + i));
+      if (!o || typeof o !== "object") return;
+      if (o.src && o.alts) { const cap = o.caption && (o.caption.en || o.caption); item(who, p, [o.src, ...o.alts].map(s => one(s, typeof cap === "string" ? cap : ""))); return; }
+      for (const k in o) walk(o[k], p + "/" + k);
+    };
+    walk(b, "");
+  }
+  out.innerHTML = html;
+  const imgs = [...out.querySelectorAll("img")];
+  await Promise.all(imgs.map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+  const bad = imgs.filter(im => !im.naturalWidth);
+  bad.forEach(im => im.closest(".item").classList.add("broken"));
+  const per = {}; out.querySelectorAll(".item").forEach(e => { per[e.dataset.site.split(" ")[0]] = (per[e.dataset.site.split(" ")[0]] || 0) + 1; });
+  const s = document.getElementById("sum");
+  s.textContent = `${n} picture spots, ${imgs.length} picture files. Broken: ${bad.length}. ` + Object.entries(per).map(([k, v]) => `${k} ${v}`).join(", ");
+  if (bad.length) { s.classList.add("bad"); s.title = bad.map(i => i.src).join("\n"); }
+  window.BAD = bad.map(i => i.src);
+})();
+</script>
+</body>
+</html>
