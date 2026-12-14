@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-subject="maths">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Picture gallery sample | P.6 Maths with T. Roy</title>
+<link rel="stylesheet" href="css/style.css?v=66">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Thai:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/roy.css?v=7">
+<link rel="stylesheet" href="css/gallery.css?v=1">
+<style>.sample{max-width:980px;margin:18px auto;padding:0 14px}.sample .learn-card{margin-bottom:22px}.sample h1{font-size:1.4em;margin:6px 0 4px}.sample .note{color:#5b6475;margin:0 0 16px}</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">📐</span>P.6 Maths <span class="by">with T. Roy</span></a>
+</header>
+<main class="sample">
+  <h1>Picture gallery: how it looks</h1>
+  <p class="note">The big picture is the best pick. Tap a small tile to swap it in, or swipe the big picture on a phone.</p>
+  <div id="cards">Loading…</div>
+</main>
+<script>function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}</script>
+<script src="js/diagram.js?v=66"></script>
+<script src="js/gallery.js?v=1"></script>
+<script>
+(async () => {
+  const fig = f => f ? Diagram.render(f) : "";
+  const u8 = await (await fetch("content/unit08.json?v=pg1")).json();
+  const u9 = await (await fetch("content/unit09.json?v=pg1")).json();
+  const want = [
+    ["Unit 8", u8.sections[0].learn.find(c => /cylinders$/.test(c.title))],
+    ["Unit 8", u8.sections[0].learn.find(c => /are cubes$/.test(c.title))],
+    ["Unit 9", u9.sections[0].learn.find(c => c.lessonArt && c.fig)]
+  ];
+  document.getElementById("cards").innerHTML = want.filter(w => w[1]).map(([u, c]) => {
+    const list = c.origFig ? [fig(c.origFig), fig(c.fig)] : [fig(c.fig), fig(c.lessonArt)];
+    if (c.heroPick === "art") list.reverse();
+    return `<div class="learn-card"><span class="tag">💡 ${u}</span><h3>${c.title}</h3>${Gallery.html(list)}</div>`;
+  }).join("");
+})();
+</script>
+</body>
+</html>
