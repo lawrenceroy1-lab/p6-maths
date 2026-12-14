@@ -116,6 +116,12 @@ function sideList(title, names, cur, marks) {
   return `<nav class="sidelist no-print" aria-label="${esc(title)}"><h3>${title}</h3>${names.map((nm, k) =>
     `<button class="${k === cur ? "on" : ""}" data-j="${k}"><span class="n">${k + 1}</span><span>${esc(nm)}${marks && marks[k] ? " " + marks[k] : ""}</span></button>`).join("")}</nav>`;
 }
+// Two versions of one picture (the original and ChatGPT's): one big hero + a tile to swap.
+// heroPick "art" puts ChatGPT's picture first; otherwise the original is the hero.
+function picks(orig, art, heroPick) {
+  const list = [fig(orig), fig(art)];
+  return typeof Gallery === "undefined" ? list.join("") : Gallery.html(heroPick === "art" ? list.reverse() : list);
+}
 function withSide(main, side) { return `<div class="with-side"><div class="side-main">${main}</div>${side}</div>`; }
 function onJump(f) {
   view().querySelectorAll(".sidelist button").forEach(b => b.onclick = () => { f(+b.dataset.j); window.scrollTo({ top: 0, behavior: "smooth" }); });
@@ -168,9 +174,8 @@ function Learn(sec) {
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
         <h3>${sticker(c, i)}${c.title}</h3>
-        ${c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)}
+        ${c.origFig && c.fig ? picks(c.origFig, c.fig, c.heroPick) : c.lessonArt && c.fig ? picks(c.fig, c.lessonArt, c.heroPick) : c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)}
         <div>${c.html}</div>
-        ${c.lessonArt && c.fig ? `<details class="geometry-original"><summary>${U("Original diagram", "ภาพเดิม")}</summary>${fig(c.fig)}</details>` : ""}
         ${example ? '<div data-worked></div>' : ""}
         ${c.stepFigs ? `${stepView(c.steps, c.stepFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
@@ -330,8 +335,7 @@ function Guided(sec) {
         <div class="q-head"><span>${q.label}</span><span class="badge">📖 p.${q.page}</span></div>
         <div class="q-body">
           <div class="q-text">${q.q}</div>
-          ${shown === 0 && q.contextArt ? fig(q.contextArt) : ""}
-          ${drawn || shown === 0 || !figs[shown - 1] ? fig(q.fig) : ""}
+          ${shown === 0 && q.contextArt && q.fig ? picks(q.fig, q.contextArt, q.heroPick) : `${shown === 0 && q.contextArt ? fig(q.contextArt) : ""}${drawn || shown === 0 || !figs[shown - 1] ? fig(q.fig) : ""}`}
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}
           ${foldKey ? [].concat(foldKey).map((k, j) => `<div class="fold-box no-print" id="gfold${j}"></div>`).join("") : ""}
