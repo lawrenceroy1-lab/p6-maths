@@ -1,0 +1,61 @@
+{
+ "subject": "maths",
+ "units": {
+  "07": {
+   "title": [
+    "2D Shapes",
+    "รูปเรขาคณิตสองมิติ"
+   ],
+   "tasks": [
+    {
+     "id": "circle-parts",
+     "sec": [
+      "7.4 Parts of a Circle",
+      "7.4 ส่วนประกอบของวงกลม"
+     ],
+     "page": "p.28 to 29",
+     "title": [
+      "Parts of a circle",
+      "ส่วนประกอบของวงกลม"
+     ],
+     "prompt": [
+      "Draw a circle and show its parts.",
+      "วาดวงกลมและแสดงส่วนประกอบของวงกลม"
+     ],
+     "labels": [
+      "centre O",
+      "radius",
+      "diameter",
+      "chord",
+      "circumference"
+     ],
+     "sample": "img/drawit/maths-circle-parts.jpg",
+     "steps": [
+      [
+       "Use the ⭕ Circle tool. Draw a big circle.",
+       "ใช้เครื่องมือ ⭕ วงกลม วาดวงกลมใหญ่"
+      ],
+      [
+       "Put a dot in the middle. Call it O (the centre).",
+       "จุดตรงกลาง ตั้งชื่อว่า O (จุดศูนย์กลาง)"
+      ],
+      [
+       "Draw a radius: from O to the edge.",
+       "วาดรัศมี: จาก O ไปถึงขอบวงกลม"
+      ],
+      [
+       "Draw a diameter: edge to edge through O.",
+       "วาดเส้นผ่านศูนย์กลาง: จากขอบถึงขอบโดยผ่าน O"
+      ],
+      [
+       "Draw a chord: edge to edge, NOT through O. Write all the labels.",
+       "วาดคอร์ด: จากขอบถึงขอบแต่ไม่ผ่าน O แล้วเขียนป้ายทั้งหมด"
+      ]
+     ],
+     "grid": false,
+     "mode": "draw"
+    }
+   ]
+  }
+ }
+}

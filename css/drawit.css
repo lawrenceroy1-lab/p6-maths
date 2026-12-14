@@ -1,0 +1,89 @@
+/* Draw it pages (drawit.html) and the Draw it buttons. Same file on all four class sites. */
+.dw-sub { margin: 2px 0 6px; color: var(--muted); font-weight: 700; }
+.unit-head h1 { margin: 0; }
+.dw-side-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.dw-side-tools .tbtn { text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+#tabs .tab { text-align: left; }
+.dw-n { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; border-radius: 999px; background: var(--acc-bg); color: var(--acc-ink); font-weight: 800; margin-right: 4px; }
+.tab.on .dw-n { background: #fff; }
+.dw-done { font-size: .9em; }
+
+.dw .panel-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.dw-count { color: var(--muted); font-weight: 700; font-size: .85em; }
+.dw-where { margin-top: -4px; }
+.dw-q { background: var(--question-bg); border-left: 6px solid var(--question); border-radius: 14px; padding: 14px 16px; font-weight: 700; font-size: 1.08em; margin: 10px 0; }
+.dw-labels { background: var(--hint-bg); border-left: 6px solid var(--hint); border-radius: 14px; padding: 12px 16px; margin: 10px 0; line-height: 2; }
+.dw-chip { display: inline-block; background: #fff; border: 2px solid #f1d98a; border-radius: 999px; padding: 0 12px; margin: 2px 4px; font-weight: 700; line-height: 1.8; }
+.dw-chip .th { margin-left: 6px; }
+.dw-tag { font-weight: 800; color: var(--title); margin: 4px 0 8px; font-size: 1.02em; }
+
+.dw-guide { display: grid; gap: 16px; margin: 16px 0; }
+@media (min-width: 900px) { .dw-guide { grid-template-columns: 1.25fr 1fr; align-items: start; } }
+.dw-sample { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 12px; box-shadow: var(--shadow-s); }
+.dw-sample img { display: block; width: 100%; height: auto; border-radius: 12px; background: #fff; }
+.dw-sample figcaption { font-size: .85em; color: var(--muted); margin-top: 8px; }
+.dw-steps { background: var(--teach-bg); border-radius: 18px; padding: 12px 14px; }
+.dw-steps ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 8px; }
+.dw-steps li { counter-increment: s; }
+.dw-steps li button { width: 100%; text-align: left; display: grid; grid-template-columns: 2.1em 1fr; gap: 8px; align-items: start; background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 10px 12px; font: inherit; color: var(--ink); cursor: pointer; }
+.dw-steps li button::before { content: counter(s); display: grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 999px; background: var(--teach); color: #fff; font-weight: 800; }
+.dw-steps li.on button { border-color: var(--teach); box-shadow: 0 0 0 3px rgba(30,111,224,.15); }
+.dw-steps li.done button { opacity: .65; }
+.dw-steps li.done button::before { content: "✓"; background: var(--answer); }
+.dw-steps .th { display: block; }
+
+.dw-padwrap { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 8px; }
+.dw-photo { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 12px; }
+.dw-photobtn { display: inline-flex; align-items: center; gap: 6px; background: var(--acc-bg); color: var(--acc-ink); border: 2px solid var(--acc); border-radius: 999px; padding: 10px 18px; font-weight: 800; cursor: pointer; }
+.dw-photo.big .dw-photobtn { background: var(--acc); color: #fff; font-size: 1.15em; padding: 14px 24px; }
+.dw-photobtn .th { margin-left: 6px; }
+.dw-stepbar { display: flex; gap: 10px; align-items: center; background: var(--teach-bg); border-radius: 14px; padding: 8px 10px; margin-bottom: 10px; }
+.dw-sbtext { flex: 1 1 auto; }
+.dw-sb { flex: 0 0 auto; }
+.dw-stepbar:empty { display: none; }
+.dw-sb { width: 46px; height: 46px; border-radius: 12px; border: 0; background: var(--teach); color: #fff; font-size: 1.1em; font-weight: 800; cursor: pointer; }
+.dw-sb:disabled { opacity: .3; cursor: default; }
+.dw-sbtext b { color: var(--teach); margin-right: 6px; }
+.dw-tools { display: grid; gap: 8px; margin-bottom: 10px; }
+.dw-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.dw-sw { width: 40px; height: 40px; border-radius: 999px; border: 3px solid #fff; background: var(--sw); box-shadow: 0 0 0 2px var(--line); cursor: pointer; }
+.dw-sw.on { box-shadow: 0 0 0 3px var(--title); }
+.dw-tool { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; border: 2px solid var(--line); background: #fff; border-radius: 12px; padding: 4px 12px; font: inherit; font-weight: 700; font-size: .9em; color: var(--ink); cursor: pointer; }
+.dw-tool.on { border-color: var(--acc); background: var(--acc-bg); color: var(--acc-ink); }
+.dw-tool .th { font-size: .85em; margin-left: 4px; }
+.dw-dot { display: inline-block; border-radius: 999px; background: currentColor; }
+.dw-stage { position: relative; }
+.dw-cv { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #fff; border: 3px solid var(--title); border-radius: 16px; touch-action: none; cursor: crosshair; }
+.dw-peek { position: absolute; top: 10px; right: 10px; width: 34%; max-width: 360px; padding: 6px; border: 2px solid var(--title); border-radius: 12px; background: #fff; box-shadow: var(--shadow-m); cursor: pointer; }
+.dw-peek img { display: block; width: 100%; border-radius: 8px; }
+.dw-peek span { position: absolute; top: -10px; right: -10px; width: 28px; height: 28px; border-radius: 999px; background: var(--title); color: #fff; display: grid; place-items: center; font-size: 14px; }
+.dw-peek.hidden { display: none; }
+.dw-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.dw-actions .bigbtn, .dw-nav .bigbtn, .dw-card-btns .bigbtn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.bigbtn.ghost { background: #fff; color: var(--title); border: 2px solid var(--line); }
+.dw-help { margin-top: 8px; }
+.dw-nav { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.dw-nav .bigbtn:disabled { opacity: .35; }
+.dw-toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: var(--title); color: #fff; padding: 14px 20px; border-radius: 16px; font-weight: 700; z-index: 90; max-width: calc(100vw - 32px); box-shadow: var(--shadow-l); transition: transform .25s ease; }
+.dw-toast.on { transform: translate(-50%, 0); }
+.dw-toast .th { color: #b6f2e7; display: block; }
+
+.dw-keep { background: var(--hint-bg); border-radius: 14px; padding: 12px 16px; margin: 6px 0 16px; }
+.dw-gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.dw-card { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: var(--shadow-s); display: flex; flex-direction: column; gap: 8px; }
+.dw-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #fff; border-radius: 12px; border: 1px solid var(--line); display: block; }
+.dw-card figcaption { display: grid; gap: 2px; font-size: .88em; }
+.dw-card figcaption span { color: var(--muted); }
+.dw-card-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+.dw-card-btns .bigbtn { padding: 8px 12px; font-size: .85em; min-height: 40px; }
+.dw-empty { padding: 24px; text-align: center; font-weight: 700; color: var(--muted); }
+.dw-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 8px 0 22px; }
+.dw-pickcard { display: grid; gap: 6px; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 8px; font-weight: 700; }
+.dw-pickcard img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+.ubtn.drawit { text-decoration: none; }
+body.no-th .th { display: none; }
+@media print { .dw-padwrap, .dw-nav { display: none !important; } }
+
+.dw-sbimg{flex:0 0 auto;display:block;width:120px;border-radius:10px;overflow:hidden;border:2px solid var(--line,#dfe3ea);background:#fff}
+.dw-sbimg img{display:block;width:100%;height:auto}
+@media (max-width:600px){.dw-sbimg{width:84px}}
