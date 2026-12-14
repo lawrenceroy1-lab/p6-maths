@@ -358,5 +358,5 @@ html:not([data-page="home"]) .fest-greet { display: none !important; }
   .unit-side .lb-tabs button { width: 100%; min-height: 48px; }
   .lesson-wrap .unit-main .jump { margin-top: 0; gap: 8px; }
   .lesson-wrap .unit-main .jump > * { font-size: .72em; padding-top: 6px; padding-bottom: 6px; }
-  .lesson-wrap .unit-main .slide-nav { margin: 10px 0 6px; }
+  .lesson-wrap .unit-main .slide-nav { margin: 10px 0 6px; justify-content: center; gap: 28px; }
 }
