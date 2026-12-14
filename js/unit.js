@@ -168,7 +168,7 @@ function Learn(sec) {
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
         <h3>${sticker(c, i)}${c.title}</h3>
-        ${c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}</div>` : fig(c.fig)}
+        ${c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)}
         <div>${c.html}</div>
         ${c.lessonArt && c.fig ? `<details class="geometry-original"><summary>${U("Original diagram", "ภาพเดิม")}</summary>${fig(c.fig)}</details>` : ""}
         ${example ? '<div data-worked></div>' : ""}
