@@ -114,7 +114,7 @@ P = {"A": [70, 30], "B": [231, 30], "C": [231, 205], "D": [154, 205], "E": [154,
 base = fig(P, [poly(["A", "B", "C", "D", "E", "F"], "#BBDEFB"), seg("E", "_G", dash=True),
                num(150, 80, "①"), num(192, 168, "②"),
                ln("A", "B", "23 cm", -14), ln("F", "A", "12 cm", -18), ln("D", "E", "13 cm", -18), ln("C", "D", "11 cm", -16),
-               pl("A", [-12, -4]), pl("B", [13, -4]), pl("C", [13, 16]), pl("D", [-12, 18]), pl("E", [-12, -4]), pl("F", [-12, 18])], 320, 240)
+               pl("A", [-12, -4]), pl("B", [13, -4]), pl("C", [13, 16]), pl("D", [-12, 18]), pl("E", [-13, 19]), pl("F", [-12, 18])], 320, 240)
 R1, R2 = poly(["A", "B", "_G", "F"], GLOW), poly(["E", "_G", "C", "D"], GLOW)
 cards.append(dict(sec="10-3", title="Hexagon ABCDEF", fig=base,
     html="<p>Find the area of hexagon ABCDEF.</p>",
@@ -238,3 +238,14 @@ cards.append(dict(sec="10-4", title="6 triangles make a hexagon",
     ]))
 
 apply("10", cards)
+
+# The Idea card "Split it into shapes you know" showed the old hexagon (12 cm side drawn longer than 13 cm): use the fixed one.
+path = os.path.join(ROOT, "content", "unit10.json")
+d = json.load(open(path, encoding="utf-8"))
+hexfig = next(c["fig"] for s in d["sections"] for c in s["learn"] if c["title"] == "Hexagon ABCDEF")
+for s in d["sections"]:
+    for c in s["learn"]:
+        if c["title"] == "Split it into shapes you know":
+            c["fig"] = hexfig
+json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+print("OK: Idea card uses the fixed hexagon.")
