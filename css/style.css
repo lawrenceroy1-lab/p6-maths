@@ -467,7 +467,7 @@ figure.photo figcaption { font-weight: 900; color: #37474f; margin-top: 2px; }
 .opt .shape, .popt .let { flex-shrink: 0; }
 .opt.c2 { background: #ffcf4f; color: #30220b; }
 :where(a, button, input, select):focus-visible { outline: 3px solid #bf6100; outline-offset: 3px; }
-.math-fraction { position: relative; display: inline-grid; grid-template-rows: auto auto; vertical-align: middle; text-align: center; margin: 0 .08em; font-variant-numeric: tabular-nums; font-weight: 750; font-size: .93em; line-height: 1.12; white-space: nowrap; }
+.math-fraction { position: relative; display: inline-grid; grid-template-rows: auto auto; vertical-align: middle; text-align: center; margin: .12em .08em; font-variant-numeric: tabular-nums; font-weight: 750; font-size: .93em; line-height: 1.12; white-space: nowrap; }
 .math-numerator { display: block; padding: 0 .18em .08em; border-bottom: .105em solid currentColor; }
 .math-denominator { display: block; padding: .08em .18em 0; }
 .math-mixed { white-space: nowrap; }

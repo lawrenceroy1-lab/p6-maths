@@ -18,6 +18,9 @@
 //   compass c r deg                compass with the needle on c, opened to r, pencil at deg
 //   setsq  v a side size           set square with its right-angle corner on v
 
+// a fraction written with a fraction sign (½) or a slash between whole numbers (3/4)
+const HAS_FRAC = /[½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅐⅛⅜⅝⅞⅑⅒]|(?:^|[^\w./:])\d+\/[1-9]\d*(?![\w/]|\.\d)/;
+
 const Diagram = (() => {
   const COLORS = { line: "#1f2a44", label: "#0D2B6B", angle: "#c2185b", len: "#1565c0" };
 
@@ -100,10 +103,17 @@ const Diagram = (() => {
           // reason box written on the picture: lines of text in a rounded box, top centre at "at". Thai lines in green.
           // tight: a small badge sitting right on a label (no spare room above it)
           const size = it.size || 15, lh = it.tight ? size + 4 : size + 7, lines = it.lines || [];
-          const wd = Math.max(...lines.map(t => [...String(t)].length * size * (/[\u0E00-\u0E7F]/.test(t) ? 0.5 : 0.58))) + (it.tight ? 14 : 26), ht = lines.length * lh + (it.tight ? 4 : 12);
+          // a line with a fraction (½, 3/4) is drawn stacked later (SvgFractions), so it gets extra room above and below
+          const fr = lines.map(t => HAS_FRAC.test(String(t)) ? Math.round(size * 0.6) : 0);
+          const wd = Math.max(...lines.map(t => [...String(t)].length * size * (/[\u0E00-\u0E7F]/.test(t) ? 0.5 : 0.58))) + (it.tight ? 14 : 26), ht = lines.length * lh + fr.reduce((a, b) => a + b, 0) + (it.tight ? 4 : 12);
           const x = it.at[0] - wd / 2, y = it.at[1];
           out.push(`<rect x="${f(x)}" y="${f(y)}" width="${f(wd)}" height="${f(ht)}" rx="10" fill="${it.fill || "#FFF8E1"}" stroke="${it.color || "#FB8C00"}" stroke-width="3"/>`);
-          lines.forEach((t, k) => out.push(`<text x="${f(it.at[0])}" y="${f(it.tight ? y + (k + 1) * lh - 3 : y + 6 + (k + 1) * lh - 6)}" font-size="${/[\u0E00-\u0E7F]/.test(t) ? size - 1 : size}" font-weight="800" text-anchor="middle" fill="${/[\u0E00-\u0E7F]/.test(t) ? "#2e7d32" : COLORS.line}">${esc(String(t))}</text>`));
+          let top = y;
+          lines.forEach((t, k) => {
+            const base = (it.tight ? top + lh - 3 : top + lh) + fr[k] * 0.45;
+            top += lh + fr[k];
+            out.push(`<text x="${f(it.at[0])}" y="${f(base)}" font-size="${/[\u0E00-\u0E7F]/.test(t) ? size - 1 : size}" font-weight="800" text-anchor="middle" fill="${/[\u0E00-\u0E7F]/.test(t) ? "#2e7d32" : COLORS.line}">${esc(String(t))}</text>`);
+          });
           if (PLACED) PLACED.push({ x0: x, x1: x + wd, y0: y, y1: y + ht });
           if (BOXES) BOXES.push({ x0: x, x1: x + wd, y0: y, y1: y + ht });
           break;
@@ -450,4 +460,90 @@ const Diagram = (() => {
   }
 
   return { render };
+})();
+
+// Fractions in pictures are written stacked, 1 over a line over 2, the way we write them on paper
+// (the same look as .math-fraction in the page text). It runs once a picture is on the page,
+// because it measures the real width of each piece of text.
+const SvgFractions = (() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const VULGAR = { "½": ["1", "2"], "⅓": ["1", "3"], "⅔": ["2", "3"], "¼": ["1", "4"], "¾": ["3", "4"], "⅕": ["1", "5"], "⅖": ["2", "5"], "⅗": ["3", "5"],
+    "⅘": ["4", "5"], "⅙": ["1", "6"], "⅚": ["5", "6"], "⅐": ["1", "7"], "⅛": ["1", "8"], "⅜": ["3", "8"], "⅝": ["5", "8"], "⅞": ["7", "8"], "⅑": ["1", "9"], "⅒": ["1", "10"] };
+  function parts(s) {
+    const re = /(\d+)\/([1-9]\d*)(?![\w/]|\.\d)|([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅐⅛⅜⅝⅞⅑⅒])/g, out = [];
+    let end = 0, m;
+    while ((m = re.exec(s))) {
+      if (m[1] && m.index > 0 && /[\w./:]/.test(s[m.index - 1])) continue;   // a date, a decimal or a link, not a fraction
+      if (m.index > end) out.push({ s: s.slice(end, m.index) });
+      const nd = m[3] ? VULGAR[m[3]] : [m[1], m[2]];
+      out.push({ n: nd[0], d: nd[1] });
+      end = m.index + m[0].length;
+    }
+    if (end < s.length) out.push({ s: s.slice(end) });
+    return out;
+  }
+  function width(el, size, str) {
+    let w = 0;
+    try { w = el.getComputedTextLength(); } catch (e) { w = 0; }
+    return w > 0 ? w : [...str].length * size * 0.56;     // a hidden picture cannot be measured: guess
+  }
+  function stack(t) {
+    if (t.closest(".svg-frac") || [...t.childNodes].some(c => c.nodeType !== 3)) return;
+    const s = t.textContent;
+    if (!HAS_FRAC.test(s)) return;
+    const ps = parts(s);
+    if (!ps.some(p => p.n)) return;
+    const fs = parseFloat(t.getAttribute("font-size")) || 16, x = parseFloat(t.getAttribute("x")) || 0, y = parseFloat(t.getAttribute("y")) || 0;
+    const anchor = t.getAttribute("text-anchor") || "start", fill = t.getAttribute("fill") || "#1f2a44";
+    const halo = t.getAttribute("stroke") && t.getAttribute("stroke") !== "none";
+    const keep = [...t.attributes].filter(a => !["x", "y", "text-anchor", "font-size"].includes(a.name));
+    const g = document.createElementNS(NS, "g");
+    g.setAttribute("class", "svg-frac");
+    const mk = (str, size, an) => {
+      const e = document.createElementNS(NS, "text");
+      keep.forEach(a => e.setAttribute(a.name, a.value));
+      e.setAttribute("font-size", size); e.setAttribute("text-anchor", an);
+      e.setAttributeNS("http://www.w3.org/XML/1998/namespace", "xml:space", "preserve");
+      e.style.whiteSpace = "pre";
+      e.textContent = str;
+      g.appendChild(e);
+      return e;
+    };
+    t.replaceWith(g);
+    const small = Math.round(fs * 0.74 * 10) / 10, pad = fs * 0.14;
+    const items = ps.map(p => {
+      if (p.n === undefined) { const e = mk(p.s, fs, "start"); return { e, w: width(e, fs, p.s) }; }
+      const a = mk(p.n, small, "middle"), b = mk(p.d, small, "middle");
+      return { a, b, w: Math.max(width(a, small, p.n), width(b, small, p.d)) + 2 * pad };
+    });
+    const total = items.reduce((k, i) => k + i.w, 0);
+    let cx = anchor === "middle" ? x - total / 2 : anchor === "end" ? x - total : x;
+    const bar = y - fs * 0.32;                       // the fraction line sits level with the middle of the "=" sign
+    items.forEach(i => {
+      if (i.e) { i.e.setAttribute("x", cx); i.e.setAttribute("y", y); }
+      else {
+        const m = cx + i.w / 2;
+        i.a.setAttribute("x", m); i.a.setAttribute("y", bar - fs * 0.13);
+        i.b.setAttribute("x", m); i.b.setAttribute("y", bar + small * 0.74 + fs * 0.1);
+        const ln = (color, sw) => {
+          const l = document.createElementNS(NS, "line");
+          l.setAttribute("x1", cx + pad * 0.5); l.setAttribute("x2", cx + i.w - pad * 0.5);
+          l.setAttribute("y1", bar); l.setAttribute("y2", bar);
+          l.setAttribute("stroke", color); l.setAttribute("stroke-width", sw); l.setAttribute("stroke-linecap", "round");
+          g.insertBefore(l, i.a);
+        };
+        if (halo) ln("#fff", fs * 0.09 + 4);
+        ln(fill, Math.max(1.4, fs * 0.09));
+      }
+      cx += i.w;
+    });
+  }
+  function run(root) { (root || document).querySelectorAll("svg text").forEach(stack); }
+  let queued = false;
+  function later() { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; run(document); }); }
+  if (typeof MutationObserver !== "undefined" && document.documentElement) {
+    new MutationObserver(later).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  if (document.readyState !== "loading") later(); else document.addEventListener("DOMContentLoaded", later);
+  return { run };
 })();
