@@ -65,7 +65,7 @@ const Diagram = (() => {
         }
         case "circle": {
           const c = pt(it.c);
-          out.push(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${it.r}" fill="${it.fill || "none"}" stroke="${it.color || COLORS.line}" stroke-width="2.5" ${it.dash ? 'stroke-dasharray="6 5"' : ""}/>`);
+          out.push(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${it.r}" fill="${it.fill || "none"}" stroke="${it.color || COLORS.line}" stroke-width="${it.width || 2.5}" ${it.dash ? 'stroke-dasharray="6 5"' : ""}/>`);
           break;
         }
         case "ell": {
@@ -86,7 +86,7 @@ const Diagram = (() => {
           const large = ((it.a1 - it.a0) % 360 + 360) % 360 > 180 ? 1 : 0;
           const arc = `A${r},${r} 0 ${large} 1 ${f(e[0])},${f(e[1])}`;
           const d = it.open ? `M${f(s[0])},${f(s[1])} ${arc}` : `M${f(c[0])},${f(c[1])} L${f(s[0])},${f(s[1])} ${arc} Z`;
-          out.push(`<path d="${d}" fill="${it.open ? "none" : (it.fill || "none")}" stroke="${it.color || COLORS.line}" stroke-width="2.5" ${it.dash ? 'stroke-dasharray="6 5"' : ""}/>`);
+          out.push(`<path d="${d}" fill="${it.open ? "none" : (it.fill || "none")}" stroke="${it.color || COLORS.line}" stroke-width="${it.width || 2.5}" ${it.dash ? 'stroke-dasharray="6 5"' : ""}/>`);
           break;
         }
         case "dot": {
