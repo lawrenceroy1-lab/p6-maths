@@ -104,7 +104,7 @@ const Diagram = (() => {
           // tight: a small badge sitting right on a label (no spare room above it)
           const size = it.size || 15, lh = it.tight ? size + 4 : size + 7, lines = it.lines || [];
           // a line with a fraction (½, 3/4) is drawn stacked later (SvgFractions), so it gets extra room above and below
-          const fr = lines.map(t => HAS_FRAC.test(String(t)) ? Math.round(size * 0.6) : 0);
+          const fr = lines.map(t => HAS_FRAC.test(String(t)) ? Math.round(size * 0.72) : 0);
           const wd = Math.max(...lines.map(t => [...String(t)].length * size * (/[\u0E00-\u0E7F]/.test(t) ? 0.5 : 0.58))) + (it.tight ? 14 : 26), ht = lines.length * lh + fr.reduce((a, b) => a + b, 0) + (it.tight ? 4 : 12);
           const x = it.at[0] - wd / 2, y = it.at[1];
           out.push(`<rect x="${f(x)}" y="${f(y)}" width="${f(wd)}" height="${f(ht)}" rx="10" fill="${it.fill || "#FFF8E1"}" stroke="${it.color || "#FB8C00"}" stroke-width="3"/>`);
@@ -510,7 +510,7 @@ const SvgFractions = (() => {
       return e;
     };
     t.replaceWith(g);
-    const small = Math.round(fs * 0.74 * 10) / 10, pad = fs * 0.14;
+    const small = Math.round(fs * 0.86 * 10) / 10, pad = fs * 0.14;
     const items = ps.map(p => {
       if (p.n === undefined) { const e = mk(p.s, fs, "start"); return { e, w: width(e, fs, p.s) }; }
       const a = mk(p.n, small, "middle"), b = mk(p.d, small, "middle");
