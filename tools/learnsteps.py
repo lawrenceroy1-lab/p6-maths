@@ -118,3 +118,16 @@ def apply(unit, cards):
     assert "—" not in raw and "–" not in raw, "dash found"
     json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"OK: Unit {unit}: {hit} of {len(cards)} Learn examples now have step-by-step slides." + (f" Not found: {missing}" if missing else ""))
+
+
+def angglow(P, v, a, b, r=30):
+    """An orange slice that lights up the angle at corner v between v-a and v-b (P = the picture's points)."""
+    import math
+    pv, pa, pb = P[v] if isinstance(v, str) else v, P[a] if isinstance(a, str) else a, P[b] if isinstance(b, str) else b
+    t1 = math.degrees(math.atan2(pa[1] - pv[1], pa[0] - pv[0])) % 360
+    t2 = math.degrees(math.atan2(pb[1] - pv[1], pb[0] - pv[0])) % 360
+    if (t2 - t1) % 360 > 180:
+        t1, t2 = t2, t1
+    if t2 < t1:
+        t2 += 360
+    return {"t": "sector", "c": list(pv), "r": r, "a0": round(t1, 2), "a1": round(t2, 2), "fill": GLOW, "color": GLOW}
