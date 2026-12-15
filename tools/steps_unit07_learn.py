@@ -201,7 +201,7 @@ def angle_sum(sec, T, base, P, known, find, html, gone, first, second, ans_lines
     k1, k2 = known
     tot1 = 180 - k1[3]; tot2 = tot1 - k2[3]
     fv, fa, fb, name = find
-    solved = step(base, hl=[A(P, fv, fa, fb)], drop=[gone], add=[ang(fv, fa, fb, f"{tot2}°", 26)], box=[f"{name} = {tot2}°", f"{name} = {tot2}°"])
+    solved = step(base, hl=[A(P, fv, fa, fb)], drop=[gone], add=[ang(fv, fa, fb, f"{tot2}°", 26)], box=[f"{name} = {tot2}°", f"ได้ {name}"])
     solved_plain = step(base, drop=[gone], add=[ang(fv, fa, fb, f"{tot2}°", 26)])
     return dict(sec=sec, title=T, html=html, steps=[
         ("The 3 angles of a triangle add up to <b>180°</b>.", step(base, hl=[A(P, *k1[:3]), A(P, *k2[:3]), A(P, fv, fa, fb)], box=["The 3 angles add up to 180°", "มุมภายในรวมกัน 180°"])),
@@ -267,7 +267,7 @@ cards.append(dict(sec="7-2", title=T, fig=base,
     html="<p>EFH is a right triangle with the right angle at E. G is on HF, EH = GH and ∠EHG = 66°. Find ∠a and ∠b.</p>",
     steps=[
         ("Start with the big triangle <b>EFH</b>. Its angles are 90° at E, 66° at H and ∠b at F.", step(base, hl=[A(P, "E", "H", "F", 26), A(P, "H", "E", "F"), A(P, "F", "E", "H", 48)], box=["90° + 66° + ∠b = 180°", "สามเหลี่ยม EFH"])),
-        ("∠b = 180° - 90° - 66° = <b>24°</b>", step(base, hl=[A(P, "F", "E", "H", 48)], box=["∠b = 24°", "∠b = 24°"])),
+        ("∠b = 180° - 90° - 66° = <b>24°</b>", step(base, hl=[A(P, "F", "E", "H", 48)], box=["∠b = 24°", "ได้ ∠b"])),
         ("Now look at triangle <b>EGH</b>. EH = GH (the marks), so it is isosceles and <b>∠GEH = ∠EGH</b>.", step(base, hl=[G(P, "E", "H"), G(P, "H", "G"), A(P, "E", "H", "G", 22), A(P, "G", "E", "H", 22)], box=["∠GEH = ∠EGH", "สามเหลี่ยมหน้าจั่ว EGH"])),
         ("∠GEH + ∠EGH = 180° - 66° = 114°. So ∠GEH = 114° ÷ 2 = <b>57°</b>.", step(base, hl=[A(P, "E", "H", "G", 22)], box=["114° ÷ 2 = 57°", "∠GEH = 57°"])),
         ("The right angle at E is split into ∠GEH and ∠a. So ∠a = 90° - 57° = <b>33°</b>.", step(base, hl=[A(P, "E", "G", "F", 44)], box=["90° - 57° = 33°", "∠a = 33°"])),
@@ -283,9 +283,9 @@ cards.append(dict(sec="7-2", title=T,
     html="<p>BCD is a straight line. ∠DAC = 72° and ∠ADC = 48°. Find ∠x.</p>",
     steps=[
         ("Look at triangle <b>ACD</b>. It has ∠ADC = <b>48°</b> and ∠DAC = <b>72°</b>.", step(base, hl=[G(P, "A", "D"), G(P, "D", "C"), G(P, "C", "A"), A(P, "D", "A", "C"), A(P, "A", "D", "C")], box=["Triangle ACD: 48° and 72°", "สามเหลี่ยม ACD"])),
-        ("The 3 angles of triangle ACD add up to 180°.<br>∠ACD = 180° - 48° - 72° = <b>60°</b>", step(base, hl=[A(P, "C", "A", "D")], add=[ang("C", "A", "D", "60°", 22)], box=["∠ACD = 60°", "∠ACD = 60°"])),
+        ("The 3 angles of triangle ACD add up to 180°.<br>∠ACD = 180° - 48° - 72° = <b>60°</b>", step(base, hl=[A(P, "C", "A", "D")], add=[ang("C", "A", "D", "60°", 22)], box=["∠ACD = 60°", "ได้ ∠ACD"])),
         ("BCD is a straight line, so the 2 angles at C add up to <b>180°</b>: ∠ACD + ∠x = 180°.", step(base, hl=[G(P, "D", "B"), A(P, "C", "A", "D", 24), A(P, "C", "A", "B", 24)], add=[ang("C", "A", "D", "60°", 22)], box=["∠ACD + ∠x = 180°", "มุมบนเส้นตรง"])),
-        ("∠x = 180° - 60° = <b>120°</b>", step(base, hl=[A(P, "C", "A", "B", 24)], add=[ang("C", "A", "D", "60°", 22)], box=["∠x = 120°", "∠x = 120°"])),
+        ("∠x = 180° - 60° = <b>120°</b>", step(base, hl=[A(P, "C", "A", "B", 24)], add=[ang("C", "A", "D", "60°", 22)], box=["∠x = 120°", "ได้ ∠x"])),
         ("<b>Answer</b><br>∠ACD = 180° - 48° - 72° = 60°<br>∠x = 180° - 60° = <b>120°</b>", None),
     ]))
 
