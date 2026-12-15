@@ -175,7 +175,9 @@ function Learn(sec) {
   const unitPhoto = secIdx === 0 && RAW.unitPhoto;
   function draw() {
     if (!view().isConnected || act !== "learn" || mode || DATA.sections[secIdx].id !== sec.id) return;
-    const c = cards[i], example = typeof Worked !== "undefined" && Worked.entry(sec.id, plain(RAW.sections[secIdx].learn[i].title));
+    const c = cards[i], example = !c.steps && typeof Worked !== "undefined" && Worked.entry(sec.id, plain(RAW.sections[secIdx].learn[i].title));
+    // a worked example: its own picture for each step (stepFigs), or the card's picture with the step's numbers lit up (slideFigs + auto focus)
+    const lsFigs = c.steps ? (c.stepFigs || (c.fig ? autoStepFigs(c) : c.steps.map(() => c.lessonArt || null))) : null;
     view().innerHTML = `<div class="panel">${header(sec, U("📘 Learn", "เรียนรู้"))}${withSide(`
       <div class="learn-card">
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
@@ -184,7 +186,7 @@ function Learn(sec) {
         ${unitPhoto && i === 0 ? cardGallery(c, fig(unitPhoto)) : c.origFig && c.fig ? picks(c.origFig, c.fig, c.heroPick) : c.lessonArt && c.fig ? picks(c.fig, c.lessonArt, c.heroPick) : c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)}
         <div>${c.html}</div>
         ${example ? '<div data-worked></div>' : ""}
-        ${c.stepFigs ? `${stepView(c.steps, c.stepFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
+        ${lsFigs ? `${stepView(c.steps, lsFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
       ${i === cards.length - 1 ? `<div data-learn-tip>${funBox(sec)}</div>` : ""}
       <div class="btnrow">
