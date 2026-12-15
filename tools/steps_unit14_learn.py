@@ -146,7 +146,7 @@ cards.append(dict(sec="14-ch", title=T, fig=base,
         ("Two straight lines cross at the centre. Each one goes right through the middle of the circle.", step(base, add=[L1, L2], box=["2 straight lines cross", "เส้นตรง 2 เส้นตัดกัน"])),
         ("Apples and Pineapples are <b>opposite</b> each other, between the same 2 lines. Opposite angles are equal, so the slices are equal.", step(base, fill={0: GLOW, 2: GLOW}, box=["Apples = Pineapples", "มุมตรงข้ามเท่ากัน"])),
         ("Pineapples = 50, so Apples = <b>50</b>.", step(base, fill={2: GLOW}, box=["Apples = 50", "แอปเปิล = 50"])),
-        ("Mangoes has the little square, so it is a <b>quarter</b>. The half from the same line also holds Apples, Pears and Papayas. They make the other quarter: 50 + 40 + 30 = <b>120</b>.", step(base, fill={2: GLOW, 3: GLOW, 5: GLOW}, box=["1 quarter = 50 + 40 + 30 = 120", "หนึ่งในสี่ = 120"])),
+        ("Mangoes has the little square, so it is a <b>quarter</b>. The orange line cuts the circle in half: Apples, Pears, Mangoes and Papayas are on one side. So Apples + Pears + Papayas make the other quarter: 50 + 40 + 30 = <b>120</b>.", step(base, add=[L1], fill={2: GLOW, 3: GLOW, 5: GLOW}, box=["1 quarter = 50 + 40 + 30 = 120", "หนึ่งในสี่ = 120"])),
         ("Everything except Mangoes is 3 quarters: 120 × 3 = <b>360</b>.<br>Oranges = 360 - 50 - 50 - 30 - 40 = <b>190</b>", step(base, fill={1: GLOW}, box=["360 - 50 - 50 - 30 - 40 = 190", "ส้ม = 190"])),
         ("<b>Answer</b><br>Apples = Pineapples = <b>50</b> (opposite slices)<br>3 quarters = 120 × 3 = 360<br>Oranges = 360 - 50 - 50 - 30 - 40 = <b>190</b>", None),
     ]))
