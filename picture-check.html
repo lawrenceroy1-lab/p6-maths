@@ -43,10 +43,12 @@ window.onerror=(m)=>{document.getElementById('sum').textContent='Error: '+m;};
   for (const u of [8, 9, 10, 11, 12]) {
     let d; try { d = await get(`content/unit${String(u).padStart(2, "0")}.json`); } catch (e) { continue; }
     for (const s of d.sections || []) {
-      for (const c of s.learn || []) {
-        const l = c.origFig && c.fig ? [fig(c.origFig), fig(c.fig)] : c.lessonArt && c.fig ? [fig(c.fig), fig(c.lessonArt)] : null;
-        if (l) item(`Maths U${u}`, `${s.id || ""} ${c.title || ""}`, c.heroPick === "art" ? l.reverse() : l);
-      }
+      (s.learn || []).forEach((c, ci) => {
+        let l = c.origFig && c.fig ? [fig(c.origFig), fig(c.fig)] : c.lessonArt && c.fig ? [fig(c.fig), fig(c.lessonArt)] : null;
+        if (l && c.heroPick === "art") l.reverse();
+        if (d.unitPhoto && s === d.sections[0] && ci === 0) l = [fig(d.unitPhoto), ...(l || [fig(c.lessonArt || c.fig)])].filter(Boolean);
+        if (l) item(`Maths U${u}`, `${s.id || ""} ${c.title || ""}`, l);
+      });
       (s.questions || s.guided || []).forEach((q, i) => {
         const l = q.origFig && q.fig ? [fig(q.origFig), fig(q.fig)] : q.contextArt && q.fig ? [fig(q.fig), fig(q.contextArt)] : null;
         if (l) item(`Maths U${u}`, `${s.id || ""} question ${i + 1}`, q.heroPick === "art" ? l.reverse() : l);

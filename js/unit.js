@@ -122,6 +122,13 @@ function picks(orig, art, heroPick) {
   const list = [fig(orig), fig(art)];
   return typeof Gallery === "undefined" ? list.join("") : Gallery.html(heroPick === "art" ? list.reverse() : list);
 }
+// The unit's real photo joins the first card's gallery as the big picture; the card's own pictures become tiles.
+function cardGallery(c, photo) {
+  const own = c.origFig && c.fig ? [fig(c.origFig), fig(c.fig)] : c.lessonArt && c.fig ? [fig(c.fig), fig(c.lessonArt)] : [fig(c.lessonArt || c.fig)];
+  if (c.heroPick === "art") own.reverse();
+  const list = [photo, ...own].filter(Boolean);
+  return typeof Gallery === "undefined" ? list.join("") : Gallery.html(list);
+}
 function withSide(main, side) { return `<div class="with-side"><div class="side-main">${main}</div>${side}</div>`; }
 function onJump(f) {
   view().querySelectorAll(".sidelist button").forEach(b => b.onclick = () => { f(+b.dataset.j); window.scrollTo({ top: 0, behavior: "smooth" }); });
@@ -169,12 +176,12 @@ function Learn(sec) {
   function draw() {
     if (!view().isConnected || act !== "learn" || mode || DATA.sections[secIdx].id !== sec.id) return;
     const c = cards[i], example = typeof Worked !== "undefined" && Worked.entry(sec.id, plain(RAW.sections[secIdx].learn[i].title));
-    view().innerHTML = `<div class="panel">${header(sec, U("📘 Learn", "เรียนรู้"))}${unitPhoto && i === 0 ? `<div class="geometry-unit-banner">${fig(unitPhoto)}</div>` : ""}${withSide(`
+    view().innerHTML = `<div class="panel">${header(sec, U("📘 Learn", "เรียนรู้"))}${withSide(`
       <div class="learn-card">
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
         <h3>${sticker(c, i)}${c.title}</h3>
-        ${c.origFig && c.fig ? picks(c.origFig, c.fig, c.heroPick) : c.lessonArt && c.fig ? picks(c.fig, c.lessonArt, c.heroPick) : c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)}
+        ${unitPhoto && i === 0 ? cardGallery(c, fig(unitPhoto)) : c.origFig && c.fig ? picks(c.origFig, c.fig, c.heroPick) : c.lessonArt && c.fig ? picks(c.fig, c.lessonArt, c.heroPick) : c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)}
         <div>${c.html}</div>
         ${example ? '<div data-worked></div>' : ""}
         ${c.stepFigs ? `${stepView(c.steps, c.stepFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
