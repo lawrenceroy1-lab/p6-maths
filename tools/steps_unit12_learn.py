@@ -44,8 +44,8 @@ check(840 / 70, 12); check(70 * 12, 840)
 d = [60, -34]
 its, K = cub(80, 200, 150, 120, d)
 BASE = [K["A"], K["B"], K["B2"], K["A2"]]
-base = fig({}, its + hidden(K) + [ln(K["A"], K["E"], "?", -16), label(155, 222, "Base area 70 cm²"), label(170, 50, "Volume 840 cm³")], w=340, h=240)
-base_lit = [face(BASE), seg(K["A"], K["B"]), seg(K["B"], K["B2"])] + hidden(K)
+base = fig({}, its + hidden(K) + [ln(K["A"], K["E"], "?", -16), label(155, 222, "Base area 70 cm²"), label(185, 24, "Volume 840 cm³")], w=340, h=240)
+base_lit = [face(BASE), seg(K["A"], K["B"]), seg(K["B"], K["B2"]), seg(K["B"], K["C"])] + hidden(K)
 tall = [glow(K["A"], K["E"])]
 cards.append(dict(sec="12-1", title="Find the height",
     html="<p>A cuboid has a base area of 70 cm² and a volume of 840 cm³. How high is it?</p>",
@@ -71,8 +71,9 @@ L_items = [poly(SLAB_TOP, STOP), poly(RIGHT, SSIDE), poly(TALL_TOP, STOP), poly(
            seg(add(A, d), [B2[0], B2[1]], dash=True, width=1.5), seg(A, A2, dash=True, width=1.5), seg(A2, G2, dash=True, width=1.5)]
 L_labels = [ln(A, B, "16 cm", 18), ln(G, F, "12 cm", -24), ln(A, G, "4.5 cm", -22), ln(B2, C2, "9.5 cm", 22), ln(B, B2, "1.5 cm", 18)]
 lbase = fig({}, L_items + L_labels, w=370, h=240)
+LAB = range(len(L_items), len(L_items) + len(L_labels))
 CUT = dict(seg(F, M, color="#c62828", width=3), dash=True)
-P1 = [face([A, M, F, G]), face(SLAB_TOP), seg(A, M), seg(F, G), seg(G, A), seg(G, G2), seg(G2, F2)]
+P1 = [face([A, M, F, G]), face([G, F, [220, 119.0], G2]), seg(A, M), seg(F, G), seg(G, A), seg(G, G2), seg(G2, F2)]
 P2 = [face([M, B, C, E]), face(TALL_TOP), face(RIGHT), seg(M, B), seg(B, C), seg(C, E), seg(E, F), seg(B, B2), seg(B2, C2), seg(C2, E2), seg(E2, E), seg(C, C2)]
 W4 = [glow(M, B), ln(M, B, "4 cm", -16)]
 cards.append(dict(sec="12-1", title="Split it into 2 parts",
@@ -82,13 +83,13 @@ cards.append(dict(sec="12-1", title="Split it into 2 parts",
         ("This solid is not one cuboid. Cut it into <b>2 cuboids</b> along the red line.",
          step(lbase, add=[CUT, label(120, 172, "Part 1"), label(250, 130, "Part 2")], box=["Cut it into 2 cuboids", "ตัดแบ่งเป็นทรงสี่เหลี่ยมมุมฉาก 2 ชิ้น"])),
         ("<b>Part 1</b> is 12 cm long, 1.5 cm deep and 4.5 cm high.<br>Part 1 = 12 × 1.5 × 4.5 = <b>81 cm³</b>",
-         step(lbase, add=P1 + L_labels, box=["Part 1 = 12 × 1.5 × 4.5 = 81 cm³", "ชิ้นที่ 1 = 81 cm³"])),
+         step(lbase, add=P1 + L_labels, drop=LAB, box=["Part 1 = 12 × 1.5 × 4.5 = 81 cm³", "ชิ้นที่ 1 = 81 cm³"])),
         ("<b>Part 2</b> is the tall part. How long is it?<br>16 - 12 = <b>4 cm</b>",
          step(lbase, add=W4 + [CUT], box=["16 - 12 = 4 cm", "ชิ้นที่ 2 ยาว 4 cm"])),
         ("Part 2 is 4 cm long, 1.5 cm deep and 9.5 cm high.<br>Part 2 = 4 × 1.5 × 9.5 = <b>57 cm³</b>",
-         step(lbase, add=P2 + L_labels + [ln(M, B, "4 cm", -16)], box=["Part 2 = 4 × 1.5 × 9.5 = 57 cm³", "ชิ้นที่ 2 = 57 cm³"])),
+         step(lbase, add=P2 + L_labels + [ln(M, B, "4 cm", -16)], drop=LAB, box=["Part 2 = 4 × 1.5 × 9.5 = 57 cm³", "ชิ้นที่ 2 = 57 cm³"])),
         ("Add the 2 parts.<br>81 + 57 = <b>138 cm³</b>",
-         step(lbase, add=P1 + P2 + L_labels, box=["81 + 57 = 138 cm³", "นำปริมาตรสองชิ้นมาบวกกัน"])),
+         step(lbase, add=P1 + P2 + L_labels, drop=LAB, box=["81 + 57 = 138 cm³", "นำปริมาตรสองชิ้นมาบวกกัน"])),
         ("<b>Answer</b><br>Part 1 = 12 × 1.5 × 4.5 = 81 cm³<br>Part 2 = 4 × 1.5 × 9.5 = 57 cm³<br>Volume = 81 + 57 = <b>138 cm³</b>", None),
     ]))
 
@@ -99,7 +100,7 @@ def tank(x, y, w, h, d, level, extra=()):
     wi, WK = cub(x, y, w, level, d, fills=(WATER, WTOP, WSIDE), color=WSIDE)
     layers = []
     for lo, hi, col in extra:
-        li, _ = cub(x, y - lo, w, hi - lo, d, fills=(col, col if hi == level else col, col), color=col)
+        li, _ = cub(x, y - lo, w, hi - lo, d, fills=(col, "#FFE0B2", "#FFA726"), color="#EF6C00")
         layers += li
     gi, GK = cub(x, y, w, h, d, fills=("none", "none", "none"))
     rim = [seg(GK["E"], GK["E2"]), seg(GK["E2"], GK["C2"])]
@@ -112,7 +113,7 @@ d, x0, y0, W, H, ppc = [60, -34], 50, 225, 190, 140, 7
 items, WK, GK = tank(x0, y0, W, H, d, 15 * ppc)
 T_labels = [ln(GK["A"], GK["B"], "38 cm", 18), ln(GK["B"], GK["B2"], "24 cm", 18), ln(WK["A"], WK["E"], "15 cm", -22)]
 ebase = fig({}, items + T_labels, w=340, h=255)
-BASEG = [face([GK["A"], GK["B"], GK["B2"], GK["A2"]], "#FFB74D"), seg(GK["A"], GK["B"]), seg(GK["B"], GK["B2"])]
+BASEG = [face([GK["A"], GK["B"], GK["B2"], GK["A2"]], "#FFB74D"), seg(GK["A"], GK["B"]), seg(GK["B"], GK["B2"]), seg(GK["B"], GK["C"])]
 it6, _, _ = tank(x0, y0, W, H, d, 15 * ppc, extra=[(9 * ppc, 15 * ppc, GLOW)])
 it9, _, _ = tank(x0, y0, W, H, d, 15 * ppc, extra=[(0, 9 * ppc, GLOW)])
 top_layer = fig({}, it6 + [ln(GK["A"], GK["B"], "38 cm", 18), ln(GK["B"], GK["B2"], "24 cm", 18), ln([x0, y0 - 9 * ppc], [x0, y0 - 15 * ppc], "6 cm", -20)], w=340, h=255)
@@ -141,7 +142,7 @@ dbase = fig({}, items + PIPE + D_labels + [label(x0 + W + 40, y0 + 4, "16 ℓ a 
 drop = round(51.2 * ppc, 1)
 itd, _, _ = tank(x0, y0, W, H, d, lvl, extra=[(lvl - drop, lvl, GLOW)])
 dlayer = fig({}, itd + PIPE + D_labels + [ln([x0, y0 - lvl + drop], [x0, y0 - lvl], "?", -18)], w=370, h=265)
-BASED = [face([GK["A"], GK["B"], GK["B2"], GK["A2"]], "#FFB74D"), seg(GK["A"], GK["B"]), seg(GK["B"], GK["B2"])]
+BASED = [face([GK["A"], GK["B"], GK["B2"], GK["A2"]], "#FFB74D"), seg(GK["A"], GK["B"]), seg(GK["B"], GK["B2"]), seg(GK["B"], GK["C"])]
 cards.append(dict(sec="12-2", title="Draining a tank",
     html="<p>Water drains out of a tank at 16 ℓ a minute for 24 minutes. The tank is 100 cm long and 75 cm wide. How far does the water level go down?</p>",
     fig=dbase,
