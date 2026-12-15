@@ -34,34 +34,25 @@
       ["Cube net: 6 squares. Cuboid net: 6 rectangles in 3 pairs.", "รูปคลี่ลูกบาศก์: สี่เหลี่ยมจัตุรัส 6 รูป รูปคลี่ทรงสี่เหลี่ยมมุมฉาก: สี่เหลี่ยมผืนผ้า 6 รูปเป็น 3 คู่"],
       ["Triangular prism net: 3 rectangles + 2 triangles at opposite ends.", "รูปคลี่ปริซึมสามเหลี่ยม: สี่เหลี่ยมผืนผ้า 3 รูป + สามเหลี่ยม 2 รูปที่ปลายคนละข้าง"],
       ["Pyramid net: the base with a triangle on every edge.", "รูปคลี่พีระมิด: ฐานที่มีสามเหลี่ยมติดอยู่ทุกขอบ"],
-      ["Cylinder net: 1 rectangle + 2 circles. Cone net: a fan shape + 1 circle.", "รูปคลี่ทรงกระบอก: สี่เหลี่ยมผืนผ้า 1 รูป + วงกลม 2 รูป รูปคลี่กรวย: รูปพัด + วงกลม 1 รูป"]
-    ],
-    "mistakes": [
-      ["Thinking any 6 squares make a cube net. Fold it in your head: no 2 squares may land on the same face.", "คิดว่าสี่เหลี่ยมจัตุรัส 6 รูปแบบไหนก็เป็นรูปคลี่ลูกบาศก์ ลองพับในใจ ต้องไม่มี 2 รูปทับหน้าเดียวกัน"],
-      ["Putting both triangles of a prism net on the same side.", "วางสามเหลี่ยมทั้งสองของรูปคลี่ปริซึมไว้ด้านเดียวกัน"],
-      ["Forgetting a face. Count the faces of the solid, then count the shapes in the net.", "ลืมหน้าไปหน้าหนึ่ง ให้นับหน้าของรูปทรง แล้วนับรูปในรูปคลี่"]
-    ],
-    "words": [
-      ["net", "รูปคลี่", "a flat shape that folds into a solid", "รูปแบนที่พับเป็นรูปทรงสามมิติ"],
-      ["fold", "พับ", "bend along an edge", "งอตามขอบ"],
-      ["square", "รูปสี่เหลี่ยมจัตุรัส", "4 equal sides, 4 right angles", "ด้านเท่ากัน 4 ด้าน มุมฉาก 4 มุม"],
-      ["rectangle", "รูปสี่เหลี่ยมผืนผ้า", "opposite sides equal, 4 right angles", "ด้านตรงข้ามยาวเท่ากัน มุมฉาก 4 มุม"],
-      ["fan shape (sector)", "รูปพัด (เซกเตอร์)", "rolls into a cone", "ม้วนเป็นกรวย"]
-    ]
-  },
-  "8-ch": {
-    "explore": "solid",
-    "facts": [
+      ["Cylinder net: 1 rectangle + 2 circles. Cone net: a fan shape + 1 circle.", "รูปคลี่ทรงกระบอก: สี่เหลี่ยมผืนผ้า 1 รูป + วงกลม 2 รูป รูปคลี่กรวย: รูปพัด + วงกลม 1 รูป"],
       ["For cubes, prisms and pyramids: faces + vertices - edges = 2.", "สำหรับลูกบาศก์ ปริซึม และพีระมิด: หน้า + จุดยอด - ขอบ = 2"],
       ["Cube: 6 faces, 8 vertices, 12 edges.", "ลูกบาศก์: 6 หน้า 8 จุดยอด 12 ขอบ"],
       ["Triangular prism: 5 faces, 6 vertices, 9 edges.", "ปริซึมสามเหลี่ยม: 5 หน้า 6 จุดยอด 9 ขอบ"],
       ["Square pyramid: 5 faces, 5 vertices, 8 edges.", "พีระมิดฐานสี่เหลี่ยมจัตุรัส: 5 หน้า 5 จุดยอด 8 ขอบ"]
     ],
     "mistakes": [
+      ["Thinking any 6 squares make a cube net. Fold it in your head: no 2 squares may land on the same face.", "คิดว่าสี่เหลี่ยมจัตุรัส 6 รูปแบบไหนก็เป็นรูปคลี่ลูกบาศก์ ลองพับในใจ ต้องไม่มี 2 รูปทับหน้าเดียวกัน"],
+      ["Putting both triangles of a prism net on the same side.", "วางสามเหลี่ยมทั้งสองของรูปคลี่ปริซึมไว้ด้านเดียวกัน"],
+      ["Forgetting a face. Count the faces of the solid, then count the shapes in the net.", "ลืมหน้าไปหน้าหนึ่ง ให้นับหน้าของรูปทรง แล้วนับรูปในรูปคลี่"],
       ["Counting the same edge twice. Mark each one as you count it.", "นับขอบเดียวกันสองครั้ง ให้ทำเครื่องหมายทุกขอบที่นับแล้ว"],
       ["Forgetting the hidden faces and edges at the back (the dotted lines).", "ลืมหน้าและขอบที่ซ่อนอยู่ด้านหลัง (เส้นประ)"]
     ],
     "words": [
+      ["net", "รูปคลี่", "a flat shape that folds into a solid", "รูปแบนที่พับเป็นรูปทรงสามมิติ"],
+      ["fold", "พับ", "bend along an edge", "งอตามขอบ"],
+      ["square", "รูปสี่เหลี่ยมจัตุรัส", "4 equal sides, 4 right angles", "ด้านเท่ากัน 4 ด้าน มุมฉาก 4 มุม"],
+      ["rectangle", "รูปสี่เหลี่ยมผืนผ้า", "opposite sides equal, 4 right angles", "ด้านตรงข้ามยาวเท่ากัน มุมฉาก 4 มุม"],
+      ["fan shape (sector)", "รูปพัด (เซกเตอร์)", "rolls into a cone", "ม้วนเป็นกรวย"],
       ["faces (F)", "หน้า", "flat surfaces", "พื้นผิวแบน"],
       ["edges (E)", "ขอบ", "lines where faces meet", "เส้นที่หน้ามาพบกัน"],
       ["vertices (V)", "จุดยอด", "corner points", "จุดที่เป็นมุม"],

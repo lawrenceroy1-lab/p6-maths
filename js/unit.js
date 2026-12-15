@@ -347,7 +347,7 @@ function Guided(sec) {
           ${steps}
           ${foldKey ? [].concat(foldKey).map((k, j) => `<div class="fold-box no-print" id="gfold${j}"></div>`).join("") : ""}
           ${ans && cur ? `<div class="answer-box"><div>${U("Answer for this one:", "คำตอบของรูปนี้")} <span class="final">${cur.answer}</span></div><div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${cur.why}</div></div>`
-            : ans ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${q.answer}</span></div>${q.answerFig ? fig(q.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${q.why}</div></div>` : ""}
+            : ans ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${q.answer}</span></div>${q.answerHtml || ""}${q.answerFig ? fig(q.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${q.why}</div></div>` : ""}
           <div class="btnrow gbtns">${btns}<button class="bigbtn ansbtn ${ans ? "grey" : "green"}" id="ga">${ans ? U("🙈 Hide the answer", "ซ่อนคำตอบ") : cur ? U("👀 Show the answer for this one", "ดูคำตอบของรูปนี้") : U("👀 Show the answer", "ดูคำตอบ")}</button></div>
           <div class="workspace no-print">✏️ ${U("Working space", "พื้นที่ทดเลข")}</div>
         </div>
@@ -409,7 +409,7 @@ function printGuided(sec) {
           <div class="q-text">${q.q}</div>${fig(q.answerFig || q.fig, "small")}
           <div class="hint-box">💡 ${q.hint}</div>
           ${q.steps.map((s, k) => `<div class="step"><b class="n">Step ${k + 1}:</b> ${s}</div>`).join("")}
-          <div class="answer-box"><div>Answer: <span class="final">${q.answer}</span></div><div class="why">✅ WHY: ${q.why}</div></div>
+          <div class="answer-box"><div>Answer: <span class="final">${q.answer}</span></div>${q.answerHtml || ""}<div class="why">✅ WHY: ${q.why}</div></div>
         </div></div>`).join("")}
   </div>`;
   document.getElementById("backG").onclick = () => go();

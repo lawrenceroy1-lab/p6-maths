@@ -13,9 +13,9 @@ function fg(ref) {
   return (m[1] === "L" ? s.learn : s.questions)[+m[3]].fig;
 }
 
-// ---------- the lesson (follows the book: 8.1, 8.2, Challenge) ----------
-const SECS = ["8.1 Solid shapes", "8.2 Nets of solids", "⭐ Faces, edges, vertices"];
-const SEC_TH = ["8.1 รูปทรงสามมิติ", "8.2 รูปคลี่", "⭐ หน้า ขอบ จุดยอด"];
+// ---------- the lesson (follows the book: 8.1, 8.2, then p.65 to 70) ----------
+const SECS = ["8.1 Solid shapes", "8.2 Nets of solids", "8.2 Faces, edges, vertices (p.65)"];
+const SEC_TH = ["8.1 รูปทรงสามมิติ", "8.2 รูปคลี่", "8.2 หน้า ขอบ จุดยอด (หน้า 65)"];
 const SLIDES = [
   { s: 0, e: "🧊", p: 48, f: "L0.0", t: "Flat shapes and solid shapes", tt: "รูปแบนและรูปทรงสามมิติ",
     h: "<p>A square is <b>flat</b>. You can draw it on paper.</p><p>A box is <b>solid</b>. You can hold it in your hand. ✋</p><p>Solid shapes have <span class='word'>faces</span>, <span class='word'>edges</span> and <span class='word'>vertices</span> (corners).</p>",
@@ -82,10 +82,15 @@ const SLIDES = [
   { s: 2, e: "🔢", p: 65, f: "L0.0", t: "Faces, edges and vertices", tt: "หน้า ขอบ และจุดยอด",
     h: "<p><span class='word'>Face</span>: a flat side.</p><p><span class='word'>Edge</span>: where 2 faces meet (a line).</p><p><span class='word'>Vertex</span>: a corner point.</p><p>A cube: <b>6</b> faces, <b>12</b> edges, <b>8</b> vertices.</p>",
     th: "หน้า: ด้านที่แบน ขอบ: ที่ที่หน้า 2 หน้ามาพบกัน (เป็นเส้น) จุดยอด: จุดที่เป็นมุม ลูกบาศก์: 6 หน้า 12 ขอบ 8 จุดยอด" },
-  { s: 2, e: "✨", p: 65, f: "L2.1", t: "A magic rule", tt: "กฎมหัศจรรย์",
+  { s: 2, e: "✨", p: 65, f: "L1.12", t: "A magic rule", tt: "กฎมหัศจรรย์",
     h: "<p>Faces + vertices - edges = <b>2</b></p><p>Cube: 6 + 8 - 12 = 2 ✓</p><p>Triangular prism: 5 + 6 - 9 = 2 ✓</p>",
     th: "หน้า + จุดยอด - ขอบ = 2 ลูกบาศก์: 6 + 8 - 12 = 2 ✓ ปริซึมสามเหลี่ยม: 5 + 6 - 9 = 2 ✓",
     a: "A square pyramid has 5 faces and 5 vertices. How many edges?", at: "พีระมิดฐานสี่เหลี่ยมจัตุรัสมี 5 หน้าและ 5 จุดยอด มีกี่ขอบ", n: "8 edges (4 around the base and 4 going up). 5 + 5 - 8 = 2 ✓", nt: "8 ขอบ (รอบฐาน 4 และขึ้นไปยอด 4) 5 + 5 - 8 = 2 ✓" },
+  { s: 2, e: "📋", p: 65, f: "L1.12", t: "Let's Think Along: the table", tt: "ร่วมกันคิด: เติมตาราง",
+    h: "<p>Count the <b>faces (F)</b>, <b>vertices (V)</b> and <b>edges (E)</b> of each solid.</p><p>Then work out <b>F + V - E</b>.</p>",
+    th: "นับหน้า (F) จุดยอด (V) และขอบ (E) ของแต่ละรูป แล้วหา F + V - E",
+    a: "Fill in the table." + "<div class='card-table'><table class='t fve'><tr><th>Solid figure</th><th>Number of faces (F)</th><th>Number of vertices (V)</th><th>Number of edges (E)</th><th>F + V - E</th></tr><tr><th>Cube</th><td>?</td><td>?</td><td>?</td><td>?</td></tr><tr><th>Cuboid</th><td>?</td><td>?</td><td>?</td><td>?</td></tr><tr><th>Triangular prism</th><td>?</td><td>?</td><td>?</td><td>?</td></tr><tr><th>Square pyramid</th><td>?</td><td>?</td><td>?</td><td>?</td></tr></table></div>", at: "เติมตารางให้สมบูรณ์",
+    n: "<div class='card-table'><table class='t fve'><tr><th>Solid figure</th><th>Number of faces (F)</th><th>Number of vertices (V)</th><th>Number of edges (E)</th><th>F + V - E</th></tr><tr><th>Cube</th><td>6</td><td>8</td><td>12</td><td>2</td></tr><tr><th>Cuboid</th><td>6</td><td>8</td><td>12</td><td>2</td></tr><tr><th>Triangular prism</th><td>5</td><td>6</td><td>9</td><td>2</td></tr><tr><th>Square pyramid</th><td>5</td><td>5</td><td>8</td><td>2</td></tr></table></div><p>F + V - E = <b>2</b> for every solid ✓</p>", nt: "F + V - E = 2 ทุกรูป" },
   { s: 2, e: "🎉", p: 70, t: "Great job! Time to play", tt: "เก่งมาก! ได้เวลาเล่นเกมแล้ว",
     h: "<p>Solids: cube, cuboid, cone, cylinder, sphere, pyramid, prism.</p><p>Nets: fold them in your head!</p><p><button class='bigbtn dark' id='goGames'>🎮 Play the class games</button></p>",
     th: "รูปทรง: ลูกบาศก์ ทรงสี่เหลี่ยมมุมฉาก กรวย ทรงกระบอก ทรงกลม พีระมิด ปริซึม รูปคลี่: ลองพับในใจ!" },
