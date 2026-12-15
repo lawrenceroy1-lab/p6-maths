@@ -348,7 +348,7 @@ function stackMathFractions(root) {
     "⅝": ["5", "8"], "⅞": ["7", "8"], "⅑": ["1", "9"], "⅒": ["1", "10"],
   };
   const pattern = /(?:(\d+)\s+)?(\d+)\/([1-9]\d*)(?![\w/]|\.\d)|(?:(\d+)\s*)?([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅐⅛⅜⅝⅞⅑⅒])/g;
-  const skip = "a, input, textarea, select, script, style, svg, [contenteditable], .math-fraction, .math-mixed, .scoreboard, .winner, .sidelist";
+  const skip = "a, input, textarea, select, script, style, svg, [contenteditable], .math-fraction, .math-mixed, .scoreboard, .winner";
   const scan = node => {
     if (node.nodeType === Node.ELEMENT_NODE && node.closest(skip)) return;
     if (node.nodeType !== Node.TEXT_NODE && node.nodeType !== Node.ELEMENT_NODE) return;
