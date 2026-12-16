@@ -1,0 +1,21 @@
+# P.6 Maths website (T. Roy): rules for Claude
+
+Live: https://lawrenceroy1-lab.github.io/p6-maths/ (GitHub Pages from main). Plain HTML, CSS and JavaScript, no build step. Content lives in content/*.json, built and checked by Python scripts in tools/. Thai lines come from tools/thai/*.tsv and tools/build_thai.py.
+
+## Standing rules from Lawrence (all 7 sites, Dec 2026)
+
+These come from Lawrence's own messages. Newer rules here win over older notes in this repo.
+
+- **Who:** Lawrence Jose, called "T. Roy" on the class sites (never "Teacher Lawrence"). He is a beginner with code: give him simple steps, one at a time.
+- **Writing:** no em dashes anywhere. English names only in examples and stories (Lily, James, Emma, Tom, Sophie).
+- **Fractions (Maths and all maths content):** always stacked, number over a line over number, as on paper. Never ½ or 1/2, including formula boxes, picture text and Thai lines.
+- **Worked problems (Maths):** the drawing matches the book's drawing; the solution is numbered steps; each step highlights the part of the picture being talked about or solved for. Every exercise has a Show answer step, and the final answer looks like the book's answer (for example the book's table). Book content goes in the normal lessons, not a Challenge tab.
+- **Pictures:** no picture sits on its own. Every picture for a card (real photo, ChatGPT picture, original diagram, banner) goes into one gallery: the best-looking one is the big hero, every other version is a tile.
+- **New pictures:** no Canva. Write detailed, numbered ChatGPT or Gemini image prompts in a PDF, 5 per page. Lawrence makes the images and sends them back by number.
+- **One design:** all 7 sites share css/roy.css (study-hub has its own copy of the look). Back and "Back to all units" buttons on every page, a clean top bar with few buttons.
+- **Cache:** after changing any CSS or JS, bump its ?v= number in every HTML file that loads it.
+- **Scores:** logins and tests go to the Google Sheet "P6 Maths Scores" (tab Scores) through the Apps Script web app. The deployed script is version 7 (staff logins). Never ask Lawrence to paste an older Code.gs from this repo: it would drop staff logins. After any change near logging, test that a row still arrives.
+- **Testing without fake students:** use unit-check.html (Maths) or a staff login, so no fake student rows land in the sheet.
+- **Other Claude threads push here too:** run `git pull --rebase` with a clean tree just before every push.
+- **Files for Lawrence** (PDFs, decks, prompt lists) go in his project folder "Claude Projects": School/{Maths, English, Art, PE and Health}, Tutoring/{Daisy, Lyra, Issie}. Log work in "Claude work log.txt".
+- **Live checks:** check every change live on a laptop width (about 1366 px) and a phone width (about 400 px).

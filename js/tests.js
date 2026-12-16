@@ -40,6 +40,8 @@ async function Practice() {
   let bank;
   try { bank = await loadBank(); } catch (e) { return noBank(); }
   const seenKey = `practiceSeen_${UNIT_ID}`;
+  const fixKey = `practiceFix_${UNIT_ID}`;   // questions answered wrong (Practice or Unit Test), kept on this device until answered right
+  const fixList = () => store.get(fixKey, []).filter(id => bank[id]);
   let round = [], i = 0, right = 0, wrong = [], picks = [];
 
   function intro() {
@@ -47,8 +49,11 @@ async function Practice() {
     view().innerHTML = `<div class="panel">${unitHead("✏️ Practice", `${bank.length} questions`)}
       <p>No timer and no pressure. 🙂 Tap an answer and you will see straight away if it is right, with an explanation.</p>
       <p class="pill">You have practised <b>${seen.length}</b> of <b>${bank.length}</b> questions.</p>
-      <div class="btnrow"><button class="bigbtn green" id="pStart">Start ${PRACTICE_N} questions ▶</button></div></div>`;
+      ${fixList().length ? `<p class="pill fixpill">🔁 ${U(`You have <b>${fixList().length}</b> question${fixList().length > 1 ? "s" : ""} to fix. They leave this list when you get them right.`, `มี <b>${fixList().length}</b> ข้อที่ต้องแก้ ข้อจะหายไปเมื่อตอบถูก`)}</p>` : ""}
+      <div class="btnrow">${fixList().length ? `<button class="bigbtn orange" id="pFix">${U(`🔁 Fix my mistakes (${Math.min(fixList().length, PRACTICE_N)})`, "แก้ข้อที่ผิด")}</button>` : ""}<button class="bigbtn green" id="pStart">Start ${PRACTICE_N} questions ▶</button></div></div>`;
     document.getElementById("pStart").onclick = () => start(pickRound());
+    const fx = document.getElementById("pFix");
+    if (fx) fx.onclick = () => start(shuffle(fixList().map(id => bank[id])).slice(0, PRACTICE_N));
   }
   function pickRound() {
     const seen = new Set(store.get(seenKey, []));
@@ -85,6 +90,7 @@ async function Practice() {
       else b.classList.add("dim");
     });
     if (!review) { picks[i] = k; if (ok) right++; else wrong.push(round[i]); }
+    if (!review) { const f = new Set(store.get(fixKey, [])); if (ok) f.delete(q.id); else f.add(q.id); store.set(fixKey, [...f]); }
     const seen = new Set(store.get(seenKey, []));
     seen.add(q.id);
     store.set(seenKey, [...seen]);
@@ -198,6 +204,7 @@ async function UnitTest() {
     const best = store.get(bestKey, null);
     const isBest = !best || score > best.score || (score === best.score && time < best.time);
     if (isBest) store.set(bestKey, { score, total: n, time });
+    try { const f = new Set(store.get(`practiceFix_${UNIT_ID}`, [])); qs.forEach((q, k) => { if (!(answers[k] >= 0 && q.opts[answers[k]].ok)) f.add(q.id); }); store.set(`practiceFix_${UNIT_ID}`, [...f]); } catch (e) { }
     const pct = score / n;
     const msg = pct === 1 ? "Perfect score! 🌟🌟🌟" : pct >= 0.8 ? "Excellent! 🎉" : pct >= 0.5 ? "Good effort! 👍" : "Keep practising, you can do it! 💪";
     view().innerHTML = `<div class="panel">${unitHead("📝 Unit Test results")}
