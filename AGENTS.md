@@ -19,3 +19,5 @@ These come from Lawrence's own messages. Newer rules here win over older notes i
 - **Other Claude threads push here too:** run `git pull --rebase` with a clean tree just before every push.
 - **Files for Lawrence** (PDFs, decks, prompt lists) go in his project folder "Claude Projects": School/{Maths, English, Art, PE and Health}, Tutoring/{Daisy, Lyra, Issie}. Log work in "Claude work log.txt".
 - **Live checks:** check every change live on a laptop width (about 1366 px) and a phone width (about 400 px).
+- **Shared Scores tab (Dec 16 2026):** Maths, Arts, English and Health all log to the Scores tab. English rows have a Section starting "English" and a Unit starting "Eng " (e.g. "Eng 5"); Health rows have a Section starting "Health". Each site's leaderboard and teacher page keep only their own rows. Keep this tagging when you touch logging.
+- **Readable colours:** question, answer and teaching text colours were deepened to pass 4.5:1 contrast (Dec 16 2026). Don't lighten them again.

@@ -18,10 +18,11 @@
    ========================================================== */
 
 :root {
-  --question: #e8590c;  --question-bg: #fff4ec;
+  /* Question, answer and teaching colours are a little deeper so text on them is easier to read (contrast 4.5:1 or more, Dec 2026). */
+  --question: #c2410c;  --question-bg: #fff4ec;
   --hint: #f5b800;      --hint-bg: #fff9e0;
-  --answer: #248a3d;    --answer-bg: #effaf2;
-  --teach: #1e6fe0;     --teach-bg: #eef5ff;
+  --answer: #1e7a35;    --answer-bg: #effaf2;
+  --teach: #1a5fc8;     --teach-bg: #eef5ff;
   --title: #0d2b6b;
   --ink: #1d2433;
   --muted: #667085;

@@ -332,8 +332,8 @@ const Explore = (() => {
       <div class="ex-btns"><button class="bigbtn green" id="exPlay">${T("▶ Fold", "พับ")}</button>
         <label class="ex-slider">${T("Flat", "แบน")} <input type="range" min="0" max="100" value="0"> ${T("Folded", "พับแล้ว")}</label></div>
       <div class="ex-btns ex-turn"><b>🔄 ${T("Turn it:", "หมุน:")}</b>
-        <button class="chip" data-turn="-1,0">⬅</button><button class="chip" data-turn="1,0">➡</button>
-        <button class="chip" data-turn="0,-1">⬆</button><button class="chip" data-turn="0,1">⬇</button>
+        <button class="chip" data-turn="-1,0" aria-label="Turn left">⬅</button><button class="chip" data-turn="1,0" aria-label="Turn right">➡</button>
+        <button class="chip" data-turn="0,-1" aria-label="Turn up">⬆</button><button class="chip" data-turn="0,1" aria-label="Turn down">⬇</button>
         <button class="chip" data-spin="1">${T("▶ Spin", "หมุนเอง")}</button>
         <span class="ex-hint">${T("or drag the shape with your finger", "หรือใช้นิ้วลากรูปเพื่อหมุน")}</span></div>
       <svg class="ex-svg ex-3d" viewBox="0 0 400 300"></svg><div class="ex-info"></div></div>`;

@@ -225,7 +225,7 @@ async function ExploreTab(sec) {
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=56");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=57");
     const box = document.getElementById("exBox");
     if (!box) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box, x.nets), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
@@ -361,7 +361,7 @@ function Guided(sec) {
       <div class="dots">${U(`Question ${i + 1} of ${qs.length}`, `ข้อ ${i + 1} จาก ${qs.length}`)}</div>
       ${i === qs.length - 1 ? understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
     if (foldKey) (async () => {
-      if (typeof Explore === "undefined") await loadScript("js/explore.js?v=56");
+      if (typeof Explore === "undefined") await loadScript("js/explore.js?v=57");
       [].concat(foldKey).forEach((k, j) => { const box = document.getElementById("gfold" + j); if (box) Explore.net(box, NETS3D, k); });
     })();
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };

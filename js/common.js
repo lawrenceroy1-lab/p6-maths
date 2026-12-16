@@ -134,6 +134,7 @@ function askName(force) {
   if (document.getElementById("nameModal")) return;
   const wrap = document.createElement("div");
   wrap.className = "modal";
+  wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Log in");
   wrap.id = "nameModal";
   document.body.appendChild(wrap);
   let lists = store.get("classLists", null);
