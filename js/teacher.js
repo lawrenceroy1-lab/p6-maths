@@ -11,7 +11,9 @@ function needLogin(msg) {
 }
 
 // called by common.js after a correct PIN
-function onTeacherLogin(r) { T_ROWS = r.rows || []; T_LISTS = r.students || {}; draw(); }
+// the "Scores" tab also holds English and Health rows (their Section starts with "English" or "Health")
+const notOtherSubject = r => !/^(english|health)\b/i.test(String(r.section || ""));
+function onTeacherLogin(r) { T_ROWS = (r.rows || []).filter(notOtherSubject); T_LISTS = r.students || {}; draw(); }
 
 async function start() {
   renderStudentBar();

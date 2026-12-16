@@ -15,7 +15,9 @@ async function loadRows() {
       const r = await fetch(`${SHEET_URL}?action=leaderboard`, { cache: "no-cache" });
       const data = await r.json();
       LIVE = true;
-      return data.rows || [];
+      // the "Scores" tab also holds English and Health tests: keep only Maths units
+      const ids = UNITS.map(u => unitKey(u.id));
+      return (data.rows || []).filter(r => ids.includes(unitKey(r.unit)) || String(r.unit).toLowerCase() === "review");
     } catch (e) { /* fall back to this device */ }
   }
   LIVE = false;
