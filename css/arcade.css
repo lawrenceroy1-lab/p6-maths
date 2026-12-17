@@ -106,8 +106,8 @@
 .ar-meteor.hot { box-shadow: 0 0 0 4px #e11d48, 0 10px 30px rgba(225, 29, 72, .6); }
 .ar-meteor.pop { background: #dcfce7; box-shadow: 0 0 0 4px #16a34a; text-align: center; font-size: 1.4em; }
 .ar-mq { font-weight: 800; color: #0f172a; font-size: 1.05em; }
-.ar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 8px; }
-.ar-tile { min-height: 96px; border: 3px solid var(--line, #d6dae3); background: #fff; border-radius: 16px; padding: 8px; font-weight: 800; cursor: pointer; color: #0f172a; font-size: 1em; }
+.ar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.ar-tile { min-width: 0; overflow-wrap: anywhere; min-height: 96px; border: 3px solid var(--line, #d6dae3); background: #fff; border-radius: 16px; padding: 8px; font-weight: 800; cursor: pointer; color: #0f172a; font-size: 1em; }
 .ar-tile .th { font-size: .85em; }
 .ar-tile.sel { border-color: #7c4dff; background: #f5f3ff; }
 .ar-tile.bad { border-color: #e11d48; background: #fff1f2; }
@@ -119,7 +119,7 @@
 @keyframes arFall { to { top: 105%; transform: rotate(720deg); } }
 @media (max-width: 640px) {
   .ar-opts { grid-template-columns: 1fr; }
-  .ar-grid { grid-template-columns: repeat(3, 1fr); }
+  .ar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ar-qtext { font-size: 1.15em; }
   .ar-meteor { width: 78%; }
   .ar-sky { height: 340px; }

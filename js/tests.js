@@ -44,7 +44,7 @@ function isRight(q, a) { return typeof a === "string" ? TypedQ.check(q, a) : a >
 }
 
 function unitHead(title, sub) {
-  return `<div class="panel-title"><h2>${title}</h2></div><p class="small" style="margin-top:-6px">Unit ${Number(DATA.unit)}: ${esc(DATA.title)}${sub ? " · " + sub : ""}</p>`;
+  return `<div class="panel-title"><h2>${title}</h2></div><p class="small" style="margin-top:-6px">${isNaN(Number(DATA.unit)) ? esc(DATA.title) : "Unit " + Number(DATA.unit) + ": " + esc(DATA.title)}${sub ? " · " + sub : ""}</p>`;
 }
 
 function noBank() {
@@ -111,7 +111,7 @@ async function Practice() {
       else if (j === k) b.classList.add("wrong");
       else b.classList.add("dim");
     });
-    if (!review) { picks[i] = k; if (ok) right++; else wrong.push(round[i]); const p = typedI[i] ? typedI[i].pts : ok ? (q.chose ? TypedQ.POINTS.choices : 10) : 0; pts += p; if (typeof TypedQ !== "undefined") TypedQ.addPoints(p); }
+    if (!review) { picks[i] = k; if (ok) right++; else wrong.push(round[i]); const p = typedI[i] ? typedI[i].pts : ok ? TypedQ.POINTS.choices : 0; pts += p; if (typeof TypedQ !== "undefined") TypedQ.addPoints(p); }
     if (!review) { const f = new Set(store.get(fixKey, [])); if (ok) f.delete(q.id); else f.add(q.id); store.set(fixKey, [...f]); }
     const seen = new Set(store.get(seenKey, []));
     seen.add(q.id);
@@ -122,7 +122,7 @@ async function Practice() {
       : `<div class="fb-box bad">❌ <b>Not quite.</b> The right answer is <b><u>${ans}</u></b>.${q.wrongWhy && q.wrongWhy[(q.opts[k] || {}).o] ? `<div class="why wrongwhy">❌ ${U("Why your answer is wrong:", "ทำไมคำตอบของเธอผิด:")} ${q.wrongWhy[(q.opts[k] || {}).o]}</div>` : ""}<div class="why">✅ ${U("Why the right answer is right:", "ทำไมคำตอบที่ถูกจึงถูก:")} ${q.why}</div>${q.fig ? "" : whyFig(q.src)}</div>`;
     const ti = typedI[i];
     if (ti) document.getElementById("pfb").insertAdjacentHTML("afterbegin", `<div class="tq-you">✍️ ${U("You typed:", "เธอพิมพ์:")} <b>${esc(ti.text)}</b>${ti.shown ? ` · 👀 ${U("you looked at the answer, so it goes in Fix my mistakes", "ดูคำตอบแล้ว ข้อนี้จะอยู่ในรายการแก้")}` : ""} · ⭐ +${ti.pts}</div>`);
-    else if (!review && ok) document.getElementById("pfb").insertAdjacentHTML("afterbegin", `<div class="tq-you">⭐ +${q.chose ? TypedQ.POINTS.choices : 10}</div>`);
+    else if (!review && ok) document.getElementById("pfb").insertAdjacentHTML("afterbegin", `<div class="tq-you">⭐ +${TypedQ.POINTS.choices}</div>`);
     document.getElementById("pfb").innerHTML += `<div class="btnrow"><button class="bigbtn" id="pNext">${round.some((_, j) => picks[j] === undefined) ? U("Next question ➡", "ข้อถัดไป") : U("See how I did 🏁", "ดูผล")}</button></div>`;
     document.getElementById("pNext").onclick = () => {
       const next = round.findIndex((_, j) => j > i && picks[j] === undefined);
@@ -175,12 +175,12 @@ async function UnitTest() {
         <li><b>${TEST_MIN} minutes</b> ⏱️ (the test ends by itself when time is up)</li>
         <li>✍️ Most questions: <b>type the answer</b>. Capitals don't matter, small spelling slips are OK and units are optional</li>
         <li>You can go back and change answers before you press <b>Submit</b></li>
-        <li>Each right answer = <b>10 points</b>. Your score is saved for your teacher</li>
+        <li>Correct typed answers earn <b>10 points</b>. Correct choices earn <b>5 points</b>. Your test score is saved for your teacher</li>
       </ul>
       ${s ? `<p>Taking the test as <b>${esc(s.name)}</b> (${esc(s.cls)})</p>` : ""}
       ${best ? `<p class="pill">🏅 Your best on Test A: <b>${best.score} / ${best.total}</b> in ${fmtTime(best.time)}</p>` : ""}
       ${bestB ? `<p class="pill">🏅 Your best on Test B: <b>${bestB.score} / ${bestB.total}</b> in ${fmtTime(bestB.time)}</p>` : ""}
-      <p class="pill">🐢 Take your time. Tests done in under 1 minute scored about 4 out of 20. Careful tests of 3 minutes or more scored about 13.</p>
+      <p class="pill">🐢 Take your time. Read each question, work it out, then check before you submit.</p>
       <div class="btnrow"><button class="bigbtn green" id="tStart">Start Test A ▶</button>${bankB.length >= 10 ? `<button class="bigbtn" id="tStartB">Start Test B ▶</button>` : ""}</div></div>`;
     begin = f => {
       if (!getStudent()) { askName(true); return; }
@@ -210,7 +210,7 @@ async function UnitTest() {
     const q = qs[i];
     const done = answers.filter(given).length;
     view().innerHTML = `<div class="panel">
-      <div class="testbar"><span>📝 ${form === "B" ? "Test B · " : ""}Question ${i + 1} / ${n}</span><span id="tClock" class="clock">⏱️ ${fmtTime(left())}</span><span>✔ ${done} answered</span></div>
+      <div class="testbar"><span>📝 ${form === "B" ? "Test B · " : ""}Question ${i + 1} / ${n}</span><span id="tClock" class="clock">⏱️ ${fmtTime(left())}</span><span id="tAnswered" aria-live="polite">✔ ${done} answered</span></div>
       <div class="navgrid">${qs.map((_, k) => `<button class="${k === i ? "cur" : ""} ${given(answers[k]) ? "done" : ""}" data-k="${k}">${k + 1}</button>`).join("")}</div>
       <div class="q-card"><div class="q-head"><span>Question ${i + 1}</span></div>
       <div class="q-body"><div class="q-text">${q.q}</div>${fig(q.fig)}
@@ -225,7 +225,16 @@ async function UnitTest() {
     const tin = document.getElementById("tqIn");
     if (tin) {
       try { tin.focus({ preventScroll: true }); } catch (e) { }
-      tin.oninput = () => { answers[i] = tin.value; const nb = view().querySelector(`.navgrid button[data-k="${i}"]`); if (nb) nb.classList.toggle("done", given(tin.value)); };
+      tin.oninput = () => {
+        answers[i] = tin.value;
+        const nb = view().querySelector(`.navgrid button[data-k="${i}"]`);
+        if (nb) nb.classList.toggle("done", given(tin.value));
+        const progress = document.getElementById("tAnswered");
+        if (progress) {
+          const text = `✔ ${answers.filter(given).length} answered`;
+          if (progress.textContent !== text) progress.textContent = text;
+        }
+      };
       tin.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (i < n - 1) { i++; draw(); } } };
     }
     view().querySelectorAll(".navgrid button").forEach(b => b.onclick = () => { i = +b.dataset.k; draw(); });
@@ -240,7 +249,7 @@ async function UnitTest() {
     if (!timeUp && blank && !confirm(`You have ${blank} question${blank > 1 ? "s" : ""} with no answer. Submit anyway?`)) return;
     finished = true;
     cleanup();
-    const time = Math.min(TEST_MIN * 60, Math.round((Date.now() - t0) / 1000));
+    const time = Math.min(TEST_MIN * 60, Math.floor((Date.now() - t0) / 1000));
     const score = qs.reduce((s, q, k) => s + (isRight(q, answers[k]) ? 1 : 0), 0);
     saveScore({ unit: (isNaN(Number(DATA.unit)) ? "Review" : Number(DATA.unit)), section: form === "B" ? "Whole unit, Test B" : "Whole unit", activity: "Unit Test", score, total: n, time });
     const best = store.get(bestKey(), null);
@@ -248,14 +257,15 @@ async function UnitTest() {
     if (isBest) store.set(bestKey(), { score, total: n, time });
     if (form === "A") try { const f = new Set(store.get(`practiceFix_${UNIT_ID}`, [])); qs.forEach((q, k) => { if (!isRight(q, answers[k])) f.add(q.id); }); store.set(`practiceFix_${UNIT_ID}`, [...f]); } catch (e) { }
     const typedRight = qs.reduce((s, q, k) => s + (typeof answers[k] === "string" && isRight(q, answers[k]) ? 1 : 0), 0);
-    try { TypedQ.addPoints(score * 10 + typedRight * 5); } catch (e) { }
+    const points = typedRight * TypedQ.POINTS.typed + (score - typedRight) * TypedQ.POINTS.choices;
+    try { TypedQ.addPoints(points); } catch (e) { }
     const pct = score / n;
     const msg = pct === 1 ? "Perfect score! 🌟🌟🌟" : pct >= 0.8 ? "Excellent! 🎉" : pct >= 0.5 ? "Good effort! 👍" : "Keep practising, you can do it! 💪";
     view().innerHTML = `<div class="panel">${unitHead("📝 Unit Test results")}
       ${timeUp ? `<p class="pill">⏰ Time was up, so your test was sent in.</p>` : ""}
-      ${!timeUp && time < RUSH_SEC ? `<p class="pill rush" style="background:#fff1db">🐢 ${U(`You finished in ${fmtTime(time)}. That is very fast for ${n} questions. Next time read each question, work it out, then check your answer. Careful tests score about 3 times more.`, "ทำเร็วมาก ครั้งหน้าอ่านโจทย์ให้ดี คิด แล้วตรวจคำตอบ")}</p>` : ""}
+      ${!timeUp && time < RUSH_SEC ? `<p class="pill rush" style="background:#fff1db">🐢 ${U(`You finished in ${fmtTime(time)}. That is very fast for ${n} questions. Next time read each question, work it out, then check your answer.`, "ทำเร็วมาก ครั้งหน้าอ่านโจทย์ให้ดี คิด แล้วตรวจคำตอบ")}</p>` : ""}
       <div class="bigscore">${score} / ${n}</div>${form === "B" ? `<p style="text-align:center" class="small">Test B</p>` : ""}
-      <p style="text-align:center;font-weight:900;font-size:1.2em">⭐ ${score * 10 + typedRight * 5} points${typedRight ? ` (✍️ +${typedRight * 5} for typing)` : ""} · ⏱️ ${fmtTime(time)}</p>
+      <p style="text-align:center;font-weight:900;font-size:1.2em">⭐ ${points} points · ⏱️ ${fmtTime(time)}</p>
       <p style="text-align:center;font-weight:800">${msg}${isBest ? "<br>🏅 Your best score so far!" : ""}</p>
       <div class="btnrow"><a class="bigbtn dark staff-only" href="leaderboard.html?u=${UNIT_ID}">🏅 See the leaderboard</a>
         <button class="bigbtn green" id="tAgain">Take a new test</button>${form === "A" && bankB.length >= 10 ? `<button class="bigbtn" id="tTryB">Try Test B</button>` : ""}</div>

@@ -5,7 +5,7 @@
   const uniq = (list, key) => { const seen = new Set(); return list.filter(x => { const k = key(x); if (seen.has(k)) return false; seen.add(k); return true; }); };
   const pic = spec => { try { return spec && window.Diagram ? `<div class="ar-fig">${Diagram.render(spec)}</div>` : ""; } catch (e) { return ""; } };
   const item = (q, options, why, spec) => ({
-    q: tb(q) + pic(spec), opts: options.map(o => tb(String(o))), a: String(options[0]), aShow: tb(String(options[0])),
+    q: tb(q), fig: pic(spec), opts: options.map(o => tb(String(o))), a: String(options[0]), aShow: tb(String(options[0])),
     alts: [], why: why ? tb(why) : "", typeable: AnswerCheck.typeable(q, String(options[0]))
   });
   async function load(uid) {

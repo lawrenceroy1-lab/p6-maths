@@ -57,7 +57,7 @@ const Arcade = (() => {
   const S = { pts: 0, answered: 0, t0: 0, game: 0, gameAnswered: 0 };   // pts/answered = not yet saved; game = this game so far
 
   function bank() {
-    if (!S.answered || !MODE) return;
+    if ((!S.answered && !S.pts) || !MODE) return;
     const s = who();
     const row = { unit: SITE.unitNo(UNIT), section: SITE.tag, activity: ("Game: " + MODE.name).slice(0, 30), score: Math.round(S.pts), total: S.answered, time: Math.round((Date.now() - S.t0) / 1000) };
     if (s && typeof saveScore === "function") saveScore(row);
@@ -280,7 +280,7 @@ const Arcade = (() => {
         askCard(box, next(), {
           done: r => {
             if (!r.ok) { noAnswer(); return nextBtn(box, T("Next question ➡", "ข้อถัดไป"), ask); }
-            const n = r.factor >= 0.75 ? 3 : 2;
+            const n = r.how === "typed" ? 3 : 2;
             const set = Array.from({ length: n }, prize);
             const d = document.createElement("div");
             d.innerHTML = `<p class="ar-pick">${T("Pick a chest!", "เลือกหีบ 1 ใบ")}</p><div class="ar-chests">${set.map((_, k) => `<button class="ar-chest" data-k="${k}" aria-label="Chest ${k + 1}"><span>🧰</span></button>`).join("")}</div>`;
@@ -312,21 +312,23 @@ const Arcade = (() => {
       if (pool.length < 4) pool = DATA.items.filter(it => it.typeable);
       if (!pool.length) { box.innerHTML = `<div class="ar-q"><p>${T("This unit has no typing questions for this game. Try another game!", "หน่วยนี้ไม่มีคำถามแบบพิมพ์สำหรับเกมนี้")}</p></div>`; return; }
       const next = deck(pool);
-      let level = 1, hits = 0, shields = 3, raf = null, cur = null, y = 0, t0 = 0, dur = 0, copying = false;
+      let level = 1, hits = 0, shields = 3, raf = null, nextTimer = null, cur = null, t0 = 0, dur = 0, copying = false, settling = false;
       this.hud = () => `<span class="ar-chip">${T("Level", "ด่าน")} ${level}</span><span class="ar-chip">${"🛡️".repeat(shields)}${"▫️".repeat(3 - shields)}</span>`;
       box.innerHTML = `<div class="ar-sky" id="arSky"><div class="ar-stars"></div><div class="ar-ground"></div></div>
         <form class="ar-type" id="arMf" autocomplete="off"><input id="arMi" class="ar-in" type="text" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="${thOn() ? "Type the answer · พิมพ์คำตอบ" : "Type the answer"}" aria-label="Type the answer"><button class="ar-btn go" type="submit">🔥</button></form>
         <div id="arMfb" aria-live="polite"></div>`;
       const sky = $("arSky"), inp = $("arMi");
       const drop = () => {
-        cur = next(); copying = false;
+        cur = next(); copying = false; settling = false;
+        inp.disabled = false;
         dur = Math.max(9, 26 - (level - 1) * 2.2) * 1000 * (plainText(cur.q).length > 60 ? 1.25 : 1);
         const m = document.createElement("div"); m.className = "ar-meteor"; m.id = "arMet";
-        m.innerHTML = `<div class="ar-mq">${cur.q}</div>`;
+        m.innerHTML = `<div class="ar-mq">${cur.q}${cur.fig || ""}</div>`;
         sky.querySelectorAll(".ar-meteor").forEach(x => x.remove());
         sky.appendChild(m);
-        m.style.left = (8 + Math.random() * 44) + "%";
-        t0 = performance.now(); y = 0;
+        m.style.left = (4 + Math.random() * 16) + "%";
+        m.style.maxWidth = "76%";
+        t0 = performance.now();
         inp.value = ""; inp.placeholder = thOn() ? "Type the answer · พิมพ์คำตอบ" : "Type the answer";
         try { inp.focus({ preventScroll: true }); } catch (e) { }
         cancelAnimationFrame(raf); raf = requestAnimationFrame(fall);
@@ -335,7 +337,7 @@ const Arcade = (() => {
       const fall = now => {
         const m = $("arMet"); if (!m) return;
         const p = Math.min(1, (now - t0) / dur);
-        const H = sky.clientHeight - m.offsetHeight - 30;
+        const H = Math.max(0, sky.clientHeight - m.offsetHeight - 30);
         m.style.top = (p * H) + "px";
         m.classList.toggle("hot", p > 0.75);
         if (p >= 1) return landed();
@@ -352,10 +354,11 @@ const Arcade = (() => {
       };
       $("arMf").onsubmit = ev => {
         ev.preventDefault();
-        const v = inp.value.trim(); if (!v || !cur) return;
+        const v = inp.value.trim(); if (!v || !cur || settling) return;
         const ok = AnswerCheck.match(v, cur.a, { alts: cur.alts, wrongs: cur.opts.slice(1), strict: SITE.strict });
         if (copying) { if (ok) { $("arMfb").innerHTML = ""; drop(); } else { inp.classList.add("shake"); setTimeout(() => inp.classList.remove("shake"), 400); } return; }
         if (!ok) { beep("wrong"); inp.classList.add("shake"); setTimeout(() => inp.classList.remove("shake"), 400); inp.select(); return; }
+        settling = true; inp.disabled = true;
         cancelAnimationFrame(raf);
         const left = 1 - Math.min(1, (performance.now() - t0) / dur);
         const g = 100 * level + Math.round(200 * left * level);
@@ -363,9 +366,9 @@ const Arcade = (() => {
         const m = $("arMet"); if (m) { m.classList.add("pop"); m.innerHTML = `<b>+${fmt(g)}</b>`; }
         $("arMfb").innerHTML = "";
         if (hits % 5 === 0) { level++; beep("level"); confetti(40); toast(`🚀 ${T("Level " + level + "!", "ด่าน " + level)}`); }
-        setTimeout(drop, 650);
+        nextTimer = setTimeout(drop, 650);
       };
-      stopMode = () => cancelAnimationFrame(raf);
+      stopMode = () => { cancelAnimationFrame(raf); clearTimeout(nextTimer); };
       drop();
     }
   };

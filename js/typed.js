@@ -10,7 +10,7 @@ const TypedQ = (() => {
   const strict = () => !!window.ANSWER_STRICT;
   const POINTS = { typed: 10, hint: 7, choices: 5, shown: 0 };
 
-  function ok(q) { return !!(window.AnswerCheck && q && q.en && q.a0 && AnswerCheck.typeable(q.en, q.a0)); }
+  function ok(q) { return !!(typeof AnswerCheck !== "undefined" && q && q.en && q.a0 && AnswerCheck.typeable(q.en, q.a0)); }
   function check(q, text) {
     if (!text || !String(text).trim()) return false;
     return AnswerCheck.match(text, q.a0, { wrongs: q.wr || [], strict: strict() });

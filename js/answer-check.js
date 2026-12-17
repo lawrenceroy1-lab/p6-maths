@@ -25,27 +25,30 @@ const AnswerCheck = (() => {
     return plain(s).toLowerCase()
       .replace(/[๐-๙]/g, d => String("๐๑๒๓๔๕๖๗๘๙".indexOf(d)))
       .replace(/[‘’`]/g, "'").replace(/[“”]/g, '"')
-      .replace(/\bpi\b/g, "π").replace(/[²³]/g, "")
+      .replace(/\bpi\b/g, "π").replace(/[²³]/g, s => s === "²" ? "2" : "3")
       .replace(/[−–—]/g, "-")
-      .replace(/\b(mm|cm|km|m)[23]\b/g, "$1")             // 42 cm2 = 42 cm²
+      .replace(/(^|[^a-z])(mm|cm|km|m)\^?[23]\b/g, "$1$2")             // 42 cm2 = 42 cm²
       .replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1")          // 1,200 → 1200 (but "4, 11, 18" stays a list)
       .replace(/(\d) (?=\d{3}(?:\D|$))(?!\d*\s*\/)/g, "$1"); // 1 200 → 1200
   }
 
-  const VULGAR = { "½": 0.5, "⅓": 1 / 3, "⅔": 2 / 3, "¼": 0.25, "¾": 0.75, "⅕": 0.2, "⅖": 0.4, "⅗": 0.6, "⅘": 0.8, "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875 };
+  const VULGAR = { "½": "1/2", "⅓": "1/3", "⅔": "2/3", "¼": "1/4", "¾": "3/4",
+    "⅕": "1/5", "⅖": "2/5", "⅗": "3/5", "⅘": "4/5", "⅙": "1/6", "⅚": "5/6",
+    "⅐": "1/7", "⅛": "1/8", "⅜": "3/8", "⅝": "5/8", "⅞": "7/8", "⅑": "1/9", "⅒": "1/10" };
 
-  // All the numbers in a string, in order. Mixed numbers and fractions become one value.
+  // Retain each sign and normalize percent on both sides. A signed mixed
+  // fraction is one number: -2 1/2 is -2.5, not -2 + 1/2.
   function numbers(s) {
-    const t = base(s).replace(/[½⅓⅔¼¾⅕⅖⅗⅘⅛⅜⅝⅞]/g, c => " " + VULGAR[c] + " ");
+    const t = base(s).replace(/([½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅐⅛⅜⅝⅞⅑⅒])/g, (_, c) => " " + VULGAR[c]);
     const out = [];
-    const re = /(\d+)\s+(\d+)\s*\/\s*(\d+)|(\d*\.?\d+)\s*\/\s*(\d*\.?\d+)|(\d*\.?\d+)/g;
+    const re = /([+-]?)\s*(?:(\d+)\s+(\d+)\s*\/\s*(\d+)|(\d*\.?\d+)\s*\/\s*(\d*\.?\d+)|(\d*\.?\d+))\s*(%?)/g;
     let m;
     while ((m = re.exec(t))) {
-      if (m[1]) out.push(Number(m[1]) + Number(m[2]) / Number(m[3]));
-      else if (m[4]) out.push(Number(m[5]) ? Number(m[4]) / Number(m[5]) : NaN);
-      else out.push(Number(m[6]));
+      const raw = m[2] ? Number(m[2]) + Number(m[3]) / Number(m[4])
+        : m[5] ? Number(m[5]) / Number(m[6]) : Number(m[7]);
+      out.push(raw * (m[1] === "-" ? -1 : 1) / (m[8] === "%" ? 100 : 1));
     }
-    return out.filter(n => !isNaN(n));
+    return out;
   }
 
   const near = (a, b) => Math.abs(a - b) <= Math.max(1e-6, Math.abs(b) * 1e-6);
@@ -82,16 +85,16 @@ const AnswerCheck = (() => {
   // 1 = length (cm), 2 = area (cm², sq), 3 = volume (cm³, cubic), 0 = no unit typed
   function dim(s) {
     const t = plain(s).toLowerCase();
-    if (/³|\bcubic\b|\b(cm|m|mm|km)3\b/.test(t)) return 3;
-    if (/²|\bsq\b|\bsquared?\b|\bsquare (cm|m|mm|km|centi|metre|meter|unit)|\b(cm|m|mm|km)2\b/.test(t)) return 2;
-    if (/\b(cm|m|mm|km|centimet(re|er)s?|met(re|er)s?|units?)\b/.test(t)) return 1;
+    if (/³|\bcubic\b|(?:^|[^a-z])(cm|m|mm|km)\^?3\b/.test(t)) return 3;
+    if (/²|\bsq\b|\bsquared?\b|\bsquare (cm|m|mm|km|centi|metre|meter|unit)|(?:^|[^a-z])(cm|m|mm|km)\^?2\b/.test(t)) return 2;
+    if (/(?:^|[^a-z])(cm|m|mm|km|centimet(re|er)s?|met(re|er)s?|units?)\b/.test(t)) return 1;
     return 0;
   }
   const UNIT_OF = { millimetre: "mm", millimeter: "mm", millimetres: "mm", millimeters: "mm", centimetre: "cm", centimeter: "cm", centimetres: "cm", centimeters: "cm",
     metre: "m", meter: "m", metres: "m", meters: "m", kilometre: "km", kilometer: "km", kilometres: "km", kilometers: "km",
     litre: "l", liter: "l", litres: "l", liters: "l", millilitre: "ml", milliliter: "ml", millilitres: "ml", milliliters: "ml", grams: "g", gram: "g", kilograms: "kg", kilogram: "kg" };
   function unitOf(t) {
-    const m = t.match(/\b(mm|cm|km|m|ml|l|kg|g|millimet(?:re|er)s?|centimet(?:re|er)s?|kilomet(?:re|er)s?|met(?:re|er)s?|millilit(?:re|er)s?|lit(?:re|er)s?|kilograms?|grams?)\b/);
+    const m = t.match(/(?:^|[^a-z])(mm|cm|km|m|ml|l|kg|g|millimet(?:re|er)s?|centimet(?:re|er)s?|kilomet(?:re|er)s?|met(?:re|er)s?|millilit(?:re|er)s?|lit(?:re|er)s?|kilograms?|grams?)\b/);
     return m ? (UNIT_OF[m[1]] || m[1]) : "";
   }
   function match(typed, answer, opts) {
@@ -106,6 +109,7 @@ const AnswerCheck = (() => {
     const list = [answer].concat(opts.alts || []).filter(x => x != null && String(x).trim());
     if (!list.some(a => one(typed, a))) return false;
     // close to a wrong choice and further from the answer: wrong
+    if (numbers(answer).length) return true; // mathematical equivalence is not a spelling comparison
     const dA = lev(squash(T), squash(base(answer)));
     if (wrongs.some(w => lev(squash(T), squash(base(w))) < dA)) return false;
     return true;
@@ -113,32 +117,36 @@ const AnswerCheck = (() => {
 
   function one(typed, answer) {
     const T = base(typed), A = base(answer);
-    if (!T) return false;
+    if (!T || numbers(T).some(n => !Number.isFinite(n))) return false;
     // a wrong sign is never a slip: -5 is not 5
     const neg = x => /(^|[^\d\w)])-\s*\d/.test(x);
     if (numbers(A).length && neg(T) !== neg(A)) return false;
+    const denies = x => /\b(?:not|never|no|cannot|can't|isn't|aren't|without)\b/.test(x);
+    if (denies(T) !== denies(A)) return false;
+    const op = x => /\b(?:subtract|minus|decrease)\b/.test(x) ? "-" :
+      /\b(?:add|plus|increase)\b/.test(x) ? "+" :
+      /\b(?:multiply|times)\b/.test(x) ? "*" : /\b(?:divide)\b/.test(x) ? "/" : "";
+    if (op(A) && op(T) && op(A) !== op(T)) return false;
     const dt = dim(typed), da = dim(answer);
     if (dt && da && dt !== da) return false;          // the unit is optional, but cm for an area (cm²) is wrong
-    if (squash(T) && squash(T) === squash(A)) return true;
+    const unitT = unitOf(T), unitA = unitOf(A);
+    if (unitT && unitA && unitT !== unitA) return false;
+    if (!numbers(A).length && squash(T) && squash(T) === squash(A)) return true;
     // Thai answers: compare without spaces
     if (/[ก-๙]/.test(A)) { const a = A.replace(/\s/g, ""), t = T.replace(/\s/g, ""); return t === a || (a.length >= 6 && lev(t, a) <= 1); }
 
     const an = numbers(A);
     if (an.length) {
       // units are optional, but a different unit is wrong: 42 m² is not 42 cm²
-      const uT = unitOf(T), uA = unitOf(A);
-      if (uT && uA && uT !== uA) return false;
       // π answers: 16π must be typed with π (or "pi"), or as the worked-out number
       const aPi = A.includes("π"), tPi = T.includes("π");
-      let tn = numbers(T);
+      const tn = numbers(T);
       if (aPi && !tPi) {
         if (an.length !== 1 || tn.length !== 1) return false;
         const v = an[0] * Math.PI;
         return [Math.PI, 3.14, 22 / 7].some(p => Math.abs(tn[0] - an[0] * p) <= Math.max(0.05, v * 0.005));
       }
       if (!aPi && tPi) return false;
-      // 40% = 0.4 = 2/5
-      if (A.includes("%") && !T.includes("%") && tn.length === an.length && tn.every((n, i) => near(n * 100, an[i]))) tn = an.slice();
       if (tn.length !== an.length || !tn.every((n, i) => near(n, an[i]))) {
         // ratios and lists: "3 : 8" accepts "3:8"; any order is NOT accepted
         return false;
