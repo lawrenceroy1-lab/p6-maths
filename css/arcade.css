@@ -128,6 +128,10 @@
 }
 @media (prefers-reduced-motion: reduce) { .ar-confetti, .ar-toast { display: none; } .ar-rocket { transition: none; } }
 .arcade-link { display: inline-flex; align-items: center; gap: 6px; }
+/* Thai lines inside small labels sit on the same line, not under each word */
+.ar-me .th, .ar-qnum .th, .ar-small .th, .ar-chip .th { display: inline; margin: 0 0 0 4px; font-size: .82em; }
+.ar-me { flex-wrap: wrap; }
+.ar-me > div { min-width: 0; flex: 1 1 200px; }
 /* Maths: book drawings inside game questions */
 .ar-fig { margin: 10px auto 0; max-width: 360px; }
 .ar-fig svg, .ar-fig img { width: 100%; height: auto; max-height: 240px; }
