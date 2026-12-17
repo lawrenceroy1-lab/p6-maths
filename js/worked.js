@@ -205,8 +205,8 @@ const Worked = (() => {
         <h4>${U(d.title,d.thai)}</h4>
         <p class="worked-question">${U(d.question,d.questionTh)}</p>
         <div class="worked-progress" aria-live="polite"></div>
-        <div class="worked-frame"></div>
         <p class="worked-instruction"></p>
+        <div class="worked-frame"></div>
         <div class="worked-controls no-print">
           <button class="bigbtn grey" type="button" data-worked-prev>${U("⬅ Step back","ย้อนขั้น")}</button>
           <button class="bigbtn" type="button" data-worked-next>${U("Next step ➡","ขั้นต่อไป")}</button>

@@ -191,16 +191,19 @@ function Learn(sec) {
     rememberCard(i);
     const c = cards[i], example = !c.steps && typeof Worked !== "undefined" && Worked.entry(sec.id, plain(RAW.sections[secIdx].learn[i].title));
     // a worked example: its own picture for each step (stepFigs), or the card's picture with the step's numbers lit up (slideFigs + auto focus)
-    const lsFigs = c.steps ? (c.stepFigs || (c.fig ? autoStepFigs(c) : c.steps.map(() => c.lessonArt || null))) : null;
+    const overviewFig = c.fig || c.lessonArt || c.origFig || null;
+    const stepPics = c.steps ? (c.stepFigs || (c.fig ? autoStepFigs(c) : [])) : null;
+    const lsFigs = stepPics ? c.steps.map((_, k) => stepPics[k] || overviewFig) : null;
     view().innerHTML = `<div class="panel">${header(sec, U("📘 Learn", "เรียนรู้"))}${withSide(`
       <div class="learn-card">
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
         <h3>${sticker(c, i)}${c.title}</h3>
-        ${c.stepFigureInPlace ? fig((ls > 0 && lsFigs && lsFigs[ls - 1]) || c.fig) : unitPhoto && i === 0 ? cardGallery(c, fig(unitPhoto)) : c.origFig && c.fig ? picks(c.origFig, c.fig, c.heroPick) : c.lessonArt && c.fig ? picks(c.fig, c.lessonArt, c.heroPick) : c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)}
-        <div>${c.html}</div>
+        ${lsFigs ? `<div>${c.html}</div>` : ""}
+        ${!ls ? (c.stepFigureInPlace ? fig(overviewFig) : unitPhoto && i === 0 ? cardGallery(c, fig(unitPhoto)) : c.origFig && c.fig ? picks(c.origFig, c.fig, c.heroPick) : c.lessonArt && c.fig ? picks(c.fig, c.lessonArt, c.heroPick) : c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)) : ""}
+        ${!lsFigs ? `<div>${c.html}</div>` : ""}
         ${example ? '<div data-worked></div>' : ""}
-        ${lsFigs ? `${stepView(c.steps, lsFigs, ls, c.stepFigureInPlace)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
+        ${lsFigs ? `${stepView(c.steps, lsFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
       ${i === cards.length - 1 ? `<div data-learn-tip>${funBox(sec)}</div>` : ""}
       <div class="btnrow">
@@ -402,6 +405,7 @@ function Guided(sec) {
     if (hideSummary) figs[shown - 1] = q.fig;
     const NETS3D = (Object.values(EXTRA).find(v => v && v.nets) || {}).nets, foldKey = q.stepNets && shown > 0 && NETS3D && !hideSummary ? q.stepNets[shown - 1] : null;
     const texts = q.steps.map((s, k) => (k === q.steps.length - 1 && !ans && !drawn ? maskLast(s) : s));
+    if (shown && !figs[shown - 1]) figs[shown - 1] = q.fig || q.origFig || q.contextArt || null;
     const steps = stepView(texts, figs, shown);
     const done = shown >= q.steps.length;
     let btns = "";
@@ -414,7 +418,7 @@ function Guided(sec) {
         <div class="q-head"><span>${q.label}</span><span class="badge">📖 p.${q.page}</span></div>
         <div class="q-body">
           <div class="q-text">${q.q}</div>
-          ${shown === 0 && q.origFig && q.fig ? picks(q.origFig, q.fig, q.heroPick) : shown === 0 && q.contextArt && q.fig ? picks(q.fig, q.contextArt, q.heroPick) : `${shown === 0 && q.contextArt ? fig(q.contextArt) : ""}${drawn || shown === 0 || !figs[shown - 1] ? fig(q.fig) : ""}`}
+          ${shown ? "" : q.origFig && q.fig ? picks(q.origFig, q.fig, q.heroPick) : q.contextArt && q.fig ? picks(q.fig, q.contextArt, q.heroPick) : fig(q.fig || q.origFig || q.contextArt)}
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}
           ${foldKey ? [].concat(foldKey).map((k, j) => `<div class="fold-box no-print" id="gfold${j}"></div>`).join("") : ""}
