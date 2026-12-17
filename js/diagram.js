@@ -33,7 +33,42 @@ const Diagram = (() => {
   let BOXES = null;     // reason boxes in this picture: always shown, even when a part is zoomed     // label texts to highlight in this picture (a step talks about them)
 
 
+  // A picture with several panels side by side can carry spec.narrow = { w, h, cells: [[fromX, fromY, toX, toY], ...], rest: [dx, dy], r }:
+  // on a phone the panels are drawn one under another (each item moves with the panel centre nearest to it),
+  // on a wider screen the side-by-side picture shows. Items further than r from every panel centre move by rest.
+  function narrowOf(spec) {
+    const n = spec.narrow, R = n.r || 160;
+    const mv = (pt, d) => Array.isArray(pt) && typeof pt[0] === "number" ? [pt[0] + d[0], pt[1] + d[1]] : pt;
+    const refOf = it => {
+      const g = x => P(spec, x);
+      if (it.at) return it.at;
+      if (it.c) return g(it.c);
+      if (it.v) return g(it.v);
+      if (Array.isArray(it.p) && typeof it.p[0] === "number") return it.p;
+      if (Array.isArray(it.p)) return g(it.p[0]);
+      return null;
+    };
+    const items = (spec.items || []).map(it => {
+      const r = refOf(it);
+      let d = n.rest || [0, 0], best = R;
+      if (r) n.cells.forEach(([fx, fy, tx, ty]) => { const k = Math.hypot(r[0] - fx, r[1] - fy); if (k <= best) { best = k; d = [tx - fx, ty - fy]; } });
+      const o = Object.assign({}, it);
+      ["at", "c", "v", "a", "b"].forEach(k => { if (o[k]) o[k] = mv(o[k], d); });
+      if (Array.isArray(o.p)) o.p = typeof o.p[0] === "number" ? mv(o.p, d) : o.p.map(q => mv(q, d));
+      return o;
+    });
+    return Object.assign({}, spec, { w: n.w, h: n.h, items, narrow: null });
+  }
+
   function render(spec) {
+    if (spec && spec.narrow && !spec.img) {
+      return render1(spec).replace('<svg class="diagram"', '<svg class="diagram dg-wide"')
+        + render1(narrowOf(spec)).replace('<svg class="diagram"', '<svg class="diagram dg-narrow"');
+    }
+    return render1(spec);
+  }
+
+  function render1(spec) {
     if (!spec) return "";
     PLACED = [];
     BOXES = [];

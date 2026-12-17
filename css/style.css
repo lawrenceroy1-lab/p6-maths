@@ -528,3 +528,7 @@ html:not(.is-staff) .staff-only { display: none !important; }
 .backbtn.try { background: #FFF3E0; border-color: var(--question); }
 /* F + V - E table (Unit 8 p.65): keep the last heading on one line */
 table.t.fve th:last-child, table.t.fve td:last-child { white-space: nowrap; }
+
+/* A picture with panels side by side: on a phone the panels stack (diagram.js spec.narrow) */
+svg.diagram.dg-narrow { display: none !important; }
+@media (max-width: 600px) { svg.diagram.dg-wide { display: none !important; } svg.diagram.dg-narrow { display: block !important; } }
