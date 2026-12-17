@@ -1,0 +1,369 @@
+{
+ "unit": "09",
+ "form": "B",
+ "questions": [
+  {
+   "q": "Sides 8 cm, 10 cm and 12 cm. Perimeter?",
+   "options": [
+    "30 cm",
+    "28 cm",
+    "960 cm",
+    "40 cm"
+   ],
+   "why": "The answer is 30 cm. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "An equilateral triangle has sides of 11 cm. Perimeter?",
+   "options": [
+    "33 cm",
+    "22 cm",
+    "121 cm",
+    "11 cm"
+   ],
+   "why": "The answer is 33 cm. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "An isosceles triangle has sides 14 cm, 14 cm and 9 cm. Perimeter?",
+   "options": [
+    "37 cm",
+    "23 cm",
+    "28 cm",
+    "42 cm"
+   ],
+   "why": "The answer is 37 cm. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "Perimeter 50 cm. Two sides are 18 cm and 20 cm. Third side?",
+   "options": [
+    "12 cm",
+    "38 cm",
+    "88 cm",
+    "22 cm"
+   ],
+   "why": "The answer is 12 cm. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "Equilateral triangle, perimeter 48 cm. Each side?",
+   "options": [
+    "16 cm",
+    "24 cm",
+    "144 cm",
+    "12 cm"
+   ],
+   "why": "The answer is 16 cm. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "Sides 4.5 cm, 3.5 cm and 5 cm. Perimeter?",
+   "options": [
+    "13 cm",
+    "12 cm",
+    "12.5 cm",
+    "14 cm"
+   ],
+   "why": "The answer is 13 cm. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "Perimeter 36 cm. Two sides are 10 cm and 14 cm. Third side?",
+   "options": [
+    "12 cm",
+    "24 cm",
+    "60 cm",
+    "14 cm"
+   ],
+   "why": "The answer is 12 cm. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "Sides 2.5 cm, 4.1 cm and 6 cm. Perimeter?",
+   "options": [
+    "12.6 cm",
+    "12.5 cm",
+    "11.6 cm",
+    "10.6 cm"
+   ],
+   "why": "The answer is 12.6 cm. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "Perimeter means…",
+   "options": [
+    "The distance around a shape",
+    "The space inside a shape",
+    "The longest side",
+    "Base × height"
+   ],
+   "why": "The answer is The distance around a shape. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "Isosceles triangle: 2 equal sides of 7 cm, perimeter 20 cm. Base?",
+   "options": [
+    "6 cm",
+    "13 cm",
+    "14 cm",
+    "3 cm"
+   ],
+   "why": "The answer is 6 cm. Look back at the lesson: Finding Perimeter of a Triangle.",
+   "src": "Lesson: Finding Perimeter of a Triangle"
+  },
+  {
+   "q": "Base 12 cm, height 8 cm. Area of the triangle?",
+   "options": [
+    "48 cm²",
+    "96 cm²",
+    "20 cm²",
+    "40 cm²"
+   ],
+   "why": "The answer is 48 cm². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "Base 9 cm, height 6 cm. Area of the triangle?",
+   "options": [
+    "27 cm²",
+    "54 cm²",
+    "15 cm²",
+    "30 cm²"
+   ],
+   "why": "The answer is 27 cm². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "Right triangle with sides 6 cm, 8 cm, 10 cm. Area?",
+   "options": [
+    "24 cm²",
+    "40 cm²",
+    "48 cm²",
+    "30 cm²"
+   ],
+   "why": "The answer is 24 cm². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "Base 15 m, height 4 m. Area?",
+   "options": [
+    "30 m²",
+    "60 m²",
+    "19 m²",
+    "38 m²"
+   ],
+   "why": "The answer is 30 m². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "A rectangle is 10 cm by 6 cm. Its diagonal cuts it into 2 triangles. Area of one triangle?",
+   "options": [
+    "30 cm²",
+    "60 cm²",
+    "16 cm²",
+    "120 cm²"
+   ],
+   "why": "The answer is 30 cm². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "Rectangle 96 cm², white triangle 48 cm². Shaded part?",
+   "options": [
+    "48 cm²",
+    "144 cm²",
+    "96 cm²",
+    "24 cm²"
+   ],
+   "why": "The answer is 48 cm². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "Base 7 cm, height 5 cm. Area?",
+   "options": [
+    "17.5 cm²",
+    "35 cm²",
+    "12 cm²",
+    "70 cm²"
+   ],
+   "why": "The answer is 17.5 cm². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "The height of a triangle meets the base at…",
+   "options": [
+    "90°",
+    "60°",
+    "180°",
+    "45°"
+   ],
+   "why": "The answer is 90°. Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "Base 30 m, height 15 m. Area?",
+   "options": [
+    "225 m²",
+    "450 m²",
+    "45 m²",
+    "90 m²"
+   ],
+   "why": "The answer is 225 m². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "Which unit is used for area?",
+   "options": [
+    "cm²",
+    "cm",
+    "cm³",
+    "°"
+   ],
+   "why": "The answer is cm². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "Base 40 cm, height 24 cm. Area?",
+   "options": [
+    "480 cm²",
+    "960 cm²",
+    "64 cm²",
+    "240 cm²"
+   ],
+   "why": "The answer is 480 cm². Look back at the lesson: Finding Area of a Triangle.",
+   "src": "Lesson: Finding Area of a Triangle"
+  },
+  {
+   "q": "Emma's triangular flag has base 30 cm and height 20 cm. Area?",
+   "options": [
+    "300 cm²",
+    "600 cm²",
+    "50 cm²",
+    "100 cm²"
+   ],
+   "why": "The answer is 300 cm². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Sophie's triangle has sides 1.5 m, 1 m and 1 m. Perimeter in cm?",
+   "options": [
+    "350 cm",
+    "3.5 cm",
+    "35 cm",
+    "150 cm"
+   ],
+   "why": "The answer is 350 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "An isosceles triangle has perimeter 40 cm and base 12 cm. Each equal side?",
+   "options": [
+    "14 cm",
+    "28 cm",
+    "26 cm",
+    "12 cm"
+   ],
+   "why": "The answer is 14 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Tom's equilateral garden has sides of 8.5 m. Perimeter?",
+   "options": [
+    "25.5 m",
+    "17 m",
+    "24.5 m",
+    "72.25 m"
+   ],
+   "why": "The answer is 25.5 m. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A rectangle 20 cm by 10 cm has a white triangle of 100 cm². Shaded area?",
+   "options": [
+    "100 cm²",
+    "200 cm²",
+    "300 cm²",
+    "50 cm²"
+   ],
+   "why": "The answer is 100 cm². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "James's triangle has perimeter 60 cm. Two sides are 25 cm and 20 cm. Third side?",
+   "options": [
+    "15 cm",
+    "45 cm",
+    "105 cm",
+    "20 cm"
+   ],
+   "why": "The answer is 15 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "3.2 m = ? cm",
+   "options": [
+    "320 cm",
+    "32 cm",
+    "3,200 cm",
+    "3.2 cm"
+   ],
+   "why": "The answer is 320 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Lily's sign is a right triangle with sides 9 cm and 12 cm at the right angle. Area?",
+   "options": [
+    "54 cm²",
+    "108 cm²",
+    "21 cm²",
+    "42 cm²"
+   ],
+   "why": "The answer is 54 cm². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Which answer needs cm²?",
+   "options": [
+    "Area of a tile",
+    "Perimeter of a tile",
+    "Length of a side",
+    "An angle"
+   ],
+   "why": "The answer is Area of a tile. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Two triangles of 750 cm² and 1,462.5 cm². Total area?",
+   "options": [
+    "2,212.5 cm²",
+    "2,112.5 cm²",
+    "712.5 cm²",
+    "2,250 cm²"
+   ],
+   "why": "The answer is 2,212.5 cm². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A square has an area of 100 cm². Each side is…",
+   "options": [
+    "10 cm",
+    "25 cm",
+    "50 cm",
+    "100 cm"
+   ],
+   "why": "The answer is 10 cm. Look back at the lesson: Unit 9 Challenge.",
+   "src": "Lesson: Unit 9 Challenge"
+  },
+  {
+   "q": "Square 8 cm by 8 cm. ¼ of its area?",
+   "options": [
+    "16 cm²",
+    "64 cm²",
+    "32 cm²",
+    "2 cm²"
+   ],
+   "why": "The answer is 16 cm². Look back at the lesson: Unit 9 Challenge.",
+   "src": "Lesson: Unit 9 Challenge"
+  }
+ ]
+}

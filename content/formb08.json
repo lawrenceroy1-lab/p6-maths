@@ -1,0 +1,248 @@
+{
+ "unit": "08",
+ "form": "B",
+ "questions": [
+  {
+   "q": "Which solid has 2 flat circle faces and 1 curved face?",
+   "options": [
+    "Cylinder",
+    "Cone",
+    "Sphere",
+    "Prism"
+   ],
+   "why": "The answer is Cylinder. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "Which solid has 1 flat circle face and 1 vertex?",
+   "options": [
+    "Cone",
+    "Cylinder",
+    "Pyramid",
+    "Sphere"
+   ],
+   "why": "The answer is Cone. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "Which solid has no flat face?",
+   "options": [
+    "Sphere",
+    "Cone",
+    "Cylinder",
+    "Cube"
+   ],
+   "why": "The answer is Sphere. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "A soccer ball is a…",
+   "options": [
+    "Sphere",
+    "Cylinder",
+    "Cone",
+    "Hemisphere"
+   ],
+   "why": "The answer is Sphere. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "A party hat is a…",
+   "options": [
+    "Cone",
+    "Pyramid",
+    "Cylinder",
+    "Prism"
+   ],
+   "why": "The answer is Cone. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "A drink can is a…",
+   "options": [
+    "Cylinder",
+    "Cone",
+    "Cuboid",
+    "Prism"
+   ],
+   "why": "The answer is Cylinder. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "A pyramid with a square base has how many triangle faces?",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "6"
+   ],
+   "why": "The answer is 4. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "A pyramid with a triangle base has how many faces in total?",
+   "options": [
+    "4",
+    "3",
+    "5",
+    "6"
+   ],
+   "why": "The answer is 4. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "A prism has the same shape at…",
+   "options": [
+    "Both opposite ends",
+    "Only the top",
+    "Every face",
+    "No faces"
+   ],
+   "why": "The answer is Both opposite ends. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "A triangular prism has how many rectangle faces?",
+   "options": [
+    "3",
+    "2",
+    "5",
+    "6"
+   ],
+   "why": "The answer is 3. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "Half a sphere is called a…",
+   "options": [
+    "Hemisphere",
+    "Semicircle",
+    "Cone",
+    "Half cube"
+   ],
+   "why": "The answer is Hemisphere. Look back at the lesson: Cones, Cylinders, Spheres and Pyramids.",
+   "src": "Lesson: Cones, Cylinders, Spheres and Pyramids"
+  },
+  {
+   "q": "A net with 1 rectangle and 2 circles makes a…",
+   "options": [
+    "Cylinder",
+    "Cone",
+    "Prism",
+    "Sphere"
+   ],
+   "why": "The answer is Cylinder. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "A net with a fan shape and 1 circle makes a…",
+   "options": [
+    "Cone",
+    "Cylinder",
+    "Pyramid",
+    "Sphere"
+   ],
+   "why": "The answer is Cone. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "A net with 1 square and 4 triangles makes a…",
+   "options": [
+    "Square pyramid",
+    "Cube",
+    "Triangular prism",
+    "Cone"
+   ],
+   "why": "The answer is Square pyramid. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "A net with 3 rectangles and 2 triangles makes a…",
+   "options": [
+    "Triangular prism",
+    "Triangular pyramid",
+    "Cuboid",
+    "Square pyramid"
+   ],
+   "why": "The answer is Triangular prism. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "How many squares are in a net of a cube?",
+   "options": [
+    "6",
+    "4",
+    "8",
+    "12"
+   ],
+   "why": "The answer is 6. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "A row of 4 squares with 2 squares on the same side. Is it a cube net?",
+   "options": [
+    "No, 2 squares land on the same face",
+    "Yes",
+    "Only if they are big",
+    "Yes, any 6 squares work"
+   ],
+   "why": "The answer is No, 2 squares land on the same face. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "A net of a hexagonal pyramid has how many triangles?",
+   "options": [
+    "6",
+    "5",
+    "7",
+    "12"
+   ],
+   "why": "The answer is 6. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "How many different nets does a cube have?",
+   "options": [
+    "11",
+    "6",
+    "1",
+    "24"
+   ],
+   "why": "The answer is 11. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "Which shape can NOT be part of a cylinder's net?",
+   "options": [
+    "Triangle",
+    "Rectangle",
+    "Circle",
+    "None of these"
+   ],
+   "why": "The answer is Triangle. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "A cube has 6 faces and 8 vertices. How many edges?",
+   "options": [
+    "12",
+    "14",
+    "8",
+    "6"
+   ],
+   "why": "The answer is 12. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  },
+  {
+   "q": "A cuboid is 12 cm by 10 cm by 3 cm. What is its volume?",
+   "options": [
+    "360 cm³",
+    "25 cm³",
+    "120 cm³",
+    "36 cm³"
+   ],
+   "why": "The answer is 360 cm³. Look back at the lesson: Nets of Solids.",
+   "src": "Lesson: Nets of Solids"
+  }
+ ]
+}

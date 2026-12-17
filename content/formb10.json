@@ -1,0 +1,413 @@
+{
+ "unit": "10",
+ "form": "B",
+ "questions": [
+  {
+   "q": "The interior angles of a hexagon add up to…",
+   "options": [
+    "720°",
+    "540°",
+    "600°",
+    "360°"
+   ],
+   "why": "The answer is 720°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "Three angles of a quadrilateral are 90°, 120° and 120°. The fourth?",
+   "options": [
+    "30°",
+    "60°",
+    "150°",
+    "210°"
+   ],
+   "why": "The answer is 30°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "ABCD is a parallelogram. ∠A = 140°. What is ∠B?",
+   "options": [
+    "40°",
+    "140°",
+    "220°",
+    "50°"
+   ],
+   "why": "The answer is 40°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "A rhombus has an angle of 69°. The angle next to it is…",
+   "options": [
+    "111°",
+    "69°",
+    "21°",
+    "291°"
+   ],
+   "why": "The answer is 111°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "Each angle of a regular octagon is…",
+   "options": [
+    "135°",
+    "120°",
+    "108°",
+    "145°"
+   ],
+   "why": "The answer is 135°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "The outside angle at a point is 114°. The inside (reflex) angle is…",
+   "options": [
+    "246°",
+    "66°",
+    "114°",
+    "156°"
+   ],
+   "why": "The answer is 246°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "Each angle of a regular pentagon is…",
+   "options": [
+    "108°",
+    "120°",
+    "100°",
+    "72°"
+   ],
+   "why": "The answer is 108°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "Angles at a point add up to…",
+   "options": [
+    "360°",
+    "180°",
+    "90°",
+    "540°"
+   ],
+   "why": "The answer is 360°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "Trapezium: the angle at one end of a parallel side is 112°. The other angle between the parallel sides?",
+   "options": [
+    "68°",
+    "112°",
+    "248°",
+    "78°"
+   ],
+   "why": "The answer is 68°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "Isosceles triangle with vertex angle 105°. Each base angle?",
+   "options": [
+    "37.5°",
+    "75°",
+    "42.5°",
+    "52.5°"
+   ],
+   "why": "The answer is 37.5°. Look back at the lesson: Interior Angles of Polygons.",
+   "src": "Lesson: Interior Angles of Polygons"
+  },
+  {
+   "q": "A regular hexagon has sides of 4 cm. Perimeter?",
+   "options": [
+    "24 cm",
+    "20 cm",
+    "16 cm",
+    "28 cm"
+   ],
+   "why": "The answer is 24 cm. Look back at the lesson: Finding Perimeter of a Polygon.",
+   "src": "Lesson: Finding Perimeter of a Polygon"
+  },
+  {
+   "q": "A regular octagon has sides of 2.5 m. Perimeter?",
+   "options": [
+    "20 m",
+    "15 m",
+    "17.5 m",
+    "10 m"
+   ],
+   "why": "The answer is 20 m. Look back at the lesson: Finding Perimeter of a Polygon.",
+   "src": "Lesson: Finding Perimeter of a Polygon"
+  },
+  {
+   "q": "23.2 m = ? cm",
+   "options": [
+    "2,320 cm",
+    "232 cm",
+    "23,200 cm",
+    "23.2 cm"
+   ],
+   "why": "The answer is 2,320 cm. Look back at the lesson: Finding Perimeter of a Polygon.",
+   "src": "Lesson: Finding Perimeter of a Polygon"
+  },
+  {
+   "q": "6 sides of 10.5 cm. Total?",
+   "options": [
+    "63 cm",
+    "60.5 cm",
+    "16.5 cm",
+    "65 cm"
+   ],
+   "why": "The answer is 63 cm. Look back at the lesson: Finding Perimeter of a Polygon.",
+   "src": "Lesson: Finding Perimeter of a Polygon"
+  },
+  {
+   "q": "Perimeter A = 131.8 m, Perimeter B = 124.8 m. Difference?",
+   "options": [
+    "7 m",
+    "17 m",
+    "256.6 m",
+    "6 m"
+   ],
+   "why": "The answer is 7 m. Look back at the lesson: Finding Perimeter of a Polygon.",
+   "src": "Lesson: Finding Perimeter of a Polygon"
+  },
+  {
+   "q": "A rhombus has sides of 9.5 m. Perimeter?",
+   "options": [
+    "38 m",
+    "19 m",
+    "28.5 m",
+    "90.25 m"
+   ],
+   "why": "The answer is 38 m. Look back at the lesson: Finding Perimeter of a Polygon.",
+   "src": "Lesson: Finding Perimeter of a Polygon"
+  },
+  {
+   "q": "2 sides of 23 cm and 4 sides of 23.8 cm. Perimeter?",
+   "options": [
+    "141.2 cm",
+    "93.6 cm",
+    "140.2 cm",
+    "46.8 cm"
+   ],
+   "why": "The answer is 141.2 cm. Look back at the lesson: Finding Perimeter of a Polygon.",
+   "src": "Lesson: Finding Perimeter of a Polygon"
+  },
+  {
+   "q": "Which tells you two sides are equal?",
+   "options": [
+    "The same tick marks",
+    "A right angle mark",
+    "A dashed line",
+    "A letter"
+   ],
+   "why": "The answer is The same tick marks. Look back at the lesson: Finding Perimeter of a Polygon.",
+   "src": "Lesson: Finding Perimeter of a Polygon"
+  },
+  {
+   "q": "A triangle (10 m²), a rectangle (30 m²) and a square (36 m²) make a figure. Total area?",
+   "options": [
+    "76 m²",
+    "66 m²",
+    "86 m²",
+    "46 m²"
+   ],
+   "why": "The answer is 76 m². Look back at the lesson: Finding Area of a Polygon.",
+   "src": "Lesson: Finding Area of a Polygon"
+  },
+  {
+   "q": "Trapezium: height 5 m, parallel sides 19 m and 26 m. Area?",
+   "options": [
+    "112.5 m²",
+    "225 m²",
+    "50 m²",
+    "130 m²"
+   ],
+   "why": "The answer is 112.5 m². Look back at the lesson: Finding Area of a Polygon.",
+   "src": "Lesson: Finding Area of a Polygon"
+  },
+  {
+   "q": "Parallelogram: base 22 cm, height 11 cm. Area?",
+   "options": [
+    "242 cm²",
+    "121 cm²",
+    "66 cm²",
+    "286 cm²"
+   ],
+   "why": "The answer is 242 cm². Look back at the lesson: Finding Area of a Polygon.",
+   "src": "Lesson: Finding Area of a Polygon"
+  },
+  {
+   "q": "Kite with diagonals 20 cm and 11.5 cm. Area?",
+   "options": [
+    "115 cm²",
+    "230 cm²",
+    "31.5 cm²",
+    "63 cm²"
+   ],
+   "why": "The answer is 115 cm². Look back at the lesson: Finding Area of a Polygon.",
+   "src": "Lesson: Finding Area of a Polygon"
+  },
+  {
+   "q": "Square 12 m × 12 m, white parts 108 m². Shaded?",
+   "options": [
+    "36 m²",
+    "144 m²",
+    "108 m²",
+    "252 m²"
+   ],
+   "why": "The answer is 36 m². Look back at the lesson: Finding Area of a Polygon.",
+   "src": "Lesson: Finding Area of a Polygon"
+  },
+  {
+   "q": "Rectangle 18 m × 10.2 m. Area?",
+   "options": [
+    "183.6 m²",
+    "28.2 m²",
+    "56.4 m²",
+    "180 m²"
+   ],
+   "why": "The answer is 183.6 m². Look back at the lesson: Finding Area of a Polygon.",
+   "src": "Lesson: Finding Area of a Polygon"
+  },
+  {
+   "q": "8 equal triangles of 4.4 m² each. Total?",
+   "options": [
+    "35.2 m²",
+    "12.4 m²",
+    "32.2 m²",
+    "44 m²"
+   ],
+   "why": "The answer is 35.2 m². Look back at the lesson: Finding Area of a Polygon.",
+   "src": "Lesson: Finding Area of a Polygon"
+  },
+  {
+   "q": "Rectangle 15 cm × 5 cm. Area?",
+   "options": [
+    "75 cm²",
+    "20 cm²",
+    "40 cm²",
+    "150 cm²"
+   ],
+   "why": "The answer is 75 cm². Look back at the lesson: Finding Area of a Polygon.",
+   "src": "Lesson: Finding Area of a Polygon"
+  },
+  {
+   "q": "Right triangle with short sides 7 cm and 9 cm. Area?",
+   "options": [
+    "31.5 cm²",
+    "63 cm²",
+    "16 cm²",
+    "32 cm²"
+   ],
+   "why": "The answer is 31.5 cm². Look back at the lesson: Finding Area of a Polygon.",
+   "src": "Lesson: Finding Area of a Polygon"
+  },
+  {
+   "q": "A regular hexagon has perimeter 144 cm. Each side?",
+   "options": [
+    "24 cm",
+    "36 cm",
+    "18 cm",
+    "864 cm"
+   ],
+   "why": "The answer is 24 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Sophie fences an octagon with sides of 6.25 m. Fence length?",
+   "options": [
+    "50 m",
+    "37.5 m",
+    "25 m",
+    "48 m"
+   ],
+   "why": "The answer is 50 m. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A square garden has area 144 m². Each side?",
+   "options": [
+    "12 m",
+    "36 m",
+    "72 m",
+    "14 m"
+   ],
+   "why": "The answer is 12 m. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Land of 156 m² costs 12,000 baht per m². Total?",
+   "options": [
+    "1,872,000 baht",
+    "187,200 baht",
+    "18,720,000 baht",
+    "168,000 baht"
+   ],
+   "why": "The answer is 1,872,000 baht. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Fence perimeter 1,500 m; 1,392.5 m is done. Left?",
+   "options": [
+    "107.5 m",
+    "117.5 m",
+    "2,892.5 m",
+    "100 m"
+   ],
+   "why": "The answer is 107.5 m. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A triangle has area 16 m² and base 8 m. Height?",
+   "options": [
+    "4 m",
+    "2 m",
+    "8 m",
+    "128 m"
+   ],
+   "why": "The answer is 4 m. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A 12 cm square with two 18 cm² corners cut off. Area left?",
+   "options": [
+    "108 cm²",
+    "126 cm²",
+    "144 cm²",
+    "36 cm²"
+   ],
+   "why": "The answer is 108 cm². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A shape with all right angles is 22 m wide and 19 m tall overall. Perimeter?",
+   "options": [
+    "82 m",
+    "41 m",
+    "418 m",
+    "164 m"
+   ],
+   "why": "The answer is 82 m. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "8 right triangles, each ½ × 3 × 4. Total area?",
+   "options": [
+    "48 cm²",
+    "96 cm²",
+    "24 cm²",
+    "12 cm²"
+   ],
+   "why": "The answer is 48 cm². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Square 18 cm × 18 cm. Area?",
+   "options": [
+    "324 cm²",
+    "72 cm²",
+    "36 cm²",
+    "182 cm²"
+   ],
+   "why": "The answer is 324 cm². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  }
+ ]
+}

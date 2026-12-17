@@ -11,9 +11,10 @@
   async function load(uid) {
     await loadThai(uid);
     const get = f => fetch(`content/${f}${uid}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null);
-    const [bank, unit] = await Promise.all([get("bank"), get("unit")]);
+    const [bank, unit, formb] = await Promise.all([get("bank"), get("unit"), get("formb")]);
     const items = [], pairs = [];
     ((bank && bank.questions) || []).forEach(q => q.options && q.options.length > 1 && items.push(item(q.q, q.options, q.why, q.fig)));
+    ((formb && formb.questions) || []).forEach(q => q.options && q.options.length > 1 && items.push(item(q.q, q.options, q.why, q.fig)));
     ((unit && unit.sections) || []).forEach(s => {
       (s.quiz || []).forEach(q => q.options && q.options.length > 1 && items.push(item(q.q, q.options, q.why, q.fig)));
       (s.match || []).forEach(p => pairs.push([tb(String(p[0])), tb(String(p[1]))]));

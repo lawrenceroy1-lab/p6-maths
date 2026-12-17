@@ -1,0 +1,2045 @@
+{
+ "unit": "review",
+ "form": "B",
+ "questions": [
+  {
+   "q": "Which statement about triangles is FALSE?",
+   "options": [
+    "The interior angles of an obtuse triangle are all obtuse",
+    "An isosceles triangle has 2 equal sides",
+    "There is 1 right angle inside a right triangle",
+    "The interior angles of an equilateral triangle are equal"
+   ],
+   "why": "The answer is The interior angles of an obtuse triangle are all obtuse. Look back at the lesson: Review: 2D Shapes.",
+   "src": "Lesson: Review: 2D Shapes"
+  },
+  {
+   "q": "ABC is an equilateral triangle. What is ∠BAC?",
+   "options": [
+    "60°",
+    "90°",
+    "120°",
+    "180°"
+   ],
+   "why": "The answer is 60°. Look back at the lesson: Review: 2D Shapes.",
+   "src": "Lesson: Review: 2D Shapes",
+   "fig": {
+    "w": 320,
+    "h": 230,
+    "pts": {
+     "A": [
+      150,
+      30
+     ],
+     "B": [
+      250,
+      200
+     ],
+     "C": [
+      50,
+      200
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "A",
+       "B",
+       "C"
+      ],
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "tick",
+      "p": [
+       "A",
+       "B"
+      ]
+     },
+     {
+      "t": "tick",
+      "p": [
+       "B",
+       "C"
+      ]
+     },
+     {
+      "t": "tick",
+      "p": [
+       "A",
+       "C"
+      ]
+     },
+     {
+      "t": "ang",
+      "v": "C",
+      "a": "A",
+      "b": "B",
+      "s": "60°"
+     },
+     {
+      "t": "len",
+      "p": [
+       "B",
+       "C"
+      ],
+      "s": "10 cm"
+     },
+     {
+      "t": "pl",
+      "p": "A",
+      "d": [
+       0.0,
+       -11.0
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "B",
+      "d": [
+       15.7,
+       15.9
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "C",
+      "d": [
+       -15.7,
+       15.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "q": "DEF is an isosceles triangle with DE = DF and ∠EDF = 40°. What is ∠DEF?",
+   "options": [
+    "70°",
+    "140°",
+    "40°",
+    "50°"
+   ],
+   "why": "The answer is 70°. Look back at the lesson: Review: 2D Shapes.",
+   "src": "Lesson: Review: 2D Shapes",
+   "fig": {
+    "w": 320,
+    "h": 230,
+    "pts": {
+     "D": [
+      140,
+      25
+     ],
+     "F": [
+      80,
+      210
+     ],
+     "E": [
+      200,
+      210
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "D",
+       "F",
+       "E"
+      ],
+      "fill": "#C8E6C9"
+     },
+     {
+      "t": "tick",
+      "p": [
+       "D",
+       "F"
+      ]
+     },
+     {
+      "t": "tick",
+      "p": [
+       "D",
+       "E"
+      ]
+     },
+     {
+      "t": "ang",
+      "v": "D",
+      "a": "F",
+      "b": "E",
+      "s": "40°",
+      "r": 30
+     },
+     {
+      "t": "len",
+      "p": [
+       "F",
+       "D"
+      ],
+      "s": "12 cm"
+     },
+     {
+      "t": "pl",
+      "p": "D",
+      "d": [
+       0.0,
+       -11.0
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "F",
+      "d": [
+       -12.6,
+       19.9
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "E",
+      "d": [
+       12.6,
+       19.9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "q": "JKL is a right triangle with ∠JKL = 90° and ∠KJL = 50°. What is ∠JLK?",
+   "options": [
+    "40°",
+    "50°",
+    "130°",
+    "90°"
+   ],
+   "why": "The answer is 40°. Look back at the lesson: Review: 2D Shapes.",
+   "src": "Lesson: Review: 2D Shapes",
+   "fig": {
+    "w": 320,
+    "h": 230,
+    "pts": {
+     "J": [
+      200,
+      30
+     ],
+     "L": [
+      40,
+      190
+     ],
+     "K": [
+      200,
+      190
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "J",
+       "L",
+       "K"
+      ],
+      "fill": "#BBDEFB"
+     },
+     {
+      "t": "ra",
+      "v": "K",
+      "a": "J",
+      "b": "L"
+     },
+     {
+      "t": "ang",
+      "v": "J",
+      "a": "L",
+      "b": "K",
+      "s": "50°",
+      "r": 30
+     },
+     {
+      "t": "pl",
+      "p": "J",
+      "d": [
+       8.0,
+       -9.1
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "L",
+      "d": [
+       -16.1,
+       15.0
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "K",
+      "d": [
+       12.7,
+       19.7
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "q": "An isosceles triangle has a vertex angle of 24°. What is each of the other 2 angles?",
+   "options": [
+    "78°",
+    "156°",
+    "66°",
+    "24°"
+   ],
+   "why": "The answer is 78°. Look back at the lesson: Review: 2D Shapes.",
+   "src": "Lesson: Review: 2D Shapes"
+  },
+  {
+   "q": "An isosceles triangle has a vertex angle of 110°. What is each of the other 2 angles?",
+   "options": [
+    "35°",
+    "70°",
+    "55°",
+    "110°"
+   ],
+   "why": "The answer is 35°. Look back at the lesson: Review: 2D Shapes.",
+   "src": "Lesson: Review: 2D Shapes"
+  },
+  {
+   "q": "A net has 1 square and 4 triangles. Which solid can it make?",
+   "options": [
+    "Square pyramid",
+    "Triangular prism",
+    "Cube",
+    "Triangular pyramid"
+   ],
+   "why": "The answer is Square pyramid. Look back at the lesson: Review: 3D Shapes.",
+   "src": "Lesson: Review: 3D Shapes",
+   "fig": {
+    "w": 300,
+    "h": 230,
+    "pts": {},
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       [
+        110,
+        80
+       ],
+       [
+        180,
+        80
+       ],
+       [
+        180,
+        150
+       ],
+       [
+        110,
+        150
+       ]
+      ],
+      "fill": "#F8BBD0"
+     },
+     {
+      "t": "poly",
+      "p": [
+       [
+        110,
+        80
+       ],
+       [
+        180,
+        80
+       ],
+       [
+        145,
+        20
+       ]
+      ],
+      "fill": "#F8BBD0"
+     },
+     {
+      "t": "poly",
+      "p": [
+       [
+        180,
+        80
+       ],
+       [
+        180,
+        150
+       ],
+       [
+        240,
+        115
+       ]
+      ],
+      "fill": "#F8BBD0"
+     },
+     {
+      "t": "poly",
+      "p": [
+       [
+        110,
+        150
+       ],
+       [
+        180,
+        150
+       ],
+       [
+        145,
+        210
+       ]
+      ],
+      "fill": "#F8BBD0"
+     },
+     {
+      "t": "poly",
+      "p": [
+       [
+        110,
+        80
+       ],
+       [
+        110,
+        150
+       ],
+       [
+        50,
+        115
+       ]
+      ],
+      "fill": "#F8BBD0"
+     }
+    ]
+   }
+  },
+  {
+   "q": "How many faces does a cube have?",
+   "options": [
+    "6",
+    "4",
+    "8",
+    "12"
+   ],
+   "why": "The answer is 6. Look back at the lesson: Review: 3D Shapes.",
+   "src": "Lesson: Review: 3D Shapes"
+  },
+  {
+   "q": "How many vertices (corners) does a cube have?",
+   "options": [
+    "8",
+    "6",
+    "12",
+    "4"
+   ],
+   "why": "The answer is 8. Look back at the lesson: Review: 3D Shapes.",
+   "src": "Lesson: Review: 3D Shapes"
+  },
+  {
+   "q": "How many edges does a cube have?",
+   "options": [
+    "12",
+    "8",
+    "6",
+    "24"
+   ],
+   "why": "The answer is 12. Look back at the lesson: Review: 3D Shapes.",
+   "src": "Lesson: Review: 3D Shapes"
+  },
+  {
+   "q": "Find the area of the triangle.",
+   "options": [
+    "15.6 cm²",
+    "31.2 cm²",
+    "18 cm²",
+    "25.6 cm²"
+   ],
+   "why": "The answer is 15.6 cm². Look back at the lesson: Review: Perimeter and Area of Triangles.",
+   "src": "Lesson: Review: Perimeter and Area of Triangles",
+   "fig": {
+    "w": 320,
+    "h": 230,
+    "pts": {
+     "A": [
+      150,
+      30
+     ],
+     "B": [
+      240,
+      190
+     ],
+     "C": [
+      60,
+      190
+     ],
+     "_H": [
+      150,
+      190
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "A",
+       "B",
+       "C"
+      ],
+      "fill": "#BBDEFB"
+     },
+     {
+      "t": "seg",
+      "p": [
+       "A",
+       "_H"
+      ],
+      "dash": true
+     },
+     {
+      "t": "ra",
+      "v": "_H",
+      "a": "A",
+      "b": "B"
+     },
+     {
+      "t": "len",
+      "p": [
+       "A",
+       "B"
+      ],
+      "s": "6 cm"
+     },
+     {
+      "t": "len",
+      "p": [
+       "A",
+       "_H"
+      ],
+      "s": "5.2 cm",
+      "off": -22
+     },
+     {
+      "t": "tick",
+      "p": [
+       "A",
+       "B"
+      ],
+      "n": 1
+     },
+     {
+      "t": "tick",
+      "p": [
+       "B",
+       "C"
+      ],
+      "n": 1
+     },
+     {
+      "t": "tick",
+      "p": [
+       "C",
+       "A"
+      ],
+      "n": 1
+     },
+     {
+      "t": "pl",
+      "p": "A",
+      "d": [
+       0.0,
+       -9.0
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "B",
+      "d": [
+       14.6,
+       13.5
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "C",
+      "d": [
+       -14.6,
+       13.5
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "q": "Find the area of the triangle.",
+   "options": [
+    "66 cm²",
+    "132 cm²",
+    "39.3 cm²",
+    "76 cm²"
+   ],
+   "why": "The answer is 66 cm². Look back at the lesson: Review: Perimeter and Area of Triangles.",
+   "src": "Lesson: Review: Perimeter and Area of Triangles",
+   "fig": {
+    "w": 320,
+    "h": 230,
+    "pts": {
+     "O": [
+      80,
+      30
+     ],
+     "S": [
+      80,
+      190
+     ],
+     "P": [
+      250,
+      190
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "O",
+       "S",
+       "P"
+      ],
+      "fill": "#FFF59D"
+     },
+     {
+      "t": "ra",
+      "v": "S",
+      "a": "O",
+      "b": "P"
+     },
+     {
+      "t": "len",
+      "p": [
+       "O",
+       "S"
+      ],
+      "s": "12 cm"
+     },
+     {
+      "t": "len",
+      "p": [
+       "S",
+       "P"
+      ],
+      "s": "11 cm"
+     },
+     {
+      "t": "len",
+      "p": [
+       "O",
+       "P"
+      ],
+      "s": "16.3 cm"
+     },
+     {
+      "t": "pl",
+      "p": "O",
+      "d": [
+       -7.5,
+       -7.1
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "S",
+      "d": [
+       -11.7,
+       18.0
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "P",
+      "d": [
+       14.5,
+       13.8
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "q": "Find the area of the triangle.",
+   "options": [
+    "88 cm²",
+    "176 cm²",
+    "51 cm²",
+    "98 cm²"
+   ],
+   "why": "The answer is 88 cm². Look back at the lesson: Review: Perimeter and Area of Triangles.",
+   "src": "Lesson: Review: Perimeter and Area of Triangles",
+   "fig": {
+    "w": 320,
+    "h": 230,
+    "pts": {
+     "_A": [
+      70,
+      120
+     ],
+     "_B": [
+      110,
+      40
+     ],
+     "_C": [
+      290,
+      170
+     ],
+     "_H": [
+      86,
+      45
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "_A",
+       "_B",
+       "_C"
+      ],
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "len",
+      "p": [
+       "_A",
+       "_B"
+      ],
+      "s": "9 cm"
+     },
+     {
+      "t": "len",
+      "p": [
+       "_B",
+       "_C"
+      ],
+      "s": "22 cm"
+     },
+     {
+      "t": "len",
+      "p": [
+       "_C",
+       "_A"
+      ],
+      "s": "20 cm"
+     },
+     {
+      "t": "seg",
+      "p": [
+       "_A",
+       [
+        62,
+        30
+       ]
+      ],
+      "dash": true
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        62,
+        30
+       ],
+       "_B"
+      ],
+      "dash": true
+     },
+     {
+      "t": "txt",
+      "at": [
+       45,
+       80
+      ],
+      "s": "8 cm",
+      "size": 15,
+      "bold": true,
+      "color": "#1565c0"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Find the area of the triangle.",
+   "options": [
+    "99 cm²",
+    "198 cm²",
+    "54 cm²",
+    "109 cm²"
+   ],
+   "why": "The answer is 99 cm². Look back at the lesson: Review: Perimeter and Area of Triangles.",
+   "src": "Lesson: Review: Perimeter and Area of Triangles",
+   "fig": {
+    "w": 320,
+    "h": 230,
+    "pts": {
+     "_A": [
+      40,
+      170
+     ],
+     "_B": [
+      150,
+      170
+     ],
+     "_C": [
+      280,
+      40
+     ],
+     "_P": [
+      280,
+      170
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "_A",
+       "_B",
+       "_C"
+      ],
+      "fill": "#D1C4E9"
+     },
+     {
+      "t": "seg",
+      "p": [
+       "_B",
+       "_P"
+      ],
+      "dash": true
+     },
+     {
+      "t": "seg",
+      "p": [
+       "_P",
+       "_C"
+      ],
+      "dash": true
+     },
+     {
+      "t": "ra",
+      "v": "_P",
+      "a": "_C",
+      "b": "_B"
+     },
+     {
+      "t": "len",
+      "p": [
+       "_A",
+       "_B"
+      ],
+      "s": "11 cm",
+      "off": 16
+     },
+     {
+      "t": "len",
+      "p": [
+       "_A",
+       "_C"
+      ],
+      "s": "23 cm",
+      "off": -16
+     },
+     {
+      "t": "len",
+      "p": [
+       "_B",
+       "_C"
+      ],
+      "s": "20 cm",
+      "off": 16
+     },
+     {
+      "t": "len",
+      "p": [
+       "_P",
+       "_C"
+      ],
+      "s": "18 cm",
+      "off": -18
+     }
+    ]
+   }
+  },
+  {
+   "q": "The figure shows a right triangle. Find its area.",
+   "options": [
+    "33.92 cm²",
+    "67.84 cm²",
+    "17 cm²",
+    "34 cm²"
+   ],
+   "why": "The answer is 33.92 cm². Look back at the lesson: Review: Perimeter and Area of Triangles.",
+   "src": "Lesson: Review: Perimeter and Area of Triangles",
+   "fig": {
+    "w": 320,
+    "h": 230,
+    "pts": {
+     "_A": [
+      120,
+      20
+     ],
+     "_B": [
+      120,
+      200
+     ],
+     "_C": [
+      190,
+      200
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "_A",
+       "_B",
+       "_C"
+      ],
+      "fill": "#BBDEFB"
+     },
+     {
+      "t": "ra",
+      "v": "_B",
+      "a": "_A",
+      "b": "_C"
+     },
+     {
+      "t": "len",
+      "p": [
+       "_A",
+       "_B"
+      ],
+      "s": "10.6 cm",
+      "off": 22
+     },
+     {
+      "t": "len",
+      "p": [
+       "_B",
+       "_C"
+      ],
+      "s": "6.4 cm",
+      "off": 16
+     }
+    ]
+   }
+  },
+  {
+   "q": "HG = FE = DC = 21 ÷ 3 = 7 cm. The figure is 24 cm tall. How long is FG?",
+   "options": [
+    "10 cm",
+    "17 cm",
+    "14 cm",
+    "7 cm"
+   ],
+   "why": "The answer is 10 cm. Look back at the lesson: Review: Area and Perimeter of Polygons.",
+   "src": "Lesson: Review: Area and Perimeter of Polygons"
+  },
+  {
+   "q": "The figure is 3 rectangles: 21 × 7, 14 × 7 and 10 × 7 (all in cm). Total area?",
+   "options": [
+    "315 cm²",
+    "345 cm²",
+    "245 cm²",
+    "504 cm²"
+   ],
+   "why": "The answer is 315 cm². Look back at the lesson: Review: Area and Perimeter of Polygons.",
+   "src": "Lesson: Review: Area and Perimeter of Polygons"
+  },
+  {
+   "q": "Rectangle ADEF is 20 cm × 18 cm. Take away triangle ABG (84 cm²) and add triangle BCD (18 cm²). Area of the sheet?",
+   "options": [
+    "294 cm²",
+    "258 cm²",
+    "360 cm²",
+    "462 cm²"
+   ],
+   "why": "The answer is 294 cm². Look back at the lesson: Review: Area and Perimeter of Polygons.",
+   "src": "Lesson: Review: Area and Perimeter of Polygons"
+  },
+  {
+   "q": "The interior angles of a pentagon add up to…",
+   "options": [
+    "540°",
+    "360°",
+    "720°",
+    "500°"
+   ],
+   "why": "The answer is 540°. Look back at the lesson: Review: Area and Perimeter of Polygons.",
+   "src": "Lesson: Review: Area and Perimeter of Polygons"
+  },
+  {
+   "q": "The interior angles of an octagon add up to…",
+   "options": [
+    "1,080°",
+    "720°",
+    "1,440°",
+    "900°"
+   ],
+   "why": "The answer is 1,080°. Look back at the lesson: Review: Area and Perimeter of Polygons.",
+   "src": "Lesson: Review: Area and Perimeter of Polygons"
+  },
+  {
+   "q": "O is the center. Find the circumference of the circle. Leave the answer in terms of π.",
+   "options": [
+    "14π cm",
+    "7π cm",
+    "49π cm",
+    "28π cm"
+   ],
+   "why": "The answer is 14π cm. Look back at the lesson: Review: Circumference and Area of Circles.",
+   "src": "Lesson: Review: Circumference and Area of Circles",
+   "fig": {
+    "w": 320,
+    "h": 240,
+    "pts": {
+     "O": [
+      160,
+      120
+     ]
+    },
+    "items": [
+     {
+      "t": "circle",
+      "c": [
+       160,
+       120
+      ],
+      "r": 90,
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "dot",
+      "p": [
+       160,
+       120
+      ]
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        160,
+        120
+       ],
+       [
+        250,
+        120
+       ]
+      ]
+     },
+     {
+      "t": "len",
+      "p": [
+       [
+        160,
+        120
+       ],
+       [
+        250,
+        120
+       ]
+      ],
+      "s": "7 cm",
+      "off": -14
+     },
+     {
+      "t": "pl",
+      "p": "O",
+      "d": [
+       -12,
+       20
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "q": "O is the center. Find the circumference of the circle. Leave the answer in terms of π.",
+   "options": [
+    "17π cm",
+    "8.5π cm",
+    "72.25π cm",
+    "34π cm"
+   ],
+   "why": "The answer is 17π cm. Look back at the lesson: Review: Circumference and Area of Circles.",
+   "src": "Lesson: Review: Circumference and Area of Circles",
+   "fig": {
+    "w": 320,
+    "h": 240,
+    "pts": {
+     "O": [
+      160,
+      120
+     ]
+    },
+    "items": [
+     {
+      "t": "circle",
+      "c": [
+       160,
+       120
+      ],
+      "r": 90,
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "dot",
+      "p": [
+       160,
+       120
+      ]
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        160,
+        120
+       ],
+       [
+        250,
+        120
+       ]
+      ]
+     },
+     {
+      "t": "len",
+      "p": [
+       [
+        160,
+        120
+       ],
+       [
+        250,
+        120
+       ]
+      ],
+      "s": "8.5 cm",
+      "off": -14
+     },
+     {
+      "t": "pl",
+      "p": "O",
+      "d": [
+       -12,
+       20
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "q": "Radius 35 m. Find the circumference. (Take π ≈ 22/7.)",
+   "options": [
+    "220 m",
+    "110 m",
+    "3,850 m",
+    "440 m"
+   ],
+   "why": "The answer is 220 m. Look back at the lesson: Review: Circumference and Area of Circles.",
+   "src": "Lesson: Review: Circumference and Area of Circles",
+   "fig": {
+    "w": 320,
+    "h": 240,
+    "pts": {
+     "O": [
+      160,
+      120
+     ]
+    },
+    "items": [
+     {
+      "t": "circle",
+      "c": [
+       160,
+       120
+      ],
+      "r": 90,
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "dot",
+      "p": [
+       160,
+       120
+      ]
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        160,
+        120
+       ],
+       [
+        250,
+        120
+       ]
+      ]
+     },
+     {
+      "t": "len",
+      "p": [
+       [
+        160,
+        120
+       ],
+       [
+        250,
+        120
+       ]
+      ],
+      "s": "35 m",
+      "off": -14
+     },
+     {
+      "t": "pl",
+      "p": "O",
+      "d": [
+       -12,
+       20
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "q": "A semicircle has diameter 32 cm. Find its area. (Take π ≈ 3.14.)",
+   "options": [
+    "401.92 cm²",
+    "803.84 cm²",
+    "1,607.68 cm²",
+    "50.24 cm²"
+   ],
+   "why": "The answer is 401.92 cm². Look back at the lesson: Review: Circumference and Area of Circles.",
+   "src": "Lesson: Review: Circumference and Area of Circles"
+  },
+  {
+   "q": "A wire forms 2 semicircles and 2 quarter circles, each with diameter 10 cm. Length of wire? (Take π ≈ 3.14.)",
+   "options": [
+    "47.1 cm",
+    "31.4 cm",
+    "62.8 cm",
+    "94.2 cm"
+   ],
+   "why": "The answer is 47.1 cm. Look back at the lesson: Review: Circumference and Area of Circles.",
+   "src": "Lesson: Review: Circumference and Area of Circles"
+  },
+  {
+   "q": "A solid has 14 unit cubes. Its volume is…",
+   "options": [
+    "14 cubic units",
+    "7 cubic units",
+    "28 cubic units",
+    "14 square units"
+   ],
+   "why": "The answer is 14 cubic units. Look back at the lesson: Review: Volume and Capacity.",
+   "src": "Lesson: Review: Volume and Capacity"
+  },
+  {
+   "q": "A cube is 2 cm by 2 cm by 2 cm. Volume?",
+   "options": [
+    "8 cm³",
+    "6 cm³",
+    "4 cm³",
+    "12 cm³"
+   ],
+   "why": "The answer is 8 cm³. Look back at the lesson: Review: Volume and Capacity.",
+   "src": "Lesson: Review: Volume and Capacity"
+  },
+  {
+   "q": "A cuboid is 8 m by 4 m by 3 m. Volume?",
+   "options": [
+    "96 m³",
+    "15 m³",
+    "32 m³",
+    "88 m³"
+   ],
+   "why": "The answer is 96 m³. Look back at the lesson: Review: Volume and Capacity.",
+   "src": "Lesson: Review: Volume and Capacity"
+  },
+  {
+   "q": "A tank 32 × 18 × 20 cm is ⅔ full. Volume of water?",
+   "options": [
+    "7,680 cm³",
+    "11,520 cm³",
+    "3,840 cm³",
+    "5,760 cm³"
+   ],
+   "why": "The answer is 7,680 cm³. Look back at the lesson: Review: Volume and Capacity.",
+   "src": "Lesson: Review: Volume and Capacity"
+  },
+  {
+   "q": "A cuboid has base area 70 cm² and volume 840 cm³. Height?",
+   "options": [
+    "12 cm",
+    "14 cm",
+    "910 cm",
+    "770 cm"
+   ],
+   "why": "The answer is 12 cm. Look back at the lesson: Review: Volume and Capacity.",
+   "src": "Lesson: Review: Volume and Capacity"
+  },
+  {
+   "q": "4, 10, 16, 22, 28, … What is term 38?",
+   "options": [
+    "226",
+    "232",
+    "228",
+    "222"
+   ],
+   "why": "The answer is 226. Look back at the lesson: Review: Patterns.",
+   "src": "Lesson: Review: Patterns"
+  },
+  {
+   "q": "What is the sum of all even numbers smaller than 100?",
+   "options": [
+    "2,450",
+    "2,550",
+    "2,500",
+    "2,352"
+   ],
+   "why": "The answer is 2,450. Look back at the lesson: Review: Patterns.",
+   "src": "Lesson: Review: Patterns"
+  },
+  {
+   "q": "How many even numbers are smaller than 100?",
+   "options": [
+    "49",
+    "50",
+    "48",
+    "51"
+   ],
+   "why": "The answer is 49. Look back at the lesson: Review: Patterns.",
+   "src": "Lesson: Review: Patterns"
+  },
+  {
+   "q": "Peter's toothpicks: 1, 4, 7, 10, … How many in Figure 5?",
+   "options": [
+    "13",
+    "14",
+    "16",
+    "12"
+   ],
+   "why": "The answer is 13. Look back at the lesson: Review: Patterns.",
+   "src": "Lesson: Review: Patterns"
+  },
+  {
+   "q": "Peter's toothpicks: 1, 4, 7, 10, … How many in Figure 10?",
+   "options": [
+    "28",
+    "31",
+    "30",
+    "27"
+   ],
+   "why": "The answer is 28. Look back at the lesson: Review: Patterns.",
+   "src": "Lesson: Review: Patterns"
+  },
+  {
+   "q": "Coconut buns are 1/3 of all the buns. 140 coconut buns were sold. How many buns were sold altogether?",
+   "options": [
+    "420",
+    "280",
+    "143",
+    "560"
+   ],
+   "why": "The answer is 420. Look back at the lesson: Review: Presentation of Data.",
+   "src": "Lesson: Review: Presentation of Data",
+   "fig": {
+    "w": 244,
+    "h": 224,
+    "pts": {},
+    "items": [
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": -90,
+      "a1": 30.0,
+      "fill": "#FFF59D"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 30.0,
+      "a1": 120.0,
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 120.0,
+      "a1": 205.714,
+      "fill": "#BBDEFB"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 205.714,
+      "a1": 270.0,
+      "fill": "#F8BBD0"
+     },
+     {
+      "t": "ra",
+      "v": [
+       122,
+       110
+      ],
+      "a": [
+       156.64101615137756,
+       130.0
+      ],
+      "b": [
+       102.0,
+       144.64101615137756
+      ],
+      "size": 11
+     },
+     {
+      "t": "txt",
+      "at": [
+       169.8,
+       79.4
+      ],
+      "s": "Coconut buns",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       169.8,
+       95.4
+      ],
+      "s": "1/3",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       136.3,
+       160.3
+      ],
+      "s": "Chicken",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       136.3,
+       176.3
+      ],
+      "s": "floss buns",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       69.3,
+       123.3
+      ],
+      "s": "Cheese",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       69.3,
+       139.3
+      ],
+      "s": "buns",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       92.6,
+       60.3
+      ],
+      "s": "Jam",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       92.6,
+       76.3
+      ],
+      "s": "buns",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Coconut buns are 1/3 and chicken floss buns are 1/4. What fraction are cheese and jam buns together?",
+   "options": [
+    "5/12",
+    "7/12",
+    "2/7",
+    "1/2"
+   ],
+   "why": "The answer is 5/12. Look back at the lesson: Review: Presentation of Data.",
+   "src": "Lesson: Review: Presentation of Data",
+   "fig": {
+    "w": 244,
+    "h": 224,
+    "pts": {},
+    "items": [
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": -90,
+      "a1": 30.0,
+      "fill": "#FFF59D"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 30.0,
+      "a1": 120.0,
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 120.0,
+      "a1": 205.714,
+      "fill": "#BBDEFB"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 205.714,
+      "a1": 270.0,
+      "fill": "#F8BBD0"
+     },
+     {
+      "t": "ra",
+      "v": [
+       122,
+       110
+      ],
+      "a": [
+       156.64101615137756,
+       130.0
+      ],
+      "b": [
+       102.0,
+       144.64101615137756
+      ],
+      "size": 11
+     },
+     {
+      "t": "txt",
+      "at": [
+       169.8,
+       79.4
+      ],
+      "s": "Coconut buns",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       169.8,
+       95.4
+      ],
+      "s": "1/3",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       136.3,
+       160.3
+      ],
+      "s": "Chicken",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       136.3,
+       176.3
+      ],
+      "s": "floss buns",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       69.3,
+       123.3
+      ],
+      "s": "Cheese",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       69.3,
+       139.3
+      ],
+      "s": "buns",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       92.6,
+       60.3
+      ],
+      "s": "Jam",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       92.6,
+       76.3
+      ],
+      "s": "buns",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Mr Kumar spent 1/9 of his money on transport and 5 times as much on rent. What fraction was spent on rent?",
+   "options": [
+    "5/9",
+    "5/45",
+    "1/5",
+    "4/9"
+   ],
+   "why": "The answer is 5/9. Look back at the lesson: Review: Presentation of Data.",
+   "src": "Lesson: Review: Presentation of Data",
+   "fig": {
+    "w": 244,
+    "h": 224,
+    "pts": {},
+    "items": [
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": -90,
+      "a1": -50.0,
+      "fill": "#BBDEFB"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": -50.0,
+      "a1": 150.0,
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 150.0,
+      "a1": 270.0,
+      "fill": "#C8E6C9"
+     },
+     {
+      "t": "txt",
+      "at": [
+       162.9,
+       -5.4
+      ],
+      "s": "Transport",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       162.9,
+       10.6
+      ],
+      "s": "1/9",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       157.5,
+       157.3
+      ],
+      "s": "Rent",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       74.2,
+       87.4
+      ],
+      "s": "Food",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Chocolate is half of the pie chart. 150 students like chocolate. How many students took part?",
+   "options": [
+    "300",
+    "150",
+    "75",
+    "450"
+   ],
+   "why": "The answer is 300. Look back at the lesson: Review: Presentation of Data.",
+   "src": "Lesson: Review: Presentation of Data",
+   "fig": {
+    "w": 244,
+    "h": 224,
+    "pts": {},
+    "items": [
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": -90,
+      "a1": 90.0,
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 90.0,
+      "a1": 133.2,
+      "fill": "#C8E6C9"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 133.2,
+      "a1": 180.0,
+      "fill": "#FFF59D"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 180.0,
+      "a1": 270.0,
+      "fill": "#F8BBD0"
+     },
+     {
+      "t": "ra",
+      "v": [
+       122,
+       110
+      ],
+      "a": [
+       82.0,
+       110.0
+      ],
+      "b": [
+       121.99999999999999,
+       70.0
+      ],
+      "size": 11
+     },
+     {
+      "t": "txt",
+      "at": [
+       177.2,
+       115.0
+      ],
+      "s": "Chocolate",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       78.0,
+       218.2
+      ],
+      "s": "Mint",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       78.0,
+       234.2
+      ],
+      "s": "12%",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       71.3,
+       136.9
+      ],
+      "s": "Vanilla",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       83.0,
+       76.0
+      ],
+      "s": "Strawberry",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     }
+    ]
+   }
+  },
+  {
+   "q": "300 students took part and 12% like mint. How many like mint?",
+   "options": [
+    "36",
+    "12",
+    "30",
+    "48"
+   ],
+   "why": "The answer is 36. Look back at the lesson: Review: Presentation of Data.",
+   "src": "Lesson: Review: Presentation of Data",
+   "fig": {
+    "w": 244,
+    "h": 224,
+    "pts": {},
+    "items": [
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": -90,
+      "a1": 90.0,
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 90.0,
+      "a1": 133.2,
+      "fill": "#C8E6C9"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 133.2,
+      "a1": 180.0,
+      "fill": "#FFF59D"
+     },
+     {
+      "t": "sector",
+      "c": [
+       122,
+       110
+      ],
+      "r": 92,
+      "a0": 180.0,
+      "a1": 270.0,
+      "fill": "#F8BBD0"
+     },
+     {
+      "t": "ra",
+      "v": [
+       122,
+       110
+      ],
+      "a": [
+       82.0,
+       110.0
+      ],
+      "b": [
+       121.99999999999999,
+       70.0
+      ],
+      "size": 11
+     },
+     {
+      "t": "txt",
+      "at": [
+       177.2,
+       115.0
+      ],
+      "s": "Chocolate",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       78.0,
+       218.2
+      ],
+      "s": "Mint",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       78.0,
+       234.2
+      ],
+      "s": "12%",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       71.3,
+       136.9
+      ],
+      "s": "Vanilla",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     },
+     {
+      "t": "txt",
+      "at": [
+       83.0,
+       76.0
+      ],
+      "s": "Strawberry",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44"
+     }
+    ]
+   }
+  }
+ ]
+}

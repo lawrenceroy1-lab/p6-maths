@@ -1,0 +1,226 @@
+{
+ "unit": "12",
+ "form": "B",
+ "questions": [
+  {
+   "q": "A cube has edges of 3 cm. Volume?",
+   "options": [
+    "27 cm³",
+    "9 cm³",
+    "18 cm³",
+    "12 cm³"
+   ],
+   "why": "The answer is 27 cm³. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "A cuboid is 8 m × 4 m × 3 m. Volume?",
+   "options": [
+    "96 m³",
+    "15 m³",
+    "32 m³",
+    "128 m³"
+   ],
+   "why": "The answer is 96 m³. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "Volume 840 cm³, base area 70 cm². Height?",
+   "options": [
+    "12 cm",
+    "910 cm",
+    "770 cm",
+    "14 cm"
+   ],
+   "why": "The answer is 12 cm. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "A cube has volume 125 cm³. Edge?",
+   "options": [
+    "5 cm",
+    "25 cm",
+    "41.7 cm",
+    "15 cm"
+   ],
+   "why": "The answer is 5 cm. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "A cube's face has area 196 cm². Edge?",
+   "options": [
+    "14 cm",
+    "98 cm",
+    "49 cm",
+    "16 cm"
+   ],
+   "why": "The answer is 14 cm. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "Volume 2,100 m³, shaded face 700 m². The other edge?",
+   "options": [
+    "3 m",
+    "1,400 m",
+    "30 m",
+    "7 m"
+   ],
+   "why": "The answer is 3 m. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "A solid is 12 × 9 × 12 plus 28 × 9 × 12 (cm). Volume?",
+   "options": [
+    "4,320 cm³",
+    "3,024 cm³",
+    "1,296 cm³",
+    "4,230 cm³"
+   ],
+   "why": "The answer is 4,320 cm³. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "A pool holds 28 m³. 32 m³ of water is poured in. Overflow?",
+   "options": [
+    "4 m³",
+    "60 m³",
+    "28 m³",
+    "32 m³"
+   ],
+   "why": "The answer is 4 m³. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "A tank 32 × 18 × 20 cm is ⅔ full. Water?",
+   "options": [
+    "7,680 cm³",
+    "11,520 cm³",
+    "3,840 cm³",
+    "5,760 cm³"
+   ],
+   "why": "The answer is 7,680 cm³. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "How many cm³ in 1 ℓ?",
+   "options": [
+    "1,000",
+    "100",
+    "10",
+    "1,000,000"
+   ],
+   "why": "The answer is 1,000. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+  },
+  {
+   "q": "56 m³ of water, base area 8 m². Water height?",
+   "options": [
+    "7 m",
+    "48 m",
+    "64 m",
+    "448 m"
+   ],
+   "why": "The answer is 7 m. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "36 ℓ = ? cm³",
+   "options": [
+    "36,000 cm³",
+    "3,600 cm³",
+    "360 cm³",
+    "36,000,000 cm³"
+   ],
+   "why": "The answer is 36,000 cm³. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "9,000 cm³ = ? ℓ",
+   "options": [
+    "9 ℓ",
+    "90 ℓ",
+    "900 ℓ",
+    "0.9 ℓ"
+   ],
+   "why": "The answer is 9 ℓ. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A tap fills 12 ℓ a minute for 30 minutes. Total?",
+   "options": [
+    "360 ℓ",
+    "42 ℓ",
+    "2.5 ℓ",
+    "18 ℓ"
+   ],
+   "why": "The answer is 360 ℓ. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Tank base 75 cm × 60 cm holds 360,000 cm³. Height?",
+   "options": [
+    "80 cm",
+    "800 cm",
+    "48 cm",
+    "8 cm"
+   ],
+   "why": "The answer is 80 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A tank is ⅓ full with water 22.5 cm high. Tank height?",
+   "options": [
+    "67.5 cm",
+    "7.5 cm",
+    "45 cm",
+    "22.5 cm"
+   ],
+   "why": "The answer is 67.5 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Water box 3,200 cm³ with a 1,200 cm³ block inside. Water?",
+   "options": [
+    "2,000 cm³",
+    "4,400 cm³",
+    "3,200 cm³",
+    "1,200 cm³"
+   ],
+   "why": "The answer is 2,000 cm³. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "1 m³ = ? cm³",
+   "options": [
+    "1,000,000",
+    "1,000",
+    "100",
+    "10,000"
+   ],
+   "why": "The answer is 1,000,000. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Cube A is 27 cm³. Cube B's edge is 4 times longer. Volume of B?",
+   "options": [
+    "1,728 cm³",
+    "108 cm³",
+    "432 cm³",
+    "64 cm³"
+   ],
+   "why": "The answer is 1,728 cm³. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "27 ℓ drains at 10 ℓ a minute. Time?",
+   "options": [
+    "2 7/10 min",
+    "27 min",
+    "270 min",
+    "2 min"
+   ],
+   "why": "The answer is 2 7/10 min. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  }
+ ]
+}

@@ -23,6 +23,18 @@ async function loadBank() {
   return BANK;
 }
 
+// Unit Test B: the unit's lesson quiz questions that are not in Test A (content/formbXX.json, from tools/build_formb.py)
+let FORMB = null;
+async function loadFormB() {
+  if (FORMB) return FORMB;
+  const r = await fetch(`content/formb${UNIT_ID}.json`, { cache: "no-cache" });
+  if (!r.ok) throw new Error("no form B");
+  const raw = (await r.json()).questions;
+  FORMB = thaiBank(JSON.parse(JSON.stringify(raw))).map((q, i) => ({ ...q, id: "b" + i, wrongWhy: {}, en: raw[i].q, a0: raw[i].options[0], wr: raw[i].options.slice(1) }));
+  return FORMB;
+}
+const RUSH_SEC = 120;   // a Unit Test sent in faster than this gets the slow-down note
+
 function prep(q) {
   // shuffle the options but remember which one is right
   return { ...q, opts: shuffle(q.options.map((o, k) => ({ o, ok: k === 0 }))), typed: typeof TypedQ !== "undefined" && TypedQ.ok(q) };
@@ -145,29 +157,35 @@ async function Practice() {
 async function UnitTest() {
   let bank;
   try { bank = await loadBank(); } catch (e) { return noBank(); }
-  const n = Math.min(TEST_N, bank.length);
-  const bestKey = `testBest_${UNIT_ID}`;
+  let bankB = [];
+  try { bankB = await loadFormB(); } catch (e) { }
+  let begin = null;
+  let form = "A", pool = bank, n = Math.min(TEST_N, bank.length);
+  const bestKey = () => form === "B" ? `testBestB_${UNIT_ID}` : `testBest_${UNIT_ID}`;
   let qs = [], answers = [], i = 0, t0 = 0, timer = null, finished = false;
   const guard = e => { e.preventDefault(); e.returnValue = ""; };
   cleanup = () => { clearInterval(timer); window.removeEventListener("beforeunload", guard); window.TEST_RUNNING = false; };
 
   function intro() {
-    const best = store.get(bestKey, null);
+    const best = store.get(`testBest_${UNIT_ID}`, null), bestB = store.get(`testBestB_${UNIT_ID}`, null);
     const s = getStudent();
     view().innerHTML = `<div class="panel">${unitHead("📝 Unit Test")}
       <ul class="rules">
-        <li><b>${n} questions</b> from the whole unit</li>
+        <li><b>${n} questions</b> from the whole unit. <b>Test B</b> has different questions from the lessons</li>
         <li><b>${TEST_MIN} minutes</b> ⏱️ (the test ends by itself when time is up)</li>
         <li>✍️ Most questions: <b>type the answer</b>. Capitals don't matter, small spelling slips are OK and units are optional</li>
         <li>You can go back and change answers before you press <b>Submit</b></li>
         <li>Each right answer = <b>10 points</b>. Your score is saved for your teacher</li>
       </ul>
       ${s ? `<p>Taking the test as <b>${esc(s.name)}</b> (${esc(s.cls)})</p>` : ""}
-      ${best ? `<p class="pill">🏅 Your best: <b>${best.score} / ${best.total}</b> in ${fmtTime(best.time)}</p>` : ""}
-      <div class="btnrow"><button class="bigbtn green" id="tStart">Start the test ▶</button></div></div>`;
-    document.getElementById("tStart").onclick = () => {
+      ${best ? `<p class="pill">🏅 Your best on Test A: <b>${best.score} / ${best.total}</b> in ${fmtTime(best.time)}</p>` : ""}
+      ${bestB ? `<p class="pill">🏅 Your best on Test B: <b>${bestB.score} / ${bestB.total}</b> in ${fmtTime(bestB.time)}</p>` : ""}
+      <p class="pill">🐢 Take your time. Tests done in under 1 minute scored about 4 out of 20. Careful tests of 3 minutes or more scored about 13.</p>
+      <div class="btnrow"><button class="bigbtn green" id="tStart">Start Test A ▶</button>${bankB.length >= 10 ? `<button class="bigbtn" id="tStartB">Start Test B ▶</button>` : ""}</div></div>`;
+    begin = f => {
       if (!getStudent()) { askName(true); return; }
-      qs = shuffle(bank).slice(0, n).map(prep);
+      form = f; pool = f === "B" ? bankB : bank; n = Math.min(TEST_N, pool.length);
+      qs = shuffle(pool).slice(0, n).map(prep);
       answers = new Array(n).fill(-1);
       i = 0; t0 = Date.now(); finished = false;
       window.addEventListener("beforeunload", guard);
@@ -175,6 +193,9 @@ async function UnitTest() {
       timer = setInterval(tick, 500);
       draw();
     };
+    document.getElementById("tStart").onclick = () => begin("A");
+    const sb = document.getElementById("tStartB");
+    if (sb) sb.onclick = () => begin("B");
   }
 
   function left() { return Math.max(0, TEST_MIN * 60 - Math.floor((Date.now() - t0) / 1000)); }
@@ -189,7 +210,7 @@ async function UnitTest() {
     const q = qs[i];
     const done = answers.filter(given).length;
     view().innerHTML = `<div class="panel">
-      <div class="testbar"><span>📝 Question ${i + 1} / ${n}</span><span id="tClock" class="clock">⏱️ ${fmtTime(left())}</span><span>✔ ${done} answered</span></div>
+      <div class="testbar"><span>📝 ${form === "B" ? "Test B · " : ""}Question ${i + 1} / ${n}</span><span id="tClock" class="clock">⏱️ ${fmtTime(left())}</span><span>✔ ${done} answered</span></div>
       <div class="navgrid">${qs.map((_, k) => `<button class="${k === i ? "cur" : ""} ${given(answers[k]) ? "done" : ""}" data-k="${k}">${k + 1}</button>`).join("")}</div>
       <div class="q-card"><div class="q-head"><span>Question ${i + 1}</span></div>
       <div class="q-body"><div class="q-text">${q.q}</div>${fig(q.fig)}
@@ -221,22 +242,23 @@ async function UnitTest() {
     cleanup();
     const time = Math.min(TEST_MIN * 60, Math.round((Date.now() - t0) / 1000));
     const score = qs.reduce((s, q, k) => s + (isRight(q, answers[k]) ? 1 : 0), 0);
-    saveScore({ unit: (isNaN(Number(DATA.unit)) ? "Review" : Number(DATA.unit)), section: "Whole unit", activity: "Unit Test", score, total: n, time });
-    const best = store.get(bestKey, null);
+    saveScore({ unit: (isNaN(Number(DATA.unit)) ? "Review" : Number(DATA.unit)), section: form === "B" ? "Whole unit, Test B" : "Whole unit", activity: "Unit Test", score, total: n, time });
+    const best = store.get(bestKey(), null);
     const isBest = !best || score > best.score || (score === best.score && time < best.time);
-    if (isBest) store.set(bestKey, { score, total: n, time });
-    try { const f = new Set(store.get(`practiceFix_${UNIT_ID}`, [])); qs.forEach((q, k) => { if (!isRight(q, answers[k])) f.add(q.id); }); store.set(`practiceFix_${UNIT_ID}`, [...f]); } catch (e) { }
+    if (isBest) store.set(bestKey(), { score, total: n, time });
+    if (form === "A") try { const f = new Set(store.get(`practiceFix_${UNIT_ID}`, [])); qs.forEach((q, k) => { if (!isRight(q, answers[k])) f.add(q.id); }); store.set(`practiceFix_${UNIT_ID}`, [...f]); } catch (e) { }
     const typedRight = qs.reduce((s, q, k) => s + (typeof answers[k] === "string" && isRight(q, answers[k]) ? 1 : 0), 0);
     try { TypedQ.addPoints(score * 10 + typedRight * 5); } catch (e) { }
     const pct = score / n;
     const msg = pct === 1 ? "Perfect score! 🌟🌟🌟" : pct >= 0.8 ? "Excellent! 🎉" : pct >= 0.5 ? "Good effort! 👍" : "Keep practising, you can do it! 💪";
     view().innerHTML = `<div class="panel">${unitHead("📝 Unit Test results")}
       ${timeUp ? `<p class="pill">⏰ Time was up, so your test was sent in.</p>` : ""}
-      <div class="bigscore">${score} / ${n}</div>
+      ${!timeUp && time < RUSH_SEC ? `<p class="pill rush" style="background:#fff1db">🐢 ${U(`You finished in ${fmtTime(time)}. That is very fast for ${n} questions. Next time read each question, work it out, then check your answer. Careful tests score about 3 times more.`, "ทำเร็วมาก ครั้งหน้าอ่านโจทย์ให้ดี คิด แล้วตรวจคำตอบ")}</p>` : ""}
+      <div class="bigscore">${score} / ${n}</div>${form === "B" ? `<p style="text-align:center" class="small">Test B</p>` : ""}
       <p style="text-align:center;font-weight:900;font-size:1.2em">⭐ ${score * 10 + typedRight * 5} points${typedRight ? ` (✍️ +${typedRight * 5} for typing)` : ""} · ⏱️ ${fmtTime(time)}</p>
       <p style="text-align:center;font-weight:800">${msg}${isBest ? "<br>🏅 Your best score so far!" : ""}</p>
       <div class="btnrow"><a class="bigbtn dark staff-only" href="leaderboard.html?u=${UNIT_ID}">🏅 See the leaderboard</a>
-        <button class="bigbtn green" id="tAgain">Take a new test</button></div>
+        <button class="bigbtn green" id="tAgain">Take a new test</button>${form === "A" && bankB.length >= 10 ? `<button class="bigbtn" id="tTryB">Try Test B</button>` : ""}</div>
       <h3 style="margin-top:20px">Check your answers</h3>
       ${qs.map((q, k) => {
         const a_ = answers[k];
@@ -251,6 +273,7 @@ async function UnitTest() {
           <div class="why">💡 ${q.why}</div>${q.fig ? "" : whyFig(q.src)}</div>`;
       }).join("")}</div>`;
     document.getElementById("tAgain").onclick = () => { go(); };
+    const tb_ = document.getElementById("tTryB"); if (tb_) tb_.onclick = () => begin("B");
     window.scrollTo({ top: document.getElementById("unitBar").offsetTop - 10, behavior: "smooth" });
   }
   intro();

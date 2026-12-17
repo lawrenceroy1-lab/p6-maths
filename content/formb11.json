@@ -1,0 +1,303 @@
+{
+ "unit": "11",
+ "form": "B",
+ "questions": [
+  {
+   "q": "Diameter 14 cm. Circumference? (π ≈ 22/7)",
+   "options": [
+    "44 cm",
+    "88 cm",
+    "22 cm",
+    "154 cm"
+   ],
+   "why": "The answer is 44 cm. Look back at the lesson: Circumference of a Circle.",
+   "src": "Lesson: Circumference of a Circle"
+  },
+  {
+   "q": "Diameter 10 cm. Circumference? (π ≈ 3.14)",
+   "options": [
+    "31.4 cm",
+    "62.8 cm",
+    "78.5 cm",
+    "15.7 cm"
+   ],
+   "why": "The answer is 31.4 cm. Look back at the lesson: Circumference of a Circle.",
+   "src": "Lesson: Circumference of a Circle"
+  },
+  {
+   "q": "Radius 6 cm. Circumference? (π ≈ 3.14)",
+   "options": [
+    "37.68 cm",
+    "18.84 cm",
+    "113.04 cm",
+    "36 cm"
+   ],
+   "why": "The answer is 37.68 cm. Look back at the lesson: Circumference of a Circle.",
+   "src": "Lesson: Circumference of a Circle"
+  },
+  {
+   "q": "Circumference ÷ diameter is about…",
+   "options": [
+    "3.14",
+    "2",
+    "0.5",
+    "6.28"
+   ],
+   "why": "The answer is 3.14. Look back at the lesson: Circumference of a Circle.",
+   "src": "Lesson: Circumference of a Circle"
+  },
+  {
+   "q": "A semicircle has diameter 10 cm. Its perimeter is the arc plus…",
+   "options": [
+    "The diameter",
+    "Nothing",
+    "The radius",
+    "2 diameters"
+   ],
+   "why": "The answer is The diameter. Look back at the lesson: Circumference of a Circle.",
+   "src": "Lesson: Circumference of a Circle"
+  },
+  {
+   "q": "Estimate the circumference of a circle with diameter 17 cm.",
+   "options": [
+    "About 51 cm",
+    "About 17 cm",
+    "About 34 cm",
+    "About 289 cm"
+   ],
+   "why": "The answer is About 51 cm. Look back at the lesson: Circumference of a Circle.",
+   "src": "Lesson: Circumference of a Circle"
+  },
+  {
+   "q": "3 quarter circles of radius 21 cm. Curved length? (π ≈ 22/7)",
+   "options": [
+    "99 cm",
+    "132 cm",
+    "66 cm",
+    "141 cm"
+   ],
+   "why": "The answer is 99 cm. Look back at the lesson: Circumference of a Circle.",
+   "src": "Lesson: Circumference of a Circle"
+  },
+  {
+   "q": "Radius 7 cm. Area? (π ≈ 22/7)",
+   "options": [
+    "154 cm²",
+    "44 cm²",
+    "49 cm²",
+    "308 cm²"
+   ],
+   "why": "The answer is 154 cm². Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "Diameter 14 cm. Area? (π ≈ 22/7)",
+   "options": [
+    "154 cm²",
+    "616 cm²",
+    "44 cm²",
+    "88 cm²"
+   ],
+   "why": "The answer is 154 cm². Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "Radius 10 cm. Area? (π ≈ 3.14)",
+   "options": [
+    "314 cm²",
+    "62.8 cm²",
+    "31.4 cm²",
+    "628 cm²"
+   ],
+   "why": "The answer is 314 cm². Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "Radius 6 cm. Area in terms of π?",
+   "options": [
+    "36π cm²",
+    "12π cm²",
+    "6π cm²",
+    "72π cm²"
+   ],
+   "why": "The answer is 36π cm². Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "Diameter 12 cm. Area in terms of π?",
+   "options": [
+    "36π cm²",
+    "144π cm²",
+    "12π cm²",
+    "24π cm²"
+   ],
+   "why": "The answer is 36π cm². Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "Semicircle with radius 14 cm. Area? (π ≈ 22/7)",
+   "options": [
+    "308 cm²",
+    "616 cm²",
+    "154 cm²",
+    "44 cm²"
+   ],
+   "why": "The answer is 308 cm². Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "Quarter circle with radius 4 cm. Area? (π ≈ 3.14)",
+   "options": [
+    "12.56 cm²",
+    "50.24 cm²",
+    "6.28 cm²",
+    "25.12 cm²"
+   ],
+   "why": "The answer is 12.56 cm². Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "Radius 5 cm. Area? (π ≈ 3.14)",
+   "options": [
+    "78.5 cm²",
+    "31.4 cm²",
+    "15.7 cm²",
+    "314 cm²"
+   ],
+   "why": "The answer is 78.5 cm². Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "To find the area, you multiply π by…",
+   "options": [
+    "radius × radius",
+    "diameter × diameter",
+    "radius × 2",
+    "the circumference"
+   ],
+   "why": "The answer is radius × radius. Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "A semicircle and 2 quarter circles of the same radius make…",
+   "options": [
+    "1 whole circle",
+    "Half a circle",
+    "2 circles",
+    "A square"
+   ],
+   "why": "The answer is 1 whole circle. Look back at the lesson: Area of a Circle.",
+   "src": "Lesson: Area of a Circle"
+  },
+  {
+   "q": "Lily wants a ribbon around a circular cake. She needs the…",
+   "options": [
+    "Circumference",
+    "Area",
+    "Radius only",
+    "Diameter only"
+   ],
+   "why": "The answer is Circumference. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A wheel has circumference 154 cm. How far does it roll in 6 turns?",
+   "options": [
+    "924 cm",
+    "160 cm",
+    "25.67 cm",
+    "1,540 cm"
+   ],
+   "why": "The answer is 924 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A wheel of radius 25 cm (π ≈ 3.14). Distance in 1 turn?",
+   "options": [
+    "157 cm",
+    "78.5 cm",
+    "1,962.5 cm",
+    "314 cm"
+   ],
+   "why": "The answer is 157 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Square 20 cm × 20 cm minus a circle of radius 10 cm (π ≈ 3.14)?",
+   "options": [
+    "86 cm²",
+    "314 cm²",
+    "114 cm²",
+    "200 cm²"
+   ],
+   "why": "The answer is 86 cm². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Circular sheet, diameter 38 cm. Circumference? (π ≈ 3.14)",
+   "options": [
+    "119.32 cm",
+    "59.66 cm",
+    "1,133.54 cm",
+    "238.64 cm"
+   ],
+   "why": "The answer is 119.32 cm. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "⅓ of a circle with radius 9 cm. Area? (π ≈ 3.14)",
+   "options": [
+    "84.78 cm²",
+    "254.34 cm²",
+    "18.84 cm²",
+    "28.26 cm²"
+   ],
+   "why": "The answer is 84.78 cm². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "A wheel rolls 924 cm with circumference 154 cm. Turns?",
+   "options": [
+    "6",
+    "7",
+    "5",
+    "8"
+   ],
+   "why": "The answer is 6. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "8 semicircles with the same radius make…",
+   "options": [
+    "4 whole circles",
+    "8 whole circles",
+    "2 whole circles",
+    "16 circles"
+   ],
+   "why": "The answer is 4 whole circles. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "7,850 cm = ? m",
+   "options": [
+    "78.5 m",
+    "785 m",
+    "7.85 m",
+    "0.785 m"
+   ],
+   "why": "The answer is 78.5 m. Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  },
+  {
+   "q": "Track: curved parts 314 m² and straight parts 400 m². Total?",
+   "options": [
+    "714 m²",
+    "86 m²",
+    "614 m²",
+    "1,256 m²"
+   ],
+   "why": "The answer is 714 m². Look back at the lesson: Word Problems.",
+   "src": "Lesson: Word Problems"
+  }
+ ]
+}
