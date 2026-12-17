@@ -52,6 +52,25 @@ function draw(all, lists) {
   const staffScores = rows.filter(r => /^Staff: /.test(r.activity));
 
   const tbl = (head, body) => body.length ? `<div class="card-table"><table class="lb"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${body.join("")}</table></div>` : `<p class="small">Nothing yet.</p>`;
+  // Game Arcade points (all four sites write to this sheet): class totals, top pupils, most played games
+  const subjOf = r => /^English/.test(r.section) ? "English" : /^Health/.test(r.section) ? "Health" : /^Arts/.test(r.section) ? "Arts" : "Maths";
+  const games = rows.filter(r => /^Game: /.test(r.activity) && r.cls !== "Staff");
+  const SUBJ = ["Maths", "English", "Health", "Arts"];
+  const gClass = classes.map(c => { const g = games.filter(r => r.cls === c); const by = {}; SUBJ.forEach(x => by[x] = 0); g.forEach(r => by[subjOf(r)] += r.score || 0);
+    return { c, total: g.reduce((a, r) => a + (r.score || 0), 0), answers: g.reduce((a, r) => a + (r.total || 0), 0), players: new Set(g.map(r => r.name)).size, by }; });
+  const gPeople = new Map(); games.forEach(r => { const k = r.cls + "|" + r.name; const p = gPeople.get(k) || { name: r.name, cls: r.cls, pts: 0, ans: 0, last: r.d }; p.pts += r.score || 0; p.ans += r.total || 0; if (r.d > p.last) p.last = r.d; gPeople.set(k, p); });
+  const gTop = [...gPeople.values()].sort((a, b) => b.pts - a.pts).slice(0, 15);
+  const gModes = new Map(); games.forEach(r => { const k = subjOf(r) + " · " + r.activity.replace(/^Game: /, ""); const m = gModes.get(k) || { k, n: 0, ans: 0 }; m.n++; m.ans += r.total || 0; gModes.set(k, m); });
+  const nf = n => Number(n || 0).toLocaleString("en-US");
+  const gameHtml = `<div class="panel" style="margin-top:14px"><h2>🎮 Game points (all sites)</h2>
+      <p class="small">Points pupils earned in the Game Arcade on the Maths, English, Health and Arts sites. Typed answers earn the most.</p>
+      <div class="statrow">${gClass.map(x => `<div class="stat"><b>${nf(x.total)}</b><br><span class="small">Class ${x.c} · ${x.players} players · ${nf(x.answers)} answers</span></div>`).join("")}</div>
+      ${tbl(["Class", ...SUBJ], gClass.map(x => `<tr><td>${x.c}</td>${SUBJ.map(s => `<td>${nf(x.by[s])}</td>`).join("")}</tr>`))}
+      <h3>Top players</h3>
+      ${tbl(["#", "Name", "Class", "Points", "Answers", "Last played"], gTop.map((p, i) => `<tr><td>${["🥇", "🥈", "🥉"][i] || i + 1}</td><td>${esc(p.name)}</td><td>${esc(p.cls)}</td><td>${nf(p.pts)}</td><td>${nf(p.ans)}</td><td>${fmtDay(p.last)}</td></tr>`))}
+      <h3>Most played games</h3>
+      ${tbl(["Game", "Times saved", "Answers"], [...gModes.values()].sort((a, b) => b.ans - a.ans).slice(0, 12).map(m => `<tr><td>${esc(m.k)}</td><td>${m.n}</td><td>${nf(m.ans)}</td></tr>`))}
+    </div>`;
   av().innerHTML = `
     <div class="panel"><h2>👩‍🎓 Students who have logged in</h2>
       <div class="statrow"><div class="stat"><b>${people.size}</b><br><span class="small">students (all classes)</span></div>${perClass}</div>
@@ -59,6 +78,7 @@ function draw(all, lists) {
       <h3>Every login (newest first)</h3>
       ${tbl(["Date", "Time", "Name", "Class", "Site"], studentLogins.slice(0, 300).map(r => `<tr><td>${fmtDay(r.d)}</td><td>${fmtTm(r.d)}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${subj(r)}</td></tr>`))}
     </div>
+    ${gameHtml}
     <div class="panel" style="margin-top:14px"><h2>👩‍🏫 Staff: time on the site and what they used</h2>
       ${tbl(["Day", "Name", "First seen", "Last seen", "Time on site", "Used"], [...byDay.values()].sort((a, b) => b.last - a.last).map(x => `<tr><td>${x.day}</td><td>${esc(x.name)}</td><td>${fmtTm(x.first)}</td><td>${fmtTm(x.last)}</td><td>${fmtDur(x.secs)}</td><td>${esc(x.parts.join(", "))}</td></tr>`))}
       <h3>Staff logins</h3>
