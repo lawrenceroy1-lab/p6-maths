@@ -262,15 +262,19 @@ function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEac
 // Keep the newly selected explanation visible after a bottom Next/Back button.
 function bringStepIntoView(step) {
   if (!step) return;
-  requestAnimationFrame(() => {
+  const reveal = () => {
     if (!step.isConnected) return;
     const bar = document.querySelector(".topbar");
     const safeTop = Math.max(12, (bar ? bar.getBoundingClientRect().bottom : 0) + 12);
     const top = step.getBoundingClientRect().top;
     if (top < safeTop || top > window.innerHeight - 130) {
-      window.scrollBy({ top: top - safeTop, behavior: "instant" });
+      step.style.scrollMarginTop = safeTop + "px";
+      step.scrollIntoView({ block: "start", behavior: "instant" });
     }
-  });
+  };
+  requestAnimationFrame(reveal);
+  // The new diagram and step transition can change the scroll anchor once more.
+  setTimeout(reveal, 300);
 }
 function stepView(steps, figs, shown, hideFigure = false) {
   if (!shown) return stepIndex(steps.length, 0);
