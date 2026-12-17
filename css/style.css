@@ -532,3 +532,10 @@ table.t.fve th:last-child, table.t.fve td:last-child { white-space: nowrap; }
 /* A picture with panels side by side: on a phone the panels stack (diagram.js spec.narrow) */
 svg.diagram.dg-narrow { display: none !important; }
 @media (max-width: 600px) { svg.diagram.dg-wide { display: none !important; } svg.diagram.dg-narrow { display: block !important; } }
+/* Question tables: never split a word across lines ("Ca/ke", "1/0"). On phones the table scrolls sideways instead. */
+:is(.q-body, .learn-card, .slide, .ex-card, .panel, .review) table.t:not(.wordbank) :is(td, th) { overflow-wrap: normal; word-break: keep-all; hyphens: manual; -webkit-hyphens: manual; }
+:is(.q-body, .learn-card, .slide, .ex-card, .panel, .review) table.t:not(.wordbank) :is(td, th) :lang(th), :is(.q-body, .learn-card, .slide, .ex-card, .panel, .review) table.t:not(.wordbank) [lang="th"] :is(td, th) { word-break: normal; }
+@media (max-width: 600px) {
+  :is(.q-body, .learn-card, .slide, .ex-card, .panel, .review) table.t:not(.wordbank) { display: block; max-width: 100%; overflow-x: auto; font-size: .88em; }
+  :is(.q-body, .learn-card, .slide, .ex-card, .panel, .review) table.t:not(.wordbank) :is(td, th) { padding: 4px 7px; }
+}
