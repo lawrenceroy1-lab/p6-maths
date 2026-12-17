@@ -5,6 +5,7 @@ const UNIT_ID = (u => /^\d$/.test(u) ? "0" + u : u)(params.get("u") || "07");   
 let DATA = null, RAW = null, EXTRA = {};   // EXTRA = content/extraXX.json (explorers, key facts, mistakes, words)     // RAW = the English data; DATA = with Thai lines added
 let secIdx = 0;
 let act = "learn";
+let cardIdx = 0;              // zero-based internally; public #c is one-based
 let cleanup = null;          // stops timers when leaving an activity
 
 const ACTS = [
@@ -34,6 +35,10 @@ fetch(`content/unit${UNIT_ID}.json`, { cache: "no-cache" })
     readHash();
     renderTabs();
     go();
+    window.addEventListener("hashchange", () => {
+      if (window.TEST_RUNNING && !confirm("Leave the Unit Test? Your answers will be lost.")) { writeHash(); return; }
+      readHash(); renderTabs(); go();
+    });
   })
   .catch(() => {
     document.getElementById("unitTitle").textContent = "Could not load this unit. Please check your internet and refresh the page 🙂";
@@ -45,11 +50,19 @@ let mode = "";               // "" = a section, "practice" or "test" = whole-uni
 function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   const s = parseInt(h.get("s"), 10);
-  if (!isNaN(s) && DATA.sections[s]) secIdx = s;
-  if (ACTS.some(a => a.id === h.get("a"))) act = h.get("a");
-  if (["practice", "test", "lesson"].includes(h.get("m"))) mode = h.get("m");
+  const c = h.get("c");
+  cardIdx = c && /^[1-9]\d*$/.test(c) ? Number(c) - 1 : 0;
+  secIdx = !isNaN(s) && DATA.sections[s] ? s : 0;
+  act = ACTS.some(a => a.id === h.get("a")) ? h.get("a") : "learn";
+  mode = ["practice", "test", "lesson"].includes(h.get("m")) ? h.get("m") : "";
 }
-function writeHash() { history.replaceState(null, "", mode ? `#m=${mode}` : `#s=${secIdx}&a=${act}`); }
+function writeHash() {
+  const item = !mode && ["learn", "guided", "flash"].includes(act) && cardIdx > 0 ? `&c=${cardIdx + 1}` : "";
+  const target = mode ? `#m=${mode}` : `#s=${secIdx}&a=${act}${item}`;
+  if (location.hash !== target) history.replaceState(null, "", target);
+}
+function initialCard(count) { return Number.isSafeInteger(cardIdx) && cardIdx >= 0 && cardIdx < count ? cardIdx : 0; }
+function rememberCard(i) { cardIdx = i; writeHash(); }
 
 function renderTabs() {
   document.getElementById("unitBar").innerHTML = `
@@ -61,10 +74,10 @@ function renderTabs() {
     store.set("thai", !thaiOn()); DATA = thaiUnit(RAW); if (typeof BANK !== "undefined") BANK = null; renderTabs(); go();
   };
   const leaveOk = () => !window.TEST_RUNNING || confirm("Leave the Unit Test? Your answers will be lost.");
-  document.querySelectorAll(".ubtn[data-m]").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = b.dataset.m; renderTabs(); go(); });
+  document.querySelectorAll(".ubtn[data-m]").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = b.dataset.m; cardIdx = 0; renderTabs(); go(); });
   document.getElementById("tabs").innerHTML = DATA.sections.map((s, i) =>
     `<button class="tab ${!mode && i === secIdx ? "on" : ""}" data-i="${i}">${esc(s.short || s.title)}${s.thTitle ? `<span class="th" lang="th">${s.thTitle}</span>` : ""}</button>`).join("");
-  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = ""; secIdx = +b.dataset.i; renderTabs(); go(); });
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = ""; secIdx = +b.dataset.i; cardIdx = 0; renderTabs(); go(); });
   const acts = document.getElementById("acts");
   acts.style.display = mode ? "none" : "";
   if (act === "battle" && !isTeacher()) act = "learn";       // Class Battle is for the teacher's smart board
@@ -73,7 +86,7 @@ function renderTabs() {
   const seen = new Set(store.get(`seen_${UNIT_ID}`, []));
   acts.innerHTML = ACTS.filter(a => (a.id !== "battle" || isTeacher()) && (a.id !== "explore" || hasEx)).map(a =>
     `<button class="act ${a.id === act ? "on" : ""} ${seen.has(secId + ":" + a.id) ? "seen" : ""}" data-a="${a.id}"><span class="e">${a.e}</span>${U(a.name, a.th)}</button>`).join("");
-  document.querySelectorAll(".act").forEach(b => b.onclick = () => { act = b.dataset.a; renderTabs(); go(); });
+  document.querySelectorAll(".act").forEach(b => b.onclick = () => { act = b.dataset.a; cardIdx = 0; renderTabs(); go(); });
   if (typeof renderPilotBar === "function") renderPilotBar();
   renderBackBars();
 }
@@ -85,8 +98,8 @@ function renderBackBars() {
   document.getElementById("backTop").innerHTML = bar(false);
   document.getElementById("backBottom").innerHTML = bar(true);
   document.querySelectorAll("[data-main]").forEach(a => a.onclick = e => { if (window.TEST_RUNNING && !confirm("Leave the Unit Test? Your answers will be lost.")) e.preventDefault(); });
-  document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => go());   // starts this activity again from the beginning
-  document.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => { if (window.TEST_RUNNING && !confirm("Leave the Unit Test? Your answers will be lost.")) return; mode = ""; act = "learn"; renderTabs(); go(); });
+  document.querySelectorAll("[data-try]").forEach(b => b.onclick = () => { cardIdx = 0; go(); });   // starts this activity again from the beginning
+  document.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => { if (window.TEST_RUNNING && !confirm("Leave the Unit Test? Your answers will be lost.")) return; mode = ""; act = "learn"; cardIdx = 0; renderTabs(); go(); });
 }
 
 function go() {
@@ -164,7 +177,7 @@ function funBox(sec) {
 
 // Learn shows only diagrams explicitly paired with the lesson; never borrow a nearby illustration.
 function Learn(sec) {
-  let i = 0, ls = 0;
+  let i = initialCard(sec.learn.length), ls = 0;
   loadFun().then(() => {
     if (!mode && act === "learn" && DATA.sections[secIdx].id === sec.id && i === sec.learn.length - 1) {
       const tips = view().querySelector("[data-learn-tip]");
@@ -175,6 +188,7 @@ function Learn(sec) {
   const unitPhoto = secIdx === 0 && RAW.unitPhoto;
   function draw() {
     if (!view().isConnected || act !== "learn" || mode || DATA.sections[secIdx].id !== sec.id) return;
+    rememberCard(i);
     const c = cards[i], example = !c.steps && typeof Worked !== "undefined" && Worked.entry(sec.id, plain(RAW.sections[secIdx].learn[i].title));
     // a worked example: its own picture for each step (stepFigs), or the card's picture with the step's numbers lit up (slideFigs + auto focus)
     const lsFigs = c.steps ? (c.stepFigs || (c.fig ? autoStepFigs(c) : c.steps.map(() => c.lessonArt || null))) : null;
@@ -183,10 +197,10 @@ function Learn(sec) {
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
         <h3>${sticker(c, i)}${c.title}</h3>
-        ${unitPhoto && i === 0 ? cardGallery(c, fig(unitPhoto)) : c.origFig && c.fig ? picks(c.origFig, c.fig, c.heroPick) : c.lessonArt && c.fig ? picks(c.fig, c.lessonArt, c.heroPick) : c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)}
+        ${c.stepFigureInPlace ? fig((ls > 0 && lsFigs && lsFigs[ls - 1]) || c.fig) : unitPhoto && i === 0 ? cardGallery(c, fig(unitPhoto)) : c.origFig && c.fig ? picks(c.origFig, c.fig, c.heroPick) : c.lessonArt && c.fig ? picks(c.fig, c.lessonArt, c.heroPick) : c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)}
         <div>${c.html}</div>
         ${example ? '<div data-worked></div>' : ""}
-        ${lsFigs ? `${stepView(c.steps, lsFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
+        ${lsFigs ? `${stepView(c.steps, lsFigs, ls, c.stepFigureInPlace)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
       ${i === cards.length - 1 ? `<div data-learn-tip>${funBox(sec)}</div>` : ""}
       <div class="btnrow">
@@ -203,7 +217,7 @@ function Learn(sec) {
     document.getElementById("lp").onclick = () => { i--; ls = 0; draw(); };
     document.getElementById("ln").onclick = () => {
       if (i < cards.length - 1) { i++; ls = 0; draw(); }
-      else { act = "guided"; renderTabs(); go(); }
+      else { act = "guided"; cardIdx = 0; renderTabs(); go(); }
     };
   }
   draw();
@@ -241,11 +255,11 @@ function stepIndex(n, shown) {
   return `<div class="stepidx no-print"><span>${U("Go to step:", "ไปที่ขั้น:")}</span>${Array.from({ length: n }, (_, j) => `<button class="${j + 1 === shown ? "on" : ""}" data-k="${j + 1}">${j + 1}</button>`).join("")}</div>`;
 }
 function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEach(b => b.onclick = () => go(+b.dataset.k)); }
-function stepView(steps, figs, shown) {
+function stepView(steps, figs, shown, hideFigure = false) {
   if (!shown) return stepIndex(steps.length, 0);
   const k = shown - 1;
   // a slide deck: only the current step shows; the numbered buttons go back to any earlier step
-  return `${stepIndex(steps.length, shown)}<div class="step new slide"><b class="n">${U(`Step ${k + 1} of ${steps.length}:`, `ขั้นที่ ${k + 1} จาก ${steps.length}:`)}</b> ${toolOf(steps[k])} ${steps[k]}</div><div class="step-fig">${fig(figs[k])}</div>`;
+  return `${stepIndex(steps.length, shown)}<div class="step new slide"><b class="n">${U(`Step ${k + 1} of ${steps.length}:`, `ขั้นที่ ${k + 1} จาก ${steps.length}:`)}</b> ${toolOf(steps[k])} ${steps[k]}</div>${hideFigure ? "" : `<div class="step-fig">${fig(figs[k])}</div>`}`;
 }
 
 // Picture for the BACK of a flashcard (seen only after flipping): the Learn card of the same section with the same name.
@@ -306,10 +320,65 @@ function autoStepFigs(q) {
   return q.steps.map((st, k) => { const sf = slideOverlay(q.fig, q.slideFigs && q.slideFigs[k]), base = sf || q.fig, fc = q.stepNoFocus && q.stepNoFocus[k] ? null : stepFocus(st, base); return fc ? Object.assign({}, base, { focus: fc }) : base; });
 }
 
+// One new, unscored check after the final Guided Answer. No scoreboard entry.
+const GUIDED_CHECKS = {
+  "9-1": ["A triangle has sides of 7 cm, 10 cm and 12 cm. What is its perimeter in cm?", "รูปสามเหลี่ยมมีด้านยาว 7, 10 และ 12 ซม. ความยาวรอบรูปเป็นกี่เซนติเมตร", 29, "7 + 10 + 12 = 29 cm"],
+  "9-2": ["A triangle has a base of 13 cm and a perpendicular height of 4 cm. Find its area in square centimetres.", "รูปสามเหลี่ยมมีฐาน 13 ซม. และความสูงตั้งฉาก 4 ซม. มีพื้นที่กี่ตารางเซนติเมตร", 26, "13 × 4 = 52; 52 ÷ 2 = 26 cm²"],
+  "9-3": ["Lily cuts 3 triangles. Each has a base of 9 cm and a perpendicular height of 4 cm. What is their total area in square centimetres?", "ลิลี่ตัดรูปสามเหลี่ยม 3 รูป แต่ละรูปมีฐาน 9 ซม. และความสูงตั้งฉาก 4 ซม. พื้นที่รวมเป็นกี่ตารางเซนติเมตร", 54, "9 × 4 ÷ 2 = 18 cm²; 3 × 18 = 54 cm²"],
+  "9-ch": ["A triangle has area 42 cm² and base 14 cm. What is its perpendicular height in cm?", "รูปสามเหลี่ยมมีพื้นที่ 42 ตร.ซม. และฐาน 14 ซม. ความสูงตั้งฉากเป็นกี่เซนติเมตร", 6, "42 × 2 = 84; 84 ÷ 14 = 6 cm"],
+  "10-1": ["A hexagon has five angles of 121°, 110°, 105°, 131° and 128°. Find the sixth angle in degrees.", "รูปหกเหลี่ยมมีมุมห้ามุมขนาด 121°, 110°, 105°, 131° และ 128° มุมที่หกมีขนาดกี่องศา", 125, "(6 − 2) × 180 = 720; 720 − (121 + 110 + 105 + 131 + 128) = 125°"],
+  "10-2": ["A pentagon has sides of 3, 4, 6, 6 and 8 cm. What is its perimeter in cm?", "รูปห้าเหลี่ยมมีด้านยาว 3, 4, 6, 6 และ 8 ซม. ความยาวรอบรูปเป็นกี่เซนติเมตร", 27, "3 + 4 + 6 + 6 + 8 = 27 cm"],
+  "10-3": ["A trapezoid has parallel sides 7 cm and 14 cm long. Its perpendicular height is 6 cm. What is its area in square centimetres?", "รูปสี่เหลี่ยมคางหมูมีด้านคู่ขนานยาว 7 และ 14 ซม. และความสูงตั้งฉาก 6 ซม. มีพื้นที่กี่ตารางเซนติเมตร", 63, "(7 + 14) × 6 = 126; 126 ÷ 2 = 63 cm²"],
+  "10-4": ["A poster is a 12 cm by 9 cm rectangle. Tom cuts a 3 cm by 4 cm rectangle from it. What area remains in square centimetres?", "โปสเตอร์รูปสี่เหลี่ยมผืนผ้าขนาด 12 × 9 ซม. ทอมตัดส่วนขนาด 3 × 4 ซม. ออก เหลือพื้นที่กี่ตารางเซนติเมตร", 96, "12 × 9 = 108; 3 × 4 = 12; 108 − 12 = 96 cm²"],
+  "10-ch": ["A regular polygon has an inside angle of 150° at each corner. How many sides does it have?", "รูปหลายเหลี่ยมด้านเท่ามุมเท่ามีมุมภายในมุมละ 150° รูปนี้มีกี่ด้าน", 12, "180 − 150 = 30; 360 ÷ 30 = 12"],
+  "11-1": ["A circle has a diameter of 25 cm. Use π = 3.14. Find its circumference in cm.", "วงกลมมีเส้นผ่านศูนย์กลาง 25 ซม. ใช้ π = 3.14 เส้นรอบวงยาวกี่เซนติเมตร", 78.5, "3.14 × 25 = 78.5 cm"],
+  "11-2": ["A circle has radius 9 cm. Use π = 3.14. Find its area in square centimetres.", "วงกลมมีรัศมี 9 ซม. ใช้ π = 3.14 มีพื้นที่กี่ตารางเซนติเมตร", 254.34, "9 × 9 = 81; 3.14 × 81 = 254.34 cm²"],
+  "11-3": ["A wheel with a diameter of 40 cm turns exactly 5 times without slipping. Use π = 3.14. How far does it roll in cm?", "ล้อมีเส้นผ่านศูนย์กลาง 40 ซม. หมุนครบ 5 รอบโดยไม่ลื่นไถล ใช้ π = 3.14 ล้อเคลื่อนที่กี่เซนติเมตร", 628, "3.14 × 40 = 125.6; 125.6 × 5 = 628 cm"],
+  "11-ch": ["A round coaster has a radius of 10 cm. A round hole of radius 4 cm is cut out. Use π = 3.14. How many square centimetres remain?", "แผ่นรองแก้วกลมมีรัศมี 10 ซม. เจาะรูวงกลมรัศมี 4 ซม. ออก ใช้ π = 3.14 เหลือพื้นที่กี่ตารางเซนติเมตร", 263.76, "(10 × 10) − (4 × 4) = 84; 3.14 × 84 = 263.76 cm²"],
+  "12-1": ["A cuboid is 11 cm long, 4 cm wide and 3 cm high. Find its volume in cubic centimetres.", "ทรงสี่เหลี่ยมมุมฉากยาว 11 ซม. กว้าง 4 ซม. และสูง 3 ซม. มีปริมาตรกี่ลูกบาศก์เซนติเมตร", 132, "11 × 4 = 44; 44 × 3 = 132 cm³"],
+  "12-2": ["A tank has a rectangular base 25 cm by 16 cm. Its water is 6 cm deep. How much water is in it in millilitres?", "ถังมีฐานสี่เหลี่ยมผืนผ้า 25 × 16 ซม. น้ำลึก 6 ซม. มีน้ำกี่มิลลิลิตร", 2400, "25 × 16 × 6 = 2,400 cm³ = 2,400 mL"],
+  "12-ch": ["Two full cuboids are joined without overlapping. One is 6 cm by 3 cm by 2 cm; the other is 4 cm by 3 cm by 2 cm. Find the combined volume in cubic centimetres.", "นำทรงสี่เหลี่ยมมุมฉากตันสองชิ้นมาต่อกันโดยไม่ซ้อนทับ ขนาด 6 × 3 × 2 ซม. และ 4 × 3 × 2 ซม. ปริมาตรรวมกี่ลูกบาศก์เซนติเมตร", 60, "6 × 3 × 2 = 36; 4 × 3 × 2 = 24; 36 + 24 = 60 cm³"],
+  "13-1": ["Figure 1 uses 3 tiles, Figure 2 uses 6, and Figure 3 uses 9. The pattern adds 3 tiles each time. How many tiles does Figure 17 use?", "รูปที่ 1 ใช้กระเบื้อง 3 ชิ้น รูปที่ 2 ใช้ 6 ชิ้น รูปที่ 3 ใช้ 9 ชิ้น เพิ่มครั้งละ 3 ชิ้น รูปที่ 17 ใช้กี่ชิ้น", 51, "17 × 3 = 51"],
+  "13-ch": ["The first term is 4. Every new term is 5 greater than the one before it. What is the 12th term?", "พจน์แรกคือ 4 พจน์ถัดไปเพิ่มขึ้นครั้งละ 5 พจน์ที่ 12 คือเท่าไร", 59, "(12 − 1) × 5 = 55; 4 + 55 = 59"],
+  "14-1": ["A pie chart represents 120 pupils. The football slice is a right angle (90°). How many pupils does that slice represent?", "แผนภูมิรูปวงกลมแทนนักเรียน 120 คน ส่วนของฟุตบอลเป็นมุมฉาก 90° ส่วนนี้แทนนักเรียนกี่คน", 30, "360 ÷ 90 = 4; 120 ÷ 4 = 30"],
+  "14-ch": ["In a pie chart for 240 books, the science slice is 75°. How many science books are there?", "แผนภูมิรูปวงกลมแทนหนังสือ 240 เล่ม ส่วนของหนังสือวิทยาศาสตร์มีมุม 75° มีหนังสือวิทยาศาสตร์กี่เล่ม", 50, "240 × 75 = 18,000; 18,000 ÷ 360 = 50"]
+};
+function guidedCheckHTML(sec) {
+  const check = GUIDED_CHECKS[sec.id];
+  if (!check) return "";
+  return `<form id="guided-check" class="q-card no-print" style="margin-top:16px">
+    <div class="q-head">${U("Try one on your own", "ลองทำด้วยตัวเอง")}</div>
+    <div class="q-body">
+      <p>${U(check[0], check[1])}</p>
+      <label for="guided-check-answer">${U("Your answer (number only)", "คำตอบของเธอ (ตัวเลขเท่านั้น)")}</label>
+      <div class="btnrow">
+        <input id="guided-check-answer" type="text" inputmode="decimal" autocomplete="off" style="width:min(100%,180px);font:inherit;padding:8px;min-height:42px">
+        <button class="bigbtn green" type="submit">${U("Check", "ตรวจคำตอบ")}</button>
+      </div>
+      <p id="guided-check-result" role="status" aria-live="polite"></p>
+      <details><summary>${U("Show answer", "ดูคำตอบ")}</summary><p>${esc(check[3])}</p></details>
+    </div></form>`;
+}
+function wireGuidedCheck(sec) {
+  const form = document.getElementById("guided-check");
+  if (!form) return;
+  form.onsubmit = e => {
+    e.preventDefault();
+    const box = document.getElementById("guided-check-answer");
+    const val = box.value.trim().replace(/^(\d{1,3}(?:,\d{3})+)(?=\.|$)/, m => m.replace(/,/g, ""));
+    const result = document.getElementById("guided-check-result");
+    result.innerHTML = !/^\+?(?:\d+(?:\.\d*)?|\.\d+)$/.test(val)
+      ? U("Enter a number.", "ใส่คำตอบเป็นตัวเลข")
+      : Number(val) === GUIDED_CHECKS[sec.id][2]
+        ? U("Correct!", "ถูกต้อง")
+        : U("Not quite. Check your working and try again.", "ยังไม่ถูก ลองตรวจวิธีทำแล้วตอบอีกครั้ง");
+  };
+}
+
 // =============== 2. GUIDED ANSWERS ===============
 function Guided(sec) {
   const qs = sec.questions;
-  let i = 0, shown = 0, hint = false, ans = false;
+  let i = initialCard(qs.length), shown = 0, hint = false, ans = false;
   // The answer is never shown by itself: the last step hides its final result as "?" until "Show answer" is pressed.
   const maskLast = h => h.split('<span class="th" lang="th">').map(part => {
     const k = part.lastIndexOf("<b>");
@@ -318,6 +387,7 @@ function Guided(sec) {
     return e < 0 ? part : part.slice(0, k) + '<b class="mask">?</b>' + part.slice(e + 4);
   }).join('<span class="th" lang="th">');
   function draw() {
+    rememberCard(i);
     const q = qs[i];
     const stepped = true;                                  // every question: one step per slide
     const drawn = !!q.stepFigs;                            // drawn step by step (its own picture for each step)
@@ -359,7 +429,7 @@ function Guided(sec) {
         <button class="bigbtn orange" id="gn" ${i === qs.length - 1 ? "disabled" : ""}>${U("Next question ➡", "ข้อถัดไป")}</button>
       </div>
       <div class="dots">${U(`Question ${i + 1} of ${qs.length}`, `ข้อ ${i + 1} จาก ${qs.length}`)}</div>
-      ${i === qs.length - 1 ? understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
+      ${i === qs.length - 1 ? guidedCheckHTML(sec) + understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
     if (foldKey) (async () => {
       if (typeof Explore === "undefined") await loadScript("js/explore.js?v=57");
       [].concat(foldKey).forEach((k, j) => { const box = document.getElementById("gfold" + j); if (box) Explore.net(box, NETS3D, k); });
@@ -376,6 +446,7 @@ function Guided(sec) {
     on("gprint", () => printGuided(sec));
     on("uYes", () => understood(sec, 1, draw));
     on("uNo", () => understood(sec, 0, draw));
+    wireGuidedCheck(sec);
     onJump(k => { i = k; reset(); });
   }
   function reset() { shown = 0; hint = false; ans = false; if (window.DrawPad) DrawPad.clear(); draw(); }
@@ -423,7 +494,7 @@ function printGuided(sec) {
 function Flash(sec) {
   const cards = sec.flash;
   let order = cards.map((_, k) => k);    // which cards are in this round (all, or only "Still learning")
-  let pos = 0, flipped = false;
+  let pos = initialCard(cards.length), flipped = false;
   const mark = {};                       // card number -> "know" or "learn"
   const icon = k => mark[k] === "know" ? "✅" : mark[k] === "learn" ? "🔁" : "";
   const count = m => Object.values(mark).filter(v => v === m).length;
@@ -444,6 +515,7 @@ function Flash(sec) {
       return;
     }
     const k = order[pos], c = cards[k];
+    rememberCard(k);
     const names = order.map(j => short(cards[j].front, 40) + (icon(j) ? " " + icon(j) : ""));
     view().innerHTML = `<div class="panel">${header(sec, "🃏 Flashcards")}${withSide(`
       <div class="piles"><span>Card ${pos + 1} of ${order.length}</span><span class="pile-know">✅ I know it: ${count("know")}</span><span class="pile-learn">🔁 Still learning: ${count("learn")}</span></div>
