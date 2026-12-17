@@ -27,6 +27,7 @@ const AnswerCheck = (() => {
       .replace(/[‘’`]/g, "'").replace(/[“”]/g, '"')
       .replace(/\bpi\b/g, "π").replace(/[²³]/g, "")
       .replace(/[−–—]/g, "-")
+      .replace(/\b(mm|cm|km|m)[23]\b/g, "$1")             // 42 cm2 = 42 cm²
       .replace(/(\d),(?=\d{3}(?:\D|$))/g, "$1")          // 1,200 → 1200 (but "4, 11, 18" stays a list)
       .replace(/(\d) (?=\d{3}(?:\D|$))(?!\d*\s*\/)/g, "$1"); // 1 200 → 1200
   }
@@ -82,9 +83,16 @@ const AnswerCheck = (() => {
   function dim(s) {
     const t = plain(s).toLowerCase();
     if (/³|\bcubic\b|\b(cm|m|mm|km)3\b/.test(t)) return 3;
-    if (/²|\bsq\b|\bsquare (cm|m|mm|km|centi|metre|meter|unit)|\b(cm|m|mm|km)2\b/.test(t)) return 2;
+    if (/²|\bsq\b|\bsquared?\b|\bsquare (cm|m|mm|km|centi|metre|meter|unit)|\b(cm|m|mm|km)2\b/.test(t)) return 2;
     if (/\b(cm|m|mm|km|centimet(re|er)s?|met(re|er)s?|units?)\b/.test(t)) return 1;
     return 0;
+  }
+  const UNIT_OF = { millimetre: "mm", millimeter: "mm", millimetres: "mm", millimeters: "mm", centimetre: "cm", centimeter: "cm", centimetres: "cm", centimeters: "cm",
+    metre: "m", meter: "m", metres: "m", meters: "m", kilometre: "km", kilometer: "km", kilometres: "km", kilometers: "km",
+    litre: "l", liter: "l", litres: "l", liters: "l", millilitre: "ml", milliliter: "ml", millilitres: "ml", milliliters: "ml", grams: "g", gram: "g", kilograms: "kg", kilogram: "kg" };
+  function unitOf(t) {
+    const m = t.match(/\b(mm|cm|km|m|ml|l|kg|g|millimet(?:re|er)s?|centimet(?:re|er)s?|kilomet(?:re|er)s?|met(?:re|er)s?|millilit(?:re|er)s?|lit(?:re|er)s?|kilograms?|grams?)\b/);
+    return m ? (UNIT_OF[m[1]] || m[1]) : "";
   }
   function match(typed, answer, opts) {
     if (Array.isArray(opts)) opts = { alts: opts };
@@ -106,6 +114,9 @@ const AnswerCheck = (() => {
   function one(typed, answer) {
     const T = base(typed), A = base(answer);
     if (!T) return false;
+    // a wrong sign is never a slip: -5 is not 5
+    const neg = x => /(^|[^\d\w)])-\s*\d/.test(x);
+    if (numbers(A).length && neg(T) !== neg(A)) return false;
     const dt = dim(typed), da = dim(answer);
     if (dt && da && dt !== da) return false;          // the unit is optional, but cm for an area (cm²) is wrong
     if (squash(T) && squash(T) === squash(A)) return true;
@@ -114,6 +125,9 @@ const AnswerCheck = (() => {
 
     const an = numbers(A);
     if (an.length) {
+      // units are optional, but a different unit is wrong: 42 m² is not 42 cm²
+      const uT = unitOf(T), uA = unitOf(A);
+      if (uT && uA && uT !== uA) return false;
       // π answers: 16π must be typed with π (or "pi"), or as the worked-out number
       const aPi = A.includes("π"), tPi = T.includes("π");
       let tn = numbers(T);
@@ -137,6 +151,7 @@ const AnswerCheck = (() => {
     }
 
     // Words: every important word of the answer must be there (a small slip is fine), in any order.
+    if (numbers(T).length) return false;                               // "radius × 2" is not "radius × radius": no numbers in a word answer
     const aw = words(A), tw = words(T);
     if (!aw.length) return false;
     if (tw.length > aw.length + (STRICT ? 0 : 3)) return false;        // no typing every option at once (English: no extra words)
