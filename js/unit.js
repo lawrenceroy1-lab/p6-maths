@@ -268,7 +268,7 @@ function bringStepIntoView(step) {
     const safeTop = Math.max(12, (bar ? bar.getBoundingClientRect().bottom : 0) + 12);
     const top = step.getBoundingClientRect().top;
     if (top < safeTop || top > window.innerHeight - 130) {
-      step.style.scrollMarginTop = safeTop + "px";
+      step.style.scrollMarginTop = (safeTop + 40) + "px";
       step.scrollIntoView({ block: "start", behavior: "instant" });
     }
   };
