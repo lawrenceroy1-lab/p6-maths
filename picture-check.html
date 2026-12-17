@@ -79,13 +79,14 @@ window.onerror=(m)=>{document.getElementById('sum').textContent='Error: '+m;};
     const walk = (o, p) => {
       if (Array.isArray(o)) return o.forEach((v, i) => walk(v, p + "/" + i));
       if (!o || typeof o !== "object") return;
+      const srcOf = x => typeof x === "string" ? x : (x && x.src) || "";
       const capOf = x => { const c = x && x.caption && (x.caption.en || x.caption); return typeof c === "string" ? c : ""; };
       if (o.title && o.img && o.img.src && o.example && o.example.img && o.example.img.src) {   // a page with its own picture and an example photo: one gallery
-        item(who, p + "/img", [one(o.example.img.src, capOf(o.example.img)), ...[o.img.src, ...(o.img.alts || [])].map(s => one(s, capOf(o.img)))]);
+        item(who, p + "/img", [one(o.example.img.src, capOf(o.example.img)), ...[o.img.src, ...(o.img.alts || [])].map(s => one(srcOf(s), capOf(s && s.src ? s : o.img)))]);
         for (const k in o) if (k !== "img" && k !== "example") walk(o[k], p + "/" + k);
         return;
       }
-      if (o.src && o.alts) { item(who, p, [o.src, ...o.alts].map(s => one(s, capOf(o)))); return; }
+      if (o.src && o.alts) { item(who, p, [o.src, ...o.alts].map(s => one(srcOf(s), capOf(s && s.src ? s : o)))); return; }
       for (const k in o) walk(o[k], p + "/" + k);
     };
     walk(b, "");
