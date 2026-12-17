@@ -225,9 +225,9 @@ const Worked = (() => {
       get("[data-worked-next]").disabled = i===d.steps.length-1;
       get("[data-worked-restart]").hidden = i===0;
     };
-    get("[data-worked-prev]").onclick = () => { if(i>0) { i--; update(); if(i===0)get("[data-worked-next]").focus(); } };
-    get("[data-worked-next]").onclick = () => { if(i<d.steps.length-1) { i++; update(); if(i===d.steps.length-1)get("[data-worked-restart]").focus(); } };
-    get("[data-worked-restart]").onclick = () => {i=0;update();get("[data-worked-next]").focus();};
+    get("[data-worked-prev]").onclick = () => { if(i>0) { i--; update(); if (typeof bringStepIntoView === "function") bringStepIntoView(get(".worked-instruction")); if(i===0)get("[data-worked-next]").focus(); } };
+    get("[data-worked-next]").onclick = () => { if(i<d.steps.length-1) { i++; update(); if (typeof bringStepIntoView === "function") bringStepIntoView(get(".worked-instruction")); if(i===d.steps.length-1)get("[data-worked-restart]").focus(); } };
+    get("[data-worked-restart]").onclick = () => {i=0;update(); if (typeof bringStepIntoView === "function") bringStepIntoView(get(".worked-instruction"));get("[data-worked-next]").focus();};
     update();
   }
   return { entry, mount };

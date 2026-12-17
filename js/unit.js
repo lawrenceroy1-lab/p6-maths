@@ -214,9 +214,10 @@ function Learn(sec) {
     if (example) Worked.mount(view().querySelector("[data-worked]"), example);
     onJump(k => { i = k; ls = 0; draw(); });
     const b1 = document.getElementById("lsn"), b2 = document.getElementById("lsb");
-    if (b1) b1.onclick = () => { ls++; draw(); };
-    if (b2) b2.onclick = () => { ls--; draw(); };
-    wireStepIndex(k => { ls = k; draw(); });
+    const showLearnStep = k => { ls = k; draw(); bringStepIntoView(view().querySelector(".step.new")); };
+    if (b1) b1.onclick = () => showLearnStep(ls + 1);
+    if (b2) b2.onclick = () => showLearnStep(ls - 1);
+    wireStepIndex(showLearnStep);
     document.getElementById("lp").onclick = () => { i--; ls = 0; draw(); };
     document.getElementById("ln").onclick = () => {
       if (i < cards.length - 1) { i++; ls = 0; draw(); }
@@ -258,6 +259,19 @@ function stepIndex(n, shown) {
   return `<div class="stepidx no-print"><span>${U("Go to step:", "ไปที่ขั้น:")}</span>${Array.from({ length: n }, (_, j) => `<button class="${j + 1 === shown ? "on" : ""}" data-k="${j + 1}">${j + 1}</button>`).join("")}</div>`;
 }
 function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEach(b => b.onclick = () => go(+b.dataset.k)); }
+// Keep the newly selected explanation visible after a bottom Next/Back button.
+function bringStepIntoView(step) {
+  if (!step) return;
+  requestAnimationFrame(() => {
+    if (!step.isConnected) return;
+    const bar = document.querySelector(".topbar");
+    const safeTop = Math.max(12, (bar ? bar.getBoundingClientRect().bottom : 0) + 12);
+    const top = step.getBoundingClientRect().top;
+    if (top < safeTop || top > window.innerHeight - 130) {
+      window.scrollBy({ top: top - safeTop, behavior: "instant" });
+    }
+  });
+}
 function stepView(steps, figs, shown, hideFigure = false) {
   if (!shown) return stepIndex(steps.length, 0);
   const k = shown - 1;
@@ -441,9 +455,10 @@ function Guided(sec) {
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
     on("gh", () => { hint = true; draw(); });
     const hideEach = () => { if (q.stepAnswers) ans = false; };   // a new figure: think first, then show its answer
-    on("gs", () => { shown++; hideEach(); draw(); });
-    on("gb", () => { shown--; hideEach(); draw(); });
-    wireStepIndex(k => { shown = k; hideEach(); draw(); });
+    const showGuidedStep = k => { shown = k; hideEach(); draw(); bringStepIntoView(view().querySelector(".step.new")); };
+    on("gs", () => showGuidedStep(shown + 1));
+    on("gb", () => showGuidedStep(shown - 1));
+    wireStepIndex(showGuidedStep);
     on("ga", () => { ans = !ans; draw(); });
     on("gp", () => { i--; reset(); });
     on("gn", () => { i++; reset(); });
