@@ -67,11 +67,11 @@ function draw(all, lists) {
   const gTop = [...gPeople.values()].sort((a, b) => b.pts - a.pts).slice(0, 15);
   const gModes = new Map(); games.forEach(r => { const k = subjOf(r) + " · " + r.activity.replace(/^Game: /, ""); const m = gModes.get(k) || { k, n: 0, ans: 0 }; m.n++; m.ans += r.total || 0; gModes.set(k, m); });
   const nf = n => Number(n || 0).toLocaleString("en-US");
-  const gameHtml = `<div class="panel" style="margin-top:14px"><h2>🎮 Game points (all sites)</h2>
-      <p class="small">Points pupils earned in the Game Arcade on the Maths, English, Health and Arts sites. Typed answers earn the most. About 100 points for each right answer. Game points are kept apart from Unit Test scores.</p>
+  const gameHtml = `<div class="panel" style="margin-top:14px"><h2>🎮 Games leaderboard (all sites)</h2>
+      <p class="small">Points pupils earned in the Game Arcade on the Maths, English, Health and Arts sites. Typed answers earn the most. About 100 points the first time a question is right, about 10 when it comes again. Game points are kept apart from the 📚 Academic leaderboard (Unit Tests).</p>
       <div class="statrow">${gClass.map(x => `<div class="stat"><b>${nf(x.total)}</b><br><span class="small">Class ${x.c} · ${x.players} players · ${nf(x.answers)} answers</span></div>`).join("")}</div>
       ${tbl(["Class", ...SUBJ], gClass.map(x => `<tr><td>${x.c}</td>${SUBJ.map(s => `<td>${nf(x.by[s])}</td>`).join("")}</tr>`))}
-      <h3>Top players</h3>
+      <h3>Top players (games)</h3>
       ${tbl(["#", "Name", "Class", "Points", "Answers", "Last played"], gTop.map((p, i) => `<tr><td>${["🥇", "🥈", "🥉"][i] || i + 1}</td><td>${esc(p.name)}</td><td>${esc(p.cls)}</td><td>${nf(p.pts)}</td><td>${nf(p.ans)}</td><td>${fmtDay(p.last)}</td></tr>`))}
       <h3>Most played games</h3>
       ${tbl(["Game", "Times saved", "Answers"], [...gModes.values()].sort((a, b) => b.ans - a.ans).slice(0, 12).map(m => `<tr><td>${esc(m.k)}</td><td>${m.n}</td><td>${nf(m.ans)}</td></tr>`))}

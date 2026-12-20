@@ -1,9 +1,13 @@
-// Leaderboard: reads Unit Test results from T. Roy's Google Sheet (or this device if the sheet is not connected).
+// Two leaderboards, never added together (Lawrence, 20 Dec 2026):
+//   📚 Academic: Unit Test results only (best try per unit, same marks for everyone, retakes never add).
+//   🎮 Games: Game Arcade points from all 7 sites (teacher only, from the teacher login rows).
 
 const lbParams = new URLSearchParams(location.search);
 let lbTab = lbParams.get("u") || "all";      // "all" or a unit id like "07"
 let lbClass = "all";
 let ROWS = [];
+let lbBoard = lbParams.get("board") === "games" ? "games" : "academic";
+let GAME_ROWS = null;                        // loaded once, when the Games board is opened
 let LIVE = false;
 
 const keyOf = r => `${String(r.name).trim().toLowerCase()}|${r.cls}`;
@@ -67,7 +71,51 @@ function podium(list, label) {
   return `<div class="podium">${order.map((p, k) => p ? `<div class="${cls[k]}"><div class="medal">${med[k]}</div><div class="nm">${esc(p.name)}</div><div class="sc">${esc(p.cls)}<br>${label(p)}</div></div>` : "<div></div>").join("")}</div>`;
 }
 
+function boardBar() {
+  let bar = document.getElementById("lbBoard");
+  if (!bar) { bar = document.createElement("div"); bar.id = "lbBoard"; bar.className = "lb-tabs"; const u = document.getElementById("lbUnits"); u.parentNode.insertBefore(bar, u); }
+  bar.innerHTML = `<button data-b="academic" class="${lbBoard === "academic" ? "on" : ""}">📚 Academic (Unit Tests)</button><button data-b="games" class="${lbBoard === "games" ? "on" : ""}">🎮 Games (Arcade)</button>`;
+  bar.querySelectorAll("button").forEach(b => b.onclick = () => { lbBoard = b.dataset.b; history.replaceState(null, "", lbBoard === "games" ? "?board=games" : "?"); render(); });
+  const h = document.querySelector(".unit-head h1"); if (h) h.textContent = lbBoard === "games" ? "🎮 Games leaderboard" : "📚 Academic leaderboard";
+  const f = document.querySelector("p.footer");
+  if (f) f.textContent = lbBoard === "games"
+    ? "Game points come from the Game Arcade on all the class sites. About 100 for a question the first time it is right, about 10 when it comes again. They are never added to Unit Test points."
+    : "Points = 10 for each right answer in your best Unit Test for each unit (up to 200 a unit). Retakes never add points. Ties: the faster time goes first. Game points are not counted here.";
+}
+
+async function renderGames() {
+  document.getElementById("lbUnits").innerHTML = "";
+  const view = document.getElementById("lbView");
+  if (GAME_ROWS === null) {
+    view.innerHTML = "<p>Loading…</p>";
+    const r = (typeof teacherPin === "function" && teacherPin()) ? await teacherLogin(teacherPin()) : { ok: false };
+    if (!r.ok) { view.innerHTML = `<p>🔒 Please log in as the teacher again to see the Games leaderboard.</p>`; GAME_ROWS = null; return; }
+    const seen = new Set();
+    GAME_ROWS = (r.rows || []).filter(x => /^Game: /.test(x.activity) && x.cls !== "Staff")
+      .filter(x => { const k = [x.datetime, x.name, x.cls, x.unit, x.section, x.activity, x.score, x.total, x.time].join("|"); if (seen.has(k)) return false; seen.add(k); return true; });
+  }
+  const subj = x => /^English/.test(x.section) ? "English" : /^Health/.test(x.section) ? "Health" : /^Arts/.test(x.section) ? "Arts" : "Maths";
+  const people = {};
+  GAME_ROWS.filter(x => lbClass === "all" || x.cls === lbClass).forEach(x => {
+    const k = keyOf(x); const p = people[k] || (people[k] = { name: x.name, cls: x.cls, points: 0, answers: 0, by: {} });
+    const pts = Math.min(Number(x.score) || 0, 300 * (Number(x.total) || 0) + 500);
+    p.points += pts; p.answers += Number(x.total) || 0; p.by[subj(x)] = (p.by[subj(x)] || 0) + pts;
+  });
+  const list = Object.values(people).sort((a, b) => b.points - a.points || b.answers - a.answers);
+  const nf = n => Number(n || 0).toLocaleString("en-US");
+  view.innerHTML = `<h2>🎮 Games (all sites)</h2>` + (list.length ? podium(list, p => `${nf(p.points)} pts`) +
+    `<table class="lb"><tr><th>#</th><th>Name</th><th>Class</th><th>Game points</th><th>Answers</th><th>Where</th></tr>
+    ${list.map((p, i) => `<tr><td class="medal">${medal(i)}</td><td>${esc(p.name)}</td><td>${esc(p.cls)}</td><td>${nf(p.points)}</td><td>${nf(p.answers)}</td><td class="small">${Object.keys(p.by).map(k => `${k} ${nf(p.by[k])}`).join(", ")}</td></tr>`).join("")}</table>`
+    : `<p>No game points yet.</p>`);
+}
+
 function render() {
+  boardBar();
+  if (lbBoard === "games") {
+    document.getElementById("lbClass").innerHTML = ["all", ...CLASSES].map(c => `<button data-c="${c}" class="${lbClass === c ? "on" : ""}">${c === "all" ? "All classes" : c}</button>`).join("");
+    document.querySelectorAll("#lbClass button").forEach(b => b.onclick = () => { lbClass = b.dataset.c; render(); });
+    renderGames(); return;
+  }
   const units = UNITS.filter(u => u.ready && u.id !== "review");
   document.getElementById("lbUnits").innerHTML =
     `<button data-u="all" class="${lbTab === "all" ? "on" : ""}">🌟 Overall</button>` +
@@ -82,8 +130,8 @@ function render() {
   let html = note;
   if (lbTab === "all") {
     const list = overall(rows);
-    html += `<h2>🌟 Overall</h2>` + (list.length ? podium(list, p => `${p.points} pts`) +
-      `<table class="lb"><tr><th>#</th><th>Name</th><th>Class</th><th>Points</th><th>Tests</th></tr>
+    html += `<h2>🌟 Overall: Unit Tests</h2>` + (list.length ? podium(list, p => `${p.points} pts`) +
+      `<table class="lb"><tr><th>#</th><th>Name</th><th>Class</th><th>Test points</th><th>Tries</th></tr>
       ${list.map((p, i) => `<tr class="${isMe(p) ? "me" : ""}"><td class="medal">${medal(i)}</td><td>${esc(p.name)}</td><td>${esc(p.cls)}</td><td>${p.points}</td><td>${p.tests}</td></tr>`).join("")}</table>`
       : `<p>No Unit Tests yet. Be the first! 🚀</p>`);
   } else {

@@ -32,7 +32,7 @@ const GameLang = (() => {
     "Boards": "关数", "A wrong pair costs 25 points": "配错一对扣 25 分", "Board cleared in": "完成用时", "Next board ▶": "下一关",
     "You mastered every question in this unit!": "这个单元的每道题你都会了！", "Next lap: type them all again for more points.": "下一圈：再全部打一遍，拿更多分。",
     "Next lap ▶": "下一圈", "Pick the answer": "选出答案", "Now type it from memory": "现在凭记忆打出来", "wins": "赢了", "You": "你",
-    "You won the race!": "你赢了比赛！", "A robot won this time. Next race!": "这次机器人赢了。再比一场！", "Next race ▶": "下一场比赛", "Already scored: no points this time": "这题已经得过分了：这次不加分",
+    "You won the race!": "你赢了比赛！", "A robot won this time. Next race!": "这次机器人赢了。再比一场！", "Next race ▶": "下一场比赛", "Seen before: small points": "这题答过了：分数少一些",
     "points": "分", "more points to": "分就能升到", "questions": "道题", "to type": "道可以打字", "pairs": "对",
     "Type your answers to earn full points. Capitals and small spelling slips don't matter. Units are optional.": "打字回答可以拿满分。大小写和小拼写错误没关系，单位可写可不写。",
     "All games": "所有游戏", "Loading the games…": "游戏加载中…", "Could not load this unit. Please check the internet and refresh 🙂": "这个单元加载不了。请检查网络后刷新 🙂",

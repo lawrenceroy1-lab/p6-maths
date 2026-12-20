@@ -32,7 +32,8 @@ These come from Lawrence's own messages. Newer rules here win over older notes i
 ## Game points (20 Dec 2026, after Poom's 250,011)
 
 - Every game pays about 100 points for a right answer (150 at most; a lucky chest 300). Bonuses 500 at most.
-- No points for repeats (Lawrence, 20 Dec 2026): a question pays only the first time a pupil gets it right (remembered on the device as arcadeSeen_<pupil>). Repeats score 0 and the game keeps going. Race-win and Master-lap bonuses shrink to the share of first-time answers.
+- Small points for repeats (Lawrence, 20 Dec 2026): full points the first time a pupil gets a question right, a tenth after that (remembered on the device as arcadeSeen_<pupil>). The game keeps going.
+- Two leaderboards, never added together: Academic (Unit Tests only, leaderboard.html) and Games (Arcade points from all sites, leaderboard.html?board=games, teacher only). Race-win and Master-lap bonuses shrink to the share of first-time answers.
 - Unit Test leaderboards: best try per unit only, same marks for everyone (score out of 20 x 10, up to 200 a unit). Retakes never add points or break ties.
 - games/arcade.js caps every call (300 an answer, 500 a bonus) and every save (300 x answers + 500). hero.js and thmap.js cap saves the same way. Keep these caps when you add a game.
 - Each save is only the points since the last save (never a running total).

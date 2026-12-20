@@ -7,9 +7,9 @@
 // chest 300). Each save sends only the points earned since the last save, and is capped:
 // at most 300 points per answer and 500 for one bonus, so one game can never run away again.
 // Game points are their own rows ("Game: ..."). They are never added to Unit Test scores.
-// No points for repeats (Lawrence, 20 Dec 2026): a pupil earns points for a question only the FIRST time
-// they answer it right. The same question again scores 0, but the game keeps going (pupils can keep practising).
-// Counted on the pupil's device, per site, unit and question.
+// Small points for repeats (Lawrence, 20 Dec 2026): full points (about 100) the FIRST time a pupil gets a
+// question right, then a tenth (about 10) every time after, so replaying one short unit can't make a huge total.
+// Counted on the pupil's device, per site, unit and question. The game keeps going.
 // Game ideas follow common classroom quiz-game patterns (timed race, treasure chests, falling words,
 // match the pairs, learn until you know it). Names, look and sounds are our own.
 
@@ -77,8 +77,8 @@ const Arcade = (() => {
   } catch (e) { /* storage off */ }
   function myTotal() { return st.get("arcadeTotal_" + meKey(), 0); }
   function rankOf(p) { let r = RANKS[0], next = null; for (let i = 0; i < RANKS.length; i++) { if (p >= RANKS[i][0]) { r = RANKS[i]; next = RANKS[i + 1] || null; } } return { r, next }; }
-  // ---------- no points for repeats: remembers which questions this pupil already scored, on this device ----------
-  const REP_STEPS = [1, 0];
+  // ---------- small points for repeats: remembers which questions this pupil already scored, on this device ----------
+  const REP_STEPS = [1, 0.1];
   let REP = 1;                                     // the multiplier for the next counted points
   function repeatMult(items) {
     const key = "arcadeSeen_" + meKey();
@@ -97,7 +97,7 @@ const Arcade = (() => {
   }
   function repeatNote() {
     const fb = document.querySelector(".ar-fb.good");
-    if (fb && !fb.querySelector(".ar-rep")) fb.insertAdjacentHTML("beforeend", ` <span class="ar-streak ar-rep">🔁 ${T("Already scored: no points this time", "เคยได้คะแนนข้อนี้แล้ว: ครั้งนี้ไม่ได้คะแนน")}</span>`);
+    if (fb && !fb.querySelector(".ar-rep")) fb.insertAdjacentHTML("beforeend", ` <span class="ar-streak ar-rep">🔁 ${T("Seen before: small points", "เคยตอบข้อนี้แล้ว: ได้คะแนนน้อย")}</span>`);
   }
   const S = { pts: 0, answered: 0, t0: 0, game: 0, gameAnswered: 0 };   // pts/answered = not yet saved; game = this game so far
 
