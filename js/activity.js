@@ -29,7 +29,10 @@ async function start() {
 }
 
 function draw(all, lists) {
-  const rows = all.map(r => Object.assign({}, r, { d: parseDT(r.datetime) })).sort((a, b) => b.d - a.d);
+  // The same row sent twice (same time, pupil, game and score) counts once. Fixed at the source on 20 Dec 2026.
+  const seen = new Set();
+  const rows = all.filter(r => { const k = [r.datetime, r.name, r.cls, r.unit, r.section, r.activity, r.score, r.total, r.time].join("|"); if (seen.has(k)) return false; seen.add(k); return true; })
+    .map(r => Object.assign({}, r, { d: parseDT(r.datetime) })).sort((a, b) => b.d - a.d);
   const subj = r => /^Arts/.test(r.section) ? "Arts" : "Maths";
   const studentLogins = rows.filter(r => r.activity === "Login" && r.cls !== "Staff");
   const people = new Map(); studentLogins.forEach(r => { const k = r.cls + "|" + r.name; if (!people.has(k)) people.set(k, { name: r.name, cls: r.cls, n: 0, last: r.d, subs: new Set() }); const p = people.get(k); p.n++; p.subs.add(subj(r)); });
@@ -54,7 +57,9 @@ function draw(all, lists) {
   const tbl = (head, body) => body.length ? `<div class="card-table"><table class="lb"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${body.join("")}</table></div>` : `<p class="small">Nothing yet.</p>`;
   // Game Arcade points (all four sites write to this sheet): class totals, top pupils, most played games
   const subjOf = r => /^English/.test(r.section) ? "English" : /^Health/.test(r.section) ? "Health" : /^Arts/.test(r.section) ? "Arts" : "Maths";
-  const games = rows.filter(r => /^Game: /.test(r.activity) && r.cls !== "Staff");
+  // Game points only (never Unit Tests). Each saved row is capped like the games: 300 an answer + 500 bonus.
+  const games = rows.filter(r => /^Game: /.test(r.activity) && r.cls !== "Staff")
+    .map(r => Object.assign({}, r, { score: Math.min(Number(r.score) || 0, 300 * (Number(r.total) || 0) + 500) }));
   const SUBJ = ["Maths", "English", "Health", "Arts"];
   const gClass = classes.map(c => { const g = games.filter(r => r.cls === c); const by = {}; SUBJ.forEach(x => by[x] = 0); g.forEach(r => by[subjOf(r)] += r.score || 0);
     return { c, total: g.reduce((a, r) => a + (r.score || 0), 0), answers: g.reduce((a, r) => a + (r.total || 0), 0), players: new Set(g.map(r => r.name)).size, by }; });
@@ -63,7 +68,7 @@ function draw(all, lists) {
   const gModes = new Map(); games.forEach(r => { const k = subjOf(r) + " · " + r.activity.replace(/^Game: /, ""); const m = gModes.get(k) || { k, n: 0, ans: 0 }; m.n++; m.ans += r.total || 0; gModes.set(k, m); });
   const nf = n => Number(n || 0).toLocaleString("en-US");
   const gameHtml = `<div class="panel" style="margin-top:14px"><h2>🎮 Game points (all sites)</h2>
-      <p class="small">Points pupils earned in the Game Arcade on the Maths, English, Health and Arts sites. Typed answers earn the most.</p>
+      <p class="small">Points pupils earned in the Game Arcade on the Maths, English, Health and Arts sites. Typed answers earn the most. About 100 points for each right answer. Game points are kept apart from Unit Test scores.</p>
       <div class="statrow">${gClass.map(x => `<div class="stat"><b>${nf(x.total)}</b><br><span class="small">Class ${x.c} · ${x.players} players · ${nf(x.answers)} answers</span></div>`).join("")}</div>
       ${tbl(["Class", ...SUBJ], gClass.map(x => `<tr><td>${x.c}</td>${SUBJ.map(s => `<td>${nf(x.by[s])}</td>`).join("")}</tr>`))}
       <h3>Top players</h3>

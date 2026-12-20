@@ -41,7 +41,7 @@
   // ---------- points ----------
   function bank() {
     if (!S.answered && !S.pts) return;
-    if (who() && typeof saveScore === "function") saveScore({ unit: "Map", section: "Arcade", activity: "Game: Thailand Map", score: Math.round(S.pts), total: S.answered, time: Math.round((Date.now() - S.t0) / 1000) });
+    if (who() && typeof saveScore === "function") saveScore({ unit: "Map", section: "Arcade", activity: "Game: Thailand Map", score: Math.min(Math.round(S.pts), 300 * S.answered + 500), total: S.answered, time: Math.round((Date.now() - S.t0) / 1000) });
     S.pts = 0; S.answered = 0; S.t0 = Date.now();
   }
   function add(n, counted) {

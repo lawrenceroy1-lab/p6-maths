@@ -17,7 +17,7 @@ const Hero = (() => {
   // ---------- points (shared with the Arcade total) ----------
   function bank() {
     if ((!S.answered && !S.pts) || !SITE || !UNIT) return;
-    const row = { unit: SITE.unitNo(UNIT), section: SITE.tag, activity: "Game: Draw Your Hero", score: Math.round(S.pts), total: S.answered, time: Math.round((Date.now() - S.t0) / 1000) };
+    const row = { unit: SITE.unitNo(UNIT), section: SITE.tag, activity: "Game: Draw Your Hero", score: Math.min(Math.round(S.pts), 300 * S.answered + 500), total: S.answered, time: Math.round((Date.now() - S.t0) / 1000) };
     if (who() && typeof saveScore === "function") saveScore(row);
     S.pts = 0; S.answered = 0; S.t0 = Date.now();
   }

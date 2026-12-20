@@ -3,6 +3,10 @@
 // unit's own questions, match pairs and words into "items". Pupils TYPE answers to earn full points.
 // Games never end by themselves: pupils keep playing for more points. Points are saved to the Scores tab
 // every 10 answers and when the page closes (Activity "Game: <name>", Score = points, Total = answers).
+// Fair points (20 Dec 2026): every game pays about 100 points for a right answer (150 at most, a lucky
+// chest 300). Each save sends only the points earned since the last save, and is capped:
+// at most 300 points per answer and 500 for one bonus, so one game can never run away again.
+// Game points are their own rows ("Game: ..."). They are never added to Unit Test scores.
 // Game ideas follow common classroom quiz-game patterns (timed race, treasure chests, falling words,
 // match the pairs, learn until you know it). Names, look and sounds are our own.
 
@@ -51,8 +55,23 @@ const Arcade = (() => {
   // ---------- points: this game, my total, ranks ----------
   const who = () => (typeof getStudent === "function" && getStudent()) || null;
   const meKey = () => { const s = who(); return s ? `${String(s.name).toLowerCase()}|${s.cls}` : "guest"; };
-  const RANKS = [[0, "🌱", "Rookie", "มือใหม่"], [1000, "🧭", "Explorer", "นักสำรวจ"], [5000, "⭐", "Star", "ดาวเด่น"], [15000, "🏅", "Champion", "แชมป์"],
-    [40000, "🏆", "Legend", "ตำนาน"], [100000, "💎", "Diamond", "เพชร"], [250000, "👑", "Grand Master", "สุดยอดปรมาจารย์"]];
+  const RANKS = [[0, "🌱", "Rookie", "มือใหม่"], [100, "🧭", "Explorer", "นักสำรวจ"], [500, "⭐", "Star", "ดาวเด่น"], [1500, "🏅", "Champion", "แชมป์"],
+    [4000, "🏆", "Legend", "ตำนาน"], [10000, "💎", "Diamond", "เพชร"], [25000, "👑", "Grand Master", "สุดยอดปรมาจารย์"]];
+  // caps (see the note at the top)
+  const PER_ANSWER_MAX = 300, BONUS_MAX = 500;
+  const saveMax = answers => PER_ANSWER_MAX * Math.max(0, answers) + BONUS_MAX;
+  // One time on each device: points saved here before 20 Dec 2026 were on the old 10x scale. Divide them by 10.
+  try {
+    if (!localStorage.getItem("arcadeScale2")) {
+      Object.keys(localStorage).forEach(k => {
+        if (!/^arcade(Total|Best|Round)_/.test(k)) return;
+        const v = st.get(k, null);
+        if (typeof v === "number") st.set(k, Math.round(v / 10));
+        else if (v && typeof v === "object") { Object.keys(v).forEach(x => { if (typeof v[x] === "number") v[x] = Math.round(v[x] / 10); }); st.set(k, v); }
+      });
+      localStorage.setItem("arcadeScale2", "1");
+    }
+  } catch (e) { /* storage off */ }
   function myTotal() { return st.get("arcadeTotal_" + meKey(), 0); }
   function rankOf(p) { let r = RANKS[0], next = null; for (let i = 0; i < RANKS.length; i++) { if (p >= RANKS[i][0]) { r = RANKS[i]; next = RANKS[i + 1] || null; } } return { r, next }; }
   const S = { pts: 0, answered: 0, t0: 0, game: 0, gameAnswered: 0 };   // pts/answered = not yet saved; game = this game so far
@@ -60,14 +79,16 @@ const Arcade = (() => {
   function bank() {
     if ((!S.answered && !S.pts) || !MODE) return;
     const s = who();
-    const row = { unit: SITE.unitNo(UNIT), section: SITE.tag, activity: ("Game: " + MODE.name).slice(0, 30), score: Math.round(S.pts), total: S.answered, time: Math.round((Date.now() - S.t0) / 1000) };
+    const row = { unit: SITE.unitNo(UNIT), section: SITE.tag, activity: ("Game: " + MODE.name).slice(0, 30), score: Math.min(Math.round(S.pts), saveMax(S.answered)), total: S.answered, time: Math.round((Date.now() - S.t0) / 1000) };
     if (s && typeof saveScore === "function") saveScore(row);
     S.pts = 0; S.answered = 0; S.t0 = Date.now();
   }
-  function addPoints(n, counted) {
-    n = Math.max(0, Math.round(n));
+  // n points; counted = this was an answer (false for a bonus); answers = how many answers it covers (a Pair Rush board)
+  function addPoints(n, counted, answers) {
+    const a = counted === false ? 0 : Math.max(1, answers || 1);
+    n = Math.max(0, Math.min(Math.round(n) || 0, a ? PER_ANSWER_MAX * a : BONUS_MAX));
     S.pts += n; S.game += n;
-    if (counted !== false) { S.answered++; S.gameAnswered++; }
+    if (a) { S.answered += a; S.gameAnswered += a; }
     st.set("arcadeTotal_" + meKey(), myTotal() + n);
     const best = st.get("arcadeBest_" + meKey(), {});
     if (!best[MODE.id] || S.game > best[MODE.id]) { best[MODE.id] = S.game; st.set("arcadeBest_" + meKey(), best); }
@@ -208,7 +229,7 @@ const Arcade = (() => {
   // ============ GAME 1: LIGHTNING ROUND (timed race, speed points, streaks) ============
   const Lightning = {
     id: "lightning", name: "Lightning Round", e: "⚡", th: "รอบสายฟ้า",
-    about: ["Beat the clock! Type fast for up to 1,000 points. Get them right in a row for a streak bonus. Rounds of 10 keep coming.", "แข่งกับเวลา พิมพ์เร็วได้ถึง 1,000 คะแนน ตอบถูกติดกันได้โบนัส มีรอบใหม่มาเรื่อย ๆ"],
+    about: ["Beat the clock! Type fast for up to 100 points. Get them right in a row for a streak bonus. Rounds of 10 keep coming.", "แข่งกับเวลา พิมพ์เร็วได้ถึง 100 คะแนน ตอบถูกติดกันได้โบนัส มีรอบใหม่มาเรื่อย ๆ"],
     run(box) {
       const next = deck(DATA.items);
       let streak = 0, round = 1, inRound = 0, roundPts = 0, timer = null;
@@ -226,7 +247,7 @@ const Arcade = (() => {
             const el = (Date.now() - t0) / 1000;
             if (r.ok) {
               streak++;
-              gained = (500 + 500 * Math.max(0, (LIMIT - el) / LIMIT)) * r.factor + Math.min(500, Math.max(0, streak - 1) * 100);
+              gained = Math.round((50 + 50 * Math.max(0, (LIMIT - el) / LIMIT)) * r.factor + Math.min(50, Math.max(0, streak - 1) * 10));
               const g = box.querySelector(".ar-fb.good b"); if (g) g.textContent = "+" + fmt(gained);
               if (streak > 1) { const fb = box.querySelector(".ar-fb.good"); if (fb) fb.insertAdjacentHTML("beforeend", ` <span class="ar-streak">🔥 ${streak} ${T("in a row", "ติดกัน")}</span>`); }
               if (streak % 5 === 0) confetti(40);
@@ -269,10 +290,10 @@ const Arcade = (() => {
       this.hud = () => `<span class="ar-chip gold">🪙 ${fmt(gold)}</span>`;
       const prize = () => {
         const r = Math.random();
-        if (r < 0.03) return { t: "jackpot", v: 1000, h: ["🎰 JACKPOT!", "แจ็กพอต"] };
-        if (r < 0.13) return { t: "double", v: Math.min(1000, Math.max(100, gold)), h: ["✨ Double gold!", "ทองคูณสอง"] };
-        if (r < 0.21) return { t: "boost", v: Math.min(600, Math.max(60, Math.round(gold * 0.25))), h: ["🚀 +25% boost!", "เพิ่ม 25%"] };
-        if (r < 0.29) return { t: "trap", v: -Math.min(300, Math.round(gold * 0.1)), h: ["🕸️ Trap! Lose 10%", "กับดัก เสีย 10%"] };
+        if (r < 0.03) return { t: "jackpot", v: 300, h: ["🎰 JACKPOT!", "แจ็กพอต"] };
+        if (r < 0.13) return { t: "double", v: Math.min(300, Math.max(50, gold)), h: ["✨ Double gold!", "ทองคูณสอง"] };
+        if (r < 0.21) return { t: "boost", v: Math.min(150, Math.max(20, Math.round(gold * 0.25))), h: ["🚀 +25% boost!", "เพิ่ม 25%"] };
+        if (r < 0.29) return { t: "trap", v: -Math.min(100, Math.round(gold * 0.1)), h: ["🕸️ Trap! Lose 10%", "กับดัก เสีย 10%"] };
         if (r < 0.37) return { t: "nothing", v: 0, h: ["💨 Empty…", "ว่างเปล่า"] };
         const v = [20, 30, 40, 50, 60, 75, 100][Math.floor(Math.random() * 7)];
         return { t: "gold", v, h: [`🪙 +${v} gold`, `ทอง +${v}`] };
@@ -291,7 +312,7 @@ const Arcade = (() => {
               d.querySelectorAll(".ar-chest").forEach((x, j) => { x.disabled = true; x.innerHTML = `<span>${set[j].h[0].split(" ")[0]}</span><small>${T(set[j].h[0].split(" ").slice(1).join(" "), set[j].h[1])}</small>`; x.classList.add(j === k ? "open" : "dim"); });
               const v = p.v;
               gold = Math.max(0, gold + v); chests++;
-              if (v > 0) { addPoints(v); beep("coin"); if (v >= 300) confetti(50); } else { addPoints(0); beep(v < 0 ? "wrong" : "tick"); }
+              if (v > 0) { addPoints(v); beep("coin"); if (v >= 200) confetti(50); } else { addPoints(0); beep(v < 0 ? "wrong" : "tick"); }
               if (v < 0) { S.game = Math.max(0, S.game + v); hud(); }
               nextBtn(box, T("Next question ➡", "ข้อถัดไป"), ask, 2200);
             });
@@ -362,7 +383,7 @@ const Arcade = (() => {
         settling = true; inp.disabled = true;
         cancelAnimationFrame(raf);
         const left = 1 - Math.min(1, (performance.now() - t0) / dur);
-        const g = 100 * level + Math.round(200 * left * level);
+        const g = Math.round(50 + 50 * left + 10 * (Math.min(level, 6) - 1));   // 50 to 150, level adds a little
         hits++; addPoints(g); beep("right");
         const m = $("arMet"); if (m) { m.classList.add("pop"); m.innerHTML = `<b>+${fmt(g)}</b>`; }
         $("arMfb").innerHTML = "";
@@ -391,7 +412,7 @@ const Arcade = (() => {
         const tiles = mix(pick.flatMap((p, k) => [{ k, h: p[0] }, { k, h: p[1] }]));
         let sel = null, left = pick.length, miss = 0;
         const t0 = Date.now();
-        box.innerHTML = `<div class="ar-q"><div class="ar-qnum"><span id="arPt">0.0</span> s · ${T("A wrong pair costs 50 points", "จับผิดเสีย 50 คะแนน")}</div>
+        box.innerHTML = `<div class="ar-q"><div class="ar-qnum"><span id="arPt">0.0</span> s · ${T("A wrong pair costs 25 points", "จับผิดเสีย 25 คะแนน")}</div>
           <div class="ar-grid">${tiles.map((t, i) => `<button class="ar-tile" data-i="${i}"><span>${t.h}</span></button>`).join("")}</div></div>`;
         timer = setInterval(() => { const e = $("arPt"); if (e) e.textContent = ((Date.now() - t0) / 1000).toFixed(1); }, 100);
         stopMode = () => clearInterval(timer);
@@ -406,10 +427,9 @@ const Arcade = (() => {
             if (!left) {
               clearInterval(timer);
               const secs = (Date.now() - t0) / 1000;
-              const g = Math.max(100, 600 + Math.max(0, 60 - secs) * 20 - miss * 50);
+              const g = Math.max(60, 300 + Math.max(0, 60 - secs) * 10 - miss * 25);
               boards++;
-              S.answered += pick.length - 1; S.gameAnswered += pick.length - 1;   // a board counts as its pairs
-              addPoints(g); beep("level"); if (secs < 20) confetti(40);
+              addPoints(g, true, pick.length);   // a board counts as its pairs beep("level"); if (secs < 20) confetti(40);
               box.insertAdjacentHTML("beforeend", `<div class="ar-fb good">🧩 ${T("Board cleared in", "เคลียร์ใน")} ${secs.toFixed(1)} s · <b>+${fmt(g)}</b></div>`);
               nextBtn(box, T("Next board ▶", "กระดานต่อไป"), board, 2000);
             }
@@ -442,9 +462,9 @@ const Arcade = (() => {
         const todo = all.filter(it => lv(it) < 2);
         if (!todo.length) {
           laps++; st.set(key + "_laps", laps);
-          addPoints(1000, false); confetti(120); beep("level");
+          addPoints(500, false); confetti(120); beep("level");
           Object.keys(level).forEach(k => level[k] = 1); st.set(key, level);   // next lap: type everything again
-          box.innerHTML = `<div class="ar-q center"><div class="ar-big">🏆 +1,000</div><p>${T("You mastered every question in this unit!", "เธอเก่งทุกข้อในหน่วยนี้แล้ว")}</p><p class="ar-small">${T("Next lap: type them all again for more points.", "รอบต่อไป: พิมพ์ทุกข้ออีกครั้งเพื่อคะแนนเพิ่ม")}</p></div>`;
+          box.innerHTML = `<div class="ar-q center"><div class="ar-big">🏆 +500</div><p>${T("You mastered every question in this unit!", "เธอเก่งทุกข้อในหน่วยนี้แล้ว")}</p><p class="ar-small">${T("Next lap: type them all again for more points.", "รอบต่อไป: พิมพ์ทุกข้ออีกครั้งเพื่อคะแนนเพิ่ม")}</p></div>`;
           return nextBtn(box, T("Next lap ▶", "รอบต่อไป"), () => { fill(); ask(); });
         }
         batch = mix(todo).sort((a, b) => lv(b) - lv(a)).slice(0, 7);
@@ -502,8 +522,8 @@ const Arcade = (() => {
             if (me >= GOAL || lead >= GOAL) {
               races++;
               const won = me >= GOAL && me >= lead;
-              if (won) { wins++; addPoints(500, false); confetti(90); beep("level"); }
-              box.insertAdjacentHTML("beforeend", `<div class="ar-fb ${won ? "good" : "bad"}">${won ? `🏆 ${T("You won the race! +500 bonus", "ชนะแล้ว โบนัส +500")}` : `🤖 ${T("A robot won this time. Next race!", "หุ่นยนต์ชนะรอบนี้ แข่งรอบใหม่")}`}</div>`);
+              if (won) { wins++; addPoints(300, false); confetti(90); beep("level"); }
+              box.insertAdjacentHTML("beforeend", `<div class="ar-fb ${won ? "good" : "bad"}">${won ? `🏆 ${T("You won the race! +300 bonus", "ชนะแล้ว โบนัส +300")}` : `🤖 ${T("A robot won this time. Next race!", "หุ่นยนต์ชนะรอบนี้ แข่งรอบใหม่")}`}</div>`);
               me = 0; them = [0, 0, 0];
               nextBtn(box, T("Next race ▶", "แข่งรอบต่อไป"), ask, 3500);
             } else nextBtn(box, T("Next ➡", "ถัดไป"), ask, r.ok ? 1500 : 0);

@@ -316,23 +316,28 @@ function saveScore(r) {
 }
 
 let flushing = false;
+// Sends the scores waiting on this device (20 Dec 2026 fix). Each row comes off the waiting list just
+// BEFORE it is sent, so it can never be sent twice (before, a page closing mid-send sent old scores
+// again later, and scores saved during a send could be lost). No internet: the row goes back for next time.
 async function flushScores() {
   if (!SHEET_URL || flushing) return;
-  const queue = store.get("scoreQueue", []);
-  if (!queue.length) return;
   flushing = true;
-  const left = [];
-  for (const row of queue) {
-    try {
-      await fetch(SHEET_URL, {
-        method: "POST", mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(row)
-      });
-    } catch (e) { left.push(row); }
-  }
-  store.set("scoreQueue", left);
-  flushing = false;
+  try {
+    for (let guard = 0; guard < 500; guard++) {
+      const queue = store.get("scoreQueue", []);
+      if (!queue.length) break;
+      const row0 = queue.shift();
+      store.set("scoreQueue", queue);
+      const row = row0;
+      try {
+        await fetch(SHEET_URL, {
+          method: "POST", mode: "no-cors", keepalive: true,
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(row)
+        });
+      } catch (e) { store.set("scoreQueue", [row0].concat(store.get("scoreQueue", []))); break; }
+    }
+  } finally { flushing = false; }
 }
 
 window.addEventListener("online", flushScores);

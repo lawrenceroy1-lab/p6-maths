@@ -1,6 +1,12 @@
 // Teacher page: all results from the Google Sheet. The sheet only sends them after the PIN is checked.
 
 let T_ROWS = [], T_LISTS = {};
+// Game Arcade rows show points ("1,020 points · 10 answers"), never a mark out of a total, so they are
+// never read as a test score. The same row sent twice counts once (20 Dec 2026).
+const isGameRow = r => /^Game: /.test(r.activity || "");
+const scoreCell = r => isGameRow(r) ? `${Number(r.score || 0).toLocaleString("en-US")} points · ${r.total} answers` : `${r.score}/${r.total}`;
+function noDupes(rows) { const seen = new Set(); return rows.filter(r => { const k = [r.datetime, r.name, r.cls, r.unit, r.section, r.activity, r.score, r.total, r.time].join("|"); if (seen.has(k)) return false; seen.add(k); return true; }); }
+
 let tClass = "6/1", tUnit = "all", tAct = "all";
 const tv = () => document.getElementById("tView");
 
@@ -13,7 +19,7 @@ function needLogin(msg) {
 // called by common.js after a correct PIN
 // the "Scores" tab also holds English and Health rows (their Section starts with "English" or "Health")
 const notOtherSubject = r => !/^(english|health)\b/i.test(String(r.section || ""));
-function onTeacherLogin(r) { T_ROWS = (r.rows || []).filter(notOtherSubject); T_LISTS = r.students || {}; draw(); }
+function onTeacherLogin(r) { T_ROWS = noDupes((r.rows || []).filter(notOtherSubject)); T_LISTS = r.students || {}; draw(); }
 
 async function start() {
   renderStudentBar();
@@ -60,7 +66,7 @@ function draw() {
 
   const filtered = rows.filter(r => (tUnit === "all" || String(Number(r.unit)) === tUnit) && (tAct === "all" || r.activity === tAct)).slice().reverse();
   const recent = `<table class="lb"><tr><th>When</th><th>Name</th><th>Unit</th><th>Activity</th><th>Section</th><th>Score</th><th>Time</th></tr>
-    ${filtered.slice(0, 200).map(r => `<tr><td class="small">${esc(r.datetime)}</td><td>${esc(r.name)}</td><td>${esc(r.unit)}</td><td>${esc(r.activity)}</td><td class="small">${esc(r.section)}</td><td>${r.score}/${r.total}</td><td>${fmtT(r.time)}</td></tr>`).join("")}</table>`;
+    ${filtered.slice(0, 200).map(r => `<tr><td class="small">${esc(r.datetime)}</td><td>${esc(r.name)}</td><td>${esc(r.unit)}</td><td>${esc(r.activity)}</td><td class="small">${esc(r.section)}</td><td>${scoreCell(r)}</td><td>${fmtT(r.time)}</td></tr>`).join("")}</table>`;
 
   tv().innerHTML = `
     <div class="lb-tabs">${CLASSES.map(c => `<button data-c="${c}" class="${c === tClass ? "on" : ""}">Class ${c}</button>`).join("")}</div>
