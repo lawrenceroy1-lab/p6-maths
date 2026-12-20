@@ -28,3 +28,11 @@ These come from Lawrence's own messages. Newer rules here win over older notes i
 - Every site has the same pages: arcade.html, team.html, hero.html, thailand.html. School sites: `python3 tools/build_game_pages.py <site folder>` (makes them from the site's arcade.html). Tutoring sites: study-hub `tools/build_game_pages.py`.
 - To add a game: add it in games/ and to menu.js, then rebuild the pages on every site. Bump `V` in both build scripts after any change in games/.
 - No camera features on any site (Lawrence, 20 Dec 2026): the X-ray Camera was removed. Never add a page that asks for camera access.
+
+## Game points (20 Dec 2026, after Poom's 250,011)
+
+- Every game pays about 100 points for a right answer (150 at most; a lucky chest 300). Bonuses 500 at most.
+- games/arcade.js caps every call (300 an answer, 500 a bonus) and every save (300 x answers + 500). hero.js and thmap.js cap saves the same way. Keep these caps when you add a game.
+- Each save is only the points since the last save (never a running total).
+- Game rows ("Game: ...") are never added to Unit Test scores. Leaderboards and "Best Unit Test" read only "Unit Test" rows; teacher tables show game rows as points.
+- flushScores takes each row off the waiting list before sending it, so a score is never sent twice. Reports count an exact duplicate row once.
