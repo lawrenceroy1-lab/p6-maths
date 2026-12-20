@@ -240,7 +240,7 @@ body.no-thai .th{display:none!important}
 .tg-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700}
 .tg-msg{font-weight:900;font-size:1.25em;text-align:center;margin:8px 0}
 .tg-buzzers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0}
-.tg-buzz{border:0;border-radius:22px;background:var(--tc);color:#fff;font-weight:900;font-size:1.3em;padding:18px 10px;min-height:84px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.tg-buzz{border:0;border-radius:22px;background:var(--tc);color:#fff;font-weight:900;font-size:1.2em;padding:12px 10px;min-height:68px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .tg-buzz .th{color:#fff;display:block;font-size:.7em}
 .tg-buzz small{display:block;font-size:.65em;opacity:.9}
 .tg-buzz:disabled{opacity:.35;cursor:default}
@@ -273,3 +273,5 @@ body.no-thai .th{display:none!important}
 .tg-pad b{color:var(--tc)}
 .tg-pad canvas{width:100%;height:auto;display:block;touch-action:none;background:#fff;border-radius:12px;border:1px dashed #cbd5e1;cursor:crosshair}
 .tg-vote{background:#fefce8;border:2px solid #fde047;border-radius:18px;padding:12px;margin-top:12px}
+
+.tg-key{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border-radius:50%;background:rgba(255,255,255,.3);font-size:.8em;vertical-align:middle}

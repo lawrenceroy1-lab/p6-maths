@@ -85,9 +85,9 @@ const TeamGames = (() => {
     const c = cup(), item = nextQ(); let who = -1, out = [], wrongs = [], done = false, open = false;
     const paint = () => {
       const card = qCard(item, pick, { out: wrongs });
-      v.innerHTML = `<div class="tg-buzzers">${Array.from({ length: c.n }, (_, i) => `<button class="tg-buzz ${who === i ? "hit" : ""}" style="--tc:${team(i)[2]}" data-i="${i}" ${!open || done || who >= 0 || out.includes(i) ? "disabled" : ""}>🔔 ${tName(i)}<small>${T("Buzz!", "กด!")} · ${i + 1}</small></button>`).join("")}</div>
-        <div id="tgMsg" class="tg-msg">${!open ? T("Get ready…", "เตรียมตัว…") : who >= 0 && !done ? tName(who) : ""}</div>
+      v.innerHTML = `<div id="tgMsg" class="tg-msg">${!open ? T("Get ready…", "เตรียมตัว…") : who >= 0 && !done ? "🔔 " + tName(who) : ""}</div>
         ${open ? card.html : ""}<div id="tgFb"></div>
+        <div class="tg-buzzers">${Array.from({ length: c.n }, (_, i) => `<button class="tg-buzz ${who === i ? "hit" : ""}" style="--tc:${team(i)[2]}" data-i="${i}" ${!open || done || who >= 0 || out.includes(i) ? "disabled" : ""}><span class="tg-key">${i + 1}</span> 🔔 ${tName(i)}</button>`).join("")}</div>
         <div class="ar-row"><button class="ar-btn go big" id="tgNext">${T("Next question", "ข้อต่อไป")} ▶</button></div>`;
       v.querySelectorAll(".tg-buzz").forEach(b => b.onclick = () => press(+b.dataset.i));
       if (open) card.bind(v);
