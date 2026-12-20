@@ -24,6 +24,7 @@ These come from Lawrence's own messages. Newer rules here win over older notes i
 
 ## Shared games (20 Dec 2026, Lawrence: "nobody should have more, nobody less")
 
-- ALL game code for all 7 sites lives once in `games/` here (served at `/p6-maths/games/`): lang.js (Thai or Chinese line), answer-check.js, arcade.js (6 point games), menu.js (the Arcade's two groups: Play with your teacher / Play on your own), team.js (Buzzer Battle, Spin the Wheel, Memory Match, Drawing Contest), hero.js, thmap*.js, skeleton.js (X-ray), games.css.
-- Every site has the same pages: arcade.html, team.html, hero.html, thailand.html, xray.html. School sites: `python3 tools/build_game_pages.py <site folder>` (makes them from the site's arcade.html). Tutoring sites: study-hub `tools/build_game_pages.py`.
+- ALL game code for all 7 sites lives once in `games/` here (served at `/p6-maths/games/`): lang.js (Thai or Chinese line), answer-check.js, arcade.js (6 point games), menu.js (the Arcade's two groups: Play with your teacher / Play on your own), team.js (Buzzer Battle, Spin the Wheel, Memory Match, Drawing Contest), hero.js, thmap*.js, games.css.
+- Every site has the same pages: arcade.html, team.html, hero.html, thailand.html. School sites: `python3 tools/build_game_pages.py <site folder>` (makes them from the site's arcade.html). Tutoring sites: study-hub `tools/build_game_pages.py`.
 - To add a game: add it in games/ and to menu.js, then rebuild the pages on every site. Bump `V` in both build scripts after any change in games/.
+- No camera features on any site (Lawrence, 20 Dec 2026): the X-ray Camera was removed. Never add a page that asks for camera access.

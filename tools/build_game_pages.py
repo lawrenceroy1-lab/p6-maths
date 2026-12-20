@@ -5,7 +5,6 @@ Every site gets the same five pages, all running the shared games in /p6-maths/g
   team.html     the class games (Buzzer Battle, Spin the Wheel, Memory Match, Drawing Contest)
   hero.html     Draw Your Hero
   thailand.html Thailand Map Game
-  xray.html     X-ray Camera
 The site keeps its own head, top bar and adapter scripts (config, login, Thai, arcade-data).
 Run:  python3 tools/build_game_pages.py <site folder> [<site folder> ...]
 """
@@ -13,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-V = "20261220g5"
+V = "20261220g6"
 G = "/p6-maths/games/"
 SHARED_CSS = f'<link rel="stylesheet" href="{G}games.css?v={V}">'
 
@@ -102,40 +101,8 @@ def build(root):
   <div class="tm-wrap"><div class="tm-map" id="tmMap"></div><div class="tm-side ar-box" id="tmPanel" aria-live="polite"></div></div>
   <p class="footer">Made by T. Roy · 77 provinces, a fact for each one. Points are saved for your teacher.</p>
 </main>""", ["arcade.js", "thmap-data.js", "thmap-zh.js", "thmap.js"], LOGIN))
-    w("xray.html", page(head, header, adapters, "X-ray Camera", XRAY_MAIN, ["skeleton.js"], ""))
     print("built", root)
 
-
-def t(en, th, tag="span"):
-    return f'<{tag} class="th" lang="th" data-en="{en}">{th}</{tag}>'
-
-
-XRAY_MAIN = f"""<main class="xr-page">
-  {BACK}
-  <div class="ar-head"><h1>💀 X-ray Camera{t("X-ray Camera", "กล้องเอกซเรย์ดูกระดูก")}</h1><button class="ar-th" id="thSw" type="button">🇹🇭 ไทย</button></div>
-  <div class="xr-safe">🔒 Safe and private: the camera picture stays on this device. Nothing is uploaded, recorded or saved.
-    {t("Safe and private: the camera picture stays on this device. Nothing is uploaded, recorded or saved.", "ปลอดภัย ภาพจากกล้องอยู่ในเครื่องนี้เท่านั้น ไม่มีการอัปโหลด อัดวิดีโอ หรือบันทึกภาพ")}</div>
-  <div class="xr-stage" id="stage">
-    <video id="cam" playsinline muted autoplay></video>
-    <canvas id="ov"></canvas>
-    <div class="xr-cover" id="cover">
-      <div style="font-size:64px" aria-hidden="true">🩻</div>
-      <p>Stand back so the camera sees your head, arms and hands.
-        {t("Stand back so the camera sees your head, arms and hands.", "ถอยออกมาให้กล้องเห็นศีรษะ แขน และมือ")}</p>
-      <button class="xr-btn go" id="startBtn" type="button">📷 Start the X-ray{t("Start the X-ray", "เริ่มเอกซเรย์")}</button>
-      <button class="xr-btn" id="demoBtn" type="button">🦴 No camera? Watch a demo{t("No camera? Watch a demo", "ไม่มีกล้อง ดูตัวอย่าง")}</button>
-    </div>
-  </div>
-  <p class="xr-msg" id="msg" aria-live="polite"></p>
-  <div class="xr-btns">
-    <button class="xr-btn on" id="labBtn" type="button">🏷️ Bone names{t("Bone names", "ชื่อกระดูก")}</button>
-    <button class="xr-btn" id="flipBtn" type="button">🔄 Switch camera{t("Switch camera", "สลับกล้อง")}</button>
-    <button class="xr-btn" id="stopBtn" type="button">⏹️ Stop{t("Stop", "หยุด")}</button>
-  </div>
-  <div class="r-sec"><h2>Bones you can see{t("Bones you can see", "กระดูกที่เห็นในกล้อง")}</h2></div>
-  <div class="xr-bones" id="boneList"></div>
-  <p class="footer">Made by T. Roy · Move your arms, wave your hands and open your mouth to watch your bones move.</p>
-</main>"""
 
 if __name__ == "__main__":
     for r in sys.argv[1:]:
