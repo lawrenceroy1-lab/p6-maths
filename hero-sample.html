@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-subject="maths">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="P.6 Maths">
+<meta name="robots" content="noindex, nofollow">
+<title>Sample: Draw Your Hero | Maths with T. Roy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<link rel="stylesheet" href="css/style.css?v=20261217-n2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Thai:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/worked.css?v=20261213-1">
+<script src="js/season.js?v=4"></script>
+<link rel="stylesheet" href="css/roy.css?v=20261216a11y">
+<link rel="stylesheet" href="css/gallery.css?v=5">
+<style>
+.geometry-unit-banner figure,.geometry-lesson-art figure{margin:12px 0}
+.geometry-unit-banner img.diagram{width:100%;max-height:220px;object-fit:contain;border-radius:14px}
+.geometry-lesson-art img.diagram{display:block;max-width:100%;max-height:310px;object-fit:contain;margin-inline:auto}
+.geometry-lesson-art:has(.geometry-full) img.diagram.photo{width:min(100%,780px);height:auto;max-height:none}
+.geometry-full{display:inline-flex;align-items:center;min-height:42px;color:var(--teach);font-weight:700;text-underline-offset:3px;padding:0 8px}
+.geometry-original{margin-top:12px}.geometry-original summary{cursor:pointer;color:var(--teach);font-weight:bold}
+</style>
+<link rel="stylesheet" href="css/arcade.css?v=20261217-mate1">
+<link rel="stylesheet" href="css/hero.css?v=20261220b">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">📐</span>P.6 Maths <span class="by">with T. Roy</span></a>
+  <div id="studentBar"></div>
+</header>
+<main class="ar-page">
+  <div class="backbar no-print"><a class="backbtn" href="arcade.html">⬅ <span>Back to the Arcade</span></a> <a class="backbtn" href="index.html">⬅ <span>Back to all units</span></a></div>
+  <div class="ar-head"><h1>🦸 Draw Your Hero<span class="th" lang="th">วาดฮีโร่ของฉัน</span></h1><button class="ar-th" id="arTh" type="button">🇹🇭 ไทย</button></div>
+  <section id="view"></section>
+  <p class="footer">Made by T. Roy · Your drawings stay on this device. Points are saved for your teacher.</p>
+</main>
+<script src="js/config.js?v=66"></script>
+<script src="js/common.js?v=20261216a11y"></script>
+<script>/* check page only: no login, nothing is logged */ function getStudent(){return {name:"T. Roy",cls:"-",teacher:true};} function logEvent(){}</script>
+<script src="js/diagram.js?v=20261217-n1"></script>
+<script src="js/thai.js?v=66"></script>
+<script src="js/answer-check.js?v=20261217-mate1"></script>
+<script src="js/arcade-data.js?v=20261217-mate2"></script>
+<script src="js/arcade.js?v=20261220h"></script>
+<script src="js/hero.js?v=20261220b"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderStudentBar === "function") renderStudentBar();
+  if (!getStudent() && typeof askName === "function") askName();
+  Hero.start(window.ARCADE_SITE);
+});
+</script>
+<script>
+/* Sample page (20 Dec 2026): draws an example hero and villain on the real drawing pads so T. Roy can see the game. Nothing is logged. */
+document.addEventListener("DOMContentLoaded", () => setTimeout(() => {
+  const C = id => document.getElementById(id).getContext("2d");
+  const line = (c, col, w, pts) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = "round"; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(p => c.lineTo(p[0], p[1])); c.stroke(); };
+  const disc = (c, col, x, y, r) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); };
+  const ring = (c, col, w, x, y, r) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.stroke(); };
+  const h = C("hzHero"), v = C("hzBad");
+  // hero: red cape, blue suit, orange face, mask, yellow star
+  h.fillStyle = "#ef4444"; h.beginPath(); h.moveTo(122, 110); h.lineTo(88, 255); h.lineTo(232, 255); h.lineTo(198, 110); h.closePath(); h.fill();
+  line(h, "#0ea5e9", 22, [[130, 122], [92, 82], [82, 56]]); line(h, "#0ea5e9", 22, [[190, 122], [228, 82], [238, 56]]);
+  h.fillStyle = "#0ea5e9"; h.beginPath(); h.roundRect ? h.roundRect(126, 108, 68, 96, 16) : h.rect(126, 108, 68, 96); h.fill();
+  line(h, "#0ea5e9", 24, [[142, 200], [134, 280]]); line(h, "#0ea5e9", 24, [[178, 200], [186, 280]]);
+  line(h, "#ef4444", 22, [[122, 288], [144, 290]]); line(h, "#ef4444", 22, [[176, 290], [198, 288]]);
+  disc(h, "#ef4444", 80, 50, 13); disc(h, "#ef4444", 240, 50, 13);
+  line(h, "#111827", 12, [[126, 194], [194, 194]]); disc(h, "#facc15", 160, 194, 8);
+  disc(h, "#f97316", 160, 72, 36); ring(h, "#111827", 5, 160, 72, 36);
+  line(h, "#6366f1", 14, [[126, 64], [194, 64]]); disc(h, "#ffffff", 147, 64, 5); disc(h, "#ffffff", 173, 64, 5);
+  line(h, "#111827", 5, [[146, 88], [160, 96], [174, 88]]);
+  h.fillStyle = "#facc15"; h.beginPath();
+  for (let i = 0; i < 10; i++) { const r = i % 2 ? 11 : 26, a = -Math.PI / 2 + i * Math.PI / 5; h.lineTo(160 + r * Math.cos(a), 150 + r * Math.sin(a)); }
+  h.closePath(); h.fill();
+  // villain: green blob, horns, angry red eyes, zigzag teeth
+  line(v, "#a16207", 22, [[110, 110], [86, 50]]); line(v, "#a16207", 22, [[210, 110], [234, 50]]);
+  disc(v, "#22c55e", 160, 178, 88); ring(v, "#111827", 6, 160, 178, 88);
+  disc(v, "#ffffff", 125, 152, 22); disc(v, "#ffffff", 195, 152, 22);
+  disc(v, "#ef4444", 129, 156, 10); disc(v, "#ef4444", 191, 156, 10);
+  line(v, "#111827", 8, [[98, 122], [148, 140]]); line(v, "#111827", 8, [[222, 122], [172, 140]]);
+  line(v, "#111827", 8, [[112, 218], [132, 200], [152, 222], [172, 200], [192, 222], [210, 204]]);
+}, 300));
+</script>
+</body>
+</html>
