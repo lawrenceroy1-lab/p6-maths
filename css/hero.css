@@ -20,6 +20,7 @@
 .hz-stage { position: relative; width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .18); }
 .hz-stage canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: ns-resize; }
 .hz-over { position: absolute; inset: 0; background: rgba(15, 23, 42, .55); display: flex; align-items: flex-start; justify-content: center; padding: 12px; overflow: auto; }
+.hz-over[hidden] { display: none; }
 .hz-over > div { width: min(680px, 100%); }
 .hz-top { font-weight: 900; margin: 0 0 8px; }
 .hz-help { color: var(--muted, #667085); font-weight: 700; text-align: center; }

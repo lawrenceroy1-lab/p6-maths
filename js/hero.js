@@ -74,7 +74,7 @@ const Hero = (() => {
     stopGame();
     const art = st.get(artKey(), {});
     ROOT.innerHTML = `<div class="ar-q hz-draw">
-      <p class="hz-intro">✏️ ${T("Draw your hero on the left and a villain on the right. Your hero will fly, catch stars and beat the villains!", "วาดฮีโร่ทางซ้าย และตัวร้ายทางขวา ฮีโร่ของเธอจะบิน เก็บดาว และสู้กับตัวร้าย")}</p>
+      <p class="hz-intro">✏️ ${T("Draw your hero, then draw a villain. Your hero will fly, catch stars and beat the villains!", "วาดฮีโร่ของเธอ แล้ววาดตัวร้าย ฮีโร่จะบิน เก็บดาว และสู้กับตัวร้าย")}</p>
       <div class="hz-pads">${pad("hzHero", "🦸 My hero", "ฮีโร่ของฉัน")}${pad("hzBad", "👾 My villain", "ตัวร้ายของฉัน")}</div>
       <div class="ar-row"><button class="ar-btn go big" id="hzPlay">▶️ ${T("Play with my drawings", "เล่นด้วยภาพวาดของฉัน")}</button></div>
       <p id="hzMsg" class="hz-msg" aria-live="polite"></p></div>`;
