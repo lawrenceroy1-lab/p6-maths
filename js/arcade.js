@@ -584,5 +584,5 @@ const Arcade = (() => {
     }
   }
 
-  return { start, askCard, beep, confetti, deck };
+  return { start, askCard, beep, confetti, deck, use: s => { SITE = s; } };
 })();
