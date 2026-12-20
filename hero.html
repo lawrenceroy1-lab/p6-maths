@@ -20,16 +20,7 @@
 <script src="js/season.js?v=4"></script>
 <link rel="stylesheet" href="css/roy.css?v=20261216a11y">
 <link rel="stylesheet" href="css/gallery.css?v=5">
-<style>
-.geometry-unit-banner figure,.geometry-lesson-art figure{margin:12px 0}
-.geometry-unit-banner img.diagram{width:100%;max-height:220px;object-fit:contain;border-radius:14px}
-.geometry-lesson-art img.diagram{display:block;max-width:100%;max-height:310px;object-fit:contain;margin-inline:auto}
-.geometry-lesson-art:has(.geometry-full) img.diagram.photo{width:min(100%,780px);height:auto;max-height:none}
-.geometry-full{display:inline-flex;align-items:center;min-height:42px;color:var(--teach);font-weight:700;text-underline-offset:3px;padding:0 8px}
-.geometry-original{margin-top:12px}.geometry-original summary{cursor:pointer;color:var(--teach);font-weight:bold}
-</style>
-<link rel="stylesheet" href="css/arcade.css?v=20261217-mate1">
-<link rel="stylesheet" href="css/hero.css?v=20261220b">
+<link rel="stylesheet" href="/p6-maths/games/games.css?v=20261220g4">
 </head>
 <body>
 <header class="topbar">
@@ -38,7 +29,7 @@
 </header>
 <main class="ar-page">
   <div class="backbar no-print"><a class="backbtn" href="arcade.html">⬅ <span>Back to the Arcade</span></a> <a class="backbtn" href="index.html">⬅ <span>Back to all units</span></a></div>
-  <div class="ar-head"><h1>🦸 Draw Your Hero<span class="th" lang="th">วาดฮีโร่ของฉัน</span></h1><button class="ar-th" id="arTh" type="button">🇹🇭 ไทย</button></div>
+  <div class="ar-head"><h1>🦸 Draw Your Hero<span class="th" lang="th" data-en="Draw Your Hero">วาดฮีโร่ของฉัน</span></h1><button class="ar-th" id="arTh" type="button">🇹🇭 ไทย</button></div>
   <section id="view"></section>
   <p class="footer">Made by T. Roy · Your drawings stay on this device. Points are saved for your teacher.</p>
 </main>
@@ -46,14 +37,15 @@
 <script src="js/common.js?v=20261216a11y"></script>
 <script src="js/diagram.js?v=20261217-n1"></script>
 <script src="js/thai.js?v=66"></script>
-<script src="js/answer-check.js?v=20261217-mate1"></script>
+<script src="/p6-maths/games/lang.js?v=20261220g4"></script>
+<script src="/p6-maths/games/answer-check.js?v=20261220g4"></script>
 <script src="js/arcade-data.js?v=20261217-mate2"></script>
-<script src="js/arcade.js?v=20261220h"></script>
-<script src="js/hero.js?v=20261220b"></script>
+<script src="/p6-maths/games/arcade.js?v=20261220g4"></script>
+<script src="/p6-maths/games/hero.js?v=20261220g4"></script>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof renderStudentBar === "function") renderStudentBar();
-  if (!getStudent() && typeof askName === "function") askName();
+  if (typeof getStudent === "function" && !getStudent() && typeof askName === "function") askName();
   Hero.start(window.ARCADE_SITE);
 });
 </script>

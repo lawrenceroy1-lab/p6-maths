@@ -9,8 +9,9 @@
 const Arcade = (() => {
   // ---------- small helpers (work on every site) ----------
   const st = (typeof store !== "undefined") ? store : { get: (k, f) => { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-  const thOn = () => (typeof thaiOn === "function") ? thaiOn() : st.get("thai", true);
-  const T = (en, th) => thOn() && th ? `${en}<span class="th" lang="th">${th}</span>` : en;
+  const thOn = () => GameLang.on();
+  const T = (en, th) => GameLang.T(en, th);
+  const PH = (en, th) => { const s = thOn() ? GameLang.two(en, th) : ""; return s ? en + " · " + s : en; };
   const e_ = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const mix = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
   const fmt = n => Math.round(n).toLocaleString("en-US");
@@ -109,7 +110,7 @@ const Arcade = (() => {
         <div class="ar-qtext">${item.q}</div>${item.fig || ""}
         <div id="arAns">${typed ? `
           <form class="ar-type" id="arForm" autocomplete="off">
-            <input id="arIn" class="ar-in" type="text" inputmode="${item.numeric ? "decimal" : "text"}" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="${thOn() ? "Type your answer · พิมพ์คำตอบ" : "Type your answer"}" aria-label="Type your answer">
+            <input id="arIn" class="ar-in" type="text" inputmode="${item.numeric ? "decimal" : "text"}" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="${PH("Type your answer", "พิมพ์คำตอบ")}" aria-label="Type your answer">
             <button class="ar-btn go" type="submit">${T("Check ✔", "ตรวจ")}</button>
           </form>
           <div class="ar-help">
@@ -315,7 +316,7 @@ const Arcade = (() => {
       let level = 1, hits = 0, shields = 3, raf = null, nextTimer = null, cur = null, t0 = 0, dur = 0, copying = false, settling = false;
       this.hud = () => `<span class="ar-chip">${T("Level", "ด่าน")} ${level}</span><span class="ar-chip">${"🛡️".repeat(shields)}${"▫️".repeat(3 - shields)}</span>`;
       box.innerHTML = `<div class="ar-sky" id="arSky"><div class="ar-stars"></div><div class="ar-ground"></div></div>
-        <form class="ar-type" id="arMf" autocomplete="off"><input id="arMi" class="ar-in" type="text" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="${thOn() ? "Type the answer · พิมพ์คำตอบ" : "Type the answer"}" aria-label="Type the answer"><button class="ar-btn go" type="submit">🔥</button></form>
+        <form class="ar-type" id="arMf" autocomplete="off"><input id="arMi" class="ar-in" type="text" enterkeyhint="done" autocapitalize="off" spellcheck="false" placeholder="${PH("Type the answer", "พิมพ์คำตอบ")}" aria-label="Type the answer"><button class="ar-btn go" type="submit">🔥</button></form>
         <div id="arMfb" aria-live="polite"></div>`;
       const sky = $("arSky"), inp = $("arMi");
       const drop = () => {
@@ -329,7 +330,7 @@ const Arcade = (() => {
         m.style.left = (4 + Math.random() * 16) + "%";
         m.style.maxWidth = "76%";
         t0 = performance.now();
-        inp.value = ""; inp.placeholder = thOn() ? "Type the answer · พิมพ์คำตอบ" : "Type the answer";
+        inp.value = ""; inp.placeholder = PH("Type the answer", "พิมพ์คำตอบ");
         try { inp.focus({ preventScroll: true }); } catch (e) { }
         cancelAnimationFrame(raf); raf = requestAnimationFrame(fall);
         hud();
@@ -348,7 +349,7 @@ const Arcade = (() => {
         sky.classList.add("boom"); setTimeout(() => sky.classList.remove("boom"), 500);
         copying = true;
         $("arMfb").innerHTML = `<div class="ar-fb bad">💥 ${T("It landed! The answer is", "ตกถึงพื้นแล้ว คำตอบคือ")} <span class="ar-right">${cur.aShow || cur.opts[0]}</span>${T("Type it to send the next meteor.", "พิมพ์คำตอบนี้เพื่อไปต่อ")}</div>`;
-        inp.value = ""; inp.placeholder = thOn() ? "Copy the answer · พิมพ์ตาม" : "Copy the answer";
+        inp.value = ""; inp.placeholder = PH("Copy the answer", "พิมพ์ตาม");
         if (shields <= 0) { shields = 3; level = Math.max(1, level - 1); toast("🛡️ " + T("Shields recharged! Keep going!", "โล่ชาร์จแล้ว ไปต่อ")); }
         hud();
       };
@@ -578,9 +579,9 @@ const Arcade = (() => {
     open(uid, p.get("g"));
     const sw = $("arTh");
     if (sw) {
-      const draw = () => { sw.innerHTML = `🇹🇭 ไทย ${thOn() ? "✓" : "✗"}`; sw.setAttribute("aria-pressed", thOn()); sw.classList.toggle("on", thOn()); };
+      const draw = () => GameLang.paint();
       draw();
-      sw.onclick = () => { st.set("thai", !thOn()); draw(); open(UNIT, MODE && MODE.id); };
+      sw.onclick = () => { GameLang.toggle(); open(UNIT, MODE && MODE.id); };
     }
   }
 

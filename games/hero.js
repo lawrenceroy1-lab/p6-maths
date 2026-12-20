@@ -4,8 +4,8 @@
 const Hero = (() => {
   const $ = id => document.getElementById(id);
   const st = (typeof store !== "undefined") ? store : { get: (k, f) => { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
-  const thOn = () => (typeof thaiOn === "function") ? thaiOn() : st.get("thai", true);
-  const T = (en, th) => thOn() && th ? `${en}<span class="th" lang="th">${th}</span>` : en;
+  const thOn = () => GameLang.on();
+  const T = (en, th) => GameLang.T(en, th);
   const fmt = n => Math.round(n).toLocaleString("en-US");
   const who = () => (typeof getStudent === "function" && getStudent()) || null;
   const meKey = () => { const s = who(); return s ? `${String(s.name).toLowerCase()}|${s.cls}` : "guest"; };
@@ -245,9 +245,9 @@ const Hero = (() => {
     if (art.hero && p.get("draw") !== "1") playScreen(); else drawScreen();
     const sw = $("arTh");
     if (sw) {
-      const d = () => { sw.innerHTML = `🇹🇭 ไทย ${thOn() ? "✓" : "✗"}`; sw.classList.toggle("on", thOn()); };
+      const d = () => GameLang.paint();
       d();
-      sw.onclick = async () => { st.set("thai", !thOn()); d(); const playing = !!G; await loadUnit(UNIT); playing ? playScreen() : drawScreen(); };
+      sw.onclick = async () => { GameLang.toggle(); const playing = !!G; await loadUnit(UNIT); playing ? playScreen() : drawScreen(); };
     }
   }
   return { start };

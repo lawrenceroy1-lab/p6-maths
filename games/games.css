@@ -1,3 +1,5 @@
+/* Shared games (T. Roy, Dec 2026): one stylesheet for the Game Arcade, team games, Draw Your Hero,
+   Thailand Map Game and X-ray Camera on all 7 sites. Loaded from /p6-maths/games/. */
 /* Game Arcade (17 Dec 2026). Our own look: calm white cards, bold colour accents. */
 .ar-page { max-width: 1100px; margin: 0 auto; padding: 12px 14px 60px; }
 .ar-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; margin: 6px 0 12px; }
@@ -136,3 +138,138 @@
 /* Maths: book drawings inside game questions */
 .ar-fig { margin: 10px auto 0; max-width: 360px; }
 .ar-fig svg, .ar-fig img { width: 100%; height: auto; max-height: 240px; }
+/* Draw Your Hero and the new-game links on the Arcade (Dec 2026) */
+.hz-new { display: flex; flex-wrap: wrap; gap: 12px; margin: 6px 0 16px; }
+.hz-new a { flex: 1 1 260px; display: flex; align-items: center; gap: 14px; text-decoration: none; background: linear-gradient(135deg, #1d2b5a, #4f46e5); color: #fff; border-radius: 20px; padding: 14px 18px; box-shadow: 0 8px 20px rgba(29, 43, 90, .18); }
+.hz-new a.map { background: linear-gradient(135deg, #065f46, #0d9488); }
+.hz-new .e { font-size: 40px; line-height: 1; }
+.hz-new b { display: block; font-size: 1.15em; }
+.hz-new small { opacity: .9; font-weight: 700; }
+.hz-new .th { color: #e0e7ff !important; display: block; font-size: .85em; }
+.hz-intro { font-weight: 700; margin: 0 0 12px; }
+.hz-pads { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.hz-pad h3 { margin: 0 0 8px; }
+.hz-cv { width: 100%; max-width: 420px; aspect-ratio: 1; display: block; touch-action: none; border-radius: 18px; border: 2px dashed #c7d2fe;
+  background: #fff linear-gradient(45deg, #f8fafc 25%, transparent 25%, transparent 75%, #f8fafc 75%) 0 0/24px 24px; cursor: crosshair; }
+.hz-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
+.hz-col { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #cbd5e1; cursor: pointer; }
+.hz-col.on { box-shadow: 0 0 0 3px #4f46e5; }
+.hz-tools .ar-btn { min-height: 40px; padding: 6px 12px; }
+.hz-tools .ar-btn.on { background: #4f46e5; color: #fff; }
+.hz-msg { font-weight: 800; color: #b91c1c; text-align: center; min-height: 1.4em; }
+.hz-stage { position: relative; width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 26px rgba(15, 23, 42, .18); }
+.hz-stage canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: ns-resize; }
+.hz-over { position: absolute; inset: 0; background: rgba(15, 23, 42, .55); display: flex; align-items: flex-start; justify-content: center; padding: 12px; overflow: auto; }
+.hz-over[hidden] { display: none; }
+.hz-over > div { width: min(680px, 100%); }
+.hz-top { font-weight: 900; margin: 0 0 8px; }
+.hz-help { color: var(--muted, #667085); font-weight: 700; text-align: center; }
+@media (max-width: 640px) { .hz-over { position: fixed; z-index: 50; } }
+.tm-wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 820px) { .tm-wrap { grid-template-columns: 1fr; } }
+.tm-map { background: #fff; border: 2px solid var(--line, #e2e8f0); border-radius: 20px; padding: 8px; }
+.tm-map svg { display: block; width: 100%; height: auto; max-height: 76vh; }
+.tm-map path { fill: var(--f); stroke: #fff; stroke-width: 1.2; cursor: pointer; transition: fill .15s; vector-effect: non-scaling-stroke; }
+.tm-map path:hover { filter: brightness(.9); }
+.tm-map path.out { fill: #eef1f5; cursor: default; }
+.tm-map path.pick { fill: #6366f1; }
+.tm-map path.lit { fill: #f97316; stroke: #7c2d12; stroke-width: 2; }
+.tm-map path.hit { fill: #16a34a; }
+.tm-map path.miss { fill: #ef4444; }
+.tm-map text { text-anchor: middle; dominant-baseline: middle; font-weight: 800; fill: #1e293b; paint-order: stroke; stroke: #fff; stroke-width: 3px; pointer-events: none; }
+.tm-side { position: sticky; top: 10px; }
+.tm-ask { background: #fff; border: 2px solid var(--line, #e2e8f0); border-radius: 18px; padding: 14px 16px; font-weight: 800; font-size: 1.1em; }
+.tm-ask b { display: block; font-size: 1.6em; color: #1d2b5a; margin-top: 4px; }
+.tm-ask .th { display: block; }
+.tm-fact { background: #fff; border: 2px solid var(--line, #e2e8f0); border-radius: 18px; padding: 14px 16px; margin-top: 10px; }
+.tm-fact h2 { margin: 0 0 4px; }
+.tm-fact h2 .th { display: block; font-size: .7em; }
+.tm-reg { color: var(--muted, #667085); font-weight: 800; margin: 0 0 6px; }
+.tm-clue { margin-top: 8px; font-weight: 700; background: #fef3c7; border-radius: 14px; padding: 10px 12px; }
+.tm-clue .th { display: block; }
+.tm-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; border: 1px solid rgba(0,0,0,.15); }
+.tm-bars { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+
+/* ---------- X-ray Camera ---------- */
+.xr-page{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.xr-safe{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:16px;padding:12px 16px;margin:10px 0 14px;color:#065f46;font-weight:600}
+.xr-safe .th{display:block;color:#047857;font-weight:600}
+.xr-stage{position:relative;width:100%;aspect-ratio:4/3;max-height:78vh;background:#050b16;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,.25)}
+.xr-stage video,.xr-stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.xr-stage video{filter:grayscale(1) brightness(.32) contrast(1.4) sepia(.4) hue-rotate(160deg) saturate(2.2)}
+.xr-stage video.mirror{transform:scaleX(-1)}
+.xr-cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;color:#e0f2fe;padding:20px;background:radial-gradient(circle at 50% 40%,#0c2a4a,#050b16 70%)}
+.xr-cover[hidden]{display:none}
+.xr-cover p{margin:0;font-weight:700;font-size:1.1rem}
+.xr-cover .th{display:block;color:#7dd3fc;font-weight:600}
+.xr-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+.xr-btn{border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer;background:#e8eefb;color:#1e3a8a;min-height:48px}
+.xr-btn.go{background:#0d9488;color:#fff;font-size:1.1rem;padding:14px 26px}
+.xr-btn.on{background:#0d9488;color:#fff}
+.xr-btn .th{display:block;font-size:.8em;font-weight:600;color:inherit;opacity:.9}
+.xr-bones{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:8px}
+.xr-bone{background:#fff;border:1px solid var(--line,#e2e8f0);border-radius:16px;padding:12px 14px}
+.xr-bone b{display:block;font-size:1.05rem}
+.xr-bone small{display:block;color:var(--muted,#667085);font-weight:600}
+.xr-bone .th{display:block}
+.xr-msg{min-height:1.4em;text-align:center;font-weight:700;color:#0f766e}
+body.no-thai .th{display:none!important}
+
+/* ---------- Arcade menu: two groups ---------- */
+.gm-group{border-radius:22px;padding:14px 16px;margin:0 0 14px}
+.gm-group h2{margin:0 0 4px;font-size:1.3em}
+.gm-group.teach{background:linear-gradient(135deg,#fff7ed,#ffedd5);border:2px solid #fed7aa}
+.gm-group.solo{background:linear-gradient(135deg,#eef2ff,#e0e7ff);border:2px solid #c7d2fe}
+.gm-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.gm-tile{display:flex;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 14px;text-decoration:none;color:#1d2b5a;box-shadow:0 4px 12px rgba(15,23,42,.08);min-height:72px}
+.gm-tile:hover{transform:translateY(-1px)}
+.gm-e{font-size:38px;line-height:1}
+.gm-tile b{display:block;font-size:1.05em}
+.gm-tile small{display:block;color:#475467;font-weight:600}
+.gm-tile .th{display:block}
+.gm-more{font-weight:800;margin:10px 0 0;color:#3730a3}
+
+/* ---------- Play with your teacher ---------- */
+.tg-cup{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 12px}
+.tg-team{display:flex;align-items:center;gap:8px;background:#fff;border:3px solid var(--tc);border-radius:18px;padding:8px 12px;font-weight:800}
+.tg-team.turn{box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 30%,transparent);transform:scale(1.04)}
+.tg-team b{font-size:1.6em;color:var(--tc);min-width:2ch;text-align:center}
+.tg-tn{color:var(--tc)}
+.tg-tn .th{display:block;font-size:.75em}
+.tg-pm button{border:0;background:#f1f5f9;border-radius:10px;width:34px;height:34px;font-weight:900;font-size:1.1em;cursor:pointer}
+.tg-set{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:700}
+.tg-msg{font-weight:900;font-size:1.25em;text-align:center;margin:8px 0}
+.tg-buzzers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0}
+.tg-buzz{border:0;border-radius:22px;background:var(--tc);color:#fff;font-weight:900;font-size:1.3em;padding:18px 10px;min-height:84px;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.tg-buzz .th{color:#fff;display:block;font-size:.7em}
+.tg-buzz small{display:block;font-size:.65em;opacity:.9}
+.tg-buzz:disabled{opacity:.35;cursor:default}
+.tg-buzz.hit{opacity:1;outline:5px solid #facc15;transform:scale(1.04)}
+.tg-buzz.small{font-size:1em;min-height:56px;padding:10px 16px}
+.tg-q{background:#fff;border:2px solid var(--line,#e2e8f0);border-radius:20px;padding:16px;margin-top:8px}
+.tg-q .ar-qtext{font-size:1.35em;font-weight:800}
+.tg-wheel-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:760px){.tg-wheel-wrap{grid-template-columns:1fr}}
+.tg-wheel-box{position:relative;text-align:center}
+.tg-wheel{width:min(100%,420px);height:auto;filter:drop-shadow(0 8px 18px rgba(15,23,42,.2))}
+.tg-pointer{font-size:34px;color:#1d2b5a;line-height:1;margin-bottom:-8px;position:relative;z-index:1}
+.tg-chal{background:#fff7ed;border:2px solid #fdba74;border-radius:18px;padding:16px;font-size:1.3em;font-weight:800}
+.tg-chal .th{display:block;font-size:.8em}
+.tg-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.tg-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tg-card{min-height:110px;border:0;border-radius:18px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:800;font-size:1.05em;padding:8px;cursor:pointer}
+.tg-card.up{background:#fff;color:#1d2b5a;border:3px solid #6366f1}
+.tg-card.got{background:#fff;color:#1d2b5a;border:4px solid var(--tc);opacity:.85}
+.tg-card .th{display:block;font-size:.8em}
+.tg-back{font-size:1.6em;opacity:.8}
+.tg-idea{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:12px 16px;border:2px solid var(--line,#e2e8f0)}
+.tg-idea>div{flex:1 1 220px}
+.tg-idea small{display:block;color:#667085;font-weight:800}
+.tg-idea b{font-size:1.2em}
+.tg-idea .th{display:block;font-size:.8em}
+.tg-clock{font-size:1.8em;font-weight:900;color:#b45309;min-width:3ch}
+.tg-pads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+.tg-pad{background:#fff;border:3px solid var(--tc);border-radius:18px;padding:8px}
+.tg-pad b{color:var(--tc)}
+.tg-pad canvas{width:100%;height:auto;display:block;touch-action:none;background:#fff;border-radius:12px;border:1px dashed #cbd5e1;cursor:crosshair}
+.tg-vote{background:#fefce8;border:2px solid #fde047;border-radius:18px;padding:12px;margin-top:12px}

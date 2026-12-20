@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-subject="maths">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="P.6 Maths">
+<meta name="robots" content="noindex, nofollow">
+<title>Thailand Map Game | Maths with T. Roy</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<link rel="stylesheet" href="css/style.css?v=20261217-n2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Sans+Thai:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/worked.css?v=20261213-1">
+<script src="js/season.js?v=4"></script>
+<link rel="stylesheet" href="css/roy.css?v=20261216a11y">
+<link rel="stylesheet" href="css/gallery.css?v=5">
+<link rel="stylesheet" href="/p6-maths/games/games.css?v=20261220g4">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">📐</span>P.6 Maths <span class="by">with T. Roy</span></a>
+  <div id="studentBar"></div>
+</header>
+<main class="ar-page">
+  <div class="backbar no-print"><a class="backbtn" href="arcade.html">⬅ <span>Back to the Arcade</span></a> <a class="backbtn" href="index.html">⬅ <span>Back to all units</span></a></div>
+  <div class="ar-head"><h1>🗺️ Thailand Map Game<span class="th" lang="th" data-en="Thailand Map Game">เกมแผนที่ประเทศไทย</span></h1><button class="ar-th" id="arTh" type="button">🇹🇭 ไทย</button></div>
+  <div class="tm-bars" id="tmModes"></div>
+  <div class="tm-bars" id="tmRegions"></div>
+  <div class="ar-hud" id="tmHud"></div>
+  <div class="tm-wrap"><div class="tm-map" id="tmMap"></div><div class="tm-side ar-box" id="tmPanel" aria-live="polite"></div></div>
+  <p class="footer">Made by T. Roy · 77 provinces, a fact for each one. Points are saved for your teacher.</p>
+</main>
+<script src="js/config.js?v=66"></script>
+<script src="js/common.js?v=20261216a11y"></script>
+<script src="js/diagram.js?v=20261217-n1"></script>
+<script src="js/thai.js?v=66"></script>
+<script src="/p6-maths/games/lang.js?v=20261220g4"></script>
+<script src="/p6-maths/games/answer-check.js?v=20261220g4"></script>
+<script src="js/arcade-data.js?v=20261217-mate2"></script>
+<script src="/p6-maths/games/arcade.js?v=20261220g4"></script>
+<script src="/p6-maths/games/thmap-data.js?v=20261220g4"></script>
+<script src="/p6-maths/games/thmap-zh.js?v=20261220g4"></script>
+<script src="/p6-maths/games/thmap.js?v=20261220g4"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof renderStudentBar === "function") renderStudentBar();
+  if (typeof getStudent === "function" && !getStudent() && typeof askName === "function") askName();
+});
+</script>
+</body>
+</html>
