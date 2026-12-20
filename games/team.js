@@ -32,7 +32,8 @@ const TeamGames = (() => {
   const cup = () => { try { const c = JSON.parse(localStorage.getItem(cupKey())); if (c && c.p) return c; } catch (e) { } return { n: 2, p: [0, 0, 0, 0], turn: 0 }; };
   const saveCup = c => { try { localStorage.setItem(cupKey(), JSON.stringify(c)); } catch (e) { } };
   const team = i => TEAMS[i];
-  const tName = i => T(team(i)[0] + " Team", team(i)[1]);
+  // on a tutoring site the first two sides are the student and Roy (site.players); class sites use team colours
+  const tName = i => SITE.players && SITE.players[i] ? SITE.players[i] : T(team(i)[0] + " Team", team(i)[1]);
   function addPts(i, n) { const c = cup(); c.p[i] = Math.max(0, c.p[i] + n); saveCup(c); bar(); }
   function nextTurn() { const c = cup(); c.turn = (c.turn + 1) % c.n; saveCup(c); bar(); return c.turn; }
 
@@ -63,7 +64,7 @@ const TeamGames = (() => {
   function units() {
     const el = $("tgUnits"); if (!el) return;
     if (GAME === "draw") { el.innerHTML = ""; return; }
-    el.innerHTML = [{ id: "*", label: T("All units", "ทุกหน่วย"), icon: "🌈" }].concat(SITE.units).map(u => `<button class="ar-ubtn ${u.id === UNIT ? "on" : ""}" data-u="${u.id}">${u.icon || ""} ${u.label}</button>`).join("");
+    el.innerHTML = (SITE.units.some(u => u.id === "*") ? [] : [{ id: "*", label: T("All units", "ทุกหน่วย"), icon: "🌈" }]).concat(SITE.units).map(u => `<button class="ar-ubtn ${u.id === UNIT ? "on" : ""}" data-u="${u.id}">${u.icon || ""} ${u.label}</button>`).join("");
     el.querySelectorAll("[data-u]").forEach(b => b.onclick = async () => { await loadUnit(b.dataset.u); units(); show(); });
   }
 

@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-V = "20261220g4"
+V = "20261220g5"
 G = "/p6-maths/games/"
 SHARED_CSS = f'<link rel="stylesheet" href="{G}games.css?v={V}">'
 
