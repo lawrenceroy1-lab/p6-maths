@@ -21,6 +21,17 @@ const GameLang = (() => {
   }
 
   const ZH = {
+    "Accuracy Run": "答题准确度挑战",
+    "Try up to 10 questions with no timer. Beat your own score, then practise any you missed.": "不限时，最多答十题。挑战自己的最好成绩，再练习错题。",
+    "See my score": "查看我的成绩",
+    "Try missed questions": "重练错题",
+    "New round": "新一轮",
+    "Your best on this device": "本设备最高成绩",
+    "No timer. Take your time.": "不限时，可以慢慢想。",
+    "Practice only. No points added.": "仅供练习，不增加积分。",
+    "correct": "答对",
+    "No questions available for this unit.": "本单元暂无题目。",
+    "The seven point games are below. Pick a unit, then a game.": "下方有七个积分游戏。先选单元，再选游戏。",
     // points and buttons
     "this game": "本局", "total": "总分", "Check ✔": "检查", "Hint": "提示", "Show choices": "显示选项", "Show answer": "显示答案",
     "Not yet. Check your spelling and try once more.": "还不对。检查一下拼写，再试一次。", "It starts with": "开头是", "Correct!": "答对了！",
