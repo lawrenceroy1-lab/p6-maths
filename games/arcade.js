@@ -122,7 +122,7 @@ const Arcade = (() => {
     if (a) { S.answered += a; S.gameAnswered += a; }
     st.set("arcadeTotal_" + meKey(), myTotal() + n);
     const best = st.get("arcadeBest_" + meKey(), {});
-    if (!best[MODE.id] || S.game > best[MODE.id]) { best[MODE.id] = S.game; st.set("arcadeBest_" + meKey(), best); }
+    if (MODE.id !== "accuracy" && (!best[MODE.id] || S.game > best[MODE.id])) { best[MODE.id] = S.game; st.set("arcadeBest_" + meKey(), best); }
     const before = rankOf(myTotal() - n).r, after = rankOf(myTotal()).r;
     if (after !== before) { beep("level"); confetti(80); toast(`${after[1]} ${T("New rank: " + after[2] + "!", "ระดับใหม่: " + after[3])}`); }
     if (S.answered >= 10) bank();
@@ -140,6 +140,10 @@ const Arcade = (() => {
 
   function hud(extra) {
     const h = $("arHud"); if (!h) return;
+    if (MODE && MODE.id === "accuracy") {
+      h.innerHTML = `<div class="ar-hud-in">${extra || (MODE.hud ? MODE.hud() : "")}</div>`;
+      return;
+    }
     const { r, next } = rankOf(myTotal());
     const pct = next ? Math.min(100, (myTotal() - r[0]) / (next[0] - r[0]) * 100) : 100;
     h.innerHTML = `<div class="ar-hud-in">
@@ -219,7 +223,7 @@ const Arcade = (() => {
     function end(ok, factor, how, typedWrong) {
       if (finished) return; finished = true;
       if (o.onStop) o.onStop();
-      if (ok) repeatMult([o.repTag ? Object.assign({}, item, { q: o.repTag + ":" + item.q }) : item]); else REP = 1;
+      if (ok && !o.practice) repeatMult([o.repTag ? Object.assign({}, item, { q: o.repTag + ":" + item.q }) : item]); else REP = 1;
       box.querySelectorAll("input,button.ar-btn").forEach(x => x.disabled = true);
       beep(ok ? "right" : "wrong");
       const tips = AnswerCheck.howTo(item.a).map(t => `<li>${T(t[0], t[1])}</li>`).join("");
@@ -569,7 +573,73 @@ const Arcade = (() => {
     }
   };
 
-  const MODES = [Lightning, Treasure, Race, Meteor, Pairs, Master];
+  // One short round, one fresh score. Historic Arcade totals still accumulate separately.
+  const Accuracy = {
+    id: "accuracy", name: "Accuracy Run", e: "🎯", th: "ฝึกตอบให้แม่น",
+    about: ["Try up to 10 questions with no timer. Beat your own score, then practise any you missed.", "ลองทำไม่เกิน 10 ข้อ ไม่จับเวลา ทำคะแนนให้ดีกว่าเดิม แล้วฝึกข้อที่พลาด"],
+    run(box) {
+      const distinct = [...new Map(DATA.items.map(it => [JSON.stringify([plainText(it.q), plainText(it.a)]), it])).values()];
+      const size = Math.min(10, distinct.length);
+      const key = `arcadeAccuracyBest_${JSON.stringify([meKey(), SITE.tag, UNIT, size])}`;
+      let round, cursor, right, missed, review;
+      const copy = {
+        next: () => T("Next question", "ข้อต่อไป"), summary: () => T("See my score", "ดูคะแนนของฉัน"),
+        retry: () => T("Try missed questions", "ลองทำข้อที่พลาด"), another: () => T("New round", "รอบใหม่"),
+        best: () => T("Your best on this device", "คะแนนดีที่สุดบนอุปกรณ์นี้"),
+        untimed: () => T("No timer. Take your time.", "ไม่จับเวลา ค่อย ๆ คิดได้เลย"),
+        review: () => T("Practice only. No points added.", "ฝึกเท่านั้น ไม่เพิ่มคะแนน"),
+      };
+      const button = (row, label, fn, primary) => {
+        const b = document.createElement("button");
+        b.className = "ar-btn " + (primary ? "go" : "soft");
+        b.type = "button"; b.textContent = label;
+        b.onclick = () => { b.disabled = true; fn(); };
+        row.appendChild(b); return b;
+      };
+      const controls = () => {
+        const row = document.createElement("div"); row.className = "ar-row";
+        box.appendChild(row); return row;
+      };
+      this.hud = () => round ? `<span class="ar-chip big">🎯 ${right} / ${round.length} ${T("correct", "ข้อถูก")}</span>` : "";
+      const begin = (items, isReview = false) => {
+        round = items; cursor = 0; right = 0; missed = []; review = isReview;
+        hud(); ask();
+      };
+      const fresh = () => begin(mix(distinct).slice(0, size));
+      const finish = () => {
+        const prior = Number(st.get(key, -1));
+        const best = Math.max(right, Number.isFinite(prior) ? prior : -1);
+        if (!review) { bank(); st.set(key, best); }
+        box.innerHTML = `<div class="ar-q center">
+          <div class="ar-big" role="status">🎯 ${right} / ${round.length}</div>
+          <p>${review ? copy.review() : copy.best() + ` · <b>${best} / ${size}</b>`}</p>
+          </div>`;
+        const row = controls();
+        if (missed.length) button(row, copy.retry(), () => begin(missed.slice(), true), true);
+        button(row, copy.another(), fresh, !missed.length);
+        if (row.firstElementChild) row.firstElementChild.focus();
+      };
+      const ask = () => {
+        const item = round[cursor];
+        askCard(box, item, {
+          noHint: true, noChoices: true, tries: 1, practice: review,
+          top: `<p class="ar-qnum">${cursor + 1} / ${round.length} · ${review ? copy.review() : copy.untimed()}</p>`,
+          gain: review ? undefined : () => 100,
+          done: r => {
+            if (r.ok) { right++; if (!review) addPoints(100); }
+            else { missed.push(item); if (!review) noAnswer(); }
+            hud();
+            const last = cursor + 1 === round.length;
+            button(controls(), last ? copy.summary() : copy.next(), () => { cursor++; if (last) finish(); else ask(); }, true).focus();
+          }
+        });
+      };
+      if (size) fresh();
+      else box.innerHTML = `<div class="ar-q">${T("No questions available for this unit.", "หน่วยนี้ยังไม่มีคำถาม")}</div>`;
+    }
+  };
+
+  const MODES = [Accuracy, Lightning, Treasure, Race, Meteor, Pairs, Master];
 
   // ---------- pages: pick a unit, pick a game ----------
   function lobby() {
