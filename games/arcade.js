@@ -301,7 +301,7 @@ const Arcade = (() => {
               const g = box.querySelector(".ar-fb.good b"); if (g) g.textContent = "+" + fmt(gained);
               if (streak > 1) { const fb = box.querySelector(".ar-fb.good"); if (fb) fb.insertAdjacentHTML("beforeend", ` <span class="ar-streak">🔥 ${streak} ${T("in a row", "ติดกัน")}</span>`); }
               if (streak % 5 === 0) confetti(40);
-              roundPts += gained; addPoints(gained);
+              roundPts += addPoints(gained);
             } else { streak = 0; noAnswer(); }
             inRound++;
             if (inRound >= 10) nextBtn(box, T(`See round ${round} 🏁`, `ดูผลรอบ ${round}`), roundEnd);
