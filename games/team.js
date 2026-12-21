@@ -71,7 +71,7 @@ const TeamGames = (() => {
   // a question with big coloured choices; the teacher taps what the team says
   function qCard(item, onPick, opts) {
     opts = opts || {};
-    const order = mix(item.opts.map((h, k) => ({ h, ok: k === 0 })));
+    const order = opts.order || mix(item.opts.map((h, k) => ({ h, ok: k === 0 })));
     const out = opts.out || [];
     return { html: `<div class="tg-q"><div class="ar-qtext">${item.q}</div>${item.fig || ""}
         <div class="ar-opts tg-opts">${order.map((x, k) => `<button class="ar-opt c${k}" data-k="${k}" ${out.includes(k) ? "disabled" : ""}><b>${"ABCD"[k] || k + 1}</b><span>${x.h}</span></button>`).join("")}</div></div>`,
@@ -84,8 +84,9 @@ const TeamGames = (() => {
   function buzz() {
     const v = $("tgView"); if (!ITEMS.length) { v.innerHTML = noQs(); return; }
     const c = cup(), item = nextQ(); let who = -1, out = [], wrongs = [], done = false, open = false;
+    const order = mix(item.opts.map((h, k) => ({ h, ok: k === 0 })));
     const paint = () => {
-      const card = qCard(item, pick, { out: wrongs });
+      const card = qCard(item, pick, { out: wrongs, order });
       v.innerHTML = `<div id="tgMsg" class="tg-msg">${!open ? T("Get ready…", "เตรียมตัว…") : who >= 0 && !done ? "🔔 " + tName(who) : ""}</div>
         ${open ? card.html : ""}<div id="tgFb"></div>
         <div class="tg-buzzers">${Array.from({ length: c.n }, (_, i) => `<button class="tg-buzz ${who === i ? "hit" : ""}" style="--tc:${team(i)[2]}" data-i="${i}" ${!open || done || who >= 0 || out.includes(i) ? "disabled" : ""}><span class="tg-key">${i + 1}</span> 🔔 ${tName(i)}</button>`).join("")}</div>
