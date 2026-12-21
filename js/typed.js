@@ -72,12 +72,8 @@ const TypedQ = (() => {
       <input id="tqIn" class="tq-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${e_(typeof val === "string" ? val : "")}">
       <p class="tq-pts">${T("Capitals don't matter. Small spelling slips are OK. Units are optional.", "ตัวพิมพ์ใหญ่เล็กไม่สำคัญ สะกดผิดเล็กน้อยได้ ไม่ต้องใส่หน่วยก็ได้")}</p></div>`;
   }
-  // Practice points also count toward the same points total as the Game Arcade.
-  function addPoints(n) {
-    if (!n) return;
-    const s = (typeof getStudent === "function") ? getStudent() : null;
-    const key = "arcadeTotal_" + (s ? `${String(s.name).toLowerCase()}|${s.cls}` : "guest");
-    st.set(key, st.get(key, 0) + n);
-  }
+  // Practice points are learning points (21 Dec 2026). They are kept apart from game points, so they no longer
+  // go into the Game Arcade total. The fair learning points come from FairPoints (best points per question).
+  function addPoints(n) { return n; }
   return { ok, check, box, wire, testBox, addPoints, POINTS };
 })();

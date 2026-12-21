@@ -111,7 +111,7 @@ async function Practice() {
       else if (j === k) b.classList.add("wrong");
       else b.classList.add("dim");
     });
-    if (!review) { picks[i] = k; if (ok) right++; else wrong.push(round[i]); const p = typedI[i] ? typedI[i].pts : ok ? TypedQ.POINTS.choices : 0; pts += p; if (typeof TypedQ !== "undefined") TypedQ.addPoints(p); }
+    if (!review) { picks[i] = k; if (ok) right++; else wrong.push(round[i]); const p = typedI[i] ? typedI[i].pts : ok ? TypedQ.POINTS.choices : 0; pts += p; if (typeof TypedQ !== "undefined") TypedQ.addPoints(p); if (typeof FairPoints !== "undefined") FairPoints.mastery((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), q.id, p); }   // fair learning points: best per question
     if (!review) { const f = new Set(store.get(fixKey, [])); if (ok) f.delete(q.id); else f.add(q.id); store.set(fixKey, [...f]); }
     const seen = new Set(store.get(seenKey, []));
     seen.add(q.id);
@@ -134,7 +134,10 @@ async function Practice() {
   }
 
   function end() {
-    try { saveScore({ unit: TEST_UNIT(), section: "Whole unit", activity: "Practice", score: right, total: round.length, time: Math.round((Date.now() - t0p) / 1000) }); } catch (e) { }
+    try {   // fair learning points (21 Dec 2026): the row carries the best points on each question of this unit's bank, so repeats never add
+      saveScore(typeof FairPoints !== "undefined" ? FairPoints.masteryRow((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), bank.map(x => x.id), { time: Math.round((Date.now() - t0p) / 1000) })
+        : { unit: TEST_UNIT(), section: "Whole unit", activity: "Practice", score: right, total: round.length, time: Math.round((Date.now() - t0p) / 1000) });
+    } catch (e) { }
     const msg = right === round.length ? "Perfect! 🌟" : right >= round.length * 0.7 ? "Great work! 🎉" : "Good practice! Keep going 💪";
     view().innerHTML = `<div class="panel">${unitHead("✏️ Practice")}
       <div class="bigscore">${right} / ${round.length}</div><p style="text-align:center;font-weight:900;font-size:1.2em">⭐ ${pts} ${U("points", "คะแนน")}</p><p style="text-align:center;font-weight:800">${msg}</p>

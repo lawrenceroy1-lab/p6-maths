@@ -45,7 +45,9 @@
     S.pts = 0; S.answered = 0; S.t0 = Date.now();
   }
   function add(n, counted) {
-    n = Math.max(0, Math.round(n)); S.pts += n; S.game += n;
+    n = Math.max(0, Math.round(n));
+    if (typeof FairPoints !== "undefined") n = FairPoints.gameAward(n, counted ? 1 : 0);   // fair daily limit (21 Dec 2026)
+    S.pts += n; S.game += n;
     st.set("arcadeTotal_" + meKey(), st.get("arcadeTotal_" + meKey(), 0) + n);
     const best = st.get("arcadeBest_" + meKey(), {});
     if (!best.thmap || S.game > best.thmap) { best.thmap = S.game; st.set("arcadeBest_" + meKey(), best); }

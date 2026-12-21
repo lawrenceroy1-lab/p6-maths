@@ -99,6 +99,10 @@ const Arcade = (() => {
     const fb = document.querySelector(".ar-fb.good");
     if (fb && !fb.querySelector(".ar-rep")) fb.insertAdjacentHTML("beforeend", ` <span class="ar-streak ar-rep">🔁 ${T("Seen before: small points", "เคยตอบข้อนี้แล้ว: ได้คะแนนน้อย")}</span>`);
   }
+  function capNote() {
+    const fb = document.querySelector(".ar-fb.good");
+    if (fb && !fb.querySelector(".ar-cap")) fb.insertAdjacentHTML("beforeend", ` <span class="ar-streak ar-cap">📅 ${T("Today's 1,000 full points are done: 1 point a right answer now. Keep playing!", "ครบ 1,000 คะแนนเต็มของวันนี้แล้ว ตอนนี้ตอบถูกได้ข้อละ 1 คะแนน เล่นต่อได้เลย!")}</span>`);
+  }
   const S = { pts: 0, answered: 0, t0: 0, game: 0, gameAnswered: 0 };   // pts/answered = not yet saved; game = this game so far
 
   function bank() {
@@ -118,6 +122,15 @@ const Arcade = (() => {
     }
     if (a) REP = 1;
     n = Math.max(0, Math.min(Math.round(n) || 0, a ? PER_ANSWER_MAX * a : BONUS_MAX));
+    if (typeof FairPoints !== "undefined") {        // fair daily limit (21 Dec 2026): 1,000 a day in full, then 1 a right answer
+      const g = FairPoints.gameAward(n, a);
+      if (g < n && a) {
+        capNote();
+        const shown = document.querySelector(".ar-fb.good b"); if (shown) shown.textContent = "+" + fmt(g);
+        const met = document.querySelector("#arMet b"); if (met) met.textContent = "+" + fmt(g);
+      }
+      n = g;
+    }
     S.pts += n; S.game += n;
     if (a) { S.answered += a; S.gameAnswered += a; }
     st.set("arcadeTotal_" + meKey(), myTotal() + n);

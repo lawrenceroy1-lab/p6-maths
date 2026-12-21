@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-V = "20261220g9"
+V = "20261221fair"
 G = "/p6-maths/games/"
 SHARED_CSS = f'<link rel="stylesheet" href="{G}games.css?v={V}">'
 
@@ -35,7 +35,7 @@ def page(head, header, adapters, title, main, page_scripts, init):
     head = re.sub(r"<title>[^<]*\|", f"<title>{title} |", head)
     pre = [s for s in adapters if "arcade-data" not in s]
     data = [s for s in adapters if "arcade-data" in s]
-    lines = [f'<script src="{s}"></script>' for s in pre] + [sc("lang.js"), sc("answer-check.js")] + \
+    lines = [f'<script src="{s}"></script>' for s in pre] + [sc("lang.js"), sc("fair.js"), sc("answer-check.js")] + \
             [f'<script src="{s}"></script>' for s in data] + [sc(p) for p in page_scripts]
     return f"""{head}{SHARED_CSS}
 </head>

@@ -64,11 +64,20 @@ function draw(all, lists) {
   const gClass = classes.map(c => { const g = games.filter(r => r.cls === c); const by = {}; SUBJ.forEach(x => by[x] = 0); g.forEach(r => by[subjOf(r)] += r.score || 0);
     return { c, total: g.reduce((a, r) => a + (r.score || 0), 0), answers: g.reduce((a, r) => a + (r.total || 0), 0), players: new Set(g.map(r => r.name)).size, by }; });
   const gPeople = new Map(); games.forEach(r => { const k = r.cls + "|" + r.name; const p = gPeople.get(k) || { name: r.name, cls: r.cls, pts: 0, ans: 0, last: r.d }; p.pts += r.score || 0; p.ans += r.total || 0; if (r.d > p.last) p.last = r.d; gPeople.set(k, p); });
+  // Fair counting (21 Dec 2026): the same rules as the leaderboard (1,000 a day in full, then 1 a right answer).
+  if (typeof FairPoints !== "undefined") {
+    const fair = FairPoints.games(rows);
+    gPeople.forEach(p => { const f = fair[`${String(p.name).trim().toLowerCase()}|${p.cls}`]; if (f) p.pts = f.all; });
+    gClass.forEach(x => {
+      x.total = Object.values(fair).filter(f => f.cls === x.c).reduce((a, f) => a + f.all, 0);
+      SUBJ.forEach(sj => { x.by[sj] = Object.values(FairPoints.games(rows, { subject: sj })).filter(f => f.cls === x.c).reduce((a, f) => a + f.all, 0); });
+    });
+  }
   const gTop = [...gPeople.values()].sort((a, b) => b.pts - a.pts).slice(0, 15);
   const gModes = new Map(); games.forEach(r => { const k = subjOf(r) + " · " + r.activity.replace(/^Game: /, ""); const m = gModes.get(k) || { k, n: 0, ans: 0 }; m.n++; m.ans += r.total || 0; gModes.set(k, m); });
   const nf = n => Number(n || 0).toLocaleString("en-US");
   const gameHtml = `<div class="panel" style="margin-top:14px"><h2>🎮 Games leaderboard (all sites)</h2>
-      <p class="small">Points pupils earned in the Game Arcade on the Maths, English, Health and Arts sites. Typed answers earn the most. About 100 points the first time a question is right, about 10 when it comes again. Game points are kept apart from the 📚 Academic leaderboard (Unit Tests).</p>
+      <p class="small">Points pupils earned in the Game Arcade on the Maths, English, Health and Arts sites. Typed answers earn the most. About 100 points the first time a question is right, about 10 when it comes again, and only 1,000 a day count in full (then 1 a right answer). All time here; the 🏅 Leaderboards page has This week. Game points are kept apart from the 📚 Academic leaderboard.</p>
       <div class="statrow">${gClass.map(x => `<div class="stat"><b>${nf(x.total)}</b><br><span class="small">Class ${x.c} · ${x.players} players · ${nf(x.answers)} answers</span></div>`).join("")}</div>
       ${tbl(["Class", ...SUBJ], gClass.map(x => `<tr><td>${x.c}</td>${SUBJ.map(s => `<td>${nf(x.by[s])}</td>`).join("")}</tr>`))}
       <h3>Top players (games)</h3>
