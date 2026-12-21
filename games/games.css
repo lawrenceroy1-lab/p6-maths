@@ -29,6 +29,7 @@
 .ar-mode .th { color: inherit; opacity: .9; }
 .ar-me-e { font-size: 2.2em; line-height: 1; }
 .ar-best { position: absolute; top: 12px; right: 12px; background: rgba(255, 255, 255, .22); border-radius: 980px; padding: 4px 10px; font-weight: 800; font-size: .85em; }
+.m-accuracy { background: linear-gradient(135deg, #087569, #164e63); }
 .m-lightning { background: linear-gradient(135deg, #2f80ed, #1d4ed8); }
 .m-treasure { background: linear-gradient(135deg, #d97706, #b45309); }
 .m-race { background: linear-gradient(135deg, #7c4dff, #5b21b6); }
