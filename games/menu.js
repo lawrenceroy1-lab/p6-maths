@@ -22,7 +22,7 @@ const GameMenu = (() => {
       <section class="gm-group solo"><h2>🙋 ${T("Play on your own", "เล่นคนเดียว")}</h2>
         <p class="ar-small">${T("Points games you play by yourself. Type answers for full points.", "เกมสะสมคะแนนเล่นคนเดียว พิมพ์คำตอบเพื่อได้คะแนนเต็ม")}</p>
         <div class="gm-tiles">${ON_YOUR_OWN.map(tile).join("")}</div>
-        <p class="gm-more">⬇️ ${T("The six point games are below. Pick a unit, then a game.", "เกมสะสมคะแนนอีก 6 เกมอยู่ด้านล่าง เลือกหน่วยแล้วเลือกเกม")}</p></section>`;
+        <p class="gm-more">⬇️ ${T("The seven point games are below. Pick a unit, then a game.", "เกมสะสมคะแนนอีก 7 เกมอยู่ด้านล่าง เลือกหน่วยแล้วเลือกเกม")}</p></section>`;
   }
   document.addEventListener("DOMContentLoaded", render);
   document.addEventListener("gamelang", render);
