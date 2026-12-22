@@ -237,7 +237,7 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
       ${A ? `<div class="fp-box"><small>📚 ${W("Learning points this week", "คะแนนการเรียนสัปดาห์นี้", "本周学习分")}</small><b>${fmt(A.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(A.all)}</small></div>` : ""}
       <div class="fp-box"><small>🎮 ${W("Game points this week", "คะแนนเกมสัปดาห์นี้", "本周游戏分")}</small><b>${fmt(g.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(g.all)}</small></div>
       <div class="fp-box"><small>📅 ${W("Today's full game points", "คะแนนเกมเต็มวันนี้", "今天的全额游戏分")}</small><b>${fmt(Math.min(g.today, RULES.DAY_FULL))} / 1,000</b><div class="fp-bar"><i style="width:${pct}%"></i></div></div>
-    </div><p class="fp-note">${W("Points on this device. A new week starts every Monday.", "คะแนนในเครื่องนี้ สัปดาห์ใหม่เริ่มทุกวันจันทร์", "这是本设备上的分数。每个星期一开始新的一周。")}</p></div>`;
+    </div><p class="fp-note">${W("Saved on this device only, so another phone or computer shows its own points. The class leaderboard comes from the shared score sheet. A new week starts every Monday.", "เก็บไว้ในเครื่องนี้เท่านั้น เครื่องอื่นจะแสดงคะแนนของเครื่องนั้นเอง กระดานคะแนนของห้องคิดจากตารางคะแนนรวมของครู สัปดาห์ใหม่เริ่มทุกวันจันทร์", "只保存在这台设备上，别的手机或电脑会显示它自己的分数。班级排行榜来自老师的共享成绩表。每个星期一开始新的一周。")}</p></div>`;
   }
 
   // ---------- the teacher's leaderboard (school sites) ----------
@@ -282,7 +282,7 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
         `<p class="fp-note">${S.b === "games"
           ? "Game points: about 100 for a new right answer, about 10 for a repeat. Only 1,000 a day count in full, then 1 a right answer. Never added to learning points."
           : "Learning points: 10 for each question the first time it is right, best try only for quizzes, Unit Tests up to 200 each. Repeats never add. Never mixed with game points."}
-          ${S.per === "all" ? "" : " Every Monday the week starts again at 0."}</p>` +
+          ${S.per === "all" ? "" : " Every Monday the week starts again at 0."} Worked out from the shared score sheet, so it counts every device.</p>` +
         (pupil ? "" : `<details class="fp-how"><summary>⭐ How points work (show the class)</summary>${explain(false)}</details>`);
       el.querySelectorAll("#fpB button").forEach(b => b.onclick = () => { S.b = b.dataset.v; render(); });
       el.querySelectorAll("#fpP button").forEach(b => b.onclick = () => { S.per = b.dataset.v; render(); });
