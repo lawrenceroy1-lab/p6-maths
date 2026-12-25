@@ -123,9 +123,9 @@ function go() {
 // The left menu lists the module the way the book goes: every Learn card with its page, then the
 // exercises page by page (each part a small chip, opening its step-by-step answer), then practise and play.
 // A bar above the lesson shows the page and "Step x of y", with Back and Next in book order.
-const enOnly = h => plain(String(h || "").split('<span class="th"')[0]);   // the English part (Thai lines are added in a span)
-const qChip = (l, k) => { const m = enOnly(l).match(/\(([^)]+)\)\s*$/); return m ? m[1] : String(k + 1); };
-const qBase = l => enOnly(l).replace(/\s*\([^)]*\)\s*$/, "");
+const bpEn = h => plain(String(h || "").split('<span class="th"')[0]);   // the English part (Thai lines are added in a span)
+const qChip = (l, k) => { const m = bpEn(l).match(/\(([^)]+)\)\s*$/); return m ? m[1] : String(k + 1); };
+const qBase = l => bpEn(l).replace(/\s*\([^)]*\)\s*$/, "");
 function bookSteps(sec) {
   return [...(sec.learn || []).map((c, i) => ({ a: "learn", i, p: c.page })), ...(sec.questions || []).map((q, i) => ({ a: "guided", i, p: q.page }))];
 }
@@ -133,10 +133,10 @@ function bookPath(sec, secId, seen) {
   const L = sec.learn || [], Q = sec.questions || [];
   const range = arr => { const ps = arr.map(x => x.page).filter(Boolean); if (!ps.length) return ""; const a = Math.min(...ps), b = Math.max(...ps); return a === b ? `p.${a}` : `p.${a} to ${b}`; };
   const on = (a, i) => !mode && act === a && cardIdx === i ? " on" : "";
-  const learn = L.map((c, i) => `<button class="bp-item${on("learn", i)}" data-bp="learn" data-c="${i}"><span class="bp-n">${i + 1}</span><span class="bp-t">${esc(short(enOnly(c.title), 42))}</span>${c.page ? `<span class="bp-p">p.${c.page}</span>` : ""}</button>`).join("");
+  const learn = L.map((c, i) => `<button class="bp-item${on("learn", i)}" data-bp="learn" data-c="${i}"><span class="bp-n">${i + 1}</span><span class="bp-t">${esc(short(bpEn(c.title), 42))}</span>${c.page ? `<span class="bp-p">p.${c.page}</span>` : ""}</button>`).join("");
   const rows = [];
   Q.forEach((q, i) => { const key = (q.page || "") + "|" + qBase(q.label); let r = rows.find(x => x.key === key); if (!r) { r = { key, page: q.page, name: qBase(q.label) || "Exercise", items: [] }; rows.push(r); } r.items.push(i); });
-  const ex = rows.map(r => `<div class="bp-ex${r.items.some(i => on("guided", i)) ? " on" : ""}"><button class="bp-item" data-bp="guided" data-c="${r.items[0]}"><span class="bp-t">${esc(r.name)}</span>${r.page ? `<span class="bp-p">p.${r.page}</span>` : ""}</button>${r.items.length > 1 ? `<div class="bp-chips">${r.items.map((i, k) => `<button class="bp-chip${on("guided", i)}" data-bp="guided" data-c="${i}" aria-label="${esc(enOnly(Q[i].label))}">${esc(qChip(Q[i].label, k))}</button>`).join("")}</div>` : ""}</div>`).join("");
+  const ex = rows.map(r => `<div class="bp-ex${r.items.some(i => on("guided", i)) ? " on" : ""}"><button class="bp-item" data-bp="guided" data-c="${r.items[0]}"><span class="bp-t">${esc(r.name)}</span>${r.page ? `<span class="bp-p">p.${r.page}</span>` : ""}</button>${r.items.length > 1 ? `<div class="bp-chips">${r.items.map((i, k) => `<button class="bp-chip${on("guided", i)}" data-bp="guided" data-c="${i}" aria-label="${esc(bpEn(Q[i].label))}">${esc(qChip(Q[i].label, k))}</button>`).join("")}</div>` : ""}</div>`).join("");
   const games = ACTS.filter(a => !["learn", "guided"].includes(a.id) && (a.id !== "battle" || isTeacher()) && (a.id !== "explore" || !!EXTRA[secId])).map(a =>
     `<button class="act ${!mode && a.id === act ? "on" : ""} ${seen.has(secId + ":" + a.id) ? "seen" : ""}" data-a="${a.id}"><span class="e">${a.e}</span>${U(a.name, a.th)}</button>`).join("");
   const gOpen = { learn: act === "learn", ex: act === "guided", play: !["learn", "guided"].includes(act) };
