@@ -402,4 +402,5 @@ html[data-page="home"] .r-home > .r-sec { margin: 22px 4px 10px !important; }
 .bp-single::after { content: "›"; transform: none !important; }
 .bp-single.on, .bp-group:has(.bp-item.on) { box-shadow: 0 0 0 2px rgba(233,196,106,.7); }
 .bp-h .e { font-size: 1.15em; }
-.bp-single .th, .bp-group .bp-h .th { display: inline; }
+.bp-h .th { display: none !important; }   /* the heading stays on one line in the narrow side; Thai is in the lesson itself */
+.bp-h small { white-space: nowrap; }
