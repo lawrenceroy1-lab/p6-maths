@@ -343,6 +343,7 @@ async function flushScores() {
       // again next time; the leaderboards and reports count an exact duplicate row once, so nothing is lost or doubled.
       const left = store.get("scoreQueue", []), key = JSON.stringify(row0), at = left.findIndex(x => JSON.stringify(x) === key);
       if (at >= 0) { left.splice(at, 1); store.set("scoreQueue", left); }
+      if (at < 0 || JSON.stringify(store.get("scoreQueue", [])[0]) === key) break;   // storage full or blocked: stop, try later
     }
   } finally { flushing = false; }
 }

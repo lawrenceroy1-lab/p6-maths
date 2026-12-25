@@ -168,12 +168,11 @@ const FairPoints = (() => {
     const own = st().get(histKey(), []) || [], old = (st().get("scoreHistory", []) || []).filter(r => sameMe(r) && !isGame(r));
     return old.concat(own);
   }
-  // Long histories: keep every item's best row (all that the points need) plus the newest 500 rows.
+  // Long histories: keep every row that raised an item's best (all that the points need) plus the newest 500 rows.
   function keep(rows) {
     if (rows.length <= 2000) return rows;
-    const best = {};
-    rows.forEach((r, n) => { if (!isAcademic(r)) return; const k = keyOf(r) + "#" + itemOf(r), p = academicPoints(r); if (!best[k] || p > best[k].p) best[k] = { p, n }; });
-    const want = new Set(Object.values(best).map(x => x.n));
+    const run = {}, want = new Set();   // every row that raised an item's best, so "this week" stays right too
+    rows.forEach((r, n) => { if (!isAcademic(r)) return; const k = keyOf(r) + "#" + itemOf(r), p = academicPoints(r); if (p > (run[k] || 0)) { run[k] = p; want.add(n); } });
     return rows.filter((r, n) => want.has(n) || n >= rows.length - 500);
   }
   function myGames() {
