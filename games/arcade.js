@@ -670,7 +670,7 @@ const Arcade = (() => {
         <h2 class="ar-h">${e_(DATA.title)}</h2>
         <p class="ar-small">${DATA.items.length} ${T("questions", "คำถาม")} · ${typeN} ${T("to type", "ข้อพิมพ์ตอบ")} · ${DATA.pairs.length} ${T("pairs", "คู่")}</p>
         <p class="ar-rule">⌨️ ${T("Type your answers to earn full points. Capitals and small spelling slips don't matter. Units are optional.", "พิมพ์คำตอบเพื่อได้คะแนนเต็ม ตัวพิมพ์ใหญ่เล็กและสะกดผิดนิดหน่อยไม่เป็นไร ไม่ต้องใส่หน่วยก็ได้")}</p>
-        <div class="ar-modes">${MODES.map(m => `<div class="ar-item"><button class="ar-mode m-${m.id}" data-m="${m.id}"><span class="ar-me-e" aria-hidden="true">${m.e}</span><b>${T(m.name, m.th)}</b></button><p class="ar-about">${T(m.about[0], m.about[1])}${best[m.id] ? ` <span class="ar-best">🏅 ${fmt(best[m.id])}</span>` : ""}</p></div>`).join("")}</div>
+        <div class="ar-modes">${MODES.map(m => `<div class="ar-item m-${m.id}"><div class="gm-top"><span class="gm-ic" aria-hidden="true">${m.e}</span><b>${T(m.name, m.th)}</b>${best[m.id] ? `<span class="ar-best">🏅 ${fmt(best[m.id])}</span>` : ""}</div><p class="ar-about">${T(m.about[0], m.about[1])}</p><button class="ar-mode" data-m="${m.id}">▶ ${T("Play", "เล่น")}</button></div>`).join("")}</div>
       </div>`;
     ROOT.querySelectorAll(".ar-mode").forEach(b => b.onclick = () => play(MODES.find(m => m.id === b.dataset.m)));
     $("arSnd").onclick = () => { st.set("arcadeSound", !st.get("arcadeSound", true)); lobby(); };

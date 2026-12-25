@@ -15,7 +15,7 @@ const GameMenu = (() => {
   ];
   // Small coloured button (icon + name) with a short line about the game under it (25 Dec 2026, Lawrence)
   const COL = { "team.html?g=buzz": "#c2410c", "team.html?g=wheel": "#1d4ed8", "team.html?g=memory": "#7c3aed", "team.html?g=draw": "#0f766e", "hero.html": "#be123c", "thailand.html": "#047857" };
-  const tile = g => `<div class="gm-item"><a class="gm-btn" style="--g:${COL[g.href] || "#1d3270"}" href="${g.href}"><span class="gm-e" aria-hidden="true">${g.e}</span><b>${T(g.en, g.th)}</b></a><p class="gm-about">${T(g.about[0], g.about[1])}</p></div>`;
+  const tile = g => `<div class="gm-item" style="--g:${COL[g.href] || "#1d3270"}"><div class="gm-top"><span class="gm-ic" aria-hidden="true">${g.e}</span><b>${T(g.en, g.th)}</b></div><p class="gm-about">${T(g.about[0], g.about[1])}</p><a class="gm-btn" href="${g.href}">▶ ${T("Play", "เล่น")}</a></div>`;
   function render() {
     const el = document.getElementById("gmMenu"); if (!el) return;
     el.innerHTML = `<section class="gm-group teach"><h2>👩‍🏫 ${T("Play with your teacher", "เล่นกับครู")}</h2>
