@@ -1,0 +1,898 @@
+{
+"unit": "08",
+"questions": [
+{
+"sec": "8-1",
+"qi": 0,
+"label": "Do and Learn (a)",
+"page": 51,
+"steps": [
+null,
+null,
+{
+"a0": "triangular pyramid",
+"wr": [
+"cone",
+"triangular prism",
+"prism"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "8-1",
+"qi": 1,
+"label": "Do and Learn (b)",
+"page": 51,
+"steps": [
+null,
+null,
+{
+"a0": "cylinder",
+"wr": [
+"prism",
+"triangular prism",
+"cone"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "8-1",
+"qi": 2,
+"label": "Do and Learn (c)",
+"page": 51,
+"steps": [
+null,
+null,
+{
+"a0": "sphere",
+"wr": [
+"square pyramid",
+"cube",
+"pyramid"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "8-1",
+"qi": 3,
+"label": "Exercise 1 (a)",
+"page": 52,
+"steps": [
+null,
+null,
+{
+"a0": "prism",
+"wr": [
+"square pyramid",
+"cube",
+"triangular pyramid"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "prism",
+"wr": [
+"square pyramid",
+"cube",
+"triangular pyramid"
+],
+"line": "?",
+"dup": true
+}
+},
+{
+"sec": "8-1",
+"qi": 4,
+"label": "Exercise 1 (b)",
+"page": 52,
+"steps": [
+null,
+null,
+{
+"a0": "sphere",
+"wr": [
+"triangular prism",
+"cone",
+"cube"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "sphere",
+"wr": [
+"triangular prism",
+"cone",
+"cube"
+],
+"line": "?"
+}
+},
+{
+"sec": "8-1",
+"qi": 5,
+"label": "Exercise 1 (c)",
+"page": 52,
+"steps": [
+null,
+null,
+{
+"a0": "cone",
+"wr": [
+"triangular pyramid",
+"cuboid",
+"prism"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "cone",
+"wr": [
+"triangular pyramid",
+"cuboid",
+"prism"
+],
+"line": "?",
+"dup": true
+}
+},
+{
+"sec": "8-1",
+"qi": 6,
+"label": "Exercise 1 (d)",
+"page": 52,
+"steps": [
+null,
+null,
+{
+"a0": "cylinder",
+"wr": [
+"triangular prism",
+"sphere",
+"triangular pyramid"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "cylinder",
+"wr": [
+"triangular prism",
+"sphere",
+"triangular pyramid"
+],
+"line": "?"
+}
+},
+{
+"sec": "8-1",
+"qi": 7,
+"label": "Exercise 1 (e)",
+"page": 52,
+"steps": [
+null,
+null,
+{
+"a0": "cylinder",
+"wr": [
+"triangular prism",
+"sphere",
+"cone"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "cylinder",
+"wr": [
+"triangular prism",
+"sphere",
+"cone"
+],
+"line": "?"
+}
+},
+{
+"sec": "8-1",
+"qi": 8,
+"label": "Exercise 1 (f)",
+"page": 52,
+"steps": [
+null,
+null,
+{
+"a0": "pyramid",
+"wr": [
+"cuboid",
+"square pyramid",
+"sphere"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "pyramid",
+"wr": [
+"cuboid",
+"square pyramid",
+"sphere"
+],
+"line": "?"
+}
+},
+{
+"sec": "8-1",
+"qi": 9,
+"label": "Exercise 2 (a)",
+"page": 53,
+"steps": [
+null,
+{
+"a0": "compass",
+"wr": [
+"protractor",
+"set square",
+"ruler"
+],
+"at": "b"
+},
+null,
+null
+],
+"final": null
+},
+{
+"sec": "8-1",
+"qi": 10,
+"label": "Exercise 2 (b)",
+"page": 53,
+"steps": [
+null,
+null,
+null,
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+null
+],
+"final": null
+},
+{
+"sec": "8-1",
+"qi": 11,
+"label": "Exercise 2 (c)",
+"page": 53,
+"steps": [
+null,
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"protractor",
+"set square"
+],
+"at": "b"
+},
+null,
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+null
+],
+"final": null
+},
+{
+"sec": "8-1",
+"qi": 12,
+"label": "Exercise 2 (d)",
+"page": 53,
+"steps": [
+null,
+null,
+null,
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+null
+],
+"final": null
+},
+{
+"sec": "8-1",
+"qi": 13,
+"label": "Exercise 2 (e)",
+"page": 53,
+"steps": [
+null,
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"set square",
+"compass"
+],
+"at": "b"
+},
+null,
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+null
+],
+"final": null
+},
+{
+"sec": "8-1",
+"qi": 14,
+"label": "Exercise 2 (f)",
+"page": 53,
+"steps": [
+null,
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"protractor",
+"set square"
+],
+"at": "b"
+},
+null,
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 0,
+"label": "Do and Learn 1",
+"page": 60,
+"steps": [
+null,
+null,
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 1,
+"label": "Do and Learn 2",
+"page": 60,
+"steps": [
+null,
+null,
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 2,
+"label": "Do and Learn 3 (a)",
+"page": 60,
+"steps": [
+null,
+null,
+{
+"a0": "pyramid",
+"wr": [
+"cone",
+"cylinder",
+"sphere"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 3,
+"label": "Do and Learn 3 (b)",
+"page": 60,
+"steps": [
+null,
+null,
+{
+"a0": "cone",
+"wr": [
+"prism",
+"cylinder",
+"cube"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 4,
+"label": "Do and Learn 3 (c)",
+"page": 60,
+"steps": [
+null,
+null,
+{
+"a0": "cylinder",
+"wr": [
+"cube",
+"cuboid",
+"triangular prism"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 5,
+"label": "Do and Learn 3 (d)",
+"page": 60,
+"steps": [
+null,
+null,
+{
+"a0": "prism",
+"wr": [
+"cone",
+"triangular pyramid",
+"square pyramid"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 6,
+"label": "Exercise 1 (a)",
+"page": 61,
+"steps": [
+null,
+{
+"a0": "1",
+"wr": [
+"3",
+"10",
+"2"
+],
+"at": "b"
+},
+{
+"a0": "2",
+"wr": [
+"20",
+"4",
+"1"
+],
+"at": "b"
+},
+{
+"a0": "3",
+"wr": [
+"2",
+"30",
+"4"
+],
+"at": "b"
+},
+{
+"a0": "4",
+"wr": [
+"6",
+"3",
+"5"
+],
+"at": "b"
+},
+{
+"a0": "5",
+"wr": [
+"4",
+"50",
+"6"
+],
+"at": "b"
+},
+{
+"a0": "6",
+"wr": [
+"3",
+"7",
+"8"
+],
+"at": "b"
+},
+null
+],
+"final": {
+"a0": "6",
+"wr": [
+"3",
+"7",
+"8"
+],
+"line": "Nets 1, 2, 4, 5 and ? (not net 3)",
+"dup": true
+}
+},
+{
+"sec": "8-2",
+"qi": 7,
+"label": "Exercise 1 (b)",
+"page": 62,
+"steps": [
+null,
+{
+"a0": "1",
+"wr": [
+"10",
+"2",
+"3"
+],
+"at": "b"
+},
+{
+"a0": "2",
+"wr": [
+"3",
+"1",
+"20"
+],
+"at": "b"
+},
+{
+"a0": "3",
+"wr": [
+"2",
+"4",
+"5"
+],
+"at": "b"
+},
+{
+"a0": "4",
+"wr": [
+"2",
+"5",
+"3"
+],
+"at": "b"
+},
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 8,
+"label": "Exercise 1 (c)",
+"page": 63,
+"steps": [
+null,
+{
+"a0": "1",
+"wr": [
+"8",
+"6",
+"3"
+],
+"at": "b"
+},
+{
+"a0": "2",
+"wr": [
+"3",
+"1",
+"4"
+],
+"at": "b"
+},
+{
+"a0": "3",
+"wr": [
+"4",
+"6",
+"8"
+],
+"at": "b"
+},
+{
+"a0": "4",
+"wr": [
+"6",
+"5",
+"3"
+],
+"at": "b"
+},
+{
+"a0": "3",
+"wr": [
+"6",
+"30",
+"4"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "3",
+"wr": [
+"6",
+"30",
+"4"
+],
+"line": "Solid ? (the tall, thin cuboid)",
+"dup": true
+}
+},
+{
+"sec": "8-2",
+"qi": 9,
+"label": "Exercise 2",
+"page": 64,
+"steps": [
+null,
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 10,
+"label": "Exercise 3 (a)",
+"page": 64,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 11,
+"label": "Exercise 3 (b)",
+"page": 64,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 12,
+"label": "Exercise 3 (c)",
+"page": 64,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 13,
+"label": "Exercise 3 (d)",
+"page": 64,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 14,
+"label": "Let's Think Along",
+"page": 65,
+"steps": [
+{
+"a0": "2",
+"wr": [
+"48",
+"14",
+"4"
+],
+"at": "b"
+},
+{
+"a0": "2",
+"wr": [
+"1",
+"4",
+"14"
+],
+"at": "b"
+},
+{
+"a0": "2",
+"wr": [
+"20",
+"1",
+"3"
+],
+"at": "b"
+},
+{
+"a0": "2",
+"wr": [
+"20",
+"4",
+"6"
+],
+"at": "b"
+},
+{
+"a0": "2",
+"wr": [
+"4",
+"48",
+"20"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "2",
+"wr": [
+"4",
+"48",
+"20"
+],
+"line": "F + V - E = ? for all of them",
+"dup": true
+}
+},
+{
+"sec": "8-2",
+"qi": 15,
+"label": "Performance Task",
+"page": 66,
+"steps": [
+null,
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "8-2",
+"qi": 16,
+"label": "Problem Solving",
+"page": 67,
+"steps": [
+null,
+null,
+{
+"a0": "6 cm",
+"wr": [
+"3 cm",
+"16 cm",
+"7 cm"
+],
+"at": "eq"
+},
+{
+"a0": "3 cm",
+"wr": [
+"6 cm",
+"30 cm",
+"2 cm"
+],
+"at": "b"
+},
+null,
+{
+"a0": "360 cm³",
+"wr": [
+"350 cm³",
+"120 cm³",
+"370 cm³"
+],
+"at": "b"
+},
+null,
+{
+"a0": "360 cm³",
+"wr": [
+"3,600 cm³",
+"370 cm³",
+"720 cm³"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "360 cm³",
+"wr": [
+"3,600 cm³",
+"370 cm³",
+"720 cm³"
+],
+"line": "?"
+}
+},
+{
+"sec": "8-2",
+"qi": 17,
+"label": "Math Journal",
+"page": 69,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+}
+]
+}

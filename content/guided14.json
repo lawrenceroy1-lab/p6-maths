@@ -1,0 +1,766 @@
+{
+"unit": "14",
+"questions": [
+{
+"sec": "14-1",
+"qi": 0,
+"label": "Do and Learn (a)",
+"page": 235,
+"steps": [
+{
+"a0": "60",
+"wr": [
+"61",
+"120",
+"6"
+],
+"at": "b"
+},
+{
+"a0": "45",
+"wr": [
+"450",
+"44",
+"90"
+],
+"at": "b"
+},
+{
+"a0": "15",
+"wr": [
+"2,700",
+"105",
+"14"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "15",
+"wr": [
+"2,700",
+"105",
+"14"
+],
+"line": "There were ? more men than women.",
+"dup": true
+}
+},
+{
+"sec": "14-1",
+"qi": 1,
+"label": "Do and Learn (b)",
+"page": 235,
+"steps": [
+null,
+null,
+null,
+{
+"a0": "180",
+"wr": [
+"170",
+"49",
+"41"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "180",
+"wr": [
+"170",
+"49",
+"41"
+],
+"line": "There were ? people in the theater.",
+"dup": true
+}
+},
+{
+"sec": "14-1",
+"qi": 2,
+"label": "Do and Learn (c)",
+"page": 235,
+"steps": [
+{
+"a0": "180",
+"wr": [
+"18",
+"200",
+"190"
+],
+"at": "b"
+},
+{
+"a0": "160",
+"wr": [
+"320",
+"150",
+"180"
+],
+"at": "b"
+},
+{
+"a0": "20",
+"wr": [
+"2",
+"40",
+"28,800"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "20",
+"wr": [
+"2",
+"40",
+"28,800"
+],
+"line": "There were ? girls.",
+"dup": true
+}
+},
+{
+"sec": "14-1",
+"qi": 3,
+"label": "Exercise 1",
+"page": 236,
+"steps": [
+{
+"a0": "40",
+"wr": [
+"400",
+"5",
+"25"
+],
+"at": "b"
+},
+null,
+null,
+null,
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "14-1",
+"qi": 4,
+"label": "Exercise 2 (a)",
+"page": 237,
+"steps": [
+null,
+{
+"a0": "28",
+"wr": [
+"14",
+"56",
+"27"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "28",
+"wr": [
+"14",
+"56",
+"27"
+],
+"line": "? Primary 6 students join the Chess Club."
+}
+},
+{
+"sec": "14-1",
+"qi": 5,
+"label": "Exercise 2 (b)",
+"page": 237,
+"steps": [
+null,
+null,
+{
+"a0": "28",
+"wr": [
+"10",
+"56",
+"2"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "28",
+"wr": [
+"10",
+"56",
+"2"
+],
+"line": "? Primary 4 students join the Chess Club."
+}
+},
+{
+"sec": "14-1",
+"qi": 6,
+"label": "Exercise 2 (c)",
+"page": 237,
+"steps": [
+null,
+null,
+{
+"a0": "56",
+"wr": [
+"33",
+"112",
+"140"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "56",
+"wr": [
+"33",
+"112",
+"140"
+],
+"line": "? Primary 5 students join the Chess Club."
+}
+},
+{
+"sec": "14-1",
+"qi": 7,
+"label": "Exercise 3 (a)",
+"page": 237,
+"steps": [
+null,
+{
+"a0": "16",
+"wr": [
+"8",
+"18",
+"15"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "16",
+"wr": [
+"8",
+"18",
+"15"
+],
+"line": "There are ? swordfish."
+}
+},
+{
+"sec": "14-1",
+"qi": 8,
+"label": "Exercise 3 (b)",
+"page": 237,
+"steps": [
+{
+"a0": "30",
+"wr": [
+"15",
+"32",
+"29"
+],
+"at": "b"
+},
+{
+"a0": "10",
+"wr": [
+"11",
+"12",
+"1"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "10",
+"wr": [
+"11",
+"12",
+"1"
+],
+"line": "There are ? more angelfish than goldfish."
+}
+},
+{
+"sec": "14-1",
+"qi": 9,
+"label": "Exercise 3 (c)",
+"page": 237,
+"steps": [
+null,
+{
+"a0": "50",
+"wr": [
+"5",
+"52",
+"500"
+],
+"at": "b"
+},
+{
+"a0": "50",
+"wr": [
+"51",
+"5",
+"49"
+],
+"at": "b"
+},
+{
+"a0": "34",
+"wr": [
+"17",
+"800",
+"68"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "34",
+"wr": [
+"17",
+"800",
+"68"
+],
+"line": "There are ? guppies.",
+"dup": true
+}
+},
+{
+"sec": "14-1",
+"qi": 10,
+"label": "Exercise 3 (d)",
+"page": 237,
+"steps": [
+{
+"a0": "100",
+"wr": [
+"120",
+"90",
+"110"
+],
+"at": "b"
+},
+{
+"a0": "34",
+"wr": [
+"17",
+"36",
+"33"
+],
+"at": "b"
+},
+null,
+null
+],
+"final": null
+},
+{
+"sec": "14-1",
+"qi": 11,
+"label": "Exercise 4 (a)",
+"page": 238,
+"steps": [
+{
+"a0": "10%",
+"wr": [
+"20%",
+"9%",
+"5%"
+],
+"at": "b"
+},
+null,
+{
+"a0": "20%",
+"wr": [
+"10%",
+"12%",
+"19%"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "20%",
+"wr": [
+"10%",
+"12%",
+"19%"
+],
+"line": "? of the buttons are red."
+}
+},
+{
+"sec": "14-1",
+"qi": 12,
+"label": "Exercise 4 (b)",
+"page": 238,
+"steps": [
+{
+"a0": "50%",
+"wr": [
+"500%",
+"5%",
+"49%"
+],
+"at": "b"
+},
+{
+"a0": "20%",
+"wr": [
+"21%",
+"40%",
+"10%"
+],
+"at": "b"
+},
+{
+"a0": "30%",
+"wr": [
+"2,000%",
+"3%",
+"120%"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "30%",
+"wr": [
+"2,000%",
+"3%",
+"120%"
+],
+"line": "? of the buttons are yellow."
+}
+},
+{
+"sec": "14-1",
+"qi": 13,
+"label": "Exercise 4 (c)",
+"page": 238,
+"steps": [
+null,
+null,
+null,
+{
+"a0": "200",
+"wr": [
+"210",
+"102",
+"98"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "200",
+"wr": [
+"210",
+"102",
+"98"
+],
+"line": "There are ? buttons in the box.",
+"dup": true
+}
+},
+{
+"sec": "14-1",
+"qi": 14,
+"label": "Exercise 4 (d)",
+"page": 238,
+"steps": [
+{
+"a0": "200",
+"wr": [
+"400",
+"220",
+"190"
+],
+"at": "b"
+},
+{
+"a0": "20",
+"wr": [
+"22",
+"19",
+"100"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "20",
+"wr": [
+"22",
+"19",
+"100"
+],
+"line": "There are ? blue buttons."
+}
+},
+{
+"sec": "14-1",
+"qi": 15,
+"label": "Exercise 4 (e)",
+"page": 238,
+"steps": [
+null,
+null
+],
+"final": null
+},
+{
+"sec": "14-1",
+"qi": 16,
+"label": "Exercise 4 (f)",
+"page": 238,
+"steps": [
+{
+"a0": "60%",
+"wr": [
+"61%",
+"59%",
+"30%"
+],
+"at": "b"
+},
+{
+"a0": "60%",
+"wr": [
+"120%",
+"800%",
+"59%"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "14-ch",
+"qi": 0,
+"label": "Let's Think Along (a)",
+"page": 239,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "14-ch",
+"qi": 1,
+"label": "Let's Think Along (b)",
+"page": 239,
+"steps": [
+null,
+null,
+null,
+{
+"a0": "300 baht",
+"wr": [
+"30 baht",
+"310 baht",
+"600 baht"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "300 baht",
+"wr": [
+"30 baht",
+"310 baht",
+"600 baht"
+],
+"line": "She spent ? on clothes.",
+"dup": true
+}
+},
+{
+"sec": "14-ch",
+"qi": 2,
+"label": "Let's Think Along (c)",
+"page": 239,
+"steps": [
+null,
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "14-ch",
+"qi": 3,
+"label": "Performance Task (a)",
+"page": 240,
+"steps": [
+null,
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "14-ch",
+"qi": 4,
+"label": "Performance Task (b)",
+"page": 240,
+"steps": [
+{
+"a0": "16",
+"wr": [
+"32",
+"8",
+"160"
+],
+"at": "b"
+},
+{
+"a0": "4",
+"wr": [
+"16",
+"2",
+"8"
+],
+"at": "b"
+},
+{
+"a0": "1",
+"wr": [
+"2",
+"3",
+"10"
+],
+"at": "b"
+},
+{
+"a0": "6",
+"wr": [
+"3",
+"8",
+"24"
+],
+"at": "b"
+},
+{
+"a0": "5",
+"wr": [
+"10",
+"7",
+"50"
+],
+"at": "b"
+},
+null
+],
+"final": {
+"a0": "5",
+"wr": [
+"10",
+"7",
+"50"
+],
+"line": "Cake 4 parts, Tart 1 part, Cookies 6 parts and Ice cream ? parts, each in a different color, as in the pie chart."
+}
+},
+{
+"sec": "14-ch",
+"qi": 5,
+"label": "Problem Solving",
+"page": 241,
+"steps": [
+{
+"a0": "50",
+"wr": [
+"52",
+"100",
+"49"
+],
+"at": "b"
+},
+null,
+null,
+{
+"a0": "120",
+"wr": [
+"12",
+"1,200",
+"2,000"
+],
+"at": "b"
+},
+{
+"a0": "240",
+"wr": [
+"120",
+"118",
+"480"
+],
+"at": "b"
+},
+{
+"a0": "240",
+"wr": [
+"260",
+"2,400",
+"230"
+],
+"at": "b"
+},
+{
+"a0": "190",
+"wr": [
+"200",
+"12,000",
+"290"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "190",
+"wr": [
+"200",
+"12,000",
+"290"
+],
+"line": "There are ? oranges.",
+"dup": true
+}
+},
+{
+"sec": "14-ch",
+"qi": 6,
+"label": "Math Journal",
+"page": 243,
+"steps": [
+null,
+null,
+null,
+null,
+null
+],
+"final": null
+}
+]
+}

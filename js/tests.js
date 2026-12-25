@@ -33,6 +33,34 @@ async function loadFormB() {
   FORMB = thaiBank(JSON.parse(JSON.stringify(raw))).map((q, i) => ({ ...q, id: "b" + i, wrongWhy: {}, en: raw[i].q, a0: raw[i].options[0], wr: raw[i].options.slice(1) }));
   return FORMB;
 }
+// Every book question (Do and Learn, Exercise, Review, end pages) from content/guidedXX.json (tools/build_guided.py),
+// joined with the unit's own Guided Answers (DATA has the Thai lines, RAW the English).
+let BOOK = null;
+async function loadBook() {
+  if (BOOK) return BOOK;
+  BOOK = [];
+  try {
+    const r = await fetch(`content/guided${UNIT_ID}.json`, { cache: "no-cache" });
+    if (!r.ok) return BOOK;
+    const g = (await r.json()).questions;
+    g.forEach(x => {
+      const si = DATA.sections.findIndex(s => s.id === x.sec);
+      if (si < 0) return;
+      const d = DATA.sections[si].questions[x.qi], raw = RAW.sections[si].questions[x.qi];
+      if (!d || !raw || raw.label !== x.label) return;          // the unit file changed: skip until tools/build_guided.py is run again
+      BOOK.push({ id: `g${x.sec}_${x.qi}`, sec: si, d, raw, info: x.steps, final: x.final, label: x.label, page: x.page });
+    });
+  } catch (e) { BOOK = []; }
+  return BOOK;
+}
+// Book questions that the Unit Test bank does not already have, asked like the book's answer line ("Perimeter = ?")
+function bookTestQs(book) {
+  return book.filter(b => b.final && !b.final.dup).map(b => {
+    const d = b.d, f = b.final;
+    return { id: b.id, q: `${d.q}<div class="q-line">✍️ ${U("Answer:", "คำตอบ:")} <b>${esc(f.line)}</b></div>`, options: [f.a0].concat(f.wr), why: d.why,
+      src: `${plain(b.label)}, p.${b.page}`, fig: d.fig || d.origFig || d.contextArt || null, wrongWhy: {}, en: plain(b.raw.q), a0: f.a0, wr: f.wr };
+  });
+}
 const RUSH_SEC = 120;   // a Unit Test sent in faster than this gets the slow-down note
 
 function prep(q) {
@@ -60,6 +88,9 @@ async function Practice() {
   const seenKey = `practiceSeen_${UNIT_ID}`;
   const fixKey = `practiceFix_${UNIT_ID}`;   // questions answered wrong (Practice or Unit Test), kept on this device until answered right
   const fixList = () => store.get(fixKey, []).filter(id => bank[id]);
+  const book = await loadBook();
+  const stepIds = [].concat(...book.map(b => b.info.map((x, k) => x ? `${b.id}_${k}` : null).filter(Boolean)));
+  const allIds = () => bank.map(x => x.id).concat(stepIds);   // fair learning points: test-bank questions and book steps, best try each
   let round = [], i = 0, right = 0, wrong = [], picks = [], typedI = [], pts = 0, t0p = 0;
   // Points earned in a round that is never finished still reach the leaderboard (25 Dec 2026): the best-points row
   // is sent when the page is hidden or closed. Sending it twice is safe, only the best try per question counts.
@@ -67,19 +98,27 @@ async function Practice() {
   const sendBest = () => {
     if (!unsent || typeof FairPoints === "undefined" || !bank) return;
     unsent = false;
-    try { saveScore(FairPoints.masteryRow((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), bank.map(x => x.id), { time: Math.round((Date.now() - t0p) / 1000) })); } catch (e) { }
+    try { saveScore(FairPoints.masteryRow((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), allIds(), { time: Math.round((Date.now() - t0p) / 1000) })); } catch (e) { }
   };
   window.addEventListener("pagehide", sendBest);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") sendBest(); });
 
   function intro() {
     const seen = store.get(seenKey, []);
-    view().innerHTML = `<div class="panel">${unitHead("✏️ Practice", `${bank.length} questions`)}
+    const bdone = book.filter(b => bookDone().has(b.id)).length;
+    view().innerHTML = `<div class="panel">${unitHead("✏️ Practice", `${bank.length + book.length} questions`)}
+      ${book.length ? `<div class="q-card"><div class="q-head"><span>🧭 ${U("Every book question, step by step", "โจทย์ทุกข้อในหนังสือ ทีละขั้น")}</span><span class="badge">📖 ${book.length}</span></div><div class="q-body">
+        <p>${U("Work out each step yourself: type the missing number, or pick it. Every step you get right earns 10 points. A hint costs 3 points, the choices cost 5.", "คิดทีละขั้นเอง พิมพ์ตัวเลขที่หายไป หรือเลือก ทุกขั้นที่ถูกได้ 10 คะแนน ใช้คำใบ้เสีย 3 คะแนน ดูตัวเลือกเสีย 5 คะแนน")}</p>
+        <p class="pill">${U(`You have finished <b>${bdone}</b> of <b>${book.length}</b> book questions.`, `ทำเสร็จแล้ว <b>${bdone}</b> จาก <b>${book.length}</b> ข้อ`)}</p>
+        <div class="btnrow"><button class="bigbtn green" id="pBook">${bdone ? U("🧭 Carry on ▶", "ทำต่อ") : U("🧭 Start step by step ▶", "เริ่มทีละขั้น")}</button></div></div></div>
+      <h3 style="margin-top:18px">⚡ ${U("Quick questions", "คำถามเร็ว")}</h3>` : ""}
       <p>No timer and no pressure. 🙂 Type your answer (or tap it) and you will see straight away if it is right, with an explanation. ✍️ Typed answers earn the most points.</p>
       <p class="pill">You have practised <b>${seen.length}</b> of <b>${bank.length}</b> questions.</p>
       ${fixList().length ? `<p class="pill fixpill">🔁 ${U(`You have <b>${fixList().length}</b> question${fixList().length > 1 ? "s" : ""} to fix. They leave this list when you get them right.`, `มี <b>${fixList().length}</b> ข้อที่ต้องแก้ ข้อจะหายไปเมื่อตอบถูก`)}</p>` : ""}
       <div class="btnrow">${fixList().length ? `<button class="bigbtn orange" id="pFix">${U(`🔁 Fix my mistakes (${Math.min(fixList().length, PRACTICE_N)})`, "แก้ข้อที่ผิด")}</button>` : ""}<button class="bigbtn green" id="pStart">Start ${PRACTICE_N} questions ▶</button></div></div>`;
     document.getElementById("pStart").onclick = () => start(pickRound());
+    const pb = document.getElementById("pBook");
+    if (pb) pb.onclick = () => { t0p = t0p || Date.now(); BookSteps(book, () => { unsent = true; }, () => { sendBest(); intro(); }); };
     const fx = document.getElementById("pFix");
     if (fx) fx.onclick = () => start(shuffle(fixList().map(id => bank[id])).slice(0, PRACTICE_N));
   }
@@ -151,7 +190,7 @@ async function Practice() {
   function end() {
     unsent = false;
     try {   // fair learning points (21 Dec 2026): the row carries the best points on each question of this unit's bank, so repeats never add
-      saveScore(typeof FairPoints !== "undefined" ? FairPoints.masteryRow((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), bank.map(x => x.id), { time: Math.round((Date.now() - t0p) / 1000) })
+      saveScore(typeof FairPoints !== "undefined" ? FairPoints.masteryRow((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), allIds(), { time: Math.round((Date.now() - t0p) / 1000) })
         : { unit: TEST_UNIT(), section: "Whole unit", activity: "Practice", score: right, total: round.length, time: Math.round((Date.now() - t0p) / 1000) });
     } catch (e) { }
     const msg = right === round.length ? "Perfect! 🌟" : right >= round.length * 0.7 ? "Great work! 🎉" : "Good practice! Keep going 💪";
@@ -172,15 +211,166 @@ async function Practice() {
   intro();
 }
 
+// =============== BOOK QUESTIONS, STEP BY STEP (Practice) ===============
+// Lawrence, 25 Dec 2026: "in the practice they get everything step by step". Each step asks one small thing
+// (the hidden result of that step): type it (10 points), after a hint (7), from 4 choices (5), or look (0).
+// Steps go in order. Steps with nothing to work out are read, then Next. The book-style answer comes at the end.
+const bookDoneKey = () => { const s = getStudent() || {}; return `bookDone_${UNIT_ID}_${s.name || ""}_${s.cls || ""}`; };
+function bookDone() { return new Set(store.get(bookDoneKey(), [])); }
+// hide the step's result: the last bold (or the "= 254.34 cm²" at the end), in the English and the Thai line
+function maskStep(html, a0) {
+  const hide = part => {
+    const k = part.lastIndexOf("<b>");
+    if (k >= 0) { const e = part.indexOf("</b>", k); if (e > 0 && AnswerCheck.match(plain(part.slice(k, e)), a0, {})) return part.slice(0, k) + '<b class="mask">?</b>' + part.slice(e + 4); }
+    const j = part.lastIndexOf(a0);
+    if (j >= 0) return part.slice(0, j) + '<b class="mask">?</b>' + part.slice(j + a0.length);
+    const num = (String(a0).match(/\d[\d,]*(?:\.\d+)?/) || [])[0];          // the Thai line can write the unit in Thai: hide the number
+    if (!num) return part;
+    const re = new RegExp("(^|[^\\d.,])" + num.replace(/[.,]/g, "\\$&") + "(?![\\d]|[.,]\\d)", "g");
+    let m, last = null;
+    while ((m = re.exec(part))) last = m;
+    return last ? part.slice(0, last.index + last[1].length) + '<b class="mask">?</b>' + part.slice(last.index + last[0].length) : part;
+  };
+  // the same result written again later in the step ("So ∠p = ∠q = 60°", "(18 + 1 = 19)") is hidden too,
+  // unless the answer is a bare small number (a solid's number, "2 square ends")
+  const num = (String(a0).match(/\d[\d,]*(?:\.\d+)?/) || [])[0];
+  const after = num && (/[^\d\s.,]/.test(String(a0).replace(num, "")) || Number(num.replace(/,/g, "")) >= 10);
+  const later = part => {
+    const k = part.indexOf('<b class="mask">?</b>');
+    if (!after || k < 0) return part;
+    const re = new RegExp("(^|[^\\d.,])" + num.replace(/[.,]/g, "\\$&") + "(?![\\d]|[.,]\\d)(\\s*(?:cm²|m²|cm³|m³|cm|m|°))?", "g");
+    const tail = part.slice(k).replace(re, (m, pre) => (pre || "") + '<b class="mask">?</b>');
+    return part.slice(0, k) + tail;
+  };
+  return html.split('<span class="th" lang="th">').map(p => later(hide(p))).join('<span class="th" lang="th">');
+}
+// "62 cm" → "6_ cm", "8 cm" → "_ cm": how many digits, without giving a one-digit answer away
+function hintShape(a0) { const a = String(a0), many = (a.match(/\d/g) || []).length > 1; let first = true; return a.replace(/\d/g, c => { if (first && many) { first = false; return c; } first = false; return "_"; }); }
+function BookSteps(book, onPoints, onExit) {
+  const site = "maths";
+  let i = Math.max(0, book.findIndex(b => !bookDone().has(b.id))), k = 0, got = [], tries = 0, hint = false, chose = false, fb = "";
+  const figsOf = b => (typeof autoStepFigs === "function" ? autoStepFigs(b.d) : b.d.steps.map(() => b.d.fig));
+  const base = b => b.d.fig || b.d.origFig || b.d.contextArt || null;
+  function preFig(b, j) {                                    // before the step is answered: no picture that gives the answer away
+    if (b.d.stepFigs) return j ? b.d.stepFigs[j - 1] : base(b);
+    const f = b.d.fig;
+    if (!f || f.img || typeof stepFocus !== "function") return base(b);
+    const fc = stepFocus(b.d.steps[j], f);
+    return fc ? Object.assign({}, f, { focus: fc }) : f;
+  }
+  function open(j) { i = j; k = 0; got = []; reset(); draw(); }
+  function reset() { tries = 0; hint = false; chose = false; fb = ""; }
+  function award(p) {
+    const b = book[i];
+    got[k] = p;
+    if (typeof FairPoints !== "undefined") FairPoints.mastery(site, TEST_UNIT(), `${b.id}_${k}`, p);
+    if (p > 0) onPoints();
+  }
+  function next() { k++; reset(); if (k >= book[i].d.steps.length) { const d = bookDone(); d.add(book[i].id); store.set(bookDoneKey(), [...d]); } draw(); }
+  function draw() {
+    const b = book[i], d = b.d, n = d.steps.length, figs = figsOf(b), info = b.info;
+    const asks = info.filter(Boolean).length, done = k >= n, inf = done ? null : info[k];
+    const answered = got[k] !== undefined;
+    const earned = got.reduce((a, p) => a + (p || 0), 0);
+    const pastSteps = d.steps.slice(0, k).map((st, j) => `<div class="step old"><b class="n">${U(`Step ${j + 1}:`, `ขั้นที่ ${j + 1}:`)}</b> ${st}${info[j] ? ` <span class="badge">${got[j] ? "✅ +" + got[j] : "👀 0"}</span>` : ""}</div>`).join("");
+    let cur = "", pic = null;
+    if (!done) {
+      const label = `<b class="n">${U(`Step ${k + 1} of ${n}:`, `ขั้นที่ ${k + 1} จาก ${n}:`)}</b> `;
+      if (!inf) {
+        cur = `<div class="step new slide">${label}${d.steps[k]}</div><div class="btnrow"><button class="bigbtn" id="bsNext">${U("Got it, next step ➡", "เข้าใจแล้ว ขั้นต่อไป")}</button></div>`;
+        pic = figs[k] || base(b);
+      } else if (answered) {
+        cur = `<div class="step new slide">${label}${d.steps[k]}</div>${fb}<div class="btnrow"><button class="bigbtn" id="bsNext">${k + 1 < n ? U("Next step ➡", "ขั้นต่อไป") : U("See the answer 🏁", "ดูคำตอบ")}</button></div>`;
+        pic = figs[k] || base(b);
+      } else {
+        const opts = chose ? shuffle([inf.a0].concat(inf.wr)) : null;
+        cur = `<div class="step new slide">${label}${maskStep(d.steps[k], inf.a0)}</div>
+          <p class="small">${U("What goes in the box?", "ช่องว่างคือเท่าไร")}</p>
+          ${chose ? `<div class="popts">${opts.map((o, j) => `<button class="popt" data-o="${esc(o)}"><b class="let">${LETTERS[j]}</b><span>${o}</span></button>`).join("")}</div>`
+            : `<div class="tq"><div class="tq-row"><input id="bsIn" class="tq-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+              <button class="bigbtn green tq-go" id="bsGo" type="button">${U("Check ✔", "ตรวจ")}</button></div>
+              <div class="tq-help">${hint ? "" : `<button class="tq-chip" id="bsHint" type="button">💡 ${U("Hint (-3)", "คำใบ้ (-3)")}</button>`}
+              <button class="tq-chip" id="bsChoices" type="button">🔢 ${U("Show choices (-5)", "ดูตัวเลือก (-5)")}</button>
+              <button class="tq-chip" id="bsShow" type="button">👀 ${U("Show me (0)", "ดูคำตอบ (0)")}</button></div></div>`}
+          ${hint ? `<div class="hint-box">💡 ${d.hint ? d.hint + "<br>" : ""}${U("It looks like this:", "คำตอบหน้าตาแบบนี้:")} <b>${esc(hintShape(inf.a0))}</b></div>` : ""}${fb}`;
+        pic = preFig(b, k);
+      }
+    }
+    const bookAns = done ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${d.answer}</span></div>${d.answerHtml || ""}${d.answerFig ? fig(d.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${d.why}</div></div>
+      <p class="pill" style="text-align:center">⭐ ${U(`${earned} of ${asks * 10} points on this question`, `ได้ ${earned} จาก ${asks * 10} คะแนนในข้อนี้`)}</p>
+      <div class="btnrow"><button class="bigbtn grey" id="bsAgain">${U("🔁 Do it again", "ทำอีกครั้ง")}</button>${i < book.length - 1 ? `<button class="bigbtn orange" id="bsNextQ">${U("Next question ➡", "ข้อถัดไป")}</button>` : `<button class="bigbtn green" id="bsEnd">${U("🏁 All done", "เสร็จแล้ว")}</button>`}</div>` : "";
+    const marks = book.map(x => bookDone().has(x.id) ? "✅" : "");
+    view().innerHTML = `<div class="panel">${unitHead(U("🧭 Book questions, step by step", "โจทย์ในหนังสือ ทีละขั้น"), U(`Question ${i + 1} of ${book.length}`, `ข้อ ${i + 1} จาก ${book.length}`))}
+      <div class="progress"><div style="width:${(marks.filter(Boolean).length / book.length) * 100}%"></div></div>${withSide(`
+      <div class="q-card"><div class="q-head"><span>${d.label}</span><span class="badge">📖 p.${b.page}</span></div>
+      <div class="q-body"><div class="q-text">${d.q}</div>
+        <p class="small">⭐ ${asks ? U(`${asks} step${asks > 1 ? "s" : ""} to work out: up to ${asks * 10} points (10 a step)`, `มี ${asks} ขั้นให้คิด ได้สูงสุด ${asks * 10} คะแนน (ขั้นละ 10)`) : U("Read each step, then press Next.", "อ่านทีละขั้น แล้วกดถัดไป")}</p>
+        ${fig(done ? (figs[n - 1] || base(b)) : pic)}
+        ${pastSteps}${cur}${bookAns}
+        <div class="workspace no-print">✏️ ${U("Working space", "พื้นที่ทดเลข")}</div></div></div>
+      <div class="btnrow"><button class="bigbtn grey" id="bsBack">${U("⬅ Back to Practice", "กลับไปฝึกทำ")}</button>
+        <button class="bigbtn grey" id="bsPrevQ" ${i === 0 ? "disabled" : ""}>${U("⬅ Previous question", "ข้อก่อนหน้า")}</button>
+        <button class="bigbtn grey" id="bsSkip" ${i === book.length - 1 ? "disabled" : ""}>${U("Next question ➡", "ข้อถัดไป")}</button></div>`,
+      sideList(U("🧭 Book questions", "โจทย์ในหนังสือ"), book.map(x => `${plain(x.label)} (p.${x.page})`), i, marks))}</div>`;
+    const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+    on("bsNext", next);
+    on("bsAgain", () => open(i));
+    on("bsNextQ", () => open(i + 1));
+    on("bsSkip", () => open(i + 1));
+    on("bsPrevQ", () => open(i - 1));
+    on("bsBack", onExit);
+    on("bsEnd", onExit);
+    onJump(j => open(j));
+    if (!inf || answered) return;
+    const right = (p, how) => { award(p); fb = `<div class="fb-box good">✅ <b>${U("Correct!", "ถูกต้อง!")}</b> ${how ? `<span class="small">${how}</span>` : ""} ⭐ +${p}</div>`; draw(); };
+    const reveal = text => { award(0); fb = `<div class="fb-box bad">${text ? `${U("You wrote:", "เธอตอบ:")} <b>${esc(text)}</b> ❌<br>` : ""}${U("The answer is", "คำตอบคือ")} <b><u>${inf.a0}</u></b>. ${U("Read the step again, then carry on.", "อ่านขั้นนี้อีกครั้ง แล้วทำต่อ")}</div>`; draw(); };
+    view().querySelectorAll(".popt").forEach(btn => btn.onclick = () => btn.dataset.o === String(inf.a0) ? right(TypedQ.POINTS.choices) : reveal(btn.dataset.o));
+    const inp = document.getElementById("bsIn");
+    if (inp) {
+      try { inp.focus({ preventScroll: true }); } catch (e) { }
+      const go = () => {
+        const v = inp.value.trim();
+        if (!v) return;
+        if (AnswerCheck.match(v, inf.a0, { wrongs: inf.wr })) return right(hint ? TypedQ.POINTS.hint : TypedQ.POINTS.typed);
+        tries++;
+        if (tries >= 2) return reveal(v);
+        fb = `<div class="tq-note bad">❌ ${U("Not quite. Look at the step and try once more!", "ยังไม่ถูก ดูขั้นนี้แล้วลองอีกครั้ง!")}</div>`; draw();
+      };
+      on("bsGo", go);
+      inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); go(); } };
+    }
+    on("bsHint", () => { hint = true; draw(); });
+    on("bsChoices", () => { chose = true; fb = ""; draw(); });
+    on("bsShow", () => reveal(""));
+  }
+  open(i);
+}
+
 // =============== UNIT TEST ===============
 async function UnitTest() {
   let bank;
   try { bank = await loadBank(); } catch (e) { return noBank(); }
   let bankB = [];
   try { bankB = await loadFormB(); } catch (e) { }
+  const book = bookTestQs(await loadBook());
+  // One test (25 Dec 2026, Lawrence: "no need of test A and test B"): the pool is every question of the unit
+  // (the test bank, the lesson quiz questions and every book question), and each try draws a new set.
+  const seenTxt = new Set(), pool = [];
+  bank.concat(bankB, book).forEach(q => { const k = plain(q.en || q.q).toLowerCase(); if (!seenTxt.has(k + "|" + q.a0)) { seenTxt.add(k + "|" + q.a0); pool.push(q); } });
   let begin = null;
-  let form = "A", pool = bank, n = Math.min(TEST_N, bank.length);
-  const bestKey = () => form === "B" ? `testBestB_${UNIT_ID}` : `testBest_${UNIT_ID}`;
+  const n = Math.min(TEST_N, pool.length);
+  const bestKey = () => `testBest_${UNIT_ID}`;
+  // questions this login has already had: the next test takes new ones first, so every try and every pupil is different
+  const usedKey = () => { const s = getStudent() || {}; return `testUsed_${UNIT_ID}_${s.name || ""}_${s.cls || ""}`; };
+  function draw20() {
+    const used = new Set(store.get(usedKey(), []));
+    let fresh = shuffle(pool.filter(q => !used.has(String(q.id))));
+    if (fresh.length < n) { used.clear(); fresh = fresh.concat(shuffle(pool.filter(q => !fresh.includes(q)))); }
+    const pick = fresh.slice(0, n);
+    pick.forEach(q => used.add(String(q.id)));
+    store.set(usedKey(), [...used]);
+    return shuffle(pick);
+  }
   let qs = [], answers = [], flags = [], i = 0, t0 = 0, timer = null, finished = false;
   const guard = e => { e.preventDefault(); e.returnValue = ""; };
   // A link to another page (Games, Leaderboard...) while the test is open: our own kind question, never the browser's "Leave site?" box (25 Dec 2026)
@@ -194,26 +384,24 @@ async function UnitTest() {
   cleanup = () => { clearInterval(timer); window.removeEventListener("beforeunload", guard); document.removeEventListener("click", linkGuard, true); window.TEST_RUNNING = false; };
 
   function intro() {
-    const best = store.get(`testBest_${UNIT_ID}`, null), bestB = store.get(`testBestB_${UNIT_ID}`, null);
+    const best = store.get(bestKey(), null);
     const s = getStudent();
     view().innerHTML = `<div class="panel">${unitHead("📝 Unit Test")}
       <ul class="rules">
-        <li><b>${n} questions</b> from the whole unit. <b>Test B</b> has different questions from the lessons</li>
+        <li><b>${n} questions</b> from the whole unit, book questions included</li>
         <li><b>${TEST_MIN} minutes</b> ⏱️ (the test ends by itself when time is up)</li>
         <li>✍️ Most questions: <b>type the answer</b>. Capitals don't matter, small spelling slips are OK and units are optional</li>
-        <li>🔀 Every test is different: the questions are picked from a bank of ${pool.length} and mixed up, and so are the choices</li>
+        <li>🔀 Every test is different: the questions are picked from all <b>${pool.length}</b> questions of this unit and mixed up, and so are the choices. Each new try gives you questions you have not had yet</li>
         <li>🔢 Use the numbers on the right to go back and change any answer. 🚩 Flag a question to check it later. Only <b>Submit</b> sends your score</li>
         <li>Each right answer counts the same, typed or chosen: your score out of 20 x 10 gives up to <b>200 learning points</b>, the same for everyone. Your test score is saved for your teacher</li>
       </ul>
       ${s ? `<p>Taking the test as <b>${esc(s.name)}</b> (${esc(s.cls)})</p>` : ""}
-      ${best ? `<p class="pill">🏅 Your best on Test A: <b>${best.score} / ${best.total}</b> in ${fmtTime(best.time)}</p>` : ""}
-      ${bestB ? `<p class="pill">🏅 Your best on Test B: <b>${bestB.score} / ${bestB.total}</b> in ${fmtTime(bestB.time)}</p>` : ""}
+      ${best ? `<p class="pill">🏅 Your best: <b>${best.score} / ${best.total}</b> in ${fmtTime(best.time)}</p>` : ""}
       <p class="pill">🐢 Take your time. Read each question, work it out, then check before you submit.</p>
-      <div class="btnrow"><button class="bigbtn green" id="tStart">Start Test A ▶</button>${bankB.length >= 10 ? `<button class="bigbtn" id="tStartB">Start Test B ▶</button>` : ""}</div></div>`;
-    begin = f => {
+      <div class="btnrow"><button class="bigbtn green" id="tStart">Start test ▶</button></div></div>`;
+    begin = () => {
       if (!getStudent()) { askName(true); return; }
-      form = f; pool = f === "B" ? bankB : bank; n = Math.min(TEST_N, pool.length);
-      qs = shuffle(pool).slice(0, n).map(prep);
+      qs = draw20().map(prep);
       answers = new Array(n).fill(-1); flags = new Array(n).fill(false);
       i = 0; t0 = Date.now(); finished = false;
       window.addEventListener("beforeunload", guard);
@@ -222,9 +410,7 @@ async function UnitTest() {
       timer = setInterval(tick, 500);
       draw();
     };
-    document.getElementById("tStart").onclick = () => begin("A");
-    const sb = document.getElementById("tStartB");
-    if (sb) sb.onclick = () => begin("B");
+    document.getElementById("tStart").onclick = () => begin();
   }
 
   function left() { return Math.max(0, TEST_MIN * 60 - Math.floor((Date.now() - t0) / 1000)); }
@@ -239,7 +425,7 @@ async function UnitTest() {
     const q = qs[i];
     const done = answers.filter(given).length;
     view().innerHTML = `<div class="panel">
-      <div class="testbar"><span>📝 ${form === "B" ? "Test B · " : ""}Question ${i + 1} / ${n}</span><span id="tClock" class="clock">⏱️ ${fmtTime(left())}</span><span id="tAnswered" aria-live="polite">✔ ${done} answered</span></div>
+      <div class="testbar"><span>📝 Question ${i + 1} / ${n}</span><span id="tClock" class="clock">⏱️ ${fmtTime(left())}</span><span id="tAnswered" aria-live="polite">✔ ${done} answered</span></div>
       <div class="tlayout"><aside class="tside"><div class="tside-t">🔢 Questions</div>
       <div class="navgrid" role="navigation" aria-label="Jump to a question">${qs.map((_, k) => `<button class="${k === i ? "cur" : ""} ${given(answers[k]) ? "done" : ""} ${flags[k] ? "flag" : ""}" data-k="${k}" aria-label="Question ${k + 1}${given(answers[k]) ? ", answered" : ""}${flags[k] ? ", flagged" : ""}">${k + 1}</button>`).join("")}</div>
       <p class="small tside-key">Blue = answered · 🚩 = check later. Tap a number to go back.</p></aside><div class="tmain">
@@ -286,11 +472,11 @@ async function UnitTest() {
     cleanup();
     const time = Math.min(TEST_MIN * 60, Math.floor((Date.now() - t0) / 1000));
     const score = qs.reduce((s, q, k) => s + (isRight(q, answers[k]) ? 1 : 0), 0);
-    saveScore({ unit: (isNaN(Number(DATA.unit)) ? "Review" : Number(DATA.unit)), section: form === "B" ? "Whole unit, Test B" : "Whole unit", activity: "Unit Test", score, total: n, time });
+    saveScore({ unit: (isNaN(Number(DATA.unit)) ? "Review" : Number(DATA.unit)), section: "Whole unit", activity: "Unit Test", score, total: n, time });
     const best = store.get(bestKey(), null);
     const isBest = !best || score > best.score || (score === best.score && time < best.time);
     if (isBest) store.set(bestKey(), { score, total: n, time });
-    if (form === "A") try { const f = new Set(store.get(`practiceFix_${UNIT_ID}`, [])); qs.forEach((q, k) => { if (!isRight(q, answers[k])) f.add(q.id); }); store.set(`practiceFix_${UNIT_ID}`, [...f]); } catch (e) { }
+    try { const f = new Set(store.get(`practiceFix_${UNIT_ID}`, [])); qs.forEach((q, k) => { if (!isRight(q, answers[k])) f.add(q.id); }); store.set(`practiceFix_${UNIT_ID}`, [...f]); } catch (e) { }
     const typedRight = qs.reduce((s, q, k) => s + (typeof answers[k] === "string" && isRight(q, answers[k]) ? 1 : 0), 0);
     // The points shown here are exactly the points the Academic leaderboard counts for this test (25 Dec 2026):
     // a Unit Test is the same for everyone, score out of 20 x 10, up to 200, best try only.
@@ -301,11 +487,11 @@ async function UnitTest() {
     view().innerHTML = `<div class="panel">${unitHead("📝 Unit Test results")}
       ${timeUp ? `<p class="pill">⏰ Time was up, so your test was sent in.</p>` : ""}
       ${!timeUp && time < RUSH_SEC ? `<p class="pill rush" style="background:#fff1db">🐢 ${U(`You finished in ${fmtTime(time)}. That is very fast for ${n} questions. Next time read each question, work it out, then check your answer.`, "ทำเร็วมาก ครั้งหน้าอ่านโจทย์ให้ดี คิด แล้วตรวจคำตอบ")}</p>` : ""}
-      <div class="bigscore">${score} / ${n}</div>${form === "B" ? `<p style="text-align:center" class="small">Test B</p>` : ""}
+      <div class="bigscore">${score} / ${n}</div>
       <p style="text-align:center;font-weight:900;font-size:1.2em">⭐ ${points} / 200 learning points · ⏱️ ${fmtTime(time)}</p>
       <p style="text-align:center;font-weight:800">${msg}${isBest ? "<br>🏅 Your best score so far!" : ""}</p>
       <div class="btnrow"><a class="bigbtn dark staff-only" href="leaderboard.html?u=${UNIT_ID}">🏅 See the leaderboard</a>
-        <button class="bigbtn green" id="tAgain">Take a new test</button>${form === "A" && bankB.length >= 10 ? `<button class="bigbtn" id="tTryB">Try Test B</button>` : ""}</div>
+        <button class="bigbtn green" id="tAgain">Take a new test</button></div>
       <h3 style="margin-top:20px">Check your answers</h3>
       ${qs.map((q, k) => {
         const a_ = answers[k];
@@ -320,7 +506,6 @@ async function UnitTest() {
           <div class="why">💡 ${q.why}</div>${q.fig ? "" : whyFig(q.src)}</div>`;
       }).join("")}</div>`;
     document.getElementById("tAgain").onclick = () => { go(); };
-    const tb_ = document.getElementById("tTryB"); if (tb_) tb_.onclick = () => begin("B");
     window.scrollTo({ top: document.getElementById("unitBar").offsetTop - 10, behavior: "smooth" });
   }
   intro();

@@ -1,0 +1,2797 @@
+{
+"unit": "07",
+"questions": [
+{
+"sec": "7-1",
+"qi": 0,
+"label": "Do and Learn 1 (a)",
+"page": 8,
+"steps": [
+null,
+null,
+null,
+{
+"a0": "60°",
+"wr": [
+"120°",
+"50°",
+"183°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "60°",
+"wr": [
+"120°",
+"50°",
+"183°"
+],
+"line": "PQ = PR = QR, ∠p = ∠q = ∠r = ?"
+}
+},
+{
+"sec": "7-1",
+"qi": 1,
+"label": "Do and Learn 1 (b)",
+"page": 8,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 2,
+"label": "Do and Learn 1 (c)",
+"page": 8,
+"steps": [
+null,
+null,
+{
+"a0": "90°",
+"wr": [
+"45°",
+"270°",
+"180°"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 3,
+"label": "Do and Learn 2 (a)",
+"page": 8,
+"steps": [
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 4,
+"label": "Do and Learn 2 (b)",
+"page": 8,
+"steps": [
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 5,
+"label": "Exercise 1 (a)",
+"page": 9,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 6,
+"label": "Exercise 1 (b)",
+"page": 9,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 7,
+"label": "Exercise 1 (c)",
+"page": 9,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 8,
+"label": "Exercise 2",
+"page": 10,
+"steps": [
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 9,
+"label": "Exercise 3 (a)",
+"page": 11,
+"steps": [
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 10,
+"label": "Exercise 3 (b)",
+"page": 11,
+"steps": [
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 11,
+"label": "Exercise 4 (a)",
+"page": 12,
+"steps": [
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 12,
+"label": "Exercise 4 (b)",
+"page": 12,
+"steps": [
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 13,
+"label": "Exercise 5 (a)",
+"page": 12,
+"steps": [
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 14,
+"label": "Exercise 5 (b)",
+"page": 12,
+"steps": [
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-1",
+"qi": 15,
+"label": "Exercise 5 (c)",
+"page": 12,
+"steps": [
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-2",
+"qi": 0,
+"label": "Do and Learn (a)",
+"page": 16,
+"steps": [
+{
+"a0": "180°",
+"wr": [
+"90°",
+"190°",
+"360°"
+],
+"at": "b"
+},
+{
+"a0": "48°",
+"wr": [
+"96°",
+"42°",
+"24°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "75°",
+"wr": [
+"105°",
+"285°",
+"65°"
+],
+"at": "eq"
+},
+{
+"a0": "27°",
+"wr": [
+"17°",
+"63°",
+"37°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "27°",
+"wr": [
+"17°",
+"63°",
+"37°"
+],
+"line": "∠a = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 1,
+"label": "Do and Learn (b)",
+"page": 16,
+"steps": [
+{
+"a0": "180°",
+"wr": [
+"90°",
+"190°",
+"360°"
+],
+"at": "b"
+},
+{
+"a0": "55°",
+"wr": [
+"65°",
+"110°",
+"180°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "90°",
+"wr": [
+"270°",
+"100°",
+"80°"
+],
+"at": "eq"
+},
+{
+"a0": "35°",
+"wr": [
+"45°",
+"70°",
+"145°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "35°",
+"wr": [
+"45°",
+"70°",
+"145°"
+],
+"line": "∠b = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 2,
+"label": "Do and Learn (c)",
+"page": 16,
+"steps": [
+{
+"a0": "equilateral",
+"wr": [
+"isosceles",
+"scalene"
+],
+"at": "b"
+},
+null,
+{
+"a0": "60°",
+"wr": [
+"70°",
+"120°",
+"50°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "60°",
+"wr": [
+"70°",
+"120°",
+"50°"
+],
+"line": "∠e = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 3,
+"label": "Do and Learn (d)",
+"page": 16,
+"steps": [
+{
+"a0": "180°",
+"wr": [
+"190°",
+"170°",
+"360°"
+],
+"at": "b"
+},
+{
+"a0": "46°",
+"wr": [
+"23°",
+"44°",
+"56°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "133°",
+"wr": [
+"227°",
+"47°",
+"266°"
+],
+"at": "eq"
+},
+{
+"a0": "87°",
+"wr": [
+"273°",
+"97°",
+"93°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "87°",
+"wr": [
+"273°",
+"97°",
+"93°"
+],
+"line": "∠d = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 4,
+"label": "Exercise 1 (a)",
+"page": 17,
+"steps": [
+{
+"a0": "180°",
+"wr": [
+"90°",
+"170°",
+"190°"
+],
+"at": "b"
+},
+{
+"a0": "40°",
+"wr": [
+"320°",
+"20°",
+"140°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "110°",
+"wr": [
+"220°",
+"120°",
+"55°"
+],
+"at": "eq"
+},
+{
+"a0": "70°",
+"wr": [
+"80°",
+"150°",
+"35°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "70°",
+"wr": [
+"80°",
+"150°",
+"35°"
+],
+"line": "∠q = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 5,
+"label": "Exercise 1 (b)",
+"page": 17,
+"steps": [
+{
+"a0": "180°",
+"wr": [
+"170°",
+"90°",
+"360°"
+],
+"at": "b"
+},
+{
+"a0": "28°",
+"wr": [
+"152°",
+"332°",
+"38°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "150°",
+"wr": [
+"300°",
+"30°",
+"140°"
+],
+"at": "eq"
+},
+{
+"a0": "122°",
+"wr": [
+"132°",
+"61°",
+"58°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "122°",
+"wr": [
+"132°",
+"61°",
+"58°"
+],
+"line": "∠r = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 6,
+"label": "Exercise 1 (c)",
+"page": 17,
+"steps": [
+{
+"a0": "180°",
+"wr": [
+"190°",
+"90°",
+"360°"
+],
+"at": "b"
+},
+{
+"a0": "35°",
+"wr": [
+"45°",
+"325°",
+"25°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "115°",
+"wr": [
+"105°",
+"245°",
+"230°"
+],
+"at": "eq"
+},
+{
+"a0": "80°",
+"wr": [
+"40°",
+"90°",
+"70°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "80°",
+"wr": [
+"40°",
+"90°",
+"70°"
+],
+"line": "∠s = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 7,
+"label": "Exercise 1 (d)",
+"page": 17,
+"steps": [
+{
+"a0": "180°",
+"wr": [
+"360°",
+"190°",
+"90°"
+],
+"at": "b"
+},
+{
+"a0": "45°",
+"wr": [
+"90°",
+"35°",
+"315°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "118°",
+"wr": [
+"108°",
+"236°",
+"242°"
+],
+"at": "eq"
+},
+{
+"a0": "73°",
+"wr": [
+"17°",
+"146°",
+"63°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "73°",
+"wr": [
+"17°",
+"146°",
+"63°"
+],
+"line": "∠t = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 8,
+"label": "Exercise 1 (e)",
+"page": 17,
+"steps": [
+{
+"a0": "180°",
+"wr": [
+"90°",
+"190°",
+"170°"
+],
+"at": "b"
+},
+{
+"a0": "90°",
+"wr": [
+"100°",
+"180°",
+"270°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "148°",
+"wr": [
+"212°",
+"138°",
+"158°"
+],
+"at": "eq"
+},
+{
+"a0": "58°",
+"wr": [
+"116°",
+"48°",
+"29°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "58°",
+"wr": [
+"116°",
+"48°",
+"29°"
+],
+"line": "∠a = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 9,
+"label": "Exercise 1 (f)",
+"page": 17,
+"steps": [
+{
+"a0": "180°",
+"wr": [
+"170°",
+"190°",
+"90°"
+],
+"at": "b"
+},
+{
+"a0": "58°",
+"wr": [
+"302°",
+"48°",
+"116°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "102°",
+"wr": [
+"258°",
+"51°",
+"92°"
+],
+"at": "eq"
+},
+{
+"a0": "44°",
+"wr": [
+"160°",
+"136°",
+"34°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "44°",
+"wr": [
+"160°",
+"136°",
+"34°"
+],
+"line": "∠b = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 10,
+"label": "Exercise 2",
+"page": 18,
+"steps": [
+null,
+null,
+null,
+{
+"a0": "120°",
+"wr": [
+"60°",
+"130°",
+"240°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "120°",
+"wr": [
+"60°",
+"130°",
+"240°"
+],
+"line": "∠b = ?",
+"dup": true
+}
+},
+{
+"sec": "7-2",
+"qi": 11,
+"label": "Exercise 3",
+"page": 18,
+"steps": [
+null,
+{
+"a0": "64°",
+"wr": [
+"54°",
+"116°",
+"26°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "26°",
+"wr": [
+"52°",
+"36°",
+"180°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "26°",
+"wr": [
+"52°",
+"36°",
+"180°"
+],
+"line": "∠c = 64°, ∠d = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 12,
+"label": "Exercise 4",
+"page": 18,
+"steps": [
+null,
+null,
+{
+"a0": "30°",
+"wr": [
+"40°",
+"60°",
+"150°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "30°",
+"wr": [
+"40°",
+"60°",
+"150°"
+],
+"line": "∠g = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 13,
+"label": "Exercise 5",
+"page": 19,
+"steps": [
+null,
+null,
+null,
+null,
+{
+"a0": "30°",
+"wr": [
+"20°",
+"330°",
+"15°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "30°",
+"wr": [
+"20°",
+"330°",
+"15°"
+],
+"line": "∠f = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 14,
+"label": "Exercise 6",
+"page": 19,
+"steps": [
+null,
+null,
+{
+"a0": "65°",
+"wr": [
+"55°",
+"115°",
+"25°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "65°",
+"wr": [
+"55°",
+"115°",
+"25°"
+],
+"line": "∠e = ?"
+}
+},
+{
+"sec": "7-2",
+"qi": 15,
+"label": "Exercise 7",
+"page": 19,
+"steps": [
+null,
+{
+"a0": "144°",
+"wr": [
+"216°",
+"288°",
+"72°"
+],
+"at": "b"
+},
+{
+"a0": "72°",
+"wr": [
+"18°",
+"82°",
+"288°"
+],
+"at": "b"
+},
+{
+"a0": "60°",
+"wr": [
+"70°",
+"30°",
+"50°"
+],
+"at": "b"
+},
+{
+"a0": "132°",
+"wr": [
+"228°",
+"12°",
+"66°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "132°",
+"wr": [
+"228°",
+"12°",
+"66°"
+],
+"line": "∠BCD = ?",
+"dup": true
+}
+},
+{
+"sec": "7-2",
+"qi": 16,
+"label": "Exercise 8",
+"page": 20,
+"steps": [
+null,
+{
+"a0": "110°",
+"wr": [
+"250°",
+"220°",
+"100°"
+],
+"at": "b"
+},
+{
+"a0": "55°",
+"wr": [
+"65°",
+"305°",
+"125°"
+],
+"at": "b"
+},
+{
+"a0": "30°",
+"wr": [
+"40°",
+"20°",
+"80°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "30°",
+"wr": [
+"40°",
+"20°",
+"80°"
+],
+"line": "∠JLM = ?",
+"dup": true
+}
+},
+{
+"sec": "7-2",
+"qi": 17,
+"label": "Exercise 9",
+"page": 20,
+"steps": [
+null,
+{
+"a0": "20°",
+"wr": [
+"160°",
+"10°",
+"63°"
+],
+"at": "b"
+},
+null,
+{
+"a0": "160°",
+"wr": [
+"80°",
+"20°",
+"320°"
+],
+"at": "eq"
+},
+{
+"a0": "80°",
+"wr": [
+"40°",
+"70°",
+"158°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "80°",
+"wr": [
+"40°",
+"70°",
+"158°"
+],
+"line": "∠SUV = ?",
+"dup": true
+}
+},
+{
+"sec": "7-2",
+"qi": 18,
+"label": "Exercise 10",
+"page": 20,
+"steps": [
+null,
+{
+"a0": "52°",
+"wr": [
+"42°",
+"38°",
+"270°"
+],
+"at": "b"
+},
+{
+"a0": "26°",
+"wr": [
+"104°",
+"64°",
+"334°"
+],
+"at": "b"
+},
+{
+"a0": "26°",
+"wr": [
+"64°",
+"334°",
+"36°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "26°",
+"wr": [
+"64°",
+"334°",
+"36°"
+],
+"line": "∠DAB = ?",
+"dup": true
+}
+},
+{
+"sec": "7-3",
+"qi": 0,
+"label": "Hands-On Activity",
+"page": 24,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"set square",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "protractor",
+"wr": [
+"ruler",
+"compass",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "protractor",
+"wr": [
+"set square",
+"ruler",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+null
+],
+"final": null
+},
+{
+"sec": "7-3",
+"qi": 1,
+"label": "Do and Learn",
+"page": 24,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"set square",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "protractor",
+"wr": [
+"set square",
+"ruler",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "protractor",
+"wr": [
+"compass",
+"ruler",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+null
+],
+"final": null
+},
+{
+"sec": "7-3",
+"qi": 2,
+"label": "Exercise 1",
+"page": 25,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"protractor",
+"set square",
+"ruler"
+],
+"at": "b"
+},
+null,
+null,
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"set square",
+"compass"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-3",
+"qi": 3,
+"label": "Exercise 2",
+"page": 25,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "protractor",
+"wr": [
+"compass",
+"ruler",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"compass",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "protractor",
+"wr": [
+"ruler",
+"set square",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"set square",
+"protractor"
+],
+"at": "b"
+},
+null
+],
+"final": null
+},
+{
+"sec": "7-3",
+"qi": 4,
+"label": "Exercise 3",
+"page": 26,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"ruler",
+"set square",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"protractor",
+"ruler",
+"set square"
+],
+"at": "b"
+},
+null,
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"set square",
+"protractor"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-3",
+"qi": 5,
+"label": "Exercise 4",
+"page": 26,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"set square",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"ruler",
+"set square",
+"protractor"
+],
+"at": "b"
+},
+null,
+null,
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"compass",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"set square",
+"protractor"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-3",
+"qi": 6,
+"label": "Exercise 5",
+"page": 27,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"protractor",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "set square",
+"wr": [
+"compass",
+"ruler",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"set square",
+"protractor"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-3",
+"qi": 7,
+"label": "Exercise 6",
+"page": 27,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"protractor",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "protractor",
+"wr": [
+"compass",
+"ruler",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"protractor",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"set square",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-4",
+"qi": 0,
+"label": "Do and Learn 1 (a)",
+"page": 30,
+"steps": [
+null,
+null,
+{
+"a0": "18 cm",
+"wr": [
+"9 cm",
+"20 cm",
+"36 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "18 cm",
+"wr": [
+"9 cm",
+"20 cm",
+"36 cm"
+],
+"line": "CD = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 1,
+"label": "Do and Learn 1 (b)",
+"page": 30,
+"steps": [
+null,
+null,
+{
+"a0": "7 cm",
+"wr": [
+"70 cm",
+"9 cm",
+"6 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "7 cm",
+"wr": [
+"70 cm",
+"9 cm",
+"6 cm"
+],
+"line": "OB = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 2,
+"label": "Do and Learn 2 (a)",
+"page": 30,
+"steps": [
+null,
+null,
+{
+"a0": "12 cm",
+"wr": [
+"120 cm",
+"24 cm",
+"4 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "12 cm",
+"wr": [
+"120 cm",
+"24 cm",
+"4 cm"
+],
+"line": "Diameter = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 3,
+"label": "Do and Learn 2 (b)",
+"page": 30,
+"steps": [
+null,
+null,
+{
+"a0": "12 cm",
+"wr": [
+"14 cm",
+"26 cm",
+"11 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "12 cm",
+"wr": [
+"14 cm",
+"26 cm",
+"11 cm"
+],
+"line": "Radius = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 4,
+"label": "Do and Learn 3",
+"page": 30,
+"steps": [
+{
+"a0": "26 cm",
+"wr": [
+"27 cm",
+"260 cm",
+"25 cm"
+],
+"at": "b"
+},
+null,
+{
+"a0": "19 cm",
+"wr": [
+"21 cm",
+"20 cm",
+"190 cm"
+],
+"at": "b"
+},
+{
+"a0": "44 cm",
+"wr": [
+"24 cm",
+"46 cm",
+"45 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "44 cm",
+"wr": [
+"24 cm",
+"46 cm",
+"45 cm"
+],
+"line": "W: 26 cm, X: 6½ cm, Y: 19 cm, Z: ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 5,
+"label": "Exercise 1",
+"page": 31,
+"steps": [
+{
+"a0": "circumference",
+"wr": [
+"radius",
+"center",
+"diameter"
+],
+"at": "b"
+},
+{
+"a0": "diameter",
+"wr": [
+"chord",
+"center",
+"circumference"
+],
+"at": "b"
+},
+{
+"a0": "chord",
+"wr": [
+"diameter",
+"arc",
+"circumference"
+],
+"at": "b"
+},
+{
+"a0": "radius",
+"wr": [
+"chord",
+"circumference",
+"centre"
+],
+"at": "b"
+},
+{
+"a0": "center",
+"wr": [
+"circumference",
+"arc",
+"radius"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "center",
+"wr": [
+"circumference",
+"arc",
+"radius"
+],
+"line": "1 circumference, 2 diameter/chord, 3 chord, 4 radius, 5 ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 6,
+"label": "Exercise 2 (a)",
+"page": 31,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-4",
+"qi": 7,
+"label": "Exercise 2 (b)",
+"page": 31,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-4",
+"qi": 8,
+"label": "Exercise 2 (c)",
+"page": 31,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+},
+{
+"sec": "7-4",
+"qi": 9,
+"label": "Exercise 3",
+"page": 32,
+"steps": [
+{
+"a0": "Chord",
+"wr": [
+"radius",
+"centre",
+"diameter"
+],
+"at": "b"
+},
+{
+"a0": "Radius",
+"wr": [
+"chord",
+"centre",
+"diameter"
+],
+"at": "b"
+},
+{
+"a0": "Circumference",
+"wr": [
+"radius",
+"center",
+"diameter"
+],
+"at": "b"
+},
+{
+"a0": "Diameter",
+"wr": [
+"circumference",
+"center",
+"radius"
+],
+"at": "b"
+},
+{
+"a0": "Center",
+"wr": [
+"arc",
+"radius",
+"circumference"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "Center",
+"wr": [
+"arc",
+"radius",
+"circumference"
+],
+"line": "(a) Chord (b) Radius (c) Circumference (d) Diameter (e) ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 10,
+"label": "Exercise 4",
+"page": 32,
+"steps": [
+null,
+{
+"a0": "compass",
+"wr": [
+"set square",
+"ruler",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"compass",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"protractor",
+"set square"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-4",
+"qi": 11,
+"label": "Exercise 5 (a)",
+"page": 33,
+"steps": [
+{
+"a0": "12 cm",
+"wr": [
+"24 cm",
+"13 cm",
+"120 cm"
+],
+"at": "b"
+},
+null,
+{
+"a0": "6 cm",
+"wr": [
+"10 cm",
+"5 cm",
+"3 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "6 cm",
+"wr": [
+"10 cm",
+"5 cm",
+"3 cm"
+],
+"line": "Radius = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 12,
+"label": "Exercise 5 (b)",
+"page": 33,
+"steps": [
+{
+"a0": "25 cm",
+"wr": [
+"250 cm",
+"24 cm",
+"26 cm"
+],
+"at": "b"
+},
+null,
+{
+"a0": "12.5 cm",
+"wr": [
+"11.5 cm",
+"23 cm",
+"27 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "12.5 cm",
+"wr": [
+"11.5 cm",
+"23 cm",
+"27 cm"
+],
+"line": "Radius = ?",
+"dup": true
+}
+},
+{
+"sec": "7-4",
+"qi": 13,
+"label": "Exercise 5 (c)",
+"page": 33,
+"steps": [
+null,
+null,
+{
+"a0": "9 cm",
+"wr": [
+"90 cm",
+"36 cm",
+"8 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "9 cm",
+"wr": [
+"90 cm",
+"36 cm",
+"8 cm"
+],
+"line": "Radius = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 14,
+"label": "Exercise 5 (d)",
+"page": 33,
+"steps": [
+null,
+{
+"a0": "diameter",
+"wr": [
+"chord",
+"radius",
+"center"
+],
+"at": "b"
+},
+{
+"a0": "15 cm",
+"wr": [
+"14 cm",
+"32 cm",
+"28 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "15 cm",
+"wr": [
+"14 cm",
+"32 cm",
+"28 cm"
+],
+"line": "Radius = ?",
+"dup": true
+}
+},
+{
+"sec": "7-4",
+"qi": 15,
+"label": "Exercise 6",
+"page": 33,
+"steps": [
+null,
+{
+"a0": "32 cm",
+"wr": [
+"320 cm",
+"33 cm",
+"34 cm"
+],
+"at": "b"
+},
+null,
+{
+"a0": "64 cm",
+"wr": [
+"32 cm",
+"63 cm",
+"65 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "64 cm",
+"wr": [
+"32 cm",
+"63 cm",
+"65 cm"
+],
+"line": "OB = 32 cm, CD = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 16,
+"label": "Exercise 7",
+"page": 33,
+"steps": [
+{
+"a0": "diameter",
+"wr": [
+"center",
+"circumference",
+"centre"
+],
+"at": "b"
+},
+{
+"a0": "60 cm",
+"wr": [
+"59 cm",
+"62 cm",
+"600 cm"
+],
+"at": "b"
+},
+{
+"a0": "30 cm",
+"wr": [
+"29 cm",
+"120 cm",
+"62 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "30 cm",
+"wr": [
+"29 cm",
+"120 cm",
+"62 cm"
+],
+"line": "diameter = 60 cm, radius = ?",
+"dup": true
+}
+},
+{
+"sec": "7-4",
+"qi": 17,
+"label": "Exercise 8 (a)",
+"page": 34,
+"steps": [
+{
+"a0": "10 cm",
+"wr": [
+"9 cm",
+"1 cm",
+"20 cm"
+],
+"at": "b"
+},
+null,
+{
+"a0": "20 cm",
+"wr": [
+"2 cm",
+"10 cm",
+"40 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "20 cm",
+"wr": [
+"2 cm",
+"10 cm",
+"40 cm"
+],
+"line": "Diameter = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 18,
+"label": "Exercise 8 (b)",
+"page": 34,
+"steps": [
+{
+"a0": "14.5 cm",
+"wr": [
+"13.5 cm",
+"15.5 cm",
+"16.5 cm"
+],
+"at": "b"
+},
+null,
+{
+"a0": "29 cm",
+"wr": [
+"28 cm",
+"290 cm",
+"31 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "29 cm",
+"wr": [
+"28 cm",
+"290 cm",
+"31 cm"
+],
+"line": "Diameter = ?",
+"dup": true
+}
+},
+{
+"sec": "7-4",
+"qi": 19,
+"label": "Exercise 8 (c)",
+"page": 34,
+"steps": [
+{
+"a0": "12 cm",
+"wr": [
+"14 cm",
+"13 cm",
+"120 cm"
+],
+"at": "b"
+},
+null,
+{
+"a0": "24 cm",
+"wr": [
+"26 cm",
+"14 cm",
+"12 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "24 cm",
+"wr": [
+"26 cm",
+"14 cm",
+"12 cm"
+],
+"line": "Diameter = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 20,
+"label": "Exercise 8 (d)",
+"page": 34,
+"steps": [
+null,
+{
+"a0": "3.5 cm",
+"wr": [
+"7 cm",
+"35 cm",
+"2.5 cm"
+],
+"at": "b"
+},
+{
+"a0": "7 cm",
+"wr": [
+"6 cm",
+"70 cm",
+"8 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "7 cm",
+"wr": [
+"6 cm",
+"70 cm",
+"8 cm"
+],
+"line": "Diameter = ?"
+}
+},
+{
+"sec": "7-4",
+"qi": 21,
+"label": "Exercise 9",
+"page": 34,
+"steps": [
+{
+"a0": "8 cm",
+"wr": [
+"16 cm",
+"4 cm",
+"2 cm"
+],
+"at": "b"
+},
+{
+"a0": "19 cm",
+"wr": [
+"18 cm",
+"4 cm",
+"38 cm"
+],
+"at": "b"
+},
+{
+"a0": "20 cm",
+"wr": [
+"40 cm",
+"19 cm",
+"10 cm"
+],
+"at": "b"
+},
+{
+"a0": "14.3 cm",
+"wr": [
+"13.3 cm",
+"16.3 cm",
+"28.6 cm"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "14.3 cm",
+"wr": [
+"13.3 cm",
+"16.3 cm",
+"28.6 cm"
+],
+"line": "8 cm, 19 cm, 20 cm, ?",
+"dup": true
+}
+},
+{
+"sec": "7-5",
+"qi": 0,
+"label": "Pair Share",
+"page": 37,
+"steps": [
+{
+"a0": "center",
+"wr": [
+"diameter",
+"arc",
+"chord"
+],
+"at": "b"
+},
+{
+"a0": "radius",
+"wr": [
+"centre",
+"circumference",
+"arc"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "radius",
+"wr": [
+"centre",
+"circumference",
+"arc"
+],
+"line": "The ? of the circle"
+}
+},
+{
+"sec": "7-5",
+"qi": 1,
+"label": "Do and Learn",
+"page": 37,
+"steps": [
+null,
+{
+"a0": "compass",
+"wr": [
+"protractor",
+"ruler",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"ruler",
+"set square",
+"protractor"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-5",
+"qi": 2,
+"label": "Exercise 1",
+"page": 38,
+"steps": [
+null,
+{
+"a0": "compass",
+"wr": [
+"set square",
+"protractor",
+"ruler"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"ruler",
+"protractor",
+"set square"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-5",
+"qi": 3,
+"label": "Exercise 2",
+"page": 38,
+"steps": [
+{
+"a0": "3.5 cm",
+"wr": [
+"7 cm",
+"14 cm",
+"5 cm"
+],
+"at": "eq"
+},
+null,
+{
+"a0": "compass",
+"wr": [
+"protractor",
+"set square",
+"ruler"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"set square",
+"protractor",
+"ruler"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-5",
+"qi": 4,
+"label": "Exercise 3",
+"page": 39,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"set square",
+"compass"
+],
+"at": "b"
+},
+null,
+{
+"a0": "compass",
+"wr": [
+"protractor",
+"set square",
+"ruler"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"protractor",
+"ruler",
+"set square"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-5",
+"qi": 5,
+"label": "Exercise 4",
+"page": 39,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"compass",
+"protractor",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "3 cm",
+"wr": [
+"5 cm",
+"6 cm",
+"2 cm"
+],
+"at": "eq"
+},
+null,
+{
+"a0": "compass",
+"wr": [
+"set square",
+"ruler",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"set square",
+"protractor",
+"ruler"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-5",
+"qi": 6,
+"label": "Exercise 5",
+"page": 40,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"set square",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "4 cm",
+"wr": [
+"2 cm",
+"5 cm",
+"16 cm"
+],
+"at": "eq"
+},
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"compass",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"protractor",
+"set square",
+"ruler"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"set square",
+"protractor",
+"ruler"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-5",
+"qi": 7,
+"label": "Exercise 6",
+"page": 40,
+"steps": [
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "set square",
+"wr": [
+"compass",
+"ruler",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "set square",
+"wr": [
+"protractor",
+"ruler",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"protractor",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"set square",
+"compass"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"compass",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"protractor",
+"compass",
+"set square"
+],
+"at": "b"
+},
+{
+"a0": "ruler",
+"wr": [
+"set square",
+"compass",
+"protractor"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"protractor",
+"set square",
+"ruler"
+],
+"at": "b"
+},
+{
+"a0": "compass",
+"wr": [
+"ruler",
+"protractor",
+"set square"
+],
+"at": "b"
+}
+],
+"final": null
+},
+{
+"sec": "7-ch",
+"qi": 0,
+"label": "Let's Think Along",
+"page": 41,
+"steps": [
+null,
+{
+"a0": "140°",
+"wr": [
+"150°",
+"280°",
+"220°"
+],
+"at": "b"
+},
+{
+"a0": "70°",
+"wr": [
+"290°",
+"20°",
+"142°"
+],
+"at": "b"
+},
+{
+"a0": "60°",
+"wr": [
+"30°",
+"70°",
+"50°"
+],
+"at": "b"
+},
+{
+"a0": "10°",
+"wr": [
+"20°",
+"130°",
+"170°"
+],
+"at": "b"
+}
+],
+"final": {
+"a0": "10°",
+"wr": [
+"20°",
+"130°",
+"170°"
+],
+"line": "∠ACD = ?",
+"dup": true
+}
+},
+{
+"sec": "7-ch",
+"qi": 1,
+"label": "Problem Solving",
+"page": 43,
+"steps": [
+null,
+null,
+{
+"a0": "42°",
+"wr": [
+"52°",
+"144°",
+"21°"
+],
+"at": "b"
+},
+{
+"a0": "74°",
+"wr": [
+"244°",
+"16°",
+"286°"
+],
+"at": "b"
+},
+{
+"a0": "68°",
+"wr": [
+"58°",
+"34°",
+"136°"
+],
+"at": "b"
+},
+null
+],
+"final": {
+"a0": "68°",
+"wr": [
+"58°",
+"34°",
+"136°"
+],
+"line": "∠ABE = ?",
+"dup": true
+}
+},
+{
+"sec": "7-ch",
+"qi": 2,
+"label": "Math Journal",
+"page": 45,
+"steps": [
+null,
+null,
+null,
+null
+],
+"final": null
+}
+]
+}
