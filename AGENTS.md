@@ -53,3 +53,9 @@ These come from Lawrence's own messages. Newer rules here win over older notes i
 
 - css/winter.css is loaded LAST on every page (just before </head>): starry night sky, dark glass top bar, gold main buttons; lessons, tests and game pages sit on light paper. Same file on all four class sites; copy it to each when you change it and bump its ?v=.
 - During a Unit Test, links to other pages (Games, Leaderboard) ask our own kind question (tests.js linkGuard) instead of the browser's "Leave site?" box, which scared pupils.
+
+## Unit Test and book steps (25 Dec 2026, Lawrence: "no need of test A and test B")
+
+- One Unit Test per unit (tests.js). Its pool is bankXX + formbXX + every book question from content/guidedXX.json (about 100 a unit). Each try takes questions this login has not had yet (testUsed_<unit>_<name>_<class>), then shuffles questions and options.
+- Practice starts with every book question step by step (BookSteps in tests.js): each step's hidden result is typed (10), after a hint (7), from choices (5) or shown (0); each step is its own fair-points item. Book-style answer at the end.
+- After changing any unitXX.json or bankXX.json, run `python3 tools/build_guided.py all` (it checks labels, so stale files are skipped, not broken).
