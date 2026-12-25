@@ -347,3 +347,6 @@ html[data-page="home"] .r-home > .r-sec { margin: 22px 4px 10px !important; }
 /* Greeting band and staff band: same glass family */
 .fest-greet, .r-dark, .r-hero.r-band { background: linear-gradient(160deg, rgba(29,43,94,.75), rgba(20,31,71,.75)) !important; border-color: var(--card-line) !important; }
 .topbar { background: linear-gradient(180deg, rgba(12,22,54,.97), rgba(10,19,46,.97)) !important; border-bottom-color: var(--card-line) !important; }
+/* Icons on the glass cards: a soft light tile so pictures keep their colour */
+.r-card .r-icon { background: linear-gradient(160deg, #eef1fb, #dfe5f7) !important; }
+.r-card .unit-sticker { mix-blend-mode: normal !important; }
