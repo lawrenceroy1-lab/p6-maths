@@ -306,9 +306,13 @@ function saveScore(r) {
     unit: r.unit, section: r.section, activity: r.activity,
     score: r.score, total: r.total, time: r.time
   };
-  const history = store.get("scoreHistory", []);
-  history.push(row);
-  store.set("scoreHistory", history.slice(-200));
+  // My points history (25 Dec 2026): kept per pupil, so a shared device never shows another pupil's points,
+  // and without game rows, so learning rows are not pushed out. Long lists keep each item's best try (FairPoints.keep).
+  if (!/^Game: /.test(String(r.activity || ""))) {
+    const hk = "scoreHistory_" + String(s.name).toLowerCase() + "|" + s.cls;
+    const mine = store.get(hk, []).concat([row]);
+    store.set(hk, (typeof FairPoints !== "undefined" && FairPoints.keep) ? FairPoints.keep(mine) : mine.slice(-2000));
+  }
   const queue = store.get("scoreQueue", []);
   queue.push(row);
   store.set("scoreQueue", queue);
@@ -326,8 +330,7 @@ async function flushScores() {
     for (let guard = 0; guard < 500; guard++) {
       const queue = store.get("scoreQueue", []);
       if (!queue.length) break;
-      const row0 = queue.shift();
-      store.set("scoreQueue", queue);
+      const row0 = queue[0];
       const row = row0;
       try {
         await fetch(SHEET_URL, {
@@ -335,10 +338,16 @@ async function flushScores() {
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(row)
         });
-      } catch (e) { store.set("scoreQueue", [row0].concat(store.get("scoreQueue", []))); break; }
+      } catch (e) { break; }        // no internet: the row stays first in the queue and is tried again later
+      // Sent: only now take it off the waiting list (25 Dec 2026). If the page closed mid-send, the row is sent
+      // again next time; the leaderboards and reports count an exact duplicate row once, so nothing is lost or doubled.
+      const left = store.get("scoreQueue", []), key = JSON.stringify(row0), at = left.findIndex(x => JSON.stringify(x) === key);
+      if (at >= 0) { left.splice(at, 1); store.set("scoreQueue", left); }
     }
   } finally { flushing = false; }
 }
+setInterval(() => { if (store.get("scoreQueue", []).length) flushScores(); }, 60000);   // keep trying while the page is open
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") flushScores(); });
 
 window.addEventListener("online", flushScores);
 document.addEventListener("DOMContentLoaded", () => { flushScores(); });

@@ -59,6 +59,16 @@ async function Practice() {
   const fixKey = `practiceFix_${UNIT_ID}`;   // questions answered wrong (Practice or Unit Test), kept on this device until answered right
   const fixList = () => store.get(fixKey, []).filter(id => bank[id]);
   let round = [], i = 0, right = 0, wrong = [], picks = [], typedI = [], pts = 0, t0p = 0;
+  // Points earned in a round that is never finished still reach the leaderboard (25 Dec 2026): the best-points row
+  // is sent when the page is hidden or closed. Sending it twice is safe, only the best try per question counts.
+  let unsent = false;
+  const sendBest = () => {
+    if (!unsent || typeof FairPoints === "undefined" || !bank) return;
+    unsent = false;
+    try { saveScore(FairPoints.masteryRow((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), bank.map(x => x.id), { time: Math.round((Date.now() - t0p) / 1000) })); } catch (e) { }
+  };
+  window.addEventListener("pagehide", sendBest);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") sendBest(); });
 
   function intro() {
     const seen = store.get(seenKey, []);
@@ -111,7 +121,7 @@ async function Practice() {
       else if (j === k) b.classList.add("wrong");
       else b.classList.add("dim");
     });
-    if (!review) { picks[i] = k; if (ok) right++; else wrong.push(round[i]); const p = typedI[i] ? typedI[i].pts : ok ? TypedQ.POINTS.choices : 0; pts += p; if (typeof TypedQ !== "undefined") TypedQ.addPoints(p); if (typeof FairPoints !== "undefined") FairPoints.mastery((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), q.id, p); }   // fair learning points: best per question
+    if (!review) { picks[i] = k; if (ok) right++; else wrong.push(round[i]); const p = typedI[i] ? typedI[i].pts : ok ? TypedQ.POINTS.choices : 0; pts += p; if (typeof TypedQ !== "undefined") TypedQ.addPoints(p); if (typeof FairPoints !== "undefined") FairPoints.mastery((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), q.id, p); if (p > 0) unsent = true; }   // fair learning points: best per question
     if (!review) { const f = new Set(store.get(fixKey, [])); if (ok) f.delete(q.id); else f.add(q.id); store.set(fixKey, [...f]); }
     const seen = new Set(store.get(seenKey, []));
     seen.add(q.id);
@@ -134,6 +144,7 @@ async function Practice() {
   }
 
   function end() {
+    unsent = false;
     try {   // fair learning points (21 Dec 2026): the row carries the best points on each question of this unit's bank, so repeats never add
       saveScore(typeof FairPoints !== "undefined" ? FairPoints.masteryRow((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), bank.map(x => x.id), { time: Math.round((Date.now() - t0p) / 1000) })
         : { unit: TEST_UNIT(), section: "Whole unit", activity: "Practice", score: right, total: round.length, time: Math.round((Date.now() - t0p) / 1000) });
@@ -178,7 +189,7 @@ async function UnitTest() {
         <li><b>${TEST_MIN} minutes</b> ⏱️ (the test ends by itself when time is up)</li>
         <li>✍️ Most questions: <b>type the answer</b>. Capitals don't matter, small spelling slips are OK and units are optional</li>
         <li>You can go back and change answers before you press <b>Submit</b></li>
-        <li>Correct typed answers earn <b>10 points</b>. Correct choices earn <b>5 points</b>. Your test score is saved for your teacher</li>
+        <li>Each right answer counts the same, typed or chosen: your score out of 20 x 10 gives up to <b>200 learning points</b>, the same for everyone. Your test score is saved for your teacher</li>
       </ul>
       ${s ? `<p>Taking the test as <b>${esc(s.name)}</b> (${esc(s.cls)})</p>` : ""}
       ${best ? `<p class="pill">🏅 Your best on Test A: <b>${best.score} / ${best.total}</b> in ${fmtTime(best.time)}</p>` : ""}
@@ -260,7 +271,9 @@ async function UnitTest() {
     if (isBest) store.set(bestKey(), { score, total: n, time });
     if (form === "A") try { const f = new Set(store.get(`practiceFix_${UNIT_ID}`, [])); qs.forEach((q, k) => { if (!isRight(q, answers[k])) f.add(q.id); }); store.set(`practiceFix_${UNIT_ID}`, [...f]); } catch (e) { }
     const typedRight = qs.reduce((s, q, k) => s + (typeof answers[k] === "string" && isRight(q, answers[k]) ? 1 : 0), 0);
-    const points = typedRight * TypedQ.POINTS.typed + (score - typedRight) * TypedQ.POINTS.choices;
+    // The points shown here are exactly the points the Academic leaderboard counts for this test (25 Dec 2026):
+    // a Unit Test is the same for everyone, score out of 20 x 10, up to 200, best try only.
+    const points = typeof FairPoints !== "undefined" ? FairPoints.academicPoints({ activity: "Unit Test", score, total: n }) : Math.round(score / n * 20) * 10;
     try { TypedQ.addPoints(points); } catch (e) { }
     const pct = score / n;
     const msg = pct === 1 ? "Perfect score! 🌟🌟🌟" : pct >= 0.8 ? "Excellent! 🎉" : pct >= 0.5 ? "Good effort! 👍" : "Keep practising, you can do it! 💪";
@@ -268,7 +281,7 @@ async function UnitTest() {
       ${timeUp ? `<p class="pill">⏰ Time was up, so your test was sent in.</p>` : ""}
       ${!timeUp && time < RUSH_SEC ? `<p class="pill rush" style="background:#fff1db">🐢 ${U(`You finished in ${fmtTime(time)}. That is very fast for ${n} questions. Next time read each question, work it out, then check your answer.`, "ทำเร็วมาก ครั้งหน้าอ่านโจทย์ให้ดี คิด แล้วตรวจคำตอบ")}</p>` : ""}
       <div class="bigscore">${score} / ${n}</div>${form === "B" ? `<p style="text-align:center" class="small">Test B</p>` : ""}
-      <p style="text-align:center;font-weight:900;font-size:1.2em">⭐ ${points} points · ⏱️ ${fmtTime(time)}</p>
+      <p style="text-align:center;font-weight:900;font-size:1.2em">⭐ ${points} / 200 learning points · ⏱️ ${fmtTime(time)}</p>
       <p style="text-align:center;font-weight:800">${msg}${isBest ? "<br>🏅 Your best score so far!" : ""}</p>
       <div class="btnrow"><a class="bigbtn dark staff-only" href="leaderboard.html?u=${UNIT_ID}">🏅 See the leaderboard</a>
         <button class="bigbtn green" id="tAgain">Take a new test</button>${form === "A" && bankB.length >= 10 ? `<button class="bigbtn" id="tTryB">Try Test B</button>` : ""}</div>

@@ -156,13 +156,29 @@ const FairPoints = (() => {
     const d = today(), used = L.d[d] || 0, room = Math.max(0, RULES.DAY_FULL - used);
     let give = n <= room ? n : room + (answers ? Math.min(n - room, answers * RULES.AFTER_CAP) : 0);
     L.d[d] = used + give; L.a[d] = (L.a[d] || 0) + (answers || 0);
-    const days = Object.keys(L.d).sort(); while (days.length > 70) { const x = days.shift(); delete L.d[x]; delete L.a[x]; }
+    // only the last 70 days are kept day by day; older days are folded into L.old, so All time never drops (25 Dec 2026)
+    const days = Object.keys(L.d).sort(); while (days.length > 70) { const x = days.shift(); L.old = (L.old || 0) + (L.d[x] || 0); delete L.d[x]; delete L.a[x]; }
     st().set(key, L);
     return give;
   }
+  // A pupil's learning-row history on this device: their own list, plus their rows from the old shared list.
+  const histKey = () => "scoreHistory_" + me();
+  const sameMe = r => keyOf(r) === me().replace(/^\s+|\s+(?=\|)/g, "");
+  function myHistory() {
+    const own = st().get(histKey(), []) || [], old = (st().get("scoreHistory", []) || []).filter(r => sameMe(r) && !isGame(r));
+    return old.concat(own);
+  }
+  // Long histories: keep every item's best row (all that the points need) plus the newest 500 rows.
+  function keep(rows) {
+    if (rows.length <= 2000) return rows;
+    const best = {};
+    rows.forEach((r, n) => { if (!isAcademic(r)) return; const k = keyOf(r) + "#" + itemOf(r), p = academicPoints(r); if (!best[k] || p > best[k].p) best[k] = { p, n }; });
+    const want = new Set(Object.values(best).map(x => x.n));
+    return rows.filter((r, n) => want.has(n) || n >= rows.length - 500);
+  }
   function myGames() {
     const L = st().get("fairGame_" + me(), null) || { d: {} };
-    const wk = thisWeek(), t = today(); let week = 0, all = 0;
+    const wk = thisWeek(), t = today(); let week = 0, all = L.old || 0;
     Object.keys(L.d || {}).forEach(d => { all += L.d[d]; if (d >= wk) week += L.d[d]; });
     return { today: (L.d || {})[t] || 0, week, all, left: Math.max(0, RULES.DAY_FULL - ((L.d || {})[t] || 0)) };
   }
@@ -231,7 +247,8 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
   function myCard(acRows) {
     css();
     const g = myGames();
-    const A = acRows ? (academic(acRows)[me()] || Object.values(academic(acRows))[0] || { week: 0, all: 0, items: 0 }) : null;
+    const mk = me().replace(/^\s+|\s+(?=\|)/g, "");
+    const A = acRows ? (academic(acRows.filter(sameMe))[mk] || { week: 0, all: 0, items: 0 }) : null;   // this pupil only, never someone else on a shared device
     const pct = Math.min(100, Math.round(g.today / RULES.DAY_FULL * 100));
     return `<div class="fp-card"><h3>🙋 ${W("My points", "คะแนนของฉัน", "我的分数")}</h3><div class="fp-grid">
       ${A ? `<div class="fp-box"><small>📚 ${W("Learning points this week", "คะแนนการเรียนสัปดาห์นี้", "本周学习分")}</small><b>${fmt(A.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(A.all)}</small></div>` : ""}
@@ -312,7 +329,7 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
       view.innerHTML = `<p>🔒 ${W("Please log in as the teacher again to see the leaderboards.", "กรุณาเข้าสู่ระบบครูอีกครั้งเพื่อดูกระดานคะแนน", "")}</p>`;
       return;
     }
-    const hist = (typeof store !== "undefined" && store.get) ? store.get("scoreHistory", []) : [];
+    const hist = myHistory();
     view.innerHTML = myCard(hist) + `<div id="fpPupilBoard"></div>` + explain(false) +
       `<div class="btnrow"><a class="bigbtn green" href="index.html">⬅ ${W("Back to the units", "กลับไปที่หน่วยการเรียน", "")}</a> <button class="bigbtn dark" id="lbLogin">👩‍🏫 Teacher login</button></div>`;
     const lb = document.getElementById("lbLogin"); if (lb && typeof askName === "function") lb.onclick = () => askName(true);
@@ -322,6 +339,6 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
   }
 
   return { page, RULES, parts, dayOf, today, weekOf, thisWeek, lastWeek, isGame, isAcademic, subjectOf, academicPoints, itemOf,
-    academic, games, countDay, gameAward, myGames, mastery, masteryRow, explain, myCard, board, me, setMe, setLang };
+    academic, games, countDay, gameAward, myGames, myHistory, keep, histKey, mastery, masteryRow, explain, myCard, board, me, setMe, setLang };
 })();
 if (typeof module !== "undefined") module.exports = FairPoints;
