@@ -396,3 +396,10 @@ html[data-page="home"] .r-home > .r-sec { margin: 22px 4px 10px !important; }
 .bb-btn:disabled { opacity: .4; cursor: default; }
 .bb-btn .th, .bp-item .th { display: none; }
 @media (max-width: 600px) { .bookbar { position: sticky; top: 58px; z-index: 20; } .bb-btn { padding: 6px 12px; } }
+/* Book path on Arts: headings with one page are plain buttons; the tab grid becomes the path */
+#tabs:has(.bpath) { display: block !important; }
+.bp-single { width: 100%; text-align: left; border: 1px solid var(--card-line); border-radius: 18px; background: linear-gradient(160deg, var(--card-1), var(--card-2)); font: inherit; font-size: .8em; }
+.bp-single::after { content: "›"; transform: none !important; }
+.bp-single.on, .bp-group:has(.bp-item.on) { box-shadow: 0 0 0 2px rgba(233,196,106,.7); }
+.bp-h .e { font-size: 1.15em; }
+.bp-single .th, .bp-group .bp-h .th { display: inline; }
