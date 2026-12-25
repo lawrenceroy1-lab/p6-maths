@@ -291,8 +291,13 @@ body.no-thai .th{display:none!important}
 .gm-btn:hover, .ar-mode:hover, .gm-btn:focus-visible, .ar-mode:focus-visible { filter: brightness(1.1); }
 .gm-btn .th, .ar-mode .th { display: inline; margin-left: 4px; font-size: .85em; color: rgba(255,255,255,.92) !important; }
 .gm-tile { display: none; }
-.ar-item.m-accuracy { --g: #0f766e; } .ar-item.m-lightning { --g: #1d4ed8; } .ar-item.m-treasure { --g: #b45309; }
-.ar-item.m-race { --g: #6d28d9; } .ar-item.m-meteor { --g: #334155; } .ar-item.m-pairs { --g: #047857; } .ar-item.m-master { --g: #be185d; }
+.ar-item.m-accuracy { --g: #0c6f60; } .ar-item.m-lightning { --g: #4a55d6; } .ar-item.m-treasure { --g: #a8650f; }
+.ar-item.m-race { --g: #5b4bc4; } .ar-item.m-meteor { --g: #2d3a6b; } .ar-item.m-pairs { --g: #0c6f60; } .ar-item.m-master { --g: #9a2d60; }
 .gm-group.teach, .gm-group.solo { background: #f8fafc; border: 1px solid #e4e7ee; }
 @media (max-width: 600px) { .gm-tiles, .ar-modes { grid-template-columns: 1fr 1fr; gap: 8px; } .gm-item, .ar-item { padding: 10px; } .gm-ic { width: 36px; height: 36px; font-size: 20px; } .gm-about, .ar-about { font-size: .74em; } }
 @media print { .gm-btn, .ar-mode, .gm-item::before, .ar-item::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* Midnight and moonlight (25 Dec 2026): game cards blend with the paper, buttons in soft gradients */
+.gm-item, .ar-item { background: linear-gradient(180deg, #ffffff, #f3f5fc) !important; box-shadow: 0 0 0 1px rgba(150,172,255,.25), 0 8px 20px rgba(20,31,71,.10) !important; }
+.gm-btn, .ar-mode { background: linear-gradient(135deg, color-mix(in srgb, var(--g) 82%, #fff), var(--g)) !important; }
+.gm-group.teach, .gm-group.solo { background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.25)) !important; border: 1px solid rgba(150,172,255,.25) !important; }

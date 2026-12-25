@@ -14,7 +14,7 @@ const GameMenu = (() => {
     { href: "thailand.html", e: "🗺️", en: "Thailand Map Game", th: "เกมแผนที่ประเทศไทย", about: ["Find all 77 provinces and learn a fact about each.", "หาให้ครบ 77 จังหวัด และเรียนรู้เรื่องเด่นของแต่ละจังหวัด"] }
   ];
   // Small coloured button (icon + name) with a short line about the game under it (25 Dec 2026, Lawrence)
-  const COL = { "team.html?g=buzz": "#c2410c", "team.html?g=wheel": "#1d4ed8", "team.html?g=memory": "#7c3aed", "team.html?g=draw": "#0f766e", "hero.html": "#be123c", "thailand.html": "#047857" };
+  const COL = { "team.html?g=buzz": "#a8650f", "team.html?g=wheel": "#4a55d6", "team.html?g=memory": "#9a2d60", "team.html?g=draw": "#0c6f60", "hero.html": "#9a2d60", "thailand.html": "#0c6f60" };
   const tile = g => `<div class="gm-item" style="--g:${COL[g.href] || "#1d3270"}"><div class="gm-top"><span class="gm-ic" aria-hidden="true">${g.e}</span><b>${T(g.en, g.th)}</b></div><p class="gm-about">${T(g.about[0], g.about[1])}</p><a class="gm-btn" href="${g.href}">▶ ${T("Play", "เล่น")}</a></div>`;
   function render() {
     const el = document.getElementById("gmMenu"); if (!el) return;

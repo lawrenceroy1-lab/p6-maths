@@ -265,3 +265,85 @@ html[data-page="home"] .r-home > .r-sec:first-child h2 .th { display: inline !im
 html[data-page="home"] .r-home > .r-sec h2 { font-size: clamp(1.1em, 2.4vw, 1.4em) !important; }
 html[data-page="home"] .r-home > .r-sec h2 .th { display: inline !important; font-size: .7em !important; margin-left: 8px; }
 html[data-page="home"] .r-home > .r-sec { margin: 22px 4px 10px !important; }
+
+/* ==========================================================
+   MIDNIGHT AND MOONLIGHT palette (25 Dec 2026, Lawrence:
+   "blend the colours, make it posh"). No more stark white
+   blocks on the night sky: cards are deep-tinted glass that
+   eases out of the navy, buttons share one jewel family,
+   lessons sit on soft moonlight paper. Still: no blur, no
+   animation. Text keeps 4.5:1 contrast.
+   ========================================================== */
+:root {
+  --card-1: #1d2b5e; --card-2: #141f47; --card-line: rgba(150,172,255,.20);
+  --ink-1: #eef2ff; --ink-2: #b9c5e8; --label: #e9c46a; --th-light: #9fe6d6;
+  --peri-1: #6b7bff; --peri-2: #4a55d6;
+  --amber-1: #b87716; --amber-2: #94590a;
+  --rose-1: #c2417a; --rose-2: #9a2d60;
+  --teal-1: #16917d; --teal-2: #0c6f60;
+  --moon-1: #eef1fb; --moon-2: #f7f8fd;
+}
+/* Home page cards: glass that blends with the sky */
+.r-home .r-grid .r-card, .r-card {
+  background: linear-gradient(160deg, var(--card-1) 0%, var(--card-2) 100%) !important;
+  border: 1px solid var(--card-line) !important; color: var(--ink-1) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 14px 34px rgba(0,0,0,.35) !important;
+}
+.r-card::before { background: linear-gradient(90deg, transparent, var(--label), transparent) !important; opacity: .7; }
+.r-card h2 { color: var(--ink-1) !important; }
+.r-card h2 .th, .r-card .th { color: var(--th-light) !important; -webkit-text-fill-color: var(--th-light) !important; }
+.r-card .r-num { color: var(--label) !important; }
+.r-home .r-grid .r-card h2 ~ .r-num, .r-card .r-line, .r-card .r-pg { color: var(--ink-2) !important; }
+.r-card .r-icon, .r-card .r-pic { background: rgba(255,255,255,.07) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
+.r-card .r-pic.contain img { mix-blend-mode: normal !important; }
+.r-card .r-best { background: rgba(110,231,183,.14) !important; color: #a7f3d0 !important; }
+.r-card .r-soon { color: var(--ink-2) !important; }
+/* Buttons on the glass cards */
+.r-card .r-pill, .r-band .r-pill { background: linear-gradient(135deg, var(--peri-1), var(--peri-2)) !important; color: #fff !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 6px 16px rgba(74,85,214,.35) !important; }
+.r-card .r-pill .th { color: rgba(255,255,255,.9) !important; -webkit-text-fill-color: rgba(255,255,255,.9) !important; }
+.r-card .r-pill.ghost { background: rgba(255,255,255,.05) !important; color: var(--ink-1) !important; box-shadow: inset 0 0 0 1.5px rgba(180,195,255,.35) !important; }
+.r-card .r-pill.ghost .th { color: var(--th-light) !important; -webkit-text-fill-color: var(--th-light) !important; }
+.r-card:hover { border-color: rgba(170,190,255,.38) !important; }
+
+/* Tool buttons: one jewel family */
+.ubtn.practice { background: linear-gradient(135deg, var(--peri-1), var(--peri-2)) !important; }
+.ubtn.test     { background: linear-gradient(135deg, var(--amber-1), var(--amber-2)) !important; }
+.ubtn.arcade   { background: linear-gradient(135deg, var(--rose-1), var(--rose-2)) !important; }
+.ubtn.thsw     { background: linear-gradient(135deg, var(--teal-1), var(--teal-2)) !important; }
+.ubtn.board, .ubtn.battle, .ubtn.drawit { background: linear-gradient(160deg, var(--card-1), var(--card-2)) !important; border-color: var(--card-line) !important; }
+.ubtn { border-color: rgba(255,255,255,.12) !important; }
+
+/* Unit page left column: lessons and activities as glass, the chosen one in periwinkle */
+.unit-side .tab { background: linear-gradient(160deg, rgba(29,43,94,.85), rgba(20,31,71,.85)) !important; border-color: var(--card-line) !important; }
+.unit-side .tab.on { background: linear-gradient(135deg, var(--peri-1), var(--peri-2)) !important; color: #fff !important; border-color: rgba(255,255,255,.2) !important; box-shadow: 0 0 0 2px rgba(233,196,106,.7), 0 10px 24px rgba(0,0,0,.3) !important; }
+.unit-side .tab.on .th { color: rgba(255,255,255,.9) !important; }
+.unit-side .act { background: linear-gradient(160deg, var(--card-1), var(--card-2)) !important; color: var(--ink-1) !important; border: 1px solid var(--card-line) !important; }
+.unit-side .act .th { color: var(--th-light) !important; }
+.unit-side .act.on { background: linear-gradient(135deg, var(--peri-1), var(--peri-2)) !important; color: #fff !important; box-shadow: 0 0 0 2px rgba(233,196,106,.7), 0 10px 24px rgba(0,0,0,.3) !important; }
+.unit-side .act.on .th { color: rgba(255,255,255,.9) !important; }
+.unit-side .tbtn { background: linear-gradient(160deg, var(--card-1), var(--card-2)) !important; color: var(--ink-1) !important; border-color: var(--card-line) !important; }
+.unit-side .tbtn .th { color: var(--th-light) !important; }
+.unit-side .tbtn.on { background: linear-gradient(135deg, var(--teal-1), var(--teal-2)) !important; color: #fff !important; }
+.unit-side .lb-tabs button { background: linear-gradient(160deg, var(--card-1), var(--card-2)) !important; color: var(--ink-1) !important; border: 1px solid var(--card-line) !important; }
+.unit-side .lb-tabs button.on { background: linear-gradient(135deg, var(--peri-1), var(--peri-2)) !important; color: #fff !important; }
+/* English path in the left column */
+.unit-side .pgroup { background: linear-gradient(160deg, var(--card-1), var(--card-2)) !important; border: 1px solid var(--card-line); }
+.unit-side .pgroup > summary { color: var(--ink-1) !important; }
+.unit-side .pgroup > summary .th { color: var(--th-light) !important; }
+.unit-side .pstep, .unit-side .pgame { background: rgba(255,255,255,.06) !important; color: var(--ink-1) !important; }
+.unit-side .pstep *, .unit-side .pgame * { color: inherit; }
+.unit-side .pstep:hover, .unit-side .pgame:hover { background: rgba(255,255,255,.11) !important; }
+.unit-side .pstep.on, .unit-side .pgame.on { background: linear-gradient(135deg, var(--peri-1), var(--peri-2)) !important; color: #fff !important; box-shadow: 0 0 0 2px rgba(233,196,106,.7) !important; }
+.unit-side .backbtn { background: linear-gradient(160deg, rgba(29,43,94,.7), rgba(20,31,71,.7)) !important; border-color: var(--card-line) !important; }
+.dp-btn { background: linear-gradient(160deg, var(--card-1), var(--card-2)) !important; color: var(--ink-1) !important; border-color: var(--card-line) !important; }
+
+/* Paper for lessons, tests and game pages: soft moonlight, edged in light, not stark white */
+.unit-main #view:not(:empty), main.ar-page, main.sample, main.holiday, main.wrap:not(.unit-wrap) {
+  background: linear-gradient(180deg, var(--moon-1) 0%, var(--moon-2) 100%) !important;
+  box-shadow: 0 0 0 1px rgba(150,172,255,.28), inset 0 1px 0 rgba(255,255,255,.9), 0 18px 44px rgba(0,0,0,.38) !important;
+}
+.unit-main .panel, .unit-main .sidelist { background: rgba(255,255,255,.72) !important; box-shadow: 0 0 0 1px rgba(150,172,255,.18), 0 6px 18px rgba(20,31,71,.08) !important; }
+
+/* Greeting band and staff band: same glass family */
+.fest-greet, .r-dark, .r-hero.r-band { background: linear-gradient(160deg, rgba(29,43,94,.75), rgba(20,31,71,.75)) !important; border-color: var(--card-line) !important; }
+.topbar { background: linear-gradient(180deg, rgba(12,22,54,.97), rgba(10,19,46,.97)) !important; border-bottom-color: var(--card-line) !important; }
