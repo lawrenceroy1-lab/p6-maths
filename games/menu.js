@@ -13,7 +13,9 @@ const GameMenu = (() => {
     { href: "hero.html", e: "🦸", en: "Draw Your Hero", th: "วาดฮีโร่ของฉัน", about: ["Draw a hero and a villain, then fly with them.", "วาดฮีโร่และตัวร้าย แล้วบินไปกับพวกเขา"] },
     { href: "thailand.html", e: "🗺️", en: "Thailand Map Game", th: "เกมแผนที่ประเทศไทย", about: ["Find all 77 provinces and learn a fact about each.", "หาให้ครบ 77 จังหวัด และเรียนรู้เรื่องเด่นของแต่ละจังหวัด"] }
   ];
-  const tile = g => `<a class="gm-tile" href="${g.href}"><span class="gm-e" aria-hidden="true">${g.e}</span><span><b>${T(g.en, g.th)}</b><small>${T(g.about[0], g.about[1])}</small></span></a>`;
+  // Small coloured button (icon + name) with a short line about the game under it (25 Dec 2026, Lawrence)
+  const COL = { "team.html?g=buzz": "#c2410c", "team.html?g=wheel": "#1d4ed8", "team.html?g=memory": "#7c3aed", "team.html?g=draw": "#0f766e", "hero.html": "#be123c", "thailand.html": "#047857" };
+  const tile = g => `<div class="gm-item"><a class="gm-btn" style="--g:${COL[g.href] || "#1d3270"}" href="${g.href}"><span class="gm-e" aria-hidden="true">${g.e}</span><b>${T(g.en, g.th)}</b></a><p class="gm-about">${T(g.about[0], g.about[1])}</p></div>`;
   function render() {
     const el = document.getElementById("gmMenu"); if (!el) return;
     el.innerHTML = `<section class="gm-group teach"><h2>👩‍🏫 ${T("Play with your teacher", "เล่นกับครู")}</h2>

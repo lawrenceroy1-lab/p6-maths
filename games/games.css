@@ -276,3 +276,32 @@ body.no-thai .th{display:none!important}
 .tg-vote{background:#fefce8;border:2px solid #fde047;border-radius:18px;padding:12px;margin-top:12px}
 
 .tg-key{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border-radius:50%;background:rgba(255,255,255,.3);font-size:.8em;vertical-align:middle}
+
+/* ==========================================================
+   Game buttons (25 Dec 2026, Lawrence): not one big card per game.
+   Each game is a small coloured button (icon + name) with a short
+   line under it saying what the game is. Still, no animation.
+   ========================================================== */
+.gm-tiles, .ar-modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px 18px; margin-top: 12px; }
+.gm-item, .ar-item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; }
+.gm-btn, .ar-mode {
+  display: inline-flex !important; flex-direction: row !important; align-items: center; gap: 8px;
+  width: auto !important; min-height: 46px !important; padding: 8px 18px 8px 12px !important; border-radius: 980px !important;
+  border: 0; cursor: pointer; text-decoration: none; color: #fff !important; font: inherit; font-weight: 800; font-size: 1em;
+  background: var(--g, #1d3270); box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 4px 10px rgba(15,23,42,.18) !important;
+  transition: filter .12s, transform .12s;
+}
+.gm-btn:hover, .ar-mode:hover, .gm-btn:focus-visible, .ar-mode:focus-visible { filter: brightness(1.08); transform: translateY(-1px); }
+.gm-btn b, .ar-mode b { font-size: 1em !important; line-height: 1.15; }
+.gm-btn .th, .ar-mode .th { display: inline !important; margin-left: 6px; font-size: .8em; font-weight: 700; color: rgba(255,255,255,.9) !important; opacity: 1 !important; }
+.gm-btn .gm-e, .ar-mode .ar-me-e { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.2); font-size: 20px !important; line-height: 1; flex: none; }
+.gm-about, .ar-about { margin: 0 0 0 4px; padding-left: 16px; position: relative; color: #3b4559; font-size: .9em; font-weight: 600; line-height: 1.4; }
+.gm-about::before, .ar-about::before { content: ""; position: absolute; left: 2px; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; }
+.gm-about .th, .ar-about .th { display: block; font-size: .9em; }
+.ar-about .ar-best { position: static !important; display: inline-block; margin-left: 4px; background: #fff7e0 !important; color: #8a6410; border-radius: 980px; padding: 1px 8px; font-size: .85em; font-weight: 800; }
+.gm-tile { display: none; }
+.ar-mode.m-accuracy { --g: #0f766e; } .ar-mode.m-lightning { --g: #1d4ed8; } .ar-mode.m-treasure { --g: #b45309; }
+.ar-mode.m-race { --g: #6d28d9; } .ar-mode.m-meteor { --g: #334155; } .ar-mode.m-pairs { --g: #047857; } .ar-mode.m-master { --g: #be185d; }
+.ar-mode[class*="m-"] { background: var(--g) !important; }
+@media (max-width: 600px) { .gm-tiles, .ar-modes { grid-template-columns: 1fr; gap: 12px; } }
+@media print { .gm-btn, .ar-mode { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
