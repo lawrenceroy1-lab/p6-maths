@@ -21,55 +21,31 @@
   --bg: var(--sheet);
 }
 
-/* ---------- The night sky ---------- */
-html { background: var(--sky-3); }
-body {
-  background-color: var(--sky-2) !important;
-  background-image:
-    /* small bright stars */
-    radial-gradient(1.6px 1.6px at 12% 18%, rgba(255,255,255,.95), transparent 60%),
-    radial-gradient(1.2px 1.2px at 37% 62%, rgba(255,255,255,.8), transparent 60%),
-    radial-gradient(1.4px 1.4px at 68% 12%, rgba(255,255,255,.9), transparent 60%),
-    radial-gradient(1.1px 1.1px at 84% 74%, rgba(255,255,255,.7), transparent 60%),
-    radial-gradient(1.3px 1.3px at 56% 88%, rgba(255,255,255,.75), transparent 60%),
-    /* faint far stars */
-    radial-gradient(1px 1px at 22% 44%, rgba(210,225,255,.55), transparent 60%),
-    radial-gradient(1px 1px at 76% 36%, rgba(210,225,255,.5), transparent 60%),
-    radial-gradient(1px 1px at 46% 8%, rgba(210,225,255,.45), transparent 60%),
-    radial-gradient(1px 1px at 92% 52%, rgba(210,225,255,.5), transparent 60%),
-    radial-gradient(1px 1px at 6% 82%, rgba(210,225,255,.45), transparent 60%),
-    /* a few big soft stars */
-    radial-gradient(2.4px 2.4px at 30% 30%, rgba(255,246,214,.9), transparent 60%),
-    radial-gradient(2px 2px at 80% 20%, rgba(255,255,255,.85), transparent 60%),
-    /* soft glow on the horizon and the moon light */
-    radial-gradient(900px 520px at 88% -8%, rgba(120,150,255,.22), transparent 70%),
-    radial-gradient(1200px 600px at 10% 110%, rgba(56,90,200,.20), transparent 70%),
-    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 48%, var(--sky-3) 100%) !important;
-  background-size:
-    260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px,
-    170px 170px, 170px 170px, 170px 170px, 170px 170px, 170px 170px,
-    520px 520px, 520px 520px,
-    100% 100%, 100% 100%, 100% 100% !important;
-  background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat !important;
-  background-attachment: fixed !important;
-  min-height: 100vh;
-}
-/* Gentle twinkle on a second star layer (off for anyone who turns motion off) */
-body::after {
+/* ---------- The night sky ----------
+   Light on weak laptops (25 Dec 2026, Lawrence: "flickering"):
+   no animation, no background-attachment: fixed, no blur.
+   The stars are ONE still layer that the browser paints once. */
+html { background: var(--sky-2); }
+body { background: transparent !important; min-height: 100vh; }
+body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-color: var(--sky-2);
   background-image:
-    radial-gradient(1.8px 1.8px at 18% 70%, rgba(255,255,255,.95), transparent 60%),
-    radial-gradient(1.5px 1.5px at 63% 41%, rgba(255,255,255,.9), transparent 60%),
-    radial-gradient(1.7px 1.7px at 88% 9%, rgba(255,250,225,.9), transparent 60%);
-  background-size: 380px 380px;
-  animation: w-twinkle 5s ease-in-out infinite alternate;
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.9), transparent 70%),
+    radial-gradient(1.2px 1.2px at 37% 62%, rgba(255,255,255,.75), transparent 70%),
+    radial-gradient(1.4px 1.4px at 68% 12%, rgba(255,255,255,.85), transparent 70%),
+    radial-gradient(1.1px 1.1px at 84% 74%, rgba(255,255,255,.65), transparent 70%),
+    radial-gradient(1px 1px at 56% 88%, rgba(220,230,255,.6), transparent 70%),
+    radial-gradient(2px 2px at 26% 38%, rgba(255,246,214,.85), transparent 70%),
+    linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 50%, var(--sky-3) 100%);
+  background-size: 240px 240px, 240px 240px, 240px 240px, 240px 240px, 240px 240px, 480px 480px, 100% 100%;
+  background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
 }
-@keyframes w-twinkle { from { opacity: .25; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { body::after { animation: none; opacity: .7; } }
 
 /* ---------- Top bar: dark glass ---------- */
 .topbar {
-  background: rgba(7,14,36,.72) !important;
+  background: rgba(7,14,36,.96) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   border-bottom: 1px solid rgba(255,255,255,.08) !important;
   color: var(--on-sky) !important;
 }
@@ -90,10 +66,10 @@ main.ar-page, main.sample, main.holiday, main.wrap:not(.unit-wrap) {
   box-sizing: border-box; width: min(1100px, calc(100% - 20px));
   margin: 18px auto 28px !important; padding: clamp(14px, 3vw, 28px) clamp(12px, 3vw, 30px) 40px !important;
   background: var(--sheet); border-radius: 28px;
-  box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px rgba(0,0,0,.45);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 16px 40px rgba(0,0,0,.4);
 }
 /* Unit pages: the lesson itself also sits on paper (the left column stays on the sky) */
-.unit-main #view:not(:empty) { background: var(--sheet); border-radius: 28px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.unit-main #view:not(:empty) { background: var(--sheet); border-radius: 28px; box-shadow: 0 14px 34px rgba(0,0,0,.32); }
 
 /* Footers that sit on the sky */
 body > .footer, body > p.footer, .unit-wrap > .footer, .r-foot { color: var(--on-sky-3) !important; border-color: rgba(255,255,255,.1) !important; }
@@ -209,7 +185,7 @@ body > .footer .th, body > p.footer .th, .unit-wrap > .footer .th, .r-foot .th {
 .dp-btn { box-shadow: 0 10px 26px rgba(0,0,0,.35) !important; }
 
 /* ---------- Login box ---------- */
-.modal { background: rgba(5,10,28,.62) !important; }
+.modal { background: rgba(5,10,28,.78) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .modal-box { box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 40px 100px rgba(0,0,0,.55) !important; }
 
 /* Keyboard focus stays easy to see on the sky */
@@ -218,7 +194,10 @@ body > .footer .th, body > p.footer .th, .unit-wrap > .footer .th, .r-foot .th {
 /* Print stays plain white */
 @media print {
   body { background: #fff !important; }
-  body::after { display: none; }
+  body::before { display: none; }
   main.ar-page, main.sample, main.holiday, main.wrap:not(.unit-wrap), .unit-main #view:not(:empty) { box-shadow: none; background: #fff; }
   .unit-side .unit-head h1, .unit-side .unit-head { color: #000 !important; }
 }
+
+/* Unit pages: the modules come first, then Practice, Unit Test, Games and the Thai switch (25 Dec 2026, Lawrence) */
+.unit-side .unitbar, .unit-side .class-controls { margin-top: 14px !important; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); }
