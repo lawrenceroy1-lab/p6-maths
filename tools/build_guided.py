@@ -117,11 +117,12 @@ def key(label, page):
 def build(uid):
     u = json.load(open(f"content/unit{uid}.json", encoding="utf-8"))
     bank = json.load(open(f"content/bank{uid}.json", encoding="utf-8"))["questions"]
-    in_bank = set()
+    in_bank, page_ans = set(), set()
     for b in bank:                                     # "Exercise 1(a), p.115" is already in the Unit Test bank
-        m = re.match(r"(.*),\s*p\.(\d+)$", b.get("src", ""))
+        m = re.match(r"(?:Unit \d+:\s*)?(.*?),?\s*p\.(\d+)$", b.get("src", ""))
         if m:
             in_bank.add(key(m.group(1), m.group(2)))
+            page_ans.add(m.group(2) + "|" + plain(b["options"][0]).lower())   # same page, same answer: the same question
     out = []
     asks = reads = finals = 0
     for s in u["sections"]:
@@ -144,7 +145,7 @@ def build(uid):
             ans = plain(q.get("answer", ""))
             if last and len(last["wr"]) == 3 and last["a0"] in ans and ans.count(last["a0"]) == 1:
                 final = {"a0": last["a0"], "wr": last["wr"], "line": ans.replace(last["a0"], "?")}
-                if key(q["label"], q["page"]) in in_bank:
+                if key(q["label"], q["page"]) in in_bank or f"{q['page']}|{last['a0'].lower()}" in page_ans:
                     final["dup"] = True                # the bank already has this question: the test uses the bank's one
                 else:
                     finals += 1

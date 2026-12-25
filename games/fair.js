@@ -84,11 +84,14 @@ const FairPoints = (() => {
     return `${subjectOf(r)}|${r.unit}|${r.section}|${a}${r.item ? "|" + r.item : ""}`;
   }
 
+  // Three boards, never added together (Lawrence, 25 Dec 2026): 📝 Unit Tests (strict, same for everyone),
+  // ✏️ Practice (everything else you learn with: practice, quizzes, lesson activities) and 🎮 Games.
+  const isTest = r => String(r.activity || "") === "Unit Test";
   // ---------- Academic: best try per item; this week = what you improved this week ----------
   function academic(rows, opts) {
     opts = opts || {};
     const wk = opts.week || thisWeek(), nextWk = addDays(wk, 7);
-    const list = rows.filter(isAcademic).filter(r => !opts.subject || opts.subject === "all" || subjectOf(r) === opts.subject)
+    const list = rows.filter(isAcademic).filter(r => !opts.kind || (opts.kind === "test") === isTest(r)).filter(r => !opts.subject || opts.subject === "all" || subjectOf(r) === opts.subject)
       .map(r => ({ r, p: parts(r.datetime || r.time) || (opts.undated ? { y: 2000, m: 1, d: 1, H: 0, M: 0, S: 0 } : null) })).filter(x => x.p).sort((a, b) => sortKey(a.p) < sortKey(b.p) ? -1 : 1);
     const people = {}, best = {};
     for (const { r, p } of list) {
@@ -231,7 +234,7 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
       <ol class="fp-rules">
         <li>${W("About 100 points for a right answer the first time. About 10 when the same question comes again.", "ตอบถูกครั้งแรกได้ประมาณ 100 คะแนน ถ้าเจอข้อเดิมอีกได้ประมาณ 10", "第一次答对约得 100 分。同一道题再答对约得 10 分。")}</li>
         <li>${W("Up to 1,000 game points a day count in full. After that, each right answer gives 1 point. Keep playing for fun!", "แต่ละวันนับคะแนนเกมเต็มได้ถึง 1,000 คะแนน หลังจากนั้นตอบถูกได้ข้อละ 1 คะแนน เล่นต่อเพื่อความสนุกได้เลย!", "每天最多 1,000 游戏分按全额计算。之后每答对一题得 1 分。继续开心玩吧！")}</li>
-        <li>${W("Game points and learning points are never added together.", "คะแนนเกมกับคะแนนการเรียนไม่นำมารวมกัน", "游戏分和学习分永远分开算。")}</li>
+        <li>${W("Unit Test points, Practice points and Game points each have their own leaderboard. They are never added together.", "คะแนนสอบท้ายบท คะแนนฝึกทำ และคะแนนเกม มีกระดานคะแนนแยกกัน ไม่นำมารวมกัน", "单元测试分、练习分和游戏分各有自己的排行榜，永远不加在一起。")}</li>
       </ol>
       <h4>🤝 ${W("Fair for everyone", "ยุติธรรมกับทุกคน", "对每个人都公平")}</h4>
       <ol class="fp-rules">
@@ -247,10 +250,13 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
     css();
     const g = myGames();
     const mk = me().replace(/^\s+|\s+(?=\|)/g, "");
-    const A = acRows ? (academic(acRows.filter(sameMe))[mk] || { week: 0, all: 0, items: 0 }) : null;   // this pupil only, never someone else on a shared device
+    const mineRows = acRows ? acRows.filter(sameMe) : null;   // this pupil only, never someone else on a shared device
+    const T = mineRows ? (academic(mineRows, { kind: "test" })[mk] || { week: 0, all: 0 }) : null;
+    const A = mineRows ? (academic(mineRows, { kind: "practice" })[mk] || { week: 0, all: 0 }) : null;
     const pct = Math.min(100, Math.round(g.today / RULES.DAY_FULL * 100));
     return `<div class="fp-card"><h3>🙋 ${W("My points", "คะแนนของฉัน", "我的分数")}</h3><div class="fp-grid">
-      ${A ? `<div class="fp-box"><small>📚 ${W("Learning points this week", "คะแนนการเรียนสัปดาห์นี้", "本周学习分")}</small><b>${fmt(A.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(A.all)}</small></div>` : ""}
+      ${T ? `<div class="fp-box"><small>📝 ${W("Unit Test points this week", "คะแนนสอบท้ายบทสัปดาห์นี้", "本周单元测试分")}</small><b>${fmt(T.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(T.all)}</small></div>` : ""}
+      ${A ? `<div class="fp-box"><small>✏️ ${W("Practice points this week", "คะแนนฝึกทำสัปดาห์นี้", "本周练习分")}</small><b>${fmt(A.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(A.all)}</small></div>` : ""}
       <div class="fp-box"><small>🎮 ${W("Game points this week", "คะแนนเกมสัปดาห์นี้", "本周游戏分")}</small><b>${fmt(g.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(g.all)}</small></div>
       <div class="fp-box"><small>📅 ${W("Today's full game points", "คะแนนเกมเต็มวันนี้", "今天的全额游戏分")}</small><b>${fmt(Math.min(g.today, RULES.DAY_FULL))} / 1,000</b><div class="fp-bar"><i style="width:${pct}%"></i></div></div>
     </div><p class="fp-note">${W("Saved on this device only, so another phone or computer shows its own points. The class leaderboard comes from the shared score sheet. A new week starts every Monday.", "เก็บไว้ในเครื่องนี้เท่านั้น เครื่องอื่นจะแสดงคะแนนของเครื่องนั้นเอง กระดานคะแนนของห้องคิดจากตารางคะแนนรวมของครู สัปดาห์ใหม่เริ่มทุกวันจันทร์", "只保存在这台设备上，别的手机或电脑会显示它自己的分数。班级排行榜来自老师的共享成绩表。每个星期一开始新的一周。")}</p></div>`;
@@ -260,7 +266,8 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
   function board(el, rows, opts) {
     css();
     opts = opts || {};
-    const S = { b: opts.board || "academic", per: "week", cls: "all", subj: opts.subject || "all" };
+    const S = { b: opts.board === "games" ? "games" : opts.board === "practice" ? "practice" : "tests", per: "week", cls: "all", subj: opts.subject || "all" };
+    const NAME = { tests: "📝 Unit Tests", practice: "✏️ Practice", games: "🎮 Games" };
     const pupil = !!opts.pupil, mine = me();
     const undated = rows.length && rows.every(r => !parts(r.datetime || r.time));   // the public list has no dates: all time only
     if (undated) S.per = "all";
@@ -274,30 +281,32 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
     function render() {
       const wk = S.per === "last" ? lastWeek() : thisWeek();
       const o = { week: wk, subject: S.subj, undated };
-      const ppl = S.b === "games" ? games(rows, o) : academic(rows, o);
+      const ppl = S.b === "games" ? games(rows, o) : academic(rows, Object.assign({ kind: S.b === "tests" ? "test" : "practice" }, o));
       const field = S.per === "all" ? "all" : "week";
       let list = Object.values(ppl).filter(p => (S.cls === "all" || p.cls === S.cls) && classes.includes(p.cls));
       list = list.filter(p => p[field] > 0).sort((a, b) => b[field] - a[field] || (S.b === "games" ? a.weekAnswers - b.weekAnswers : a.tries - b.tries) || a.name.localeCompare(b.name));
       const perLabel = S.per === "all" ? "All time" : S.per === "last" ? `Last week (from Mon ${wkName(wk)})` : `This week (from Mon ${wkName(wk)})`;
       const head = S.b === "games"
         ? `<tr><th>#</th><th>Name</th><th>Class</th><th>Game points</th><th>Right answers</th><th>Days played</th></tr>`
-        : `<tr><th>#</th><th>Name</th><th>Class</th><th>Learning points</th><th>Things done</th><th>Tries</th></tr>`;
+        : S.b === "tests" ? `<tr><th>#</th><th>Name</th><th>Class</th><th>Unit Test points</th><th>Units tested</th><th>Tries</th></tr>`
+        : `<tr><th>#</th><th>Name</th><th>Class</th><th>Practice points</th><th>Things done</th><th>Tries</th></tr>`;
       const row = (p, i) => S.b === "games"
         ? `<tr><td class="medal">${medal(i)}</td><td>${e_(p.name)}</td><td>${e_(p.cls)}</td><td><b>${fmt(p[field])}</b></td><td>${fmt(S.per === "all" ? p.answers : p.weekAnswers)}</td><td>${S.per === "all" ? p.days : p.weekDays}</td></tr>`
         : `<tr class="${keyOf(p) === mine ? "me" : ""}"><td class="medal">${medal(i)}</td><td>${e_(p.name)}</td><td>${e_(p.cls)}</td><td><b>${fmt(p[field])}</b></td><td>${p.items}</td><td>${S.per === "all" ? p.tries : p.weekTries}</td></tr>`;
       const top = list.slice(0, 3), order = [top[1], top[0], top[2]];
       const podium = top.length ? `<div class="podium">${order.map((p, k) => p ? `<div class="${["p2", "p1", "p3"][k]}"><div class="medal">${["🥈", "🥇", "🥉"][k]}</div><div class="nm">${e_(p.name)}</div><div class="sc">${e_(p.cls)}<br>${fmt(p[field])} pts</div></div>` : "<div></div>").join("")}</div>` : "";
       el.innerHTML =
-        (pupil ? "" : tabs("fpB", ["academic", "games"], S.b, v => v === "games" ? "🎮 Games" : "📚 Academic")) +
+        (pupil ? "" : tabs("fpB", ["tests", "practice", "games"], S.b, v => NAME[v])) +
         (undated ? "" : tabs("fpP", ["week", "last", "all"], S.per, v => v === "week" ? "📅 This week" : v === "last" ? "⏮ Last week" : "♾️ All time")) +
         tabs("fpC", ["all", ...classes], S.cls, v => v === "all" ? "All classes" : v) +
         (pupil ? "" : tabs("fpS", subjects, S.subj, v => v === "all" ? "All subjects" : v)) +
-        `<h2>${S.b === "games" ? "🎮 Games" : "📚 Academic"}: ${e_(undated ? "Unit Tests, best try each" : perLabel)}</h2>` +
+        `<h2>${NAME[S.b]}: ${e_(undated ? "best try each" : perLabel)}</h2>` +
         (list.length ? podium + `<table class="lb">${head}${list.map(row).join("")}</table>`
           : `<p>${S.per === "week" ? "A fresh week: everyone starts at 0. The first right answer puts you on the board! 🚀" : "No points here yet."}</p>`) +
         `<p class="fp-note">${S.b === "games"
           ? "Game points: about 100 for a new right answer, about 10 for a repeat. Only 1,000 a day count in full, then 1 a right answer. Never added to learning points."
-          : "Learning points: 10 for each question the first time it is right, best try only for quizzes, Unit Tests up to 200 each. Repeats never add. Never mixed with game points."}
+          : S.b === "tests" ? "Unit Test points: strict, the same for everyone. Score out of 20 x 10, up to 200 a unit, best try only. Never mixed with Practice or Games."
+          : "Practice points: 10 for each question the first time it is right (a book question's 10 are split across its steps), best try only. Repeats never add. Tries show how hard someone is working. Never mixed with Unit Tests or Games."}
           ${S.per === "all" ? "" : " Every Monday the week starts again at 0."} Worked out from the shared score sheet, so it counts every device.</p>` +
         (pupil ? "" : `<details class="fp-how"><summary>⭐ How points work (show the class)</summary>${explain(false)}</details>`);
       el.querySelectorAll("#fpB button").forEach(b => b.onclick = () => { S.b = b.dataset.v; render(); });
@@ -318,13 +327,13 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
     ["lbUnits", "lbClass", "lbBoard"].forEach(id => { const x = document.getElementById(id); if (x) x.innerHTML = ""; });
     const h = document.querySelector(".unit-head h1"); if (h) h.textContent = "🏅 Leaderboards";
     const f = document.querySelector("p.footer");
-    if (f) f.textContent = "Two leaderboards, never added together: 📚 Academic (learning points) and 🎮 Games. Both start again at 0 every Monday, so anyone can win this week.";
+    if (f) f.textContent = "Three leaderboards, never added together: 📝 Unit Tests, ✏️ Practice and 🎮 Games. All start again at 0 every Monday, so anyone can win this week.";
     if (typeof isTeacher === "function" && isTeacher()) {
       view.innerHTML = "<p>Loading…</p>";
       const pin = (typeof teacherPin === "function") ? teacherPin() : "";
       let r = { ok: false };
       try { if (pin && typeof teacherLogin === "function") r = await teacherLogin(pin); } catch (e) { }
-      if (r && r.ok) { board(view, r.rows || [], { subject: o.subject || "all", board: new URLSearchParams(location.search).get("board") === "games" ? "games" : "academic" }); return; }
+      if (r && r.ok) { board(view, r.rows || [], { subject: o.subject || "all", board: new URLSearchParams(location.search).get("board") || "tests" }); return; }
       view.innerHTML = `<p>🔒 ${W("Please log in as the teacher again to see the leaderboards.", "กรุณาเข้าสู่ระบบครูอีกครั้งเพื่อดูกระดานคะแนน", "")}</p>`;
       return;
     }
@@ -333,11 +342,11 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
       `<div class="btnrow"><a class="bigbtn green" href="index.html">⬅ ${W("Back to the units", "กลับไปที่หน่วยการเรียน", "")}</a> <button class="bigbtn dark" id="lbLogin">👩‍🏫 Teacher login</button></div>`;
     const lb = document.getElementById("lbLogin"); if (lb && typeof askName === "function") lb.onclick = () => askName(true);
     if (o.pupilRows) {
-      try { const rows = await o.pupilRows(); const box = document.getElementById("fpPupilBoard"); if (box && rows && rows.length) board(box, rows, { subject: "all", pupil: true }); } catch (e) { }
+      try { const rows = await o.pupilRows(); const box = document.getElementById("fpPupilBoard"); if (box && rows && rows.length) board(box, rows, { subject: "all", pupil: true, board: "tests" }); } catch (e) { }
     }
   }
 
   return { page, RULES, parts, dayOf, today, weekOf, thisWeek, lastWeek, isGame, isAcademic, subjectOf, academicPoints, itemOf,
-    academic, games, countDay, gameAward, myGames, myHistory, keep, histKey, mastery, masteryRow, explain, myCard, board, me, setMe, setLang };
+    academic, isTest, games, countDay, gameAward, myGames, myHistory, keep, histKey, mastery, masteryRow, explain, myCard, board, me, setMe, setLang };
 })();
 if (typeof module !== "undefined") module.exports = FairPoints;

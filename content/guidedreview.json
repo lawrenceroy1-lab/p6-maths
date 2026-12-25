@@ -263,7 +263,8 @@ null,
 "110°",
 "220°"
 ],
-"line": "∠b = ?"
+"line": "∠b = ?",
+"dup": true
 }
 },
 {
@@ -741,7 +742,8 @@ null,
 "16.6 cm²",
 "7.8 cm²"
 ],
-"line": "Perimeter = 18 cm, Area = ?"
+"line": "Perimeter = 18 cm, Area = ?",
+"dup": true
 }
 },
 {
@@ -778,7 +780,8 @@ null,
 "65 cm²",
 "68 cm²"
 ],
-"line": "Perimeter = 39.3 cm, Area = ?"
+"line": "Perimeter = 39.3 cm, Area = ?",
+"dup": true
 }
 },
 {
@@ -815,7 +818,8 @@ null,
 "176 cm²",
 "89 cm²"
 ],
-"line": "Perimeter = 51 cm, Area = ?"
+"line": "Perimeter = 51 cm, Area = ?",
+"dup": true
 }
 },
 {
@@ -852,7 +856,8 @@ null,
 "98 cm²",
 "100 cm²"
 ],
-"line": "Perimeter = 54 cm, Area = ?"
+"line": "Perimeter = 54 cm, Area = ?",
+"dup": true
 }
 },
 {
@@ -914,7 +919,8 @@ null,
 "26 cm²",
 "120 cm²"
 ],
-"line": "?"
+"line": "?",
+"dup": true
 }
 },
 {
@@ -1150,7 +1156,8 @@ null
 "126°",
 "114°"
 ],
-"line": "The interior angles of ABCDEF add up to ?."
+"line": "The interior angles of ABCDEF add up to ?.",
+"dup": true
 }
 },
 {
@@ -1224,7 +1231,8 @@ null,
 "243 cm",
 "91.4 cm"
 ],
-"line": "The perimeter is ?."
+"line": "The perimeter is ?.",
+"dup": true
 }
 },
 {
@@ -1277,7 +1285,8 @@ null,
 "47 cm",
 "188 cm"
 ],
-"line": "The perimeter is ?."
+"line": "The perimeter is ?.",
+"dup": true
 }
 },
 {
@@ -1321,7 +1330,8 @@ null,
 "72 cm²",
 "5,929 cm²"
 ],
-"line": "?"
+"line": "?",
+"dup": true
 }
 },
 {
@@ -1597,7 +1607,8 @@ null,
 "254 cm",
 "528 cm"
 ],
-"line": "?"
+"line": "?",
+"dup": true
 }
 },
 {
@@ -1686,7 +1697,8 @@ null,
 "32.86 m²",
 "103.04 m²"
 ],
-"line": "?"
+"line": "?",
+"dup": true
 }
 },
 {
@@ -1784,7 +1796,8 @@ null,
 "50.7 cm",
 "27.7 cm"
 ],
-"line": "The perimeter is ?."
+"line": "The perimeter is ?.",
+"dup": true
 }
 },
 {
@@ -1953,7 +1966,8 @@ null,
 "2,792 cm³",
 "2,692 cm³"
 ],
-"line": "?"
+"line": "?",
+"dup": true
 }
 },
 {
@@ -1997,7 +2011,8 @@ null,
 "10,880 cm³",
 "3,960 cm³"
 ],
-"line": "?"
+"line": "?",
+"dup": true
 }
 },
 {
@@ -2041,7 +2056,8 @@ null,
 "9,840 m³",
 "312 m³"
 ],
-"line": "?"
+"line": "?",
+"dup": true
 }
 },
 {
@@ -2147,7 +2163,8 @@ null,
 "12,500 cm³",
 "1,500 cm³"
 ],
-"line": "The new volume of water in Tank B is ?."
+"line": "The new volume of water in Tank B is ?.",
+"dup": true
 }
 },
 {
@@ -2191,7 +2208,8 @@ null,
 "18.5 cm",
 "6,300,000 cm"
 ],
-"line": "The new height of the water is ?."
+"line": "The new height of the water is ?.",
+"dup": true
 }
 },
 {
@@ -2228,7 +2246,8 @@ null,
 "1,108",
 "277"
 ],
-"line": "Term 62 is ?."
+"line": "Term 62 is ?.",
+"dup": true
 }
 },
 {
@@ -2281,7 +2300,8 @@ null,
 "85",
 "86"
 ],
-"line": "We need ? toothpicks."
+"line": "We need ? toothpicks.",
+"dup": true
 }
 },
 {
@@ -2316,7 +2336,8 @@ null,
 "77%",
 "74%"
 ],
-"line": "?"
+"line": "?",
+"dup": true
 }
 },
 {
@@ -2386,7 +2407,8 @@ null,
 "1,050",
 "95"
 ],
-"line": "? chicken floss buns"
+"line": "? chicken floss buns",
+"dup": true
 }
 },
 {
@@ -2441,7 +2463,8 @@ null
 "150",
 "76"
 ],
-"line": "? jam buns"
+"line": "? jam buns",
+"dup": true
 }
 },
 {
@@ -2526,7 +2549,8 @@ null,
 "74",
 "77"
 ],
-"line": "? students"
+"line": "? students",
+"dup": true
 }
 },
 {

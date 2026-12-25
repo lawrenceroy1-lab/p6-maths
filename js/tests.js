@@ -66,7 +66,7 @@ const RUSH_SEC = 120;   // a Unit Test sent in faster than this gets the slow-do
 function prep(q) {
   // shuffle the options but remember which one is right
   // "None of these" / "All of the above" stays last, the rest are mixed (25 Dec 2026)
-  const all = q.options.map((o, k) => ({ o, ok: k === 0 })), last = all.filter(x => /^(none|all|both|neither) of (these|them|the above)/i.test(String(x.o).replace(/<[^>]+>/g, "")));
+  const all = q.options.map((o, k) => ({ o, ok: k === 0, k })), last = all.filter(x => /^(none|all|both|neither) of (these|them|the above)/i.test(String(x.o).replace(/<[^>]+>/g, "")));
   return { ...q, opts: shuffle(all.filter(x => !last.includes(x))).concat(last), typed: typeof TypedQ !== "undefined" && TypedQ.ok(q) };
 }
 const given = a => typeof a === "string" ? a.trim() !== "" : a >= 0;
@@ -108,7 +108,7 @@ async function Practice() {
     const bdone = book.filter(b => bookDone().has(b.id)).length;
     view().innerHTML = `<div class="panel">${unitHead("✏️ Practice", `${bank.length + book.length} questions`)}
       ${book.length ? `<div class="q-card"><div class="q-head"><span>🧭 ${U("Every book question, step by step", "โจทย์ทุกข้อในหนังสือ ทีละขั้น")}</span><span class="badge">📖 ${book.length}</span></div><div class="q-body">
-        <p>${U("Work out each step yourself: type the missing number, or pick it. Every step you get right earns 10 points. A hint costs 3 points, the choices cost 5.", "คิดทีละขั้นเอง พิมพ์ตัวเลขที่หายไป หรือเลือก ทุกขั้นที่ถูกได้ 10 คะแนน ใช้คำใบ้เสีย 3 คะแนน ดูตัวเลือกเสีย 5 คะแนน")}</p>
+        <p>${U("Work out each step yourself: type the missing number, or pick it. Each book question is worth 10 points, shared out across its steps. A hint costs a fifth of that step, the choices cost half. These are Practice points, kept apart from Unit Test points.", "คิดทีละขั้นเอง พิมพ์ตัวเลขที่หายไป หรือเลือก โจทย์แต่ละข้อมี 10 คะแนน แบ่งให้แต่ละขั้น ใช้คำใบ้เสีย 1 ใน 5 ของขั้นนั้น ดูตัวเลือกเสียครึ่งหนึ่ง เป็นคะแนนฝึกทำ แยกจากคะแนนสอบท้ายบท")}</p>
         <p class="pill">${U(`You have finished <b>${bdone}</b> of <b>${book.length}</b> book questions.`, `ทำเสร็จแล้ว <b>${bdone}</b> จาก <b>${book.length}</b> ข้อ`)}</p>
         <div class="btnrow"><button class="bigbtn green" id="pBook">${bdone ? U("🧭 Carry on ▶", "ทำต่อ") : U("🧭 Start step by step ▶", "เริ่มทีละขั้น")}</button></div></div></div>
       <h3 style="margin-top:18px">⚡ ${U("Quick questions", "คำถามเร็ว")}</h3>` : ""}
@@ -245,6 +245,7 @@ function maskStep(html, a0) {
   return html.split('<span class="th" lang="th">').map(p => later(hide(p))).join('<span class="th" lang="th">');
 }
 // "62 cm" → "6_ cm", "8 cm" → "_ cm": how many digits, without giving a one-digit answer away
+const pt = n => String(Math.round((n || 0) * 10) / 10);
 function hintShape(a0) { const a = String(a0), many = (a.match(/\d/g) || []).length > 1; let first = true; return a.replace(/\d/g, c => { if (first && many) { first = false; return c; } first = false; return "_"; }); }
 function BookSteps(book, onPoints, onExit) {
   const site = "maths";
@@ -270,9 +271,10 @@ function BookSteps(book, onPoints, onExit) {
   function draw() {
     const b = book[i], d = b.d, n = d.steps.length, figs = figsOf(b), info = b.info;
     const asks = info.filter(Boolean).length, done = k >= n, inf = done ? null : info[k];
+    const step = asks ? 10 / asks : 0;                       // a book question is worth 10 (Lawrence: "5 steps, 1 point each" scaled to 10), so redoing never farms
     const answered = got[k] !== undefined;
     const earned = got.reduce((a, p) => a + (p || 0), 0);
-    const pastSteps = d.steps.slice(0, k).map((st, j) => `<div class="step old"><b class="n">${U(`Step ${j + 1}:`, `ขั้นที่ ${j + 1}:`)}</b> ${st}${info[j] ? ` <span class="badge">${got[j] ? "✅ +" + got[j] : "👀 0"}</span>` : ""}</div>`).join("");
+    const pastSteps = d.steps.slice(0, k).map((st, j) => `<div class="step old"><b class="n">${U(`Step ${j + 1}:`, `ขั้นที่ ${j + 1}:`)}</b> ${st}${info[j] ? ` <span class="badge">${got[j] ? "✅ +" + pt(got[j]) : "👀 0"}</span>` : ""}</div>`).join("");
     let cur = "", pic = null;
     if (!done) {
       const label = `<b class="n">${U(`Step ${k + 1} of ${n}:`, `ขั้นที่ ${k + 1} จาก ${n}:`)}</b> `;
@@ -289,22 +291,22 @@ function BookSteps(book, onPoints, onExit) {
           ${chose ? `<div class="popts">${opts.map((o, j) => `<button class="popt" data-o="${esc(o)}"><b class="let">${LETTERS[j]}</b><span>${o}</span></button>`).join("")}</div>`
             : `<div class="tq"><div class="tq-row"><input id="bsIn" class="tq-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
               <button class="bigbtn green tq-go" id="bsGo" type="button">${U("Check ✔", "ตรวจ")}</button></div>
-              <div class="tq-help">${hint ? "" : `<button class="tq-chip" id="bsHint" type="button">💡 ${U("Hint (-3)", "คำใบ้ (-3)")}</button>`}
-              <button class="tq-chip" id="bsChoices" type="button">🔢 ${U("Show choices (-5)", "ดูตัวเลือก (-5)")}</button>
+              <div class="tq-help">${hint ? "" : `<button class="tq-chip" id="bsHint" type="button">💡 ${U("Hint", "คำใบ้")}</button>`}
+              <button class="tq-chip" id="bsChoices" type="button">🔢 ${U("Show choices", "ดูตัวเลือก")}</button>
               <button class="tq-chip" id="bsShow" type="button">👀 ${U("Show me (0)", "ดูคำตอบ (0)")}</button></div></div>`}
           ${hint ? `<div class="hint-box">💡 ${d.hint ? d.hint + "<br>" : ""}${U("It looks like this:", "คำตอบหน้าตาแบบนี้:")} <b>${esc(hintShape(inf.a0))}</b></div>` : ""}${fb}`;
         pic = preFig(b, k);
       }
     }
     const bookAns = done ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${d.answer}</span></div>${d.answerHtml || ""}${d.answerFig ? fig(d.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${d.why}</div></div>
-      <p class="pill" style="text-align:center">⭐ ${U(`${earned} of ${asks * 10} points on this question`, `ได้ ${earned} จาก ${asks * 10} คะแนนในข้อนี้`)}</p>
+      <p class="pill" style="text-align:center">⭐ ${U(`${pt(earned)} of 10 points on this question`, `ได้ ${pt(earned)} จาก 10 คะแนนในข้อนี้`)}</p>
       <div class="btnrow"><button class="bigbtn grey" id="bsAgain">${U("🔁 Do it again", "ทำอีกครั้ง")}</button>${i < book.length - 1 ? `<button class="bigbtn orange" id="bsNextQ">${U("Next question ➡", "ข้อถัดไป")}</button>` : `<button class="bigbtn green" id="bsEnd">${U("🏁 All done", "เสร็จแล้ว")}</button>`}</div>` : "";
     const marks = book.map(x => bookDone().has(x.id) ? "✅" : "");
     view().innerHTML = `<div class="panel">${unitHead(U("🧭 Book questions, step by step", "โจทย์ในหนังสือ ทีละขั้น"), U(`Question ${i + 1} of ${book.length}`, `ข้อ ${i + 1} จาก ${book.length}`))}
       <div class="progress"><div style="width:${(marks.filter(Boolean).length / book.length) * 100}%"></div></div>${withSide(`
       <div class="q-card"><div class="q-head"><span>${d.label}</span><span class="badge">📖 p.${b.page}</span></div>
       <div class="q-body"><div class="q-text">${d.q}</div>
-        <p class="small">⭐ ${asks ? U(`${asks} step${asks > 1 ? "s" : ""} to work out: up to ${asks * 10} points (10 a step)`, `มี ${asks} ขั้นให้คิด ได้สูงสุด ${asks * 10} คะแนน (ขั้นละ 10)`) : U("Read each step, then press Next.", "อ่านทีละขั้น แล้วกดถัดไป")}</p>
+        <p class="small">⭐ ${asks ? U(`${asks} step${asks > 1 ? "s" : ""} to work out: 10 points in all (${pt(step)} a step)`, `มี ${asks} ขั้นให้คิด รวม 10 คะแนน (ขั้นละ ${pt(step)})`) : U("Read each step, then press Next.", "อ่านทีละขั้น แล้วกดถัดไป")}</p>
         ${fig(done ? (figs[n - 1] || base(b)) : pic)}
         ${pastSteps}${cur}${bookAns}
         <div class="workspace no-print">✏️ ${U("Working space", "พื้นที่ทดเลข")}</div></div></div>
@@ -322,16 +324,16 @@ function BookSteps(book, onPoints, onExit) {
     on("bsEnd", onExit);
     onJump(j => open(j));
     if (!inf || answered) return;
-    const right = (p, how) => { award(p); fb = `<div class="fb-box good">✅ <b>${U("Correct!", "ถูกต้อง!")}</b> ${how ? `<span class="small">${how}</span>` : ""} ⭐ +${p}</div>`; draw(); };
+    const right = (p, how) => { award(p); fb = `<div class="fb-box good">✅ <b>${U("Correct!", "ถูกต้อง!")}</b> ${how ? `<span class="small">${how}</span>` : ""} ⭐ +${pt(p)}</div>`; draw(); };
     const reveal = text => { award(0); fb = `<div class="fb-box bad">${text ? `${U("You wrote:", "เธอตอบ:")} <b>${esc(text)}</b> ❌<br>` : ""}${U("The answer is", "คำตอบคือ")} <b><u>${inf.a0}</u></b>. ${U("Read the step again, then carry on.", "อ่านขั้นนี้อีกครั้ง แล้วทำต่อ")}</div>`; draw(); };
-    view().querySelectorAll(".popt").forEach(btn => btn.onclick = () => btn.dataset.o === String(inf.a0) ? right(TypedQ.POINTS.choices) : reveal(btn.dataset.o));
+    view().querySelectorAll(".popt").forEach(btn => btn.onclick = () => btn.dataset.o === String(inf.a0) ? right(step * 0.5) : reveal(btn.dataset.o));
     const inp = document.getElementById("bsIn");
     if (inp) {
       try { inp.focus({ preventScroll: true }); } catch (e) { }
       const go = () => {
         const v = inp.value.trim();
         if (!v) return;
-        if (AnswerCheck.match(v, inf.a0, { wrongs: inf.wr })) return right(hint ? TypedQ.POINTS.hint : TypedQ.POINTS.typed);
+        if (AnswerCheck.match(v, inf.a0, { wrongs: inf.wr })) return right(hint ? step * 0.8 : step);
         tries++;
         if (tries >= 2) return reveal(v);
         fb = `<div class="tq-note bad">❌ ${U("Not quite. Look at the step and try once more!", "ยังไม่ถูก ดูขั้นนี้แล้วลองอีกครั้ง!")}</div>`; draw();
@@ -378,13 +380,25 @@ async function UnitTest() {
     const a = e.target.closest && e.target.closest("a[href]");
     if (!a || !window.TEST_RUNNING || a.target === "_blank" || (a.getAttribute("href") || "").startsWith("#")) return;
     const th = typeof thaiOn === "function" && thaiOn();
-    if (confirm("Your Unit Test is still open. If you go now, this try is not saved. Go anyway?" + (th ? "\nแบบทดสอบยังเปิดอยู่ ถ้าไปตอนนี้ คำตอบรอบนี้จะไม่ถูกบันทึก ไปเลยไหม" : ""))) cleanup();
+    if (confirm("Your Unit Test is still open. Your answers are kept, but the clock keeps running. Go anyway?" + (th ? "\nแบบทดสอบยังเปิดอยู่ คำตอบยังเก็บไว้ แต่เวลายังเดินอยู่ ไปเลยไหม" : ""))) cleanup();
     else { e.preventDefault(); e.stopImmediatePropagation(); }
   };
   cleanup = () => { clearInterval(timer); window.removeEventListener("beforeunload", guard); document.removeEventListener("click", linkGuard, true); window.TEST_RUNNING = false; };
 
+  // The open test is kept on this device for this login (refresh, Thai on/off, a dropped connection):
+  // the same questions, the same order of choices, the answers, flags and the clock come back.
+  const runKey = () => { const s = getStudent() || {}; return `testRun_${UNIT_ID}_${s.name || ""}_${s.cls || ""}`; };
+  const saveRun = () => { if (!finished && qs.length) store.set(runKey(), { ids: qs.map(q => String(q.id)), ord: qs.map(q => q.opts.map(o => o.k)), answers, flags, t0, i }); };
+  function loadRun() {
+    const r = store.get(runKey(), null);
+    if (!r || !r.ids || r.ids.length !== n) return null;
+    const byId = new Map(pool.map(q => [String(q.id), q]));
+    if (!r.ids.every(id => byId.has(id))) return null;
+    return { r, qs: r.ids.map((id, j) => { const q = byId.get(id), p = prep(q); const ord = r.ord[j]; if (ord && ord.length === q.options.length) p.opts = ord.map(k => ({ o: q.options[k], ok: k === 0, k })); return p; }) };
+  }
   function intro() {
     const best = store.get(bestKey(), null);
+    const run = getStudent() ? loadRun() : null;
     const s = getStudent();
     view().innerHTML = `<div class="panel">${unitHead("📝 Unit Test")}
       <ul class="rules">
@@ -398,12 +412,16 @@ async function UnitTest() {
       ${s ? `<p>Taking the test as <b>${esc(s.name)}</b> (${esc(s.cls)})</p>` : ""}
       ${best ? `<p class="pill">🏅 Your best: <b>${best.score} / ${best.total}</b> in ${fmtTime(best.time)}</p>` : ""}
       <p class="pill">🐢 Take your time. Read each question, work it out, then check before you submit.</p>
-      <div class="btnrow"><button class="bigbtn green" id="tStart">Start test ▶</button></div></div>`;
+      ${run ? `<p class="pill">⏱️ ${U("Your test is still open. Carry on where you stopped: your answers and the clock are kept.", "แบบทดสอบยังเปิดอยู่ ทำต่อจากที่ค้างไว้ได้ คำตอบและเวลายังอยู่")}</p>` : ""}
+      <div class="btnrow"><button class="bigbtn green" id="tStart">${run ? U("▶ Carry on my test", "ทำแบบทดสอบต่อ") : "Start test ▶"}</button></div></div>`;
     begin = () => {
       if (!getStudent()) { askName(true); return; }
-      qs = draw20().map(prep);
-      answers = new Array(n).fill(-1); flags = new Array(n).fill(false);
-      i = 0; t0 = Date.now(); finished = false;
+      const back = loadRun();
+      finished = false;
+      if (back) { qs = back.qs; answers = back.r.answers; flags = back.r.flags; t0 = back.r.t0; i = Math.min(back.r.i || 0, n - 1); }
+      else { qs = draw20().map(prep); answers = new Array(n).fill(-1); flags = new Array(n).fill(false); i = 0; t0 = Date.now(); }
+      saveRun();
+      if (back && left() <= 0) { submit(true); return; }     // time ran out while away: send it in as it was
       window.addEventListener("beforeunload", guard);
       document.addEventListener("click", linkGuard, true);
       window.TEST_RUNNING = true;
@@ -440,12 +458,13 @@ async function UnitTest() {
         ${i < n - 1 ? `<button class="bigbtn" id="tNext">Next ➡</button>` : ""}
         <button class="bigbtn orange" id="tSubmit">Submit test ✅</button>
       </div></div>`;
+    saveRun();
     view().querySelectorAll(".popt").forEach(b => b.onclick = () => { answers[i] = +b.dataset.k; draw(); });
     const tin = document.getElementById("tqIn");
     if (tin) {
       try { tin.focus({ preventScroll: true }); } catch (e) { }
       tin.oninput = () => {
-        answers[i] = tin.value;
+        answers[i] = tin.value; saveRun();
         const nb = view().querySelector(`.navgrid button[data-k="${i}"]`);
         if (nb) nb.classList.toggle("done", given(tin.value));
         const progress = document.getElementById("tAnswered");
@@ -465,10 +484,12 @@ async function UnitTest() {
   }
 
   function submit(timeUp) {
+    if (finished) return;                                    // never sent twice
     const blank = answers.filter(a => !given(a)).length;
     const fl = flags.map((f, k) => f ? k + 1 : 0).filter(Boolean);
     if (!timeUp && (blank || fl.length) && !confirm(`${blank ? `You have ${blank} question${blank > 1 ? "s" : ""} with no answer. ` : ""}${fl.length ? `Flagged to check: ${fl.join(", ")}. ` : ""}Submit anyway?`)) return;
     finished = true;
+    store.set(runKey(), null);
     cleanup();
     const time = Math.min(TEST_MIN * 60, Math.floor((Date.now() - t0) / 1000));
     const score = qs.reduce((s, q, k) => s + (isRight(q, answers[k]) ? 1 : 0), 0);

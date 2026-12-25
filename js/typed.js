@@ -1,14 +1,14 @@
 // Typed answers for Practice and the Unit Test (17 Dec 2026).
 // Pupils type the answer to earn points. Marking is forgiving (AnswerCheck): capitals and spaces don't matter,
 // small spelling slips are OK, units are optional, and equal numbers count (0.5 = 1/2 = 50%).
-// Points: typed = 10, after a hint = 7, picked from the choices = 5, after Show answer = 0.
+// Points: typed = 10, after a hint = 8 (a hint costs 20%), picked from the choices = 5, after Show answer = 0.
 const TypedQ = (() => {
   const st = (typeof store !== "undefined") ? store : { get: (k, f) => { try { const v = localStorage.getItem(k); return v === null ? f : JSON.parse(v); } catch (e) { return f; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   const thOn = () => (typeof thaiOn === "function") ? thaiOn() : st.get("thai", true);
   const T = (en, th) => thOn() && th ? `${en}<span class="th" lang="th">${th}</span>` : en;
   const e_ = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const strict = () => !!window.ANSWER_STRICT;
-  const POINTS = { typed: 10, hint: 7, choices: 5, shown: 0 };
+  const POINTS = { typed: 10, hint: 8, choices: 5, shown: 0 };
 
   function ok(q) { return !!(typeof AnswerCheck !== "undefined" && q && q.en && q.a0 && AnswerCheck.typeable(q.en, q.a0)); }
   function check(q, text) {
@@ -33,7 +33,7 @@ const TypedQ = (() => {
         <button class="tq-chip" id="tqChoices" type="button">🔢 ${T("Show choices", "ดูตัวเลือก")}</button>
         <button class="tq-chip" id="tqShow" type="button">👀 ${T("Show answer", "ดูคำตอบ")}</button>
       </div>
-      <p class="tq-pts">⭐ ${T("Typed = 10 points · after a hint = 7 · choices = 5", "พิมพ์เอง = 10 คะแนน · ใช้คำใบ้ = 7 · ดูตัวเลือก = 5")}</p></div>`;
+      <p class="tq-pts">⭐ ${T("Typed = 10 points · after a hint = 8 · choices = 5", "พิมพ์เอง = 10 คะแนน · ใช้คำใบ้ = 8 · ดูตัวเลือก = 5")}</p></div>`;
   }
   function wire(q, cb) {
     const $ = id => document.getElementById(id);

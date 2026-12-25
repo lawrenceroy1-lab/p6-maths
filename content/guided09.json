@@ -672,7 +672,8 @@ null
 "25 cm²",
 "240 cm²"
 ],
-"line": "Area = ?"
+"line": "Area = ?",
+"dup": true
 }
 },
 {
