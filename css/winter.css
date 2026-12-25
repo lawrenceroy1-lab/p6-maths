@@ -261,3 +261,7 @@ html[data-page="home"] .r-home > .r-sec:first-child h2 .th { display: inline !im
 .r-hero.r-band h1 .th { display: inline !important; font-size: .62em !important; margin: 0 0 0 10px !important; }
 .r-hero.r-band .sub { font-size: .74em !important; margin: 0; max-width: none; flex: 1 1 280px; }
 .r-hero.r-band .r-ctas { display: none; }
+.r-home .r-grid .r-card h2 ~ .r-num { text-transform: none !important; letter-spacing: 0 !important; font-weight: 600 !important; color: #5b6478 !important; }
+html[data-page="home"] .r-home > .r-sec h2 { font-size: clamp(1.1em, 2.4vw, 1.4em) !important; }
+html[data-page="home"] .r-home > .r-sec h2 .th { display: inline !important; font-size: .7em !important; margin-left: 8px; }
+html[data-page="home"] .r-home > .r-sec { margin: 22px 4px 10px !important; }
