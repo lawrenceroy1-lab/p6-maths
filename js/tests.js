@@ -183,7 +183,15 @@ async function UnitTest() {
   const bestKey = () => form === "B" ? `testBestB_${UNIT_ID}` : `testBest_${UNIT_ID}`;
   let qs = [], answers = [], flags = [], i = 0, t0 = 0, timer = null, finished = false;
   const guard = e => { e.preventDefault(); e.returnValue = ""; };
-  cleanup = () => { clearInterval(timer); window.removeEventListener("beforeunload", guard); window.TEST_RUNNING = false; };
+  // A link to another page (Games, Leaderboard...) while the test is open: our own kind question, never the browser's "Leave site?" box (25 Dec 2026)
+  const linkGuard = e => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !window.TEST_RUNNING || a.target === "_blank" || (a.getAttribute("href") || "").startsWith("#")) return;
+    const th = typeof thaiOn === "function" && thaiOn();
+    if (confirm("Your Unit Test is still open. If you go now, this try is not saved. Go anyway?" + (th ? "\nแบบทดสอบยังเปิดอยู่ ถ้าไปตอนนี้ คำตอบรอบนี้จะไม่ถูกบันทึก ไปเลยไหม" : ""))) cleanup();
+    else { e.preventDefault(); e.stopImmediatePropagation(); }
+  };
+  cleanup = () => { clearInterval(timer); window.removeEventListener("beforeunload", guard); document.removeEventListener("click", linkGuard, true); window.TEST_RUNNING = false; };
 
   function intro() {
     const best = store.get(`testBest_${UNIT_ID}`, null), bestB = store.get(`testBestB_${UNIT_ID}`, null);
@@ -209,6 +217,7 @@ async function UnitTest() {
       answers = new Array(n).fill(-1); flags = new Array(n).fill(false);
       i = 0; t0 = Date.now(); finished = false;
       window.addEventListener("beforeunload", guard);
+      document.addEventListener("click", linkGuard, true);
       window.TEST_RUNNING = true;
       timer = setInterval(tick, 500);
       draw();
