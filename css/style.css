@@ -539,3 +539,17 @@ svg.diagram.dg-narrow { display: none !important; }
   :is(.q-body, .learn-card, .slide, .ex-card, .panel, .review) table.t:not(.wordbank) { display: block; max-width: 100%; overflow-x: auto; font-size: .88em; }
   :is(.q-body, .learn-card, .slide, .ex-card, .panel, .review) table.t:not(.wordbank) :is(td, th) { padding: 4px 7px; }
 }
+
+/* 25 Dec 2026: Unit Test question index on the right (top on phones), flag to check later */
+.tlayout { display: flex; flex-direction: column; gap: 12px; }
+.tside-t { font-weight: 800; color: var(--title); margin-bottom: 6px; }
+.tside-key { margin: 6px 0 0; }
+.navgrid button.flag { box-shadow: inset 0 -4px 0 #e8590c; }
+.navgrid button.flag::after { content: "🚩"; font-size: .8em; margin-left: 2px; }
+.tflag.on { background: #fff1db; border-color: #e8590c; }
+@media (min-width: 900px) {
+  .tlayout { flex-direction: row-reverse; align-items: flex-start; }
+  .tmain { flex: 1 1 auto; min-width: 0; }
+  .tside { flex: 0 0 210px; position: sticky; top: 12px; background: var(--teach-bg, #eef6ff); border-radius: 14px; padding: 12px; }
+  .tside .navgrid { margin-bottom: 0; }
+}

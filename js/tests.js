@@ -37,7 +37,9 @@ const RUSH_SEC = 120;   // a Unit Test sent in faster than this gets the slow-do
 
 function prep(q) {
   // shuffle the options but remember which one is right
-  return { ...q, opts: shuffle(q.options.map((o, k) => ({ o, ok: k === 0 }))), typed: typeof TypedQ !== "undefined" && TypedQ.ok(q) };
+  // "None of these" / "All of the above" stays last, the rest are mixed (25 Dec 2026)
+  const all = q.options.map((o, k) => ({ o, ok: k === 0 })), last = all.filter(x => /^(none|all|both|neither) of (these|them|the above)/i.test(String(x.o).replace(/<[^>]+>/g, "")));
+  return { ...q, opts: shuffle(all.filter(x => !last.includes(x))).concat(last), typed: typeof TypedQ !== "undefined" && TypedQ.ok(q) };
 }
 const given = a => typeof a === "string" ? a.trim() !== "" : a >= 0;
 function isRight(q, a) { return typeof a === "string" ? TypedQ.check(q, a) : a >= 0 && q.opts[a].ok;
@@ -91,7 +93,7 @@ async function Practice() {
 
   function ask() {
     const q = round[i];
-    const useType = q.typed && picks[i] === undefined && !q.chose;
+    const useType = q.typed && (picks[i] === undefined || q.again) && !q.chose;
     const marks = round.map((_, j) => picks[j] === undefined ? "" : (round[j].opts[picks[j]] || {}).ok && !(typedI[j] && typedI[j].shown) ? "✅" : "❌");
     view().innerHTML = `<div class="panel">${unitHead("✏️ Practice", `Question ${i + 1} of ${round.length}`)}
       <div class="progress"><div style="width:${(picks.filter(x => x !== undefined).length / round.length) * 100}%"></div></div>${withSide(`
@@ -109,7 +111,7 @@ async function Practice() {
     });
     document.getElementById("pBack").onclick = () => { i--; ask(); };
     onJump(j => { i = j; ask(); });
-    if (picks[i] !== undefined) choose(picks[i], true);   // already answered: show it again, it can't be changed
+    if (picks[i] !== undefined && !q.again) choose(picks[i], true);   // already answered: show it again; "Try it again" lets them answer once more (first answer still counts)
   }
 
   function choose(k, review) {
@@ -121,8 +123,9 @@ async function Practice() {
       else if (j === k) b.classList.add("wrong");
       else b.classList.add("dim");
     });
-    if (!review) { picks[i] = k; if (ok) right++; else wrong.push(round[i]); const p = typedI[i] ? typedI[i].pts : ok ? TypedQ.POINTS.choices : 0; pts += p; if (typeof TypedQ !== "undefined") TypedQ.addPoints(p); if (typeof FairPoints !== "undefined") FairPoints.mastery((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), q.id, p); if (p > 0) unsent = true; }   // fair learning points: best per question
-    if (!review) { const f = new Set(store.get(fixKey, [])); if (ok) f.delete(q.id); else f.add(q.id); store.set(fixKey, [...f]); }
+    const again = !review && q.again; if (again) q.again = false;
+    if (!review && !again) { picks[i] = k; if (ok) right++; else wrong.push(round[i]); const p = typedI[i] ? typedI[i].pts : ok ? TypedQ.POINTS.choices : 0; pts += p; if (typeof TypedQ !== "undefined") TypedQ.addPoints(p); if (typeof FairPoints !== "undefined") FairPoints.mastery((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), q.id, p); if (p > 0) unsent = true; }   // fair learning points: best per question
+    if (!review && !again) { const f = new Set(store.get(fixKey, [])); if (ok) f.delete(q.id); else f.add(q.id); store.set(fixKey, [...f]); }
     const seen = new Set(store.get(seenKey, []));
     seen.add(q.id);
     store.set(seenKey, [...seen]);
@@ -131,9 +134,11 @@ async function Practice() {
       ? `<div class="fb-box good">✅ <b>Correct!</b> ${q.why}${q.fig ? "" : whyFig(q.src)}</div>`
       : `<div class="fb-box bad">❌ <b>Not quite.</b> The right answer is <b><u>${ans}</u></b>.${q.wrongWhy && q.wrongWhy[(q.opts[k] || {}).o] ? `<div class="why wrongwhy">❌ ${U("Why your answer is wrong:", "ทำไมคำตอบของเธอผิด:")} ${q.wrongWhy[(q.opts[k] || {}).o]}</div>` : ""}<div class="why">✅ ${U("Why the right answer is right:", "ทำไมคำตอบที่ถูกจึงถูก:")} ${q.why}</div>${q.fig ? "" : whyFig(q.src)}</div>`;
     const ti = typedI[i];
-    if (ti) document.getElementById("pfb").insertAdjacentHTML("afterbegin", `<div class="tq-you">✍️ ${U("You typed:", "เธอพิมพ์:")} <b>${esc(ti.text)}</b>${ti.shown ? ` · 👀 ${U("you looked at the answer, so it goes in Fix my mistakes", "ดูคำตอบแล้ว ข้อนี้จะอยู่ในรายการแก้")}` : ""} · ⭐ +${ti.pts}</div>`);
-    else if (!review && ok) document.getElementById("pfb").insertAdjacentHTML("afterbegin", `<div class="tq-you">⭐ +${TypedQ.POINTS.choices}</div>`);
-    document.getElementById("pfb").innerHTML += `<div class="btnrow"><button class="bigbtn" id="pNext">${round.some((_, j) => picks[j] === undefined) ? U("Next question ➡", "ข้อถัดไป") : U("See how I did 🏁", "ดูผล")}</button></div>`;
+    if (again) typedI[i] = q.prevT;   // the round keeps the first answer
+    if (ti) document.getElementById("pfb").insertAdjacentHTML("afterbegin", `<div class="tq-you">✍️ ${U("You typed:", "เธอพิมพ์:")} <b>${esc(ti.text)}</b>${ti.shown ? ` · 👀 ${U("you looked at the answer, so it goes in Fix my mistakes", "ดูคำตอบแล้ว ข้อนี้จะอยู่ในรายการแก้")}` : ""} · ${again ? U("🔁 practice try, your first answer still counts", "ลองใหม่ คำตอบแรกยังนับอยู่") : `⭐ +${ti.pts}`}</div>`);
+    else if (!review && !again && ok) document.getElementById("pfb").insertAdjacentHTML("afterbegin", `<div class="tq-you">⭐ +${TypedQ.POINTS.choices}</div>`);
+    document.getElementById("pfb").innerHTML += `<div class="btnrow"><button class="bigbtn grey" id="pAgain">${U("🔁 Try it again", "ลองใหม่อีกครั้ง")}</button><button class="bigbtn" id="pNext">${round.some((_, j) => picks[j] === undefined) ? U("Next question ➡", "ข้อถัดไป") : U("See how I did 🏁", "ดูผล")}</button></div>`;
+    document.getElementById("pAgain").onclick = () => { q.again = true; q.chose = false; q.prevT = typedI[i]; ask(); };   // practice only: points and score keep the first answer
     document.getElementById("pNext").onclick = () => {
       const next = round.findIndex((_, j) => j > i && picks[j] === undefined);
       const any = round.findIndex((_, j) => picks[j] === undefined);
@@ -176,7 +181,7 @@ async function UnitTest() {
   let begin = null;
   let form = "A", pool = bank, n = Math.min(TEST_N, bank.length);
   const bestKey = () => form === "B" ? `testBestB_${UNIT_ID}` : `testBest_${UNIT_ID}`;
-  let qs = [], answers = [], i = 0, t0 = 0, timer = null, finished = false;
+  let qs = [], answers = [], flags = [], i = 0, t0 = 0, timer = null, finished = false;
   const guard = e => { e.preventDefault(); e.returnValue = ""; };
   cleanup = () => { clearInterval(timer); window.removeEventListener("beforeunload", guard); window.TEST_RUNNING = false; };
 
@@ -188,7 +193,8 @@ async function UnitTest() {
         <li><b>${n} questions</b> from the whole unit. <b>Test B</b> has different questions from the lessons</li>
         <li><b>${TEST_MIN} minutes</b> ⏱️ (the test ends by itself when time is up)</li>
         <li>✍️ Most questions: <b>type the answer</b>. Capitals don't matter, small spelling slips are OK and units are optional</li>
-        <li>You can go back and change answers before you press <b>Submit</b></li>
+        <li>🔀 Every test is different: the questions are picked from a bank of ${pool.length} and mixed up, and so are the choices</li>
+        <li>🔢 Use the numbers on the right to go back and change any answer. 🚩 Flag a question to check it later. Only <b>Submit</b> sends your score</li>
         <li>Each right answer counts the same, typed or chosen: your score out of 20 x 10 gives up to <b>200 learning points</b>, the same for everyone. Your test score is saved for your teacher</li>
       </ul>
       ${s ? `<p>Taking the test as <b>${esc(s.name)}</b> (${esc(s.cls)})</p>` : ""}
@@ -200,7 +206,7 @@ async function UnitTest() {
       if (!getStudent()) { askName(true); return; }
       form = f; pool = f === "B" ? bankB : bank; n = Math.min(TEST_N, pool.length);
       qs = shuffle(pool).slice(0, n).map(prep);
-      answers = new Array(n).fill(-1);
+      answers = new Array(n).fill(-1); flags = new Array(n).fill(false);
       i = 0; t0 = Date.now(); finished = false;
       window.addEventListener("beforeunload", guard);
       window.TEST_RUNNING = true;
@@ -225,10 +231,14 @@ async function UnitTest() {
     const done = answers.filter(given).length;
     view().innerHTML = `<div class="panel">
       <div class="testbar"><span>📝 ${form === "B" ? "Test B · " : ""}Question ${i + 1} / ${n}</span><span id="tClock" class="clock">⏱️ ${fmtTime(left())}</span><span id="tAnswered" aria-live="polite">✔ ${done} answered</span></div>
-      <div class="navgrid">${qs.map((_, k) => `<button class="${k === i ? "cur" : ""} ${given(answers[k]) ? "done" : ""}" data-k="${k}">${k + 1}</button>`).join("")}</div>
+      <div class="tlayout"><aside class="tside"><div class="tside-t">🔢 Questions</div>
+      <div class="navgrid" role="navigation" aria-label="Jump to a question">${qs.map((_, k) => `<button class="${k === i ? "cur" : ""} ${given(answers[k]) ? "done" : ""} ${flags[k] ? "flag" : ""}" data-k="${k}" aria-label="Question ${k + 1}${given(answers[k]) ? ", answered" : ""}${flags[k] ? ", flagged" : ""}">${k + 1}</button>`).join("")}</div>
+      <p class="small tside-key">Blue = answered · 🚩 = check later. Tap a number to go back.</p></aside><div class="tmain">
       <div class="q-card"><div class="q-head"><span>Question ${i + 1}</span></div>
       <div class="q-body"><div class="q-text">${q.q}</div>${fig(q.fig)}
         ${q.typed ? TypedQ.testBox(answers[i]) : `<div class="popts">${q.opts.map((o, k) => `<button class="popt ${answers[i] === k ? "picked" : ""}" data-k="${k}"><b class="let">${LETTERS[k]}</b><span>${o.o}</span></button>`).join("")}</div>`}
+      </div></div>
+      <div class="btnrow"><button class="bigbtn grey tflag ${flags[i] ? "on" : ""}" id="tFlag">${flags[i] ? "🚩 Flagged to check" : "🏳️ Flag to check later"}</button></div>
       </div></div>
       <div class="btnrow">
         <button class="bigbtn grey" id="tPrev" ${i === 0 ? "disabled" : ""}>⬅ Back</button>
@@ -256,11 +266,13 @@ async function UnitTest() {
     on("tPrev", () => { i--; draw(); });
     on("tNext", () => { i++; draw(); });
     on("tSubmit", () => submit(false));
+    on("tFlag", () => { flags[i] = !flags[i]; draw(); });
   }
 
   function submit(timeUp) {
     const blank = answers.filter(a => !given(a)).length;
-    if (!timeUp && blank && !confirm(`You have ${blank} question${blank > 1 ? "s" : ""} with no answer. Submit anyway?`)) return;
+    const fl = flags.map((f, k) => f ? k + 1 : 0).filter(Boolean);
+    if (!timeUp && (blank || fl.length) && !confirm(`${blank ? `You have ${blank} question${blank > 1 ? "s" : ""} with no answer. ` : ""}${fl.length ? `Flagged to check: ${fl.join(", ")}. ` : ""}Submit anyway?`)) return;
     finished = true;
     cleanup();
     const time = Math.min(TEST_MIN * 60, Math.floor((Date.now() - t0) / 1000));
