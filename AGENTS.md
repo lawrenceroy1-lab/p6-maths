@@ -62,3 +62,6 @@ These come from Lawrence's own messages. Newer rules here win over older notes i
 - Three leaderboards, never added together (Lawrence, 25 Dec 2026): 📝 Unit Tests, ✏️ Practice (all other learning rows), 🎮 Games. FairPoints.academic(rows, {kind: "test" | "practice"}).
 - After changing any unitXX.json or bankXX.json, run `python3 tools/build_guided.py all` (it checks labels, so stale files are skipped, not broken).
 - Layout (25 Dec 2026, Lawrence): home pages show the unit buttons first, compact, fitting one screen; the big welcome is a slim band (.r-hero.r-band) near the bottom. Unit pages list the modules first; Practice, Unit Test, Games and Thai come after. No animation, fixed backgrounds or blur (weak school laptops). season.js has 31 daily quotes.
+
+## Book path (Dec 25 2026)
+Unit side panel #acts shows bookPath(): collapsible groups Learn / Exercises (grouped by page, chips per part) / Practise and play. #bookBar above #view: Step x of y, Back/Next across learn cards then questions, then next module. Helpers bpEn/qChip/qBase/bookSteps/markBook/renderBookBar in js/unit.js. Keep the right-side sidelist index.
