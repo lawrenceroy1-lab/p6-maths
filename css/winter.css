@@ -201,3 +201,63 @@ body > .footer .th, body > p.footer .th, .unit-wrap > .footer .th, .r-foot .th {
 
 /* Unit pages: the modules come first, then Practice, Unit Test, Games and the Thai switch (25 Dec 2026, Lawrence) */
 .unit-side .unitbar, .unit-side .class-controls { margin-top: 14px !important; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.12); }
+
+/* ==========================================================
+   HOME PAGES (25 Dec 2026, Lawrence: "the important stuff
+   must be up"): the unit buttons are the first thing on the
+   page and fit on one screen. The big welcome is now a slim
+   band lower down. Greeting and quote stay small.
+   ========================================================== */
+.r-home { padding-top: 4px; }
+.fest-greet { padding: 10px 16px 8px !important; margin-top: 10px !important; font-size: .66em !important; gap: 2px !important; }
+.fest-greet .fg-quote { padding: 4px 12px !important; margin-top: 4px; }
+html[data-page="home"] .r-home > .r-sec:first-child { margin: 14px 4px 10px !important; }
+html[data-page="home"] .r-home > .r-sec:first-child h2 { font-size: clamp(1.1em, 2.4vw, 1.4em) !important; }
+html[data-page="home"] .r-home > .r-sec:first-child h2 .th { display: inline !important; font-size: .7em !important; margin-left: 8px; }
+
+/* Compact unit cards: picture or icon on the left, name and buttons on the right */
+#units { grid-template-columns: repeat(auto-fill, minmax(min(100%, 238px), 1fr)) !important; gap: 12px !important; }
+#units .r-card {
+  display: grid !important; grid-template-columns: 54px minmax(0, 1fr); column-gap: 12px; align-items: center; align-content: start;
+  padding: 14px 14px 12px !important; border-radius: 20px;
+}
+#units .r-card > * { grid-column: 2; margin: 0; }
+#units .r-card .r-icon, #units .r-card .r-pic {
+  grid-column: 1; grid-row: 1 / span 3; align-self: start;
+  width: 54px !important; height: 54px !important; margin: 0 !important; border-radius: 14px; aspect-ratio: auto; font-size: 1.6em;
+}
+#units .r-card .r-icon img.fx, #units .r-card .r-icon .unit-sticker { width: 36px !important; height: 36px !important; }
+#units .r-card .r-pic img { width: 100%; height: 100%; object-fit: cover; padding: 0 !important; }
+#units .r-card .r-num { font-size: .58em !important; }
+#units .r-card h2 { font-size: .9em !important; line-height: 1.2; margin: 1px 0 2px !important; }
+#units .r-card h2 .th { font-size: .78em !important; margin-top: 1px !important; }
+#units .r-card .r-line { display: none; }
+#units .r-card .r-pg { font-size: .58em !important; }
+#units .r-card .r-best { font-size: .56em !important; margin-top: 4px !important; padding: 2px 10px !important; justify-self: start; }
+#units .r-card .r-ctas { grid-column: 1 / -1; margin-top: 10px !important; padding-top: 0 !important; gap: 8px !important; }
+#units .r-card .r-pill { min-height: 40px !important; padding: 5px 10px !important; font-size: .66em !important; flex: 1 1 90px; }
+#units .r-card .r-soon { grid-column: 1 / -1; margin-top: 8px !important; padding-top: 0 !important; }
+#units .r-card::before { height: 3px !important; }
+@media (max-width: 560px) {
+  #units { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  #units .r-card { grid-template-columns: 1fr; padding: 10px !important; }
+  #units .r-card > *, #units .r-card .r-icon, #units .r-card .r-pic { grid-column: 1; grid-row: auto; }
+  #units .r-card .r-icon, #units .r-card .r-pic { width: 40px !important; height: 40px !important; font-size: 1.2em; margin-bottom: 4px !important; }
+  #units .r-card .r-icon img.fx, #units .r-card .r-icon .unit-sticker { width: 28px !important; height: 28px !important; }
+  #units .r-card .r-ctas { flex-direction: column; gap: 6px !important; margin-top: 8px !important; }
+  #units .r-card .r-pill { flex: none; width: 100%; min-height: 38px !important; }
+  .fest-greet .fg-main [lang="th"] { display: none !important; }
+}
+
+/* The old big welcome: now a slim band near the bottom of the page */
+.r-hero.r-band {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; text-align: left;
+  margin: 26px 0 6px; padding: 16px 22px !important; border-radius: 22px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+}
+.r-hero.r-band::after { display: none; }
+.r-hero.r-band .r-eyebrow { order: 3; margin: 0; font-size: .6em; }
+.r-hero.r-band h1 { font-size: clamp(1.15em, 2.6vw, 1.5em) !important; margin: 0 !important; letter-spacing: -.02em; }
+.r-hero.r-band h1 .th { display: inline !important; font-size: .62em !important; margin: 0 0 0 10px !important; }
+.r-hero.r-band .sub { font-size: .74em !important; margin: 0; max-width: none; flex: 1 1 280px; }
+.r-hero.r-band .r-ctas { display: none; }
