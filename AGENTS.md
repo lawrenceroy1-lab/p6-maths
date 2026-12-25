@@ -48,3 +48,8 @@ These come from Lawrence's own messages. Newer rules here win over older notes i
 - Both boards default to This week (Monday 00:00 Thai time), with Last week and All time. Nothing in the sheet is changed: totals are worked out from the raw rows.
 - Leaderboards (Maths, English, Health): teacher login sees both boards with class and subject tabs (Arts and all sites in Games). Pupils see My points, How points work, and on English/Health the Unit Test board (best try each).
 - Practice points no longer go into the Arcade total (typed.js addPoints does nothing).
+
+## Winter night look (25 Dec 2026, Lawrence: "a good, nice themed look", not plain AI style)
+
+- css/winter.css is loaded LAST on every page (just before </head>): starry night sky, dark glass top bar, gold main buttons; lessons, tests and game pages sit on light paper. Same file on all four class sites; copy it to each when you change it and bump its ?v=.
+- During a Unit Test, links to other pages (Games, Leaderboard) ask our own kind question (tests.js linkGuard) instead of the browser's "Leave site?" box, which scared pupils.
