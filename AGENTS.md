@@ -57,6 +57,8 @@ These come from Lawrence's own messages. Newer rules here win over older notes i
 ## Unit Test and book steps (25 Dec 2026, Lawrence: "no need of test A and test B")
 
 - One Unit Test per unit (tests.js). Its pool is bankXX + formbXX + every book question from content/guidedXX.json (about 100 a unit). Each try takes questions this login has not had yet (testUsed_<unit>_<name>_<class>), then shuffles questions and options.
-- Practice starts with every book question step by step (BookSteps in tests.js): each step's hidden result is typed (10), after a hint (7), from choices (5) or shown (0); each step is its own fair-points item. Book-style answer at the end.
+- Practice starts with every book question step by step (BookSteps in tests.js): a book question is worth 10, shared across its steps; a step typed = full, after a hint 80%, from choices 50%, shown 0; each step is its own fair-points item (best only). Book-style answer at the end.
+- An open Unit Test is kept per login (testRun_<unit>_<name>_<class>) and comes back after a refresh or Thai on/off.
+- Three leaderboards, never added together (Lawrence, 25 Dec 2026): 📝 Unit Tests, ✏️ Practice (all other learning rows), 🎮 Games. FairPoints.academic(rows, {kind: "test" | "practice"}).
 - After changing any unitXX.json or bankXX.json, run `python3 tools/build_guided.py all` (it checks labels, so stale files are skipped, not broken).
 - Layout (25 Dec 2026, Lawrence): home pages show the unit buttons first, compact, fitting one screen; the big welcome is a slim band (.r-hero.r-band) near the bottom. Unit pages list the modules first; Practice, Unit Test, Games and Thai come after. No animation, fixed backgrounds or blur (weak school laptops). season.js has 31 daily quotes.
