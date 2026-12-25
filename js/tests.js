@@ -311,7 +311,7 @@ function BookSteps(book, onPoints, onExit) {
       <div class="btnrow"><button class="bigbtn grey" id="bsBack">${U("⬅ Back to Practice", "กลับไปฝึกทำ")}</button>
         <button class="bigbtn grey" id="bsPrevQ" ${i === 0 ? "disabled" : ""}>${U("⬅ Previous question", "ข้อก่อนหน้า")}</button>
         <button class="bigbtn grey" id="bsSkip" ${i === book.length - 1 ? "disabled" : ""}>${U("Next question ➡", "ข้อถัดไป")}</button></div>`,
-      sideList(U("🧭 Book questions", "โจทย์ในหนังสือ"), book.map(x => `${plain(x.label)} (p.${x.page})`), i, marks))}</div>`;
+      sideList(thaiOn() ? "🧭 Book questions · โจทย์ในหนังสือ" : "🧭 Book questions", book.map(x => `${plain(x.label)} (p.${x.page})`), i, marks))}</div>`;
     const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
     on("bsNext", next);
     on("bsAgain", () => open(i));
