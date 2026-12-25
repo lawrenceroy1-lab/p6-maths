@@ -350,3 +350,49 @@ html[data-page="home"] .r-home > .r-sec { margin: 22px 4px 10px !important; }
 /* Icons on the glass cards: a soft light tile so pictures keep their colour */
 .r-card .r-icon { background: linear-gradient(160deg, #eef1fb, #dfe5f7) !important; }
 .r-card .unit-sticker { mix-blend-mode: normal !important; }
+
+/* ==========================================================
+   BOOK PATH (25 Dec 2026, Lawrence): the left menu follows the
+   book. Big headings (Learn, Exercises, Practise and play) open
+   and close; under them each card or exercise with its page.
+   A slim bar above the lesson: page, Step x of y, Back, Next.
+   ========================================================== */
+.sticker { animation: none !important; }   /* still pictures: no wobble or spin (weak laptops) */
+.bpath { display: flex; flex-direction: column; gap: 8px; margin: 6px 0 10px; }
+.bp-group { border-radius: 18px; background: linear-gradient(160deg, var(--card-1), var(--card-2)); border: 1px solid var(--card-line); overflow: hidden; }
+.bp-h { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 11px 14px; margin: 0; font-size: .8em; font-weight: 800; color: var(--ink-1); }
+.bp-h::-webkit-details-marker { display: none; }
+.bp-h::after { content: "▾"; margin-left: auto; color: var(--ink-2); transition: transform .15s; }
+.bp-group:not([open]) .bp-h::after { transform: rotate(-90deg); }
+.bp-h small { color: var(--label); font-weight: 700; font-size: .85em; }
+.bp-h .th { color: var(--th-light) !important; font-size: .8em; margin-left: 4px; }
+.bp-body { display: flex; flex-direction: column; gap: 4px; padding: 0 8px 10px; }
+.bp-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; border: 0; cursor: pointer; font: inherit; font-size: .72em; font-weight: 700;
+  color: var(--ink-1); background: rgba(255,255,255,.05); border-radius: 12px; padding: 8px 10px; min-height: 40px; }
+.bp-item:hover { background: rgba(255,255,255,.11); }
+.bp-item.on { background: linear-gradient(135deg, var(--peri-1), var(--peri-2)); color: #fff; box-shadow: 0 0 0 2px rgba(233,196,106,.7); }
+.bp-n { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.12); font-size: .9em; }
+.bp-t { flex: 1; min-width: 0; line-height: 1.25; }
+.bp-p { flex: none; font-size: .85em; font-weight: 800; color: var(--label); }
+.bp-item.on .bp-p { color: #fde7a8; }
+.bp-ex { border-radius: 12px; }
+.bp-ex.on > .bp-item:not(.on) { background: rgba(107,123,255,.22); }
+.bp-chips { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px 4px 2px 10px; }
+.bp-chip { min-width: 34px; min-height: 32px; border: 1px solid var(--card-line); border-radius: 980px; background: rgba(255,255,255,.06); color: var(--ink-1); font: inherit; font-size: .66em; font-weight: 800; cursor: pointer; }
+.bp-chip:hover { background: rgba(255,255,255,.13); }
+.bp-chip.on { background: linear-gradient(135deg, var(--peri-1), var(--peri-2)); border-color: transparent; color: #fff; }
+.bp-games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.bp-games .act { min-height: 56px !important; padding: 6px !important; font-size: .68em !important; }
+#acts:has(.bpath) { display: block !important; }
+/* The bar above the lesson */
+.bookbar { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 8px 10px; border-radius: 18px;
+  background: linear-gradient(160deg, var(--card-1), var(--card-2)); border: 1px solid var(--card-line); color: var(--ink-1); }
+.bb-mid { flex: 1; min-width: 0; text-align: center; font-size: .74em; font-weight: 700; color: var(--ink-2); }
+.bb-mid b { color: var(--label); }
+.bb-track { display: block; height: 5px; margin: 5px auto 0; max-width: 260px; border-radius: 5px; background: rgba(255,255,255,.12); overflow: hidden; }
+.bb-track i { display: block; height: 100%; background: linear-gradient(90deg, var(--label), #f8e2a6); }
+.bb-btn { flex: none; min-height: 42px; padding: 6px 16px; border-radius: 980px; border: 1px solid var(--card-line); background: rgba(255,255,255,.07); color: var(--ink-1); font: inherit; font-size: .72em; font-weight: 800; cursor: pointer; }
+.bb-btn.next { background: linear-gradient(135deg, var(--peri-1), var(--peri-2)); border-color: transparent; color: #fff; }
+.bb-btn:disabled { opacity: .4; cursor: default; }
+.bb-btn .th, .bp-item .th { display: none; }
+@media (max-width: 600px) { .bookbar { position: sticky; top: 58px; z-index: 20; } .bb-btn { padding: 6px 12px; } }

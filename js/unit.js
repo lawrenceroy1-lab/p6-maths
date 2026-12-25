@@ -62,7 +62,7 @@ function writeHash() {
   if (location.hash !== target) history.replaceState(null, "", target);
 }
 function initialCard(count) { return Number.isSafeInteger(cardIdx) && cardIdx >= 0 && cardIdx < count ? cardIdx : 0; }
-function rememberCard(i) { cardIdx = i; writeHash(); }
+function rememberCard(i) { cardIdx = i; writeHash(); markBook(); }
 
 function renderTabs() {
   document.getElementById("unitBar").innerHTML = `
@@ -84,8 +84,8 @@ function renderTabs() {
   const secId = DATA.sections[secIdx].id, hasEx = !!EXTRA[secId];
   if (act === "explore" && !hasEx) act = "learn";
   const seen = new Set(store.get(`seen_${UNIT_ID}`, []));
-  acts.innerHTML = ACTS.filter(a => (a.id !== "battle" || isTeacher()) && (a.id !== "explore" || hasEx)).map(a =>
-    `<button class="act ${a.id === act ? "on" : ""} ${seen.has(secId + ":" + a.id) ? "seen" : ""}" data-a="${a.id}"><span class="e">${a.e}</span>${U(a.name, a.th)}</button>`).join("");
+  acts.innerHTML = bookPath(DATA.sections[secIdx], secId, seen);   // the book path: Learn cards, exercises by page, then practise and play
+  acts.querySelectorAll("[data-bp]").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = ""; act = b.dataset.bp; cardIdx = +b.dataset.c; renderTabs(); go(); });
   document.querySelectorAll(".act").forEach(b => b.onclick = () => { act = b.dataset.a; cardIdx = 0; renderTabs(); go(); });
   if (typeof renderPilotBar === "function") renderPilotBar();
   renderBackBars();
@@ -114,7 +114,58 @@ function go() {
     const seen = new Set(store.get(`seen_${UNIT_ID}`, [])); seen.add(sec.id + ":" + act); store.set(`seen_${UNIT_ID}`, [...seen]);
     ({ learn: Learn, explore: ExploreTab, guided: Guided, flash: Flash, match: Match, quiz: Quiz, battle: Battle })[act](sec);
   }
-  window.scrollTo({ top: document.getElementById("unitBar").offsetTop - 10, behavior: "smooth" });
+  if (go.done) { const v = document.getElementById("bookBar") || view(); window.scrollTo({ top: Math.max(0, v.getBoundingClientRect().top + window.scrollY - 70), behavior: "smooth" }); }
+  go.done = true;
+  renderBookBar();
+}
+
+// ---------- Book path (25 Dec 2026, Lawrence: "go one by one, the way the book goes") ----------
+// The left menu lists the module the way the book goes: every Learn card with its page, then the
+// exercises page by page (each part a small chip, opening its step-by-step answer), then practise and play.
+// A bar above the lesson shows the page and "Step x of y", with Back and Next in book order.
+const qChip = (l, k) => { const m = String(l || "").match(/\(([^)]+)\)\s*$/); return m ? m[1] : String(k + 1); };
+const qBase = l => String(l || "").replace(/\s*\([^)]*\)\s*$/, "");
+function bookSteps(sec) {
+  return [...(sec.learn || []).map((c, i) => ({ a: "learn", i, p: c.page })), ...(sec.questions || []).map((q, i) => ({ a: "guided", i, p: q.page }))];
+}
+function bookPath(sec, secId, seen) {
+  const L = sec.learn || [], Q = sec.questions || [];
+  const range = arr => { const ps = arr.map(x => x.page).filter(Boolean); if (!ps.length) return ""; const a = Math.min(...ps), b = Math.max(...ps); return a === b ? `p.${a}` : `p.${a} to ${b}`; };
+  const on = (a, i) => !mode && act === a && cardIdx === i ? " on" : "";
+  const learn = L.map((c, i) => `<button class="bp-item${on("learn", i)}" data-bp="learn" data-c="${i}"><span class="bp-n">${i + 1}</span><span class="bp-t">${esc(short(c.title, 42))}</span>${c.page ? `<span class="bp-p">p.${c.page}</span>` : ""}</button>`).join("");
+  const rows = [];
+  Q.forEach((q, i) => { const key = (q.page || "") + "|" + qBase(q.label); let r = rows.find(x => x.key === key); if (!r) { r = { key, page: q.page, name: qBase(q.label) || "Exercise", items: [] }; rows.push(r); } r.items.push(i); });
+  const ex = rows.map(r => `<div class="bp-ex${r.items.some(i => on("guided", i)) ? " on" : ""}"><button class="bp-item" data-bp="guided" data-c="${r.items[0]}"><span class="bp-t">${esc(r.name)}</span>${r.page ? `<span class="bp-p">p.${r.page}</span>` : ""}</button>${r.items.length > 1 ? `<div class="bp-chips">${r.items.map((i, k) => `<button class="bp-chip${on("guided", i)}" data-bp="guided" data-c="${i}" aria-label="${esc(Q[i].label || "")}">${esc(qChip(Q[i].label, k))}</button>`).join("")}</div>` : ""}</div>`).join("");
+  const games = ACTS.filter(a => !["learn", "guided"].includes(a.id) && (a.id !== "battle" || isTeacher()) && (a.id !== "explore" || !!EXTRA[secId])).map(a =>
+    `<button class="act ${!mode && a.id === act ? "on" : ""} ${seen.has(secId + ":" + a.id) ? "seen" : ""}" data-a="${a.id}"><span class="e">${a.e}</span>${U(a.name, a.th)}</button>`).join("");
+  const gOpen = { learn: act === "learn", ex: act === "guided", play: !["learn", "guided"].includes(act) };
+  const grp = (key, title, sub, body) => `<details class="bp-group" data-g="${key}"${gOpen[key] || mode ? " open" : ""}><summary class="bp-h">${title}${sub ? ` <small>${sub}</small>` : ""}</summary><div class="bp-body">${body}</div></details>`;
+  return `<div class="bpath">
+    ${L.length ? grp("learn", "📘 " + U("Learn", "เรียนรู้"), range(L), learn) : ""}
+    ${Q.length ? grp("ex", "✏️ " + U("Exercises, step by step", "แบบฝึกหัด ทีละขั้น"), range(Q), ex) : ""}
+    ${grp("play", "🎮 " + U("Practise and play", "ฝึกและเล่น"), "", `<div class="bp-games">${games}</div>`)}</div>`;
+}
+function markBook() {
+  document.querySelectorAll("#acts [data-bp]").forEach(b => b.classList.toggle("on", !mode && b.dataset.bp === act && +b.dataset.c === cardIdx));
+  document.querySelectorAll("#acts .bp-ex").forEach(r => r.classList.toggle("on", !!r.querySelector(".bp-chip.on, .bp-item.on")));
+  renderBookBar();
+}
+function renderBookBar() {
+  let bar = document.getElementById("bookBar");
+  if (!bar) { bar = document.createElement("div"); bar.id = "bookBar"; bar.className = "no-print"; view().parentNode.insertBefore(bar, view()); }
+  const sec = DATA && DATA.sections[secIdx];
+  const steps = sec ? bookSteps(sec) : [];
+  const k = steps.findIndex(x => x.a === act && x.i === cardIdx);
+  if (mode || k < 0) { bar.innerHTML = ""; return; }
+  const st = steps[k], nextSec = DATA.sections[secIdx + 1], prevSec = DATA.sections[secIdx - 1];
+  const nextLbl = k < steps.length - 1 ? U("Next", "ถัดไป") + " ➡" : nextSec ? U("Next lesson", "บทถัดไป") + " ➡" : "";
+  const backLbl = k > 0 ? "⬅ " + U("Back", "ย้อนกลับ") : prevSec ? "⬅ " + U("Last lesson", "บทก่อน") : "";
+  bar.innerHTML = `<div class="bookbar"><button class="bb-btn" id="bbBack" ${backLbl ? "" : "disabled"}>${backLbl || "⬅"}</button>
+    <div class="bb-mid"><b>📖 ${st.p ? "p." + st.p : esc(sec.pages || "")}</b> · ${U(`Step ${k + 1} of ${steps.length}`, `ขั้นที่ ${k + 1} จาก ${steps.length}`)}<span class="bb-track"><i style="width:${Math.round((k + 1) / steps.length * 100)}%"></i></span></div>
+    <button class="bb-btn next" id="bbNext" ${nextLbl ? "" : "disabled"}>${nextLbl || "➡"}</button></div>`;
+  const jump = (s2, a, i) => { secIdx = s2; act = a; cardIdx = i; mode = ""; renderTabs(); go(); };
+  document.getElementById("bbNext").onclick = () => { if (k < steps.length - 1) jump(secIdx, steps[k + 1].a, steps[k + 1].i); else if (nextSec) jump(secIdx + 1, "learn", 0); };
+  document.getElementById("bbBack").onclick = () => { if (k > 0) jump(secIdx, steps[k - 1].a, steps[k - 1].i); else if (prevSec) { const ps = bookSteps(prevSec); const l = ps[ps.length - 1]; if (l) jump(secIdx - 1, l.a, l.i); } };
 }
 
 function header(sec, title, extra) {
