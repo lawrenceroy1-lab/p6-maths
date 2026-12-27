@@ -189,3 +189,14 @@
 .unit-wrap .unit-side #tabs .topic-path .bp-h .menu-icon { width:17px; height:17px; flex-basis:17px; }
 .unit-wrap .unit-side #tabs .topic-path .bp-body { padding-left:4px; }
 .unit-wrap .unit-side #tabs .topic-path .bp-item { padding-left:7px !important; gap:5px; }
+
+/* Book tables keep fractions and decimals legible on phones without forcing page scroll. */
+.unit-wrap table.t .math-fraction {font-size: max(1em, 16px); line-height: 1.18;}
+@media(max-width:640px){
+  .unit-wrap :is(.q-body,.learn-card,.slide,.ex-card,.panel,.review) table.t:not(.wordbank) {font-size: .92em;}
+  .unit-wrap .card-table table.t {font-size: .92em; min-width: max-content;}
+  .unit-wrap .card-table table.t :is(td,th) {padding: 6px 7px;}
+  .unit-wrap .card-table {overflow-x: auto; scrollbar-width: thin;}
+  .unit-wrap .card-table table.t.wordbank {min-width: 100%; font-size: .86em;}
+  .unit-wrap .card-table table.t.wordbank :is(td,th) {white-space: normal; overflow-wrap: anywhere;}
+}

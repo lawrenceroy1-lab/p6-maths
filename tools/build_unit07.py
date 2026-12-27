@@ -1760,15 +1760,15 @@ qch = [
        "<b>Check:</b> ∠BEA = 38° + 38° = 76°. In triangle ABE: 76° + 36° + 68° = 180° ✓"],
       "∠ABE = 68°", "The angles on the straight line ABC add up to 180°: 68° + 38° + 74° = 180°.", f43),
     Q("Math Journal", 45,
-      "Siti: Can I draw a triangle that has 1 obtuse angle and 2 acute angles?<br>"
+      "Sophie: Can I draw a triangle that has 1 obtuse angle and 2 acute angles?<br>"
       "Janice: Can I draw a triangle that has 1 obtuse angle and 1 right angle?<br>"
       "Peter: Can I draw a triangle that has 2 right angles?<br>Which child will be able to draw his or her triangle? Draw figures to help you explain the reasons.",
       "The 3 angles must add up to exactly 180°. Try some numbers.",
-      ["Siti: try 120°, 30° and 30°. 120° + 30° + 30° = 180° ✓. So <b>Siti can</b> draw it.",
+      ["Sophie: try 120°, 30° and 30°. 120° + 30° + 30° = 180° ✓. So <b>Sophie can</b> draw it.",
        "Janice: an obtuse angle is more than 90°. Add a right angle: more than 90° + 90° = more than 180°. That is too much. <b>Janice cannot</b>.",
        "Peter: 90° + 90° = 180° already. The third angle would be 0°. <b>Peter cannot</b>.",
        "In a right triangle, the other 2 angles add up to 90°, so they must both be acute."],
-      "Only Siti can draw her triangle.",
+      "Only Sophie can draw her triangle.",
       "The angle sum of a triangle is 180°. Janice's and Peter's triangles would need more than 180°.", obtuse_ex),
 ]
 flash_ch = flash71[:6] + flash72[:4] + flash74[:6]

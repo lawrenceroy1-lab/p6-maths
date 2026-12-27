@@ -398,19 +398,19 @@ sections.append({"id": "11-3", "title": "Word Problems", "short": "3. Word Probl
 # ==================================================================
 # UNIT 11 CHALLENGE (p.175 to 180)
 # ==================================================================
-check(26 + 8, 34, "p.175 big d"); check(Fr(34) + Fr(13), 47, "p.175 Siti pi"); check(26 + 17, 43, "p.175 Janice pi"); check(47 - 43, 4, "p.175 diff")
+check(26 + 8, 34, "p.175 big d"); check(Fr(34) + Fr(13), 47, "p.175 Sophie pi"); check(26 + 17, 43, "p.175 Janice pi"); check(47 - 43, 4, "p.175 diff")
 check(718 - 14, 704, "p.177 dist"); check(r2(2 * P7 * 7 * 2), 88, "p.178 per 2s"); check(704 / 88, 8, "p.178 turns"); check(8 * 2, 16, "p.178 time")
 fpath = FIG({"_a": [40, 40]}, [{"t": "sector", "c": [80, 120], "r": 40, "a0": 0, "a1": 180, "open": True, "color": "#c62828"},
                                {"t": "sector", "c": [160, 120], "r": 40, "a0": 180, "a1": 360, "open": True, "color": "#2e7d32"},
                                {"t": "sector", "c": [240, 120], "r": 40, "a0": 0, "a1": 180, "open": True, "color": "#c62828"},
-                               txt(80, 115, "A 26 m", 13), txt(160, 135, "B 26 m", 13), txt(240, 115, "C 26 m", 13), txt(30, 100, "Siti", 14, "#c62828"), txt(295, 100, "Janice", 14, "#2e7d32")], names=False)
+                               txt(80, 115, "A 26 m", 13), txt(160, 135, "B 26 m", 13), txt(240, 115, "C 26 m", 13), txt(30, 100, "Sophie", 14, "#c62828"), txt(295, 100, "Janice", 14, "#2e7d32")], names=False)
 fwheels = FIG({"_a": [40, 120], "_b": [280, 120]}, [{"t": "circle", "c": [50, 120], "r": 30, "fill": "#E0E0E0"}, {"t": "circle", "c": [270, 120], "r": 30, "fill": "#E0E0E0"},
                                                     seg([50, 170], [270, 170]), lab([50, 170], [270, 170], "7.18 m", 16), txt(50, 125, "7 cm", 12), txt(270, 125, "7 cm", 12)], names=False)
 qch = [
-    Q("Let's Think Along", 175, "The figure below shows a path that is 4 m wide throughout. The path is made up of identical small semicircles where the distances A, B and C are 26 m each. Siti and Janice started walking from the opposite ends of the path. Siti walked along the red edge of the path and Janice walked along the green edge of the path. Find the difference in the distance that Siti and Janice walked. Give the answer in terms of π.",
+    Q("Let's Think Along", 175, "The figure below shows a path that is 4 m wide throughout. The path is made up of identical small semicircles where the distances A, B and C are 26 m each. Sophie and Janice started walking from the opposite ends of the path. Sophie walked along the red edge of the path and Janice walked along the green edge of the path. Find the difference in the distance that Sophie and Janice walked. Give the answer in terms of π.",
       "Each edge has big semicircles (diameter 26 + 4 + 4) and small ones (diameter 26).",
       ["Big semicircle diameter = 26 + 4 + 4 = <b>34 m</b>. Small semicircle diameter = <b>26 m</b>.",
-       "Siti (red) walks 2 big semicircles + 1 small one + the 2 straight ends (17 m + 17 m):",
+       "Sophie (red) walks 2 big semicircles + 1 small one + the 2 straight ends (17 m + 17 m):",
        "π × 34 + ½ × π × 26 + 34 = 34π + 13π + 34 = <b>47π + 34 m</b>",
        "Janice (green) walks 2 small semicircles + 1 big one + 34 m: π × 26 + ½ × π × 34 + 34 = 26π + 17π + 34 = <b>43π + 34 m</b>",
        "Difference = (47π + 34) - (43π + 34) = <b>4π m</b>"],

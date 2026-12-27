@@ -76,13 +76,13 @@ W = [
    "24": say("24 is 12 × 2. Add the 2 end seats: 2 + 24 = 26.", "24 คือ 12 × 2 ต้องบวกที่นั่งหัวท้าย 2 ที่: 2 + 24 = 26"),
    "48": say("48 is 12 × 4. Use the rule: 2 + (12 × 2) = 26.", "48 คือ 12 × 4 ต้องใช้กฎ: 2 + (12 × 2) = 26"),
    "28": check("28", "2 + (12 × 2) = 26")}),
- ("Ravi's toothpicks: 3, 9, 18, 30, 45, … How many in Figure 10?", {
+ ("Tom's toothpicks: 3, 9, 18, 30, 45, … How many in Figure 10?", {
    "135": say("135 is Figure 9. One more jump of 30: 135 + 30 = 165.", "135 คือรูปที่ 9 ต้องเพิ่มอีกหนึ่งช่วงคือ 30: 135 + 30 = 165"),
    "150": check("150", "135 + 30 = 165"), "195": say("195 is one jump too far. Figure 10: 135 + 30 = 165.", "195 ไปเกินหนึ่งช่วง รูปที่ 10: 135 + 30 = 165")}),
- ("Ravi's toothpicks: 3, 9, 18, 30, … How many in Figure 5?", {
+ ("Tom's toothpicks: 3, 9, 18, 30, … How many in Figure 5?", {
    "42": say("42 adds 12 again. The jumps grow by 3, so the next is 15: 30 + 15 = 45.", "42 บวก 12 ซ้ำ ระยะที่เพิ่มโตขึ้นทีละ 3 ครั้งต่อไปคือ 15: 30 + 15 = 45"),
    "40": check("40", "30 + 15 = 45"), "48": check("48", "30 + 15 = 45")}),
- ("Siti's boxes", {
+ ("Sophie's boxes", {
    "Day 64": say("64 is the number of boxes. Box numbers are square numbers: 8 × 8 = 64, so Day 8.", "64 คือจำนวนกล่อง จำนวนกล่องเป็นจำนวนกำลังสอง: 8 × 8 = 64 จึงเป็นวันที่ 8"),
    "Day 16": say("16 is 64 ÷ 4. Find the day: which number times itself is 64? 8 × 8 = 64.", "16 คือ 64 ÷ 4 หาวัน: จำนวนใดคูณตัวเองได้ 64? 8 × 8 = 64"),
    "Day 32": say("32 is 64 ÷ 2. Which number times itself is 64? 8 × 8 = 64.", "32 คือ 64 ÷ 2 จำนวนใดคูณตัวเองได้ 64? 8 × 8 = 64")}),

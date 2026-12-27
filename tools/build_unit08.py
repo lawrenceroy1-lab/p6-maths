@@ -968,7 +968,7 @@ qch = [
        "<b>Check:</b> work backward. 360 ÷ 3 = 120 and 120 ÷ 10 = 12 ✓"],
       "360 cm³", "The cuboid is 12 cm by 10 cm by 3 cm, and 12 × 10 × 3 = 360.", fig67),
     Q("Math Journal", 69,
-      "If Su Ling were to cut a pyramid into 2 pieces as shown below, would she get a pyramid and a prism? Give your reasons.",
+      "If Lily were to cut a pyramid into 2 pieces as shown below, would she get a pyramid and a prism? Give your reasons.",
       "A prism has 2 end faces that are the same shape AND size. Look at the bottom piece.",
       ["The top piece has a flat base and triangle faces that meet at a vertex. It <b>is a pyramid</b>.",
        "The bottom piece has a small square on top and a big square at the bottom. They are <b>not the same size</b>.",
