@@ -70,7 +70,7 @@ function renderStudentBar() {
   logStudentLogin();
   const btn = document.getElementById("changeName");
   if (btn) btn.onclick = () => {
-    if (s && s.teacher) { try { sessionStorage.removeItem("tpin"); sessionStorage.removeItem("twho"); } catch (e) { } store.set("student", null); location.href = "index.html"; return; }
+    if (s && s.teacher) { flushStaffVisit(); try { sessionStorage.removeItem("tpin"); sessionStorage.removeItem("twho"); } catch (e) { } store.set("student", null); location.href = "index.html"; return; }
     askName(true);
   };
 }
@@ -213,16 +213,22 @@ function askName(force, teacherOnly = false) {
     if (teacherOnly && prior && prior.teacher) who.value = teacherWho() || prior.name || "";
     if (who.value) pin.focus(); else who.focus();
     who.onkeydown = e => { if (e.key === "Enter") pin.focus(); };
+    let checking = false;
     const go = async () => {
+      if (checking) return;
       const err = wrap.querySelector("#tErr");
       if (!SHEET_URL) { err.textContent = "The Google Sheet is not connected."; return; }
+      checking = true;
+      const loginButton = wrap.querySelector("#tGo"); loginButton.disabled = true;
       err.textContent = "Checking…";
       const w = who.value.trim();
       const r = await teacherLogin(pin.value.trim(), w);
-      if (!r.ok) { err.textContent = r.error || "Wrong password."; return; }
+      if (screen !== "teacher" || !wrap.isConnected || !loginButton.isConnected) return;
+      if (!r || !r.ok) { checking = false; loginButton.disabled = false; err.textContent = r?.error || "Wrong password."; return; }
       try { sessionStorage.setItem("tpin", pin.value.trim()); sessionStorage.setItem("twho", w); } catch (e) { }
       store.set("student", { name: r.name || "T. Roy", cls: "Teacher", teacher: true, v: 2 });
-      if ((r.name || "T. Roy") !== "T. Roy") logEvent({ name: r.name, cls: "Staff", activity: "Staff Login", section: SITE_LABEL });
+      activeMs = 0; useSet.length = 0; visibleSince = document.visibilityState === "visible" ? Date.now() : 0;
+      if ((r.name || "T. Roy") !== "T. Roy") enqueueVisit({ name: r.name, cls: "Staff", activity: "Staff Login", section: SITE_LABEL });
       wrap.remove(); renderStudentBar();
       if (typeof onTeacherLogin === "function") onTeacherLogin(r);
     };
@@ -239,7 +245,7 @@ function askName(force, teacherOnly = false) {
 // They are sent to the same Google Sheet as the scores, as rows with their own activity names.
 const SITE_LABEL = "Maths";
 function isRoy() { const s = getStudent(); return !!(s && s.teacher && s.name === "T. Roy"); }
-function isStaffNotRoy() { const s = getStudent(); return !!(s && s.teacher && s.name !== "T. Roy"); }
+function isStaffNotRoy() { const s = getStudent(); return !!(s && s.teacher && s.name !== "T. Roy" && teacherPin()); }
 function logEvent(row) {
   if (!SHEET_URL) return;
   const full = Object.assign({ datetime: new Date().toLocaleString("en-GB"), unit: "", section: "", score: 0, total: 0, time: 0 }, row);
@@ -273,6 +279,19 @@ async function flushVisitQueue() {
     }
   } finally { visitFlushing = false; }
 }
+function enqueueVisit(row) {
+  if (!SHEET_URL) return;
+  const full = Object.assign({ datetime: thaiVisitStamp(Date.now()), unit: "", section: "", score: 0, total: 0, time: 0 }, row);
+  const queue = store.get(visitQueueKey, []);
+  queue.push(full);
+  store.set(visitQueueKey, queue);
+  // Storage may be unavailable (for example in a restricted/private browser).
+  // If it could not retain the row, try once without pretending it is queued.
+  if (!store.get(visitQueueKey, []).some(r => JSON.stringify(r) === JSON.stringify(full))) {
+    try { fetch(SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(full), keepalive: true }).catch(() => {}); } catch(e) {}
+  }
+  flushVisitQueue();
+}
 function logStudentLogin() {
   const s = getStudent(); if (!s || s.teacher || !SHEET_URL || /^test/i.test(String(s.name || ""))) return;
   const now = Date.now(), day = thaiVisitStamp(now).split(",")[0];
@@ -280,18 +299,13 @@ function logStudentLogin() {
   let prior = null;
   try { prior = JSON.parse(sessionStorage.getItem(marker) || "null"); } catch(e) {}
   if (!prior || prior.day !== day || now - prior.at >= 30 * 60 * 1000) {
-    const queue = store.get(visitQueueKey, []);
-    queue.push({ datetime: thaiVisitStamp(now), name: s.name, cls: s.cls, activity: "Login", section: SITE_LABEL, unit: "", score: 0, total: 0, time: 0 });
-    store.set(visitQueueKey, queue);
-    // Storage can be blocked. In that situation try the request without pretending it was queued.
-    if (!store.get(visitQueueKey, []).some(r => JSON.stringify(r) === JSON.stringify(queue[queue.length - 1]))) {
-      try { fetch(SHEET_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(queue[queue.length - 1]), keepalive: true }).catch(() => {}); } catch(e) {}
-    }
+    enqueueVisit({ datetime: thaiVisitStamp(now), name: s.name, cls: s.cls, activity: "Login", section: SITE_LABEL });
   }
   try { sessionStorage.setItem(marker, JSON.stringify({ day, at: now })); } catch(e) {}
   flushVisitQueue();
 }
 window.addEventListener("online", flushVisitQueue);
+document.addEventListener("DOMContentLoaded", flushVisitQueue);
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") logStudentLogin(); });
 setInterval(flushVisitQueue, 60000);
 const useSet = [];
@@ -303,7 +317,7 @@ function flushStaffVisit() {
   const secs = Math.round(activeMs / 1000);
   if (secs < 3 && !useSet.length) return;
   const s = getStudent();
-  logEvent({ name: s.name, cls: "Staff", activity: "Staff Visit", section: (SITE_LABEL + ": " + useSet.join(", ")).slice(0, 60), time: secs });
+  enqueueVisit({ name: s.name, cls: "Staff", activity: "Staff Visit", section: (SITE_LABEL + ": " + useSet.join(", ")).slice(0, 60), time: secs });
   activeMs = 0; useSet.length = 0;
   if (document.visibilityState === "visible") visibleSince = Date.now();
 }
