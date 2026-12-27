@@ -127,7 +127,8 @@ def build(uid):
     asks = reads = finals = 0
     for s in u["sections"]:
         for qi, q in enumerate(s["questions"]):
-            rnd = random.Random(f"{uid}|{s['id']}|{qi}")
+            score_qi = q.get("scoreQi", qi)  # preserve identity for corrections to printed question order
+            rnd = random.Random(f"{uid}|{s['id']}|{score_qi}")
             steps = []
             for st in q["steps"]:
                 p = pick(st)
@@ -149,7 +150,9 @@ def build(uid):
                     final["dup"] = True                # the bank already has this question: the test uses the bank's one
                 else:
                     finals += 1
-            out.append({"sec": s["id"], "qi": qi, "label": q["label"], "page": q["page"], "steps": steps, "final": final})
+            entry = {"sec": s["id"], "qi": qi, "label": q["label"], "page": q["page"], "steps": steps, "final": final}
+            if score_qi != qi: entry["scoreQi"] = score_qi
+            out.append(entry)
     json.dump({"unit": u["unit"], "questions": out}, open(f"content/guided{uid}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(f"Unit {uid}: {len(out)} book questions, {asks} steps to answer, {reads} steps to read, {finals} new in the Unit Test")
     return out

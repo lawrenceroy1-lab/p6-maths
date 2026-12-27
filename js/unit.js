@@ -394,7 +394,17 @@ function Learn(sec) {
 }
 
 // =============== EXPLORE: interactive picture + key facts + common mistakes + word bank ===============
-function loadScript(src) { return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+// Rapid step navigation can ask for the same optional net explorer before it loads.
+const pendingScripts = new Map();
+function loadScript(src) {
+  if (pendingScripts.has(src)) return pendingScripts.get(src);
+  const task = new Promise((ok, no) => {
+    const s = document.createElement("script"); s.src = src; s.onload = ok;
+    s.onerror = () => { pendingScripts.delete(src); s.remove(); no(new Error("Could not load " + src)); };
+    document.head.appendChild(s);
+  });
+  pendingScripts.set(src, task); return task;
+}
 async function ExploreTab(sec) {
   const x = EXTRA[sec.id];
   const th = (en, t) => (thaiOn() && t ? `${en}<span class="th" lang="th">${t}</span>` : en);
@@ -408,12 +418,12 @@ async function ExploreTab(sec) {
         ${x.words.map(w => `<tr><td><b>${w[0]}</b></td><td><b>${w[1]}</b></td><td>${th(w[2], w[3])}</td></tr>`).join("")}</table></div></div>
     </div></div>`;
   document.getElementById("exPrint").onclick = () => window.print();
+  const box = document.getElementById("exBox");
   try {
     if (typeof Explore === "undefined") await loadScript("js/explore.js?v=57");
-    const box = document.getElementById("exBox");
-    if (!box) return;
+    if (!box || !box.isConnected) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box, x.nets), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
-  } catch (e) { document.getElementById("exBox").innerHTML = "<p>Could not load the explorer. Please check the internet and reload.</p>"; }
+  } catch (e) { if (box && box.isConnected) box.innerHTML = "<p>Could not load the explorer. Please check the internet and reload.</p>"; }
 }
 
 // One drawing step at a time: earlier steps stay as short text, the current step shows its picture.
@@ -601,10 +611,17 @@ function Guided(sec) {
       </div>
       <div class="dots">${U(`Question ${i + 1} of ${qs.length}`, `ข้อ ${i + 1} จาก ${qs.length}`)}</div>
       ${i === qs.length - 1 ? guidedCheckHTML(sec) + understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
-    if (foldKey) (async () => {
-      if (typeof Explore === "undefined") await loadScript("js/explore.js?v=57");
-      [].concat(foldKey).forEach((k, j) => { const box = document.getElementById("gfold" + j); if (box) Explore.net(box, NETS3D, k); });
-    })();
+    if (foldKey) {
+      const folds = [].concat(foldKey).map((k, j) => [document.getElementById("gfold" + j), k]);
+      (async () => {
+        try {
+          if (typeof Explore === "undefined") await loadScript("js/explore.js?v=57");
+          folds.forEach(([box, k]) => { if (box && box.isConnected) Explore.net(box, NETS3D, k); });
+        } catch (e) {
+          folds.forEach(([box]) => { if (box && box.isConnected) box.innerHTML = "<p>Could not load the explorer. Please check the internet and reload.</p>"; });
+        }
+      })();
+    }
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
     on("gh", () => { hint = true; draw(); });
     const hideEach = () => { if (q.stepAnswers) ans = false; };   // a new figure: think first, then show its answer

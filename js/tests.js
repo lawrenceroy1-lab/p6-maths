@@ -52,7 +52,7 @@ async function loadBook() {
       if (si < 0) return;
       const d = data.sections[si].questions[x.qi], raw = RAW.sections[si].questions[x.qi];
       if (!d || !raw || raw.label !== x.label) return;          // the unit file changed: skip until tools/build_guided.py is run again
-      book.push({ id: `g${x.sec}_${x.qi}`, sec: si, d, raw, info: x.steps, final: x.final, label: x.label, page: x.page });
+      book.push({ id: `g${x.sec}_${x.scoreQi ?? x.qi}`, sec: si, d, raw, info: x.steps, final: x.final, label: x.label, page: x.page });
     });
   } catch (e) { book.length = 0; }
   book.sort((a, b) => Number(a.page || Infinity) - Number(b.page || Infinity) || a.sec - b.sec);
