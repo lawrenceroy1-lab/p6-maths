@@ -38,7 +38,7 @@ base = OLD[("13-1", T)]["fig"]
 check(65 * 65, 4225); check(65 * 60 + 65 * 5, 4225)
 F2, F3 = {2: GLOW, 3: GLOW, 4: GLOW, 5: GLOW}, {k: GLOW for k in range(7, 16)}
 cards.append(dict(sec="13-1", title=T,
-    html="<p>Tom's class saw this pattern on the board. How many circles are there in Figure 65?</p>",
+    html="<p>Ravi's class saw this pattern on the board. How many circles are there in Figure 65?</p>",
     steps=[
         ("Count the circles in each figure. Figure 1 has <b>1</b> circle.", step(base, fill={0: GLOW}, box=["Figure 1: 1 = 1 × 1", "รูปที่ 1"])),
         ("Figure 2 has <b>4</b> circles: 1 on top and 3 below.", step(base, fill=F2, box=["Figure 2: 4 = 2 × 2", "รูปที่ 2"])),

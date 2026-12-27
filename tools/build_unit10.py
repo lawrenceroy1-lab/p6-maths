@@ -526,7 +526,7 @@ q104.append(Q("Do and Learn 2", 135, "Peter cut a square piece of paper into the
               FIG({"_a": [60, 30], "_b": [240, 30], "_c": [240, 210], "_d": [60, 210], "_m": [150, 30], "_l": [60, 120], "_r": [240, 120]},
                   [poly(["_a", "_b", "_c", "_d"], "#ffffff"), poly(["_m", "_r", "_c", "_d", "_l"], BLUE), lab("_a", "_b", "12 cm", -14), tick("_a", "_m"), tick("_m", "_b"), tick("_a", "_l"), tick("_b", "_r")], names=False)))
 check(Fraction(7, 2) * Fraction("7.5") + 18 * 18, Fraction("350.25"), "p.136 Q1")
-q104.append(Q("Exercise 1", 136, "Sophie cut a piece of paper into the shape as shown below. What is the area of this piece of paper?", "It is a square (②) with a triangle (①) on top.",
+q104.append(Q("Exercise 1", 136, "Siti cut a piece of paper into the shape as shown below. What is the area of this piece of paper?", "It is a square (②) with a triangle (①) on top.",
               ["Square ②: 18 × 18 = <b>324 cm²</b>", "Triangle ①: the base is 18 - 11 = 7 cm and the height is 7.5 cm. ½ × 7 × 7.5 = <b>26.25 cm²</b>", "Total = 26.25 + 324 = <b>350.25 cm²</b>"],
               "350.25 cm²", "A square and a triangle added together.",
               FIG({"_a": [60, 70], "_b": [160, 70], "_c": [225, 20], "_d": [225, 70], "_e": [225, 210], "_f": [60, 210]},

@@ -663,7 +663,7 @@ f101 = FIG({"_A": [40, 40], "_B": [200, 40], "_C": [200, 200], "_D": [40, 200]},
 f103 = FIG({"A": [40, 40], "E": [210, 40], "B": [250, 40], "C": [250, 180], "D": [40, 180]},
            [poly(["A", "B", "C", "D"], "#ffffff"), poly(["E", "B", "D"], BLUE)])
 qch = [
-    Q("Let's Think Along", 99, "Tom is given 2 squares, A and B. He covers ½ of the small square with the big square as shown to make Figure C. Find the area of Figure C.",
+    Q("Let's Think Along", 99, "Ravi is given 2 squares, A and B. He covers ½ of the small square with the big square as shown to make Figure C. Find the area of Figure C.",
       "Draw the 2 diagonals of the big square. It splits into 4 identical triangles. The uncovered part D is one of them.",
       ["Area of square B = 8 × 8 = <b>64 cm²</b>",
        "The 2 diagonals of square B cut it into 4 identical triangles. The uncovered part D is the same size as one of them.",

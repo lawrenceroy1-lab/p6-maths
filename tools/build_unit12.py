@@ -309,7 +309,7 @@ q122.append(Q("Exercise 7", 206, "Dad built a water pit in the shape and size as
               F(solid([(0, 0), (5, 0), (5, 1.5), (1.5, 1.5), (1.5, 7), (0, 7)], 25, 27, 60, 230, "#E1F5FE",
                       labels=[(2.5, -0.6, "5 m"), (-0.7, 3.5, "7 m"), (3.3, 1.9, "3.5 m"), (5.7, 0.8, "1.5 m"), (6, -0.3, "0.5 m")]), 340, 260)))
 check(25 * 8 * 16 - 15 * 8 * 10, 2000, "p.206 Q8")
-q122.append(Q("Exercise 8", 206, "Sophie owns a fish tank in the shape and size as shown below. What is the volume of water in this tank?",
+q122.append(Q("Exercise 8", 206, "Siti owns a fish tank in the shape and size as shown below. What is the volume of water in this tank?",
               "The water fills the bottom box (16 cm high) except for a solid block inside it.",
               ["The water box: 25 × 8 × 16 = <b>3,200 cm³</b>", "The block inside (no water there): 15 × 8 × 10 = <b>1,200 cm³</b>",
                "Water = 3,200 - 1,200 = <b>2,000 cm³</b>"],

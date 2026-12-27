@@ -43,7 +43,7 @@ P={k:[25+x*19,75+y*19]for k,(x,y) in dict(A=(0,0),B=(2,0),C=(2,-3),D=(7,-3),E=(7
 f=fig(P,[pol(list(P),'#F3E9CA'),seg('B','E'),seg([25+5*19,18],[25+5*19,75]),seg([25+10*19,75],[25+10*19,151]),seg([25,151],[139,151]),
  txt(91,47,'Kitchen',12),txt(139,47,'Toilet',12),txt(120,117,'Living room',13),txt(253,117,'Bedroom',12),txt(82,182,'Bedroom',12),
  length('C',[120,18],'3 m'),length([120,18],'D','2 m'),length([215,75],'F','4 m'),length('A',[25,151],'4 m'),length([25,151],'J','3 m'),length('J','I','6 m'),length('H','G','8 m'),length('C','B','3 m')],340,245)
-add(0,105,'My Dream Home: Sophie’s floor plan','บ้านในฝัน: แปลนบ้านของโซฟี','Sophie won first prize. Identify the shapes and find the outside perimeter of her floor plan.','โซฟีได้รางวัลชนะเลิศ จำแนกรูปทรงและหาความยาวรอบรูปด้านนอกของแปลนบ้าน',f,[
+add(0,105,'My Dream Home: Siti’s floor plan','บ้านในฝัน: แปลนบ้านของซิตี','Siti won first prize. Identify the shapes and find the outside perimeter of her floor plan.','ซิตีได้รางวัลชนะเลิศ จำแนกรูปทรงและหาความยาวรอบรูปด้านนอกของแปลนบ้าน',f,[
 ('The rooms are rectangles. The main strip is 6 + 8 = <b>14 m</b> across.','ห้องต่าง ๆ เป็นรูปสี่เหลี่ยมผืนผ้า ส่วนหลักกว้าง 6 + 8 = <b>14 เมตร</b>'),
 ('The top extension is 3 + 2 = 5 m wide and 3 m high. The bottom extension is 6 m wide and 3 m high.','ส่วนที่ยื่นด้านบนกว้าง 3 + 2 = 5 เมตร และสูง 3 เมตร ส่วนที่ยื่นด้านล่างกว้าง 6 เมตร และสูง 3 เมตร'),
 ('Count only the outside edges. The horizontal lengths total 14 + 14 = 28 m. The vertical lengths total 4 + 4 + 3 + 3 + 3 + 3 = 20 m.','นับเฉพาะขอบด้านนอก ความยาวแนวนอนรวม 14 + 14 = 28 เมตร ความยาวแนวตั้งรวม 4 + 4 + 3 + 3 + 3 + 3 = 20 เมตร'),

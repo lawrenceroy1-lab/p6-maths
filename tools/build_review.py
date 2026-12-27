@@ -850,7 +850,7 @@ q14 += [
       ["Chicken floss buns = 7 units = <b>105</b>.", "1 unit = 105 ÷ 7 = <b>15</b>", "Jam buns = 5 units = 5 × 15 = <b>75</b>"],
       "75 jam buns", "7 units = 105, so 1 unit = 15 and 5 units = 75.", fb),
 ]
-K30 = "The pie chart shows how Mr James spent his money in a month. He spent 5 times as much money on rent as on transport. "
+K30 = "The pie chart shows how Mr Kumar spent his money in a month. He spent 5 times as much money on rent as on transport. "
 fk = bfig("14", "Review Q30")
 check(5 * Fr(1, 9), Fr(5, 9), "Review Q30(a)")
 check(1 - Fr(5, 9) - Fr(1, 9), Fr(1, 3), "Review Q30(b)")

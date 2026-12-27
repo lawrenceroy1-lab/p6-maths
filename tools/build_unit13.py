@@ -78,7 +78,7 @@ def tri_row(n, x0, yb, s=30):
 
 
 def tri_stack(n, x0, yb, s=28):
-    """Tom's pattern: rows of upward triangles (1, 2, 3, ... from the top). No sticks are shared."""
+    """Ravi's pattern: rows of upward triangles (1, 2, 3, ... from the top). No sticks are shared."""
     h = s * 0.866
     e = set()
     for r in range(n):                      # r = 0 is the top row
@@ -240,7 +240,7 @@ check(c, [3, 5, 7, 9], "p.220 Henry")
 fig_tables, c = strip(tables, [1, 2, 3], ["1 table", "2 tables", "3 tables"], yb=70, gap=40, x0=26, lab_dy=42)
 check(c, [4, 6, 8], "p.222 seats")
 fig_ravi, c = strip(tri_stack, [1, 2, 3], yb=100, gap=30)
-check(c, [3, 9, 18], "p.223 Tom")
+check(c, [3, 9, 18], "p.223 Ravi")
 fig_boxes, c = strip(lambda n, x, yb: tile_row(n, x, yb, 20), [1, 2, 3], ["Day 1", "Day 2", "Day 3"], yb=50)
 check(c, [1, 3, 5], "p.224 boxes each day")
 fig_mike, c = centred(cross, [1, 2, 3, 4], yb=70)
@@ -266,7 +266,7 @@ learn131 = [
     L("Idea", "What is a pattern?", "<p>A <b>pattern</b> follows the same rule again and again.</p>"
       "<p>In a <b>number pattern</b>, each number is called a <b>term</b>. Term 1 is the first number, term 2 is the second, and so on.</p>"
       "<p>Many patterns <b>add the same number</b> each time. We call it the jump.</p>", None, 216),
-    L("Example", "How many circles?", "<p>Tom's class saw this pattern on the board. How many circles are there in Figure 65?</p>"
+    L("Example", "How many circles?", "<p>Ravi's class saw this pattern on the board. How many circles are there in Figure 65?</p>"
       "<p>Figure 1: 1 = 1 × 1<br>Figure 2: 4 = 2 × 2<br>Figure 3: 9 = 3 × 3</p>"
       "<p>These are <b>square numbers</b>. Figure 65 has 65 × 65 = <b>4,225 circles</b>.</p>", fig_open, 215),
     L("Idea", "Finding any term", "<p>Count the jumps! To get to term 5, you make 4 jumps.</p>"
@@ -338,14 +338,14 @@ rv = [3]
 for k in range(2, 11):
     rv.append(rv[-1] + k * 3)
 check(rv[:4], [3, 9, 18, 30], "p.223 table"); check(rv, [3, 9, 18, 30, 45, 63, 84, 108, 135, 165], "p.223 all"); check(3 * (10 * 11 // 2), 165, "p.223 Figure 10")
-q131.append(Q("Exercise 5", 223, "Tom made the following pattern using toothpicks. He wrote the number of toothpicks needed in the table below. How many toothpicks are needed to make the 10th figure?<br>Figure 1: 3, Figure 2: 9, Figure 3: 18, Figure 4: 30",
+q131.append(Q("Exercise 5", 223, "Ravi made the following pattern using toothpicks. He wrote the number of toothpicks needed in the table below. How many toothpicks are needed to make the 10th figure?<br>Figure 1: 3, Figure 2: 9, Figure 3: 18, Figure 4: 30",
               "Find how much is added each time: 3 → 9 → 18 → 30. Is the jump the same?",
               ["The jumps are 9 - 3 = <b>6</b>, 18 - 9 = <b>9</b>, 30 - 18 = <b>12</b>. The jump grows by 3 each time: 2 × 3, 3 × 3, 4 × 3.",
                "Figure 5 = 30 + (5 × 3) = <b>45</b><br>Figure 6 = 45 + (6 × 3) = <b>63</b><br>Figure 7 = 63 + (7 × 3) = <b>84</b>",
                "Figure 8 = 84 + (8 × 3) = <b>108</b><br>Figure 9 = 108 + (9 × 3) = <b>135</b><br>Figure 10 = 135 + (10 × 3) = <b>165</b>"],
               "165 toothpicks", "Each Figure adds a bigger multiple of 3: + 6, + 9, + 12, … + 30.", fig_ravi))
 check(1280 // 20, 64, "p.224 boxes"); check(8 * 8, 64, "p.224 day"); check([n * n for n in (1, 2, 3, 4)], [1, 4, 9, 16], "p.224 table")
-q131.append(Q("Exercise 6", 224, "Sophie has a box of paper clips. There are 20 paper clips in a box. Each day, she buys 2 more boxes of paper clips than the previous day. On which day would she have 1,280 paper clips?",
+q131.append(Q("Exercise 6", 224, "Siti has a box of paper clips. There are 20 paper clips in a box. Each day, she buys 2 more boxes of paper clips than the previous day. On which day would she have 1,280 paper clips?",
               "Make a table: boxes each day and total boxes. Do the totals look familiar?",
               ["Boxes each day: 1, 3, 5, 7, … (2 more each day).",
                "Total boxes: Day 1 = <b>1</b>, Day 2 = 1 + 3 = <b>4</b>, Day 3 = 4 + 5 = <b>9</b>, Day 4 = 9 + 7 = <b>16</b>. These are square numbers: 1 × 1, 2 × 2, 3 × 3, 4 × 4.",
