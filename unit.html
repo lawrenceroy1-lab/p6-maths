@@ -29,6 +29,7 @@
 .geometry-full{display:inline-flex;align-items:center;min-height:42px;color:var(--teach);font-weight:700;text-underline-offset:3px;padding:0 8px}
 .geometry-original{margin-top:12px}.geometry-original summary{cursor:pointer;color:var(--teach);font-weight:bold}
 </style>
+<link rel="stylesheet" href="css/contents-menu.css?v=20261227menu1">
 <link rel="stylesheet" href="css/winter.css?v=20261225w10">
 </head>
 <body>
@@ -40,8 +41,9 @@
   <aside class="unit-side">
   <div id="backTop"></div>
   <div class="unit-head"><h1 id="unitTitle">Loading…</h1></div>
-  <nav class="tabs" id="tabs"></nav>
-  <nav class="acts" id="acts"></nav>
+  <button id="contentsToggle" class="contents-toggle" type="button" aria-expanded="false" aria-controls="tabs acts">Contents</button>
+  <nav class="tabs" id="tabs" aria-label="Modules"></nav>
+  <nav class="acts" id="acts" aria-label="Lesson contents"></nav>
   <nav class="unitbar" id="unitBar"></nav>
   </aside>
   <div class="unit-main">
@@ -57,7 +59,7 @@
 <script src="js/worked.js?v=20261217-stepfirst1"></script>
 <script src="js/drawit.js?v=20261214c"></script>
 <script src="js/gallery.js?v=1"></script>
-<script src="js/unit.js?v=20261225book3"></script>
+<script src="js/unit.js?v=20261227menu1"></script>
 <script src="js/pilot.js?v=66"></script>
 <script src="js/answer-check.js?v=20261217-mate1"></script>
 <script src="/p6-maths/games/fair.js?v=20261225lb3"></script>
