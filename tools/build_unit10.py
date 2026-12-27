@@ -98,7 +98,7 @@ check(9.5 * 4, 38, "p.106 Q2")
 q101.append(Q("Let's Recall 2", 106, "A playground is in the shape of a rhombus. Each side of it is 9.5 m long. If we want to fence this playground, what should be its length?",
               "A rhombus has 4 equal sides.", ["A rhombus has 4 equal sides of 9.5 m.", "Perimeter = 9.5 + 9.5 + 9.5 + 9.5", "= 19 + 19 = <b>38 m</b>"],
               "38 m", "The fence goes all the way round: 4 × 9.5 = 38 m.",
-              {"img": "img/unit10/playground-fence.jpg", "alt": "a playground with a fence all the way round",
+              {"img": "img/unit10/playground-rhombus-gpt.jpg", "alt": "a rhombus-shaped playground enclosed by four straight fence sides",
                "label": "A fence goes all the way round the playground. · รั้วล้อมรอบสนามเด็กเล่นทั้งหมด"}))
 for lab_, how, val, key, unit, fg in [
     ("Let's Recall 3 (a)", "Area of parallelogram = height × base = 11 × 22", 11 * 22, 242, "cm",
