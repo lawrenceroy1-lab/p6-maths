@@ -1,0 +1,6 @@
+/* School game fractions: readable numerator above denominator, preserving theme colors. */
+.game-fraction { position:relative; display:inline-grid; grid-template-rows:auto auto; vertical-align:middle; text-align:center; margin:.10em .08em; font-variant-numeric:tabular-nums; font-weight:750; font-size:.93em; line-height:1.12; white-space:nowrap; color:inherit; }
+.game-frac-num { display:block; padding:0 .16em .08em; border-bottom:.10em solid currentColor; }
+.game-frac-den { display:block; padding:.08em .16em 0; }
+.game-mixed { white-space:nowrap; }
+.game-frac-sr { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

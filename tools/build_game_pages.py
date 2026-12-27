@@ -33,11 +33,15 @@ def parts(src):
 
 def page(head, header, adapters, title, main, page_scripts, init):
     head = re.sub(r"<title>[^<]*\|", f"<title>{title} |", head)
+    fraction_mode = any(p in ("team.js", "thmap.js") for p in page_scripts)
+    fraction_css = '<link rel="stylesheet" href="/p6-maths/games/fractions.css?v=20261227frac1">' if fraction_mode else ""
+    fraction_js = '<script src="/p6-maths/games/fractions.js?v=20261227frac1"></script>' if fraction_mode else ""
     pre = [s for s in adapters if "arcade-data" not in s]
     data = [s for s in adapters if "arcade-data" in s]
     lines = [f'<script src="{s}"></script>' for s in pre] + [sc("lang.js"), sc("fair.js"), sc("answer-check.js")] + \
             [f'<script src="{s}"></script>' for s in data] + [sc(p) for p in page_scripts]
     return f"""{head}{SHARED_CSS}
+{fraction_css}
 </head>
 <body>
 {header}
@@ -49,6 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {{
   {init}
 }});
 </script>
+{fraction_js}
 </body>
 </html>
 """
