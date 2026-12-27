@@ -228,6 +228,20 @@ function jumpBook(offset) {
 function bookGroup(key, title, sub, body, open, sIndex = "") {
   return `<details class="bp-group" data-g="${key}" data-s="${sIndex}"${open ? " open" : ""}><summary class="bp-h">${menuIcon(key)}<span class="menu-label">${title}${sub ? `<small>${sub}</small>` : ""}</span></summary><div class="bp-body">${body}</div></details>`;
 }
+// Restore prominent 3D tools to the actual learning topics, rather than burying them among games.
+function conceptExplorer(sec) {
+  if (!EXTRA[sec.id]) return null;
+  if (sec.id === "8-1") return { title: "Rotate 3D solids", th: "หมุนรูปทรงสามมิติ", kind: "solid" };
+  if (sec.id === "8-2") return { title: "Fold and spin nets", th: "พับและหมุนรูปคลี่", kind: "net" };
+  if (/^12-/.test(sec.id)) return EXTRA[sec.id].explore === "volume"
+    ? {title:"3D volume model",th:"แบบจำลองปริมาตรสามมิติ",kind:"volume"}
+    : {title:"Interactive water tank",th:"ถังน้ำแบบโต้ตอบ",kind:"tank"};
+  return null;
+}
+function explorerLink(sec) {
+  const v=conceptExplorer(sec); if (!v || mode || act === "explore") return "";
+  return `<div class="btnrow no-print"><a class="bigbtn green" href="#s=${secIdx}&a=explore" data-concept-explorer>${U(v.title,v.th)}</a></div>`;
+}
 function topicPath(sec, sIndex, openGroups) {
   const L = sec.learn || [], Q = sec.questions || [];
   const range = arr => { const ps = arr.map(x => x.page).filter(Boolean); if (!ps.length) return ""; const a = Math.min(...ps), b = Math.max(...ps); return a === b ? `p.${a}` : `p.${a} to ${b}`; };
@@ -242,21 +256,22 @@ function topicPath(sec, sIndex, openGroups) {
   const groupIsOpen = (key, a) => openGroups.has(sIndex + ":" + key) || (!mode && secIdx === sIndex && act === a);
   return `<div class="bpath topic-path">
     ${L.length ? bookGroup("learn", U("Learn", "เรียนรู้"), range(L), learn, groupIsOpen("learn", "learn"), sIndex) : ""}
+    ${conceptExplorer(sec) ? `<button class="bp-item${on("explore",0)}" data-s="${sIndex}" data-bp="explore" data-c="0"><span class="bp-n">3D</span><span class="bp-t">${U(conceptExplorer(sec).title,conceptExplorer(sec).th)}</span><span class="bp-p">${U("Explore","สำรวจ")}</span></button>` : ""}
     ${Q.length ? bookGroup("ex", U("Exercises / Guided answers", "แบบฝึกหัดทีละขั้น"), range(Q), ex, groupIsOpen("ex", "guided"), sIndex) : ""}
   </div>`;
 }
 function playPath(secId, seen, opened) {
-  const games = ACTS.filter(a => !["learn", "guided"].includes(a.id) && (a.id !== "battle" || isTeacher()) && (a.id !== "explore" || !!EXTRA[secId])).map(a =>
+  const games = ACTS.filter(a => !["learn", "guided"].includes(a.id) && (a.id !== "battle" || isTeacher()) && (a.id !== "explore" || (!!EXTRA[secId] && !conceptExplorer(DATA.sections[secIdx])))).map(a =>
     `<button class="act ${!mode && a.id === act ? "on" : ""} ${seen.has(secId + ":" + a.id) ? "seen" : ""}" data-a="${a.id}">${menuIcon(a.id)}<span class="menu-label">${U(a.name, a.th)}</span></button>`).join("");
   const tool = (id, label, th, href = "") => href
-    ? `<a class="act menu-tool ${id === "board" ? "staff-only" : ""}" href="${href}">${menuIcon(id)}<span class="menu-label">${U(label, th)}</span></a>`
+    ? `<a class="act menu-tool ${""}" href="${href}">${menuIcon(id)}<span class="menu-label">${U(label, th)}</span></a>`
     : `<button class="act menu-tool ${mode === id ? "on" : ""}" data-m="${id}"${mode === id ? ' aria-current="page"' : ""}>${menuIcon(id)}<span class="menu-label">${U(label, th)}</span></button>`;
   const tools = tool("practice", "Practice", "ฝึกทำ") + tool("test", "Unit Test", "ทดสอบท้ายบท")
     + tool("board", "Leaderboard", "อันดับคะแนน", `leaderboard.html?u=${UNIT_ID}`)
     + tool("play", "Game Arcade", "เกม", `arcade.html?u=${UNIT_ID}`)
     + (window.drawitLink && drawitLink(UNIT_ID) ? tool("draw", "Draw it", "วาดภาพ", `drawit.html?u=${UNIT_ID}`) : "")
     + `<button class="act menu-tool" id="openAnnotation">${menuIcon("draw")}<span class="menu-label">${U("Draw on this page", "วาดบนหน้า")}</span></button>`;
-  const playOpen = opened || !!mode || !["learn", "guided"].includes(act);
+  const playOpen = opened || !!mode || (!["learn", "guided"].includes(act) && !(act === "explore" && conceptExplorer(DATA.sections[secIdx])));
   return `<div class="bpath">${bookGroup("play", U("Practise and play", "ฝึกและเล่น"), "", `<div class="bp-games">${tools}<div class="menu-divider" aria-hidden="true"></div>${games}</div>`, playOpen)}</div>`;
 }
 function markBook() {
@@ -289,7 +304,7 @@ function renderBookBar() {
 
 function header(sec, title, extra) {
   return `<div class="panel-title"><h2>${title}</h2>${extra || ""}</div>
-          <p class="small" style="margin-top:-6px">${esc(sec.title)}${sec.thTitle ? " · " + sec.thTitle : ""} · 📖 ${esc(sec.pages)}</p>`;
+          <p class="small" style="margin-top:-6px">${esc(sec.title)}${sec.thTitle ? " · " + sec.thTitle : ""} · 📖 ${esc(sec.pages)}</p>${explorerLink(sec)}`;
 }
 
 // A numbered list of every card / question, on the right (below on phones). Tap one to jump to it.
@@ -420,7 +435,7 @@ async function ExploreTab(sec) {
   document.getElementById("exPrint").onclick = () => window.print();
   const box = document.getElementById("exBox");
   try {
-    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=57");
+    if (typeof Explore === "undefined") await loadScript("js/explore.js?v=20261227models1");
     if (!box || !box.isConnected) return;
     ({ triangle: () => Explore.triangle(box), sum: () => Explore.triangle(box, "sum"), circle: () => Explore.circle(box), compass: () => Explore.compass(box), solid: () => Explore.solid(box), net: () => Explore.net(box, x.nets), perim: () => Explore.triangle(box, "perim"), tarea: () => Explore.tarea(box), angles: () => Explore.polygon(box), pperim: () => Explore.polygon(box, "perim"), split: () => Explore.split(box), circum: () => Explore.circum(box), carea: () => Explore.carea(box), volume: () => Explore.volume(box), tank: () => Explore.tank(box), pattern: () => Explore.pattern(box), pie: () => Explore.pie(box), pieparts: () => Explore.pieparts(box) })[x.explore]();
   } catch (e) { if (box && box.isConnected) box.innerHTML = "<p>Could not load the explorer. Please check the internet and reload.</p>"; }
@@ -555,6 +570,70 @@ function wireGuidedCheck(sec) {
   };
 }
 
+// In an unscored guided exercise, offer the relevant 3D object without giving the answer away.
+function answerSolidKey(q) {
+  const a=plain(q.answer).toLowerCase();
+  if (a.includes("hexagonal") && a.includes("pyramid")) return "hpyr";
+  if (a.includes("triangular pyramid")) return "tpyr";
+  if (a.includes("pentagonal prism")) return "pprism";
+  if (a.includes("pyramid")) return "spyr";
+  if (a.includes("sphere")) return "sphere";
+  if (a.includes("cylinder")) return "cyl";
+  if (a.includes("cone")) return "cone";
+  if (a.includes("cuboid")) return "cuboid";
+  if (a.includes("cube")) return "cube";
+  if (a.includes("prism")) return "tprism";
+  return null;
+}
+function guidedModelSpec(sec,q,shown,ans,foldKey) {
+  if (sec.id === "8-1") return {kind:"solid",initial:ans ? answerSolidKey(q) : null,open:ans,title:ans ? "Rotate the solution's solid" : "Compare 3D shapes",th:ans ? "หมุนรูปทรงของคำตอบ" : "เปรียบเทียบรูปทรงสามมิติ"};
+  if (sec.id === "8-2") {
+    if (foldKey) return null; // Existing exact step-by-step net is automatically embedded.
+    const label=plain(q.label);
+    if (q.stepNets && (!/^Exercise 3/i.test(label) || ans)) {
+      const keys=[...new Set(q.stepNets.flat(Infinity).filter(Boolean))];
+      if (/Performance Task/i.test(label) && ans && !keys.includes("9-1")) keys.push("9-1");
+      if (keys.length) return {kind:"net",keys,open:ans,title:"Fold these question nets",th:"พับรูปคลี่ในข้อนี้"};
+    }
+    if (q.stepNets && /^Exercise 3/i.test(label) && !ans) return {kind:"notice",title:"The completed net can be folded in the solution.",th:"พับรูปคลี่ที่เสร็จแล้วได้ในเฉลย"};
+    return {kind:"solid",initial:/volume|cuboid/i.test(plain(q.q))?"cuboid":/pyramid/i.test(plain(q.q))?"spyr":null,open:ans,title:"Rotate a comparable solid",th:"หมุนรูปทรงตัวอย่าง"};
+  }
+  if (/^12-/.test(sec.id)) {
+    const wording=plain(q.q);
+    const kind=/tank|water|capacity|container|litre|vase|pool|pit/i.test(wording)?"tank":"volume";
+    return {kind,open:ans,title:kind==="tank"?"Explore a water tank model":"Build and rotate a volume model",th:kind==="tank"?"สำรวจแบบจำลองถังน้ำ":"สร้างและหมุนแบบจำลองปริมาตร"};
+  }
+  return null;
+}
+function guidedModelHTML(spec) {
+  if (!spec) return "";
+  if (spec.kind==="notice") return `<p class="ex-tip no-print">${U(spec.title,spec.th)}</p>`;
+  const note=spec.kind==="volume"||spec.kind==="tank"||spec.kind==="solid"
+    ? U("An interactive companion: adjust or compare the model. Use the question's own figures and measurements for the exact answer.","แบบจำลองเสริมเพื่อทดลองและเปรียบเทียบ ใช้รูปและข้อมูลในโจทย์สำหรับคำตอบที่ถูกต้อง")
+    : U("Try folding the exact net(s) from this question to check your reasoning.","ลองพับรูปคลี่ของข้อนี้เพื่อตรวจสอบวิธีคิด");
+  return `<details class="fold-box no-print" id="guidedModel"${spec.open?" open":""}><summary style="cursor:pointer;font-weight:800">🔬 ${U(spec.title,spec.th)}</summary><p class="ex-tip">${note}</p><div id="guidedModelView"></div></details>`;
+}
+function mountGuidedModel(spec,nets) {
+  if (!spec || spec.kind==="notice") return;
+  const holder=document.getElementById("guidedModel"),box=document.getElementById("guidedModelView"); if(!holder||!box)return;
+  let mounted=false;
+  const open=async()=>{if(!holder.open||mounted)return;mounted=true;box.innerHTML="<p>Loading model…</p>";
+    try{
+      if(typeof Explore==="undefined") await loadScript("js/explore.js?v=20261227models1");
+      if(!box.isConnected)return;
+      if(spec.kind==="solid") Explore.solid(box,spec.initial||"cube");
+      else if(spec.kind==="volume") Explore.volume(box);
+      else if(spec.kind==="tank") Explore.tank(box);
+      else if(spec.kind==="net") {
+        const selected=spec.keys.map(k=>{const [a,b]=String(k).split("-").map(Number);return nets?.[a]?.nets?.[b];}).filter(Boolean);
+        if(!selected.length)throw Error("No matching question nets");
+        if(selected.length===1)Explore.net(box,[{g:["Question net","รูปคลี่ของโจทย์"],nets:selected}],"0-0");
+        else Explore.net(box,[{g:["Question nets","รูปคลี่ของโจทย์"],nets:selected}]);
+      }
+    }catch(e){if(box.isConnected)box.innerHTML="<p>Could not load the interactive model. Please reload.</p>";mounted=false;}
+  };
+  holder.addEventListener("toggle",open);open();
+}
 // =============== 2. GUIDED ANSWERS ===============
 function Guided(sec) {
   const qs = sec.questions;
@@ -581,6 +660,7 @@ function Guided(sec) {
     const hideSummary = q.stepNoFocus && q.stepNoFocus[shown - 1] && !ans;
     if (hideSummary) figs[shown - 1] = q.fig;
     const NETS3D = (Object.values(EXTRA).find(v => v && v.nets) || {}).nets, foldKey = q.stepNets && shown > 0 && NETS3D && !hideSummary ? q.stepNets[shown - 1] : null;
+    const companion = guidedModelSpec(sec,q,shown,ans,foldKey);
     const texts = q.steps.map((s, k) => (k === q.steps.length - 1 && !ans && !drawn ? maskLast(s) : s));
     if (shown && !figs[shown - 1]) figs[shown - 1] = q.fig || q.origFig || q.contextArt || null;
     const steps = stepView(texts, figs, shown);
@@ -599,6 +679,7 @@ function Guided(sec) {
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}
           ${foldKey ? [].concat(foldKey).map((k, j) => `<div class="fold-box no-print" id="gfold${j}"></div>`).join("") : ""}
+          ${guidedModelHTML(companion)}
           ${ans && cur ? `<div class="answer-box"><div>${U("Answer for this one:", "คำตอบของรูปนี้")} <span class="final">${cur.answer}</span></div><div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${cur.why}</div></div>`
             : ans ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${q.answer}</span></div>${q.answerHtml || ""}${q.answerFig ? fig(q.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${q.why}</div></div>` : ""}
           <div class="btnrow gbtns">${btns}<button class="bigbtn ansbtn ${ans ? "grey" : "green"}" id="ga">${ans ? U("🙈 Hide the answer", "ซ่อนคำตอบ") : cur ? U("👀 Show the answer for this one", "ดูคำตอบของรูปนี้") : U("👀 Show the answer", "ดูคำตอบ")}</button></div>
@@ -611,11 +692,12 @@ function Guided(sec) {
       </div>
       <div class="dots">${U(`Question ${i + 1} of ${qs.length}`, `ข้อ ${i + 1} จาก ${qs.length}`)}</div>
       ${i === qs.length - 1 ? guidedCheckHTML(sec) + understoodBox(sec) : ""}`, sideList(thaiOn() ? "🧭 All questions · ทุกข้อ" : "🧭 All questions", qs.map(x => `${plain(x.label)} (p.${x.page})`), i))}</div>`;
+    mountGuidedModel(companion,NETS3D);
     if (foldKey) {
       const folds = [].concat(foldKey).map((k, j) => [document.getElementById("gfold" + j), k]);
       (async () => {
         try {
-          if (typeof Explore === "undefined") await loadScript("js/explore.js?v=57");
+          if (typeof Explore === "undefined") await loadScript("js/explore.js?v=20261227models1");
           folds.forEach(([box, k]) => { if (box && box.isConnected) Explore.net(box, NETS3D, k); });
         } catch (e) {
           folds.forEach(([box]) => { if (box && box.isConnected) box.innerHTML = "<p>Could not load the explorer. Please check the internet and reload.</p>"; });

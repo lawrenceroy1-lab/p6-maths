@@ -240,17 +240,22 @@ const Explore = (() => {
     sphere: ["No flat face. 1 curved surface. No edges, no vertices.", "ไม่มีหน้าแบน มีผิวโค้ง 1 ผิว ไม่มีขอบ ไม่มีจุดยอด"],
   };
   const SHADE = ["#90CAF9", "#A5D6A7", "#FFCC80", "#F48FB1", "#CE93D8", "#FFF59D", "#80CBC4", "#BCAAA4"];
-  function solid(el) {
-    const st = { yaw: 0.6, pitch: 0.45, auto: true, key: "cube", dots: false };
+  function solid(el, initialKey = "cube") {
+    const st = { yaw: 0.6, pitch: 0.45, auto: !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches), key: SOLIDS[initialKey] ? initialKey : "cube", dots: false };
     el.innerHTML = `<div class="ex">
       <p class="ex-tip">${T("👆 Drag the solid to turn it. Dotted lines are edges at the back.", "ลากเพื่อหมุนรูปทรง เส้นประคือขอบด้านหลัง")}</p>
       <div class="ex-btns">${Object.entries(SOLIDS).map(([k, s]) => `<button class="chip ${k === st.key ? "on" : ""}" data-k="${k}">${T(s[0], s[1])}</button>`).join("")}</div>
-      <div class="ex-btns"><button class="chip" data-d="1">${T("🔴 Show vertices", "แสดงจุดยอด")}</button></div>
+      <div class="ex-btns"><button class="chip" data-d="1">${T("🔴 Show vertices", "แสดงจุดยอด")}</button><button class="chip" data-solid-turn="-1">${T("↶ Turn left","หมุนซ้าย")}</button><button class="chip" data-solid-turn="1">${T("↷ Turn right","หมุนขวา")}</button><button class="chip" data-solid-spin></button></div>
       <svg class="ex-svg ex-3d" viewBox="0 0 400 300"></svg><div class="ex-info"></div></div>`;
     const svg = el.querySelector(".ex-svg"), info = el.querySelector(".ex-info");
     el.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { st.key = b.dataset.k; el.querySelectorAll("[data-k]").forEach(x => x.classList.toggle("on", x === b)); draw(); });
     el.querySelector("[data-d]").onclick = e => { st.dots = !st.dots; e.currentTarget.classList.toggle("on", st.dots); draw(); };
-    viewDrag(svg, st, () => draw());
+    const spin=el.querySelector("[data-solid-spin]");
+    function spinLabel(){spin.innerHTML=st.auto?T("⏸ Stop","หยุด"):T("▶ Spin","หมุนเอง");spin.setAttribute("aria-pressed",String(st.auto));}
+    spin.onclick=()=>{st.auto=!st.auto;spinLabel();};
+    el.querySelectorAll("[data-solid-turn]").forEach(b=>b.onclick=()=>{st.auto=false;st.yaw+=Number(b.dataset.solidTurn)*.35;spinLabel();draw();});
+    viewDrag(svg, st, () => {spinLabel();draw();});
+    spinLabel();
     let S = null, cache = null;
     function draw() {
       const def = SOLIDS[st.key];
@@ -593,33 +598,53 @@ const Explore = (() => {
   // ================= VOLUME (unit cubes) =================
   function volume(el) {
     let l = 4, w = 3, h = 2, layers = false;
+    const camera={yaw:.58,pitch:.42,auto:false};
     el.innerHTML = `<div class="ex">
       <p class="ex-tip">${T("Build a cuboid from 1 cm cubes. Each cube is 1 cm³.", "สร้างทรงสี่เหลี่ยมมุมฉากจากลูกบาศก์ขนาด 1 cm แต่ละลูกคือ 1 cm³")}</p>
       <div class="ex-btns">${[["l", "Length", "ความยาว"], ["w", "Width", "ความกว้าง"], ["h", "Height", "ความสูง"]].map(([k, e, t]) => `<label class="ex-slider">${T(e, t)} <input type="range" data-k="${k}" min="1" max="5" value="${{ l, w, h }[k]}"> <b class="v${k}"></b></label>`).join("")}
-      <button class="chip" data-y="1">${T("Colour the layers", "ระบายสีแต่ละชั้น")}</button></div>
-      <svg class="ex-svg" viewBox="0 0 400 300"></svg><div class="ex-info"></div></div>`;
+      <button class="chip" data-y="1">${T("Colour the layers", "ระบายสีแต่ละชั้น")}</button></div><div class="ex-btns"><button class="chip" data-vturn="-1">${T("↶ Turn left","หมุนซ้าย")}</button><button class="chip" data-vturn="1">${T("↷ Turn right","หมุนขวา")}</button><button class="chip" data-vspin>${T("▶ Spin","หมุนเอง")}</button></div>
+      <svg class="ex-svg ex-3d" viewBox="0 0 400 300"></svg><div class="ex-info"></div></div>`;
     const svg = el.querySelector(".ex-svg"), info = el.querySelector(".ex-info");
     el.querySelectorAll("input").forEach(i => i.oninput = () => { ({ l: () => l = +i.value, w: () => w = +i.value, h: () => h = +i.value })[i.dataset.k](); draw(); });
     el.querySelector("[data-y]").onclick = e => { layers = !layers; e.currentTarget.classList.toggle("on", layers); draw(); };
     function draw() {
-      const s = 34, dx = s * 0.55, dy = -s * 0.45, ox = 200 - (l * s + w * dx) / 2, oy = 250 - (w * dy) / 2 + 0;
       const LAY = ["#90CAF9", "#A5D6A7", "#FFCC80", "#F48FB1", "#CE93D8"];
-      let o = "";
-      const cells = [];
-      for (let z = 0; z < h; z++) for (let y = 0; y < w; y++) for (let x = 0; x < l; x++) cells.push([x, y, z]);
-      cells.sort((a, b) => (b[1] - a[1]) || (a[2] - b[2]) || (a[0] - b[0]));
-      for (const [x, y, z] of cells) {
-        const X = ox + x * s + y * dx, Y = oy - z * s + y * dy, f = layers ? LAY[z % 5] : "#FFE082";
-        o += `<polygon points="${X},${Y} ${X + s},${Y} ${X + s},${Y - s} ${X},${Y - s}" fill="${f}" stroke="#1f2a44" stroke-width="1.2"/>
-          <polygon points="${X},${Y - s} ${X + s},${Y - s} ${X + s + dx},${Y - s + dy} ${X + dx},${Y - s + dy}" fill="${f}" style="filter:brightness(1.12)" stroke="#1f2a44" stroke-width="1.2"/>
-          <polygon points="${X + s},${Y} ${X + s + dx},${Y + dy} ${X + s + dx},${Y - s + dy} ${X + s},${Y - s}" fill="${f}" style="filter:brightness(.85)" stroke="#1f2a44" stroke-width="1.2"/>`;
+      const faces=[];
+      // Only exterior unit faces are painted. Grid lines keep each square a visible 1 cm² face.
+      function add(points,normal,level){
+        const N=rot(normal,camera.yaw,camera.pitch);
+        if(N[2]<=.00001)return;
+        const pts=points.map(p=>rot([p[0]-l/2,p[1]-h/2,p[2]-w/2],camera.yaw,camera.pitch));
+        faces.push({pts,depth:pts.reduce((n,p)=>n+p[2],0)/4,fill:layers?LAY[level%LAY.length]:"#FFE082",light:.72+.28*Math.max(0,dot(N,norm([-.4,.7,1])))});
       }
-      svg.innerHTML = o;
+      for(let y=0;y<h;y++)for(let x=0;x<l;x++) {
+        add([[x,y,0],[x+1,y,0],[x+1,y+1,0],[x,y+1,0]],[0,0,-1],y);
+        add([[x,y,w],[x+1,y,w],[x+1,y+1,w],[x,y+1,w]],[0,0,1],y);
+      }
+      for(let y=0;y<h;y++)for(let z=0;z<w;z++) {
+        add([[0,y,z],[0,y,z+1],[0,y+1,z+1],[0,y+1,z]],[-1,0,0],y);
+        add([[l,y,z],[l,y,z+1],[l,y+1,z+1],[l,y+1,z]],[1,0,0],y);
+      }
+      for(let x=0;x<l;x++)for(let z=0;z<w;z++) {
+        add([[x,0,z],[x+1,0,z],[x+1,0,z+1],[x,0,z+1]],[0,-1,0],0);
+        add([[x,h,z],[x+1,h,z],[x+1,h,z+1],[x,h,z+1]],[0,1,0],h-1);
+      }
+      const all=faces.flatMap(f=>f.pts),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);
+      const spanX=Math.max(...xs)-Math.min(...xs),spanY=Math.max(...ys)-Math.min(...ys);
+      const scale=Math.min(320/Math.max(1,spanX),240/Math.max(1,spanY),90);
+      const midX=(Math.max(...xs)+Math.min(...xs))/2,midY=(Math.max(...ys)+Math.min(...ys))/2;
+      svg.innerHTML = faces.sort((a,b)=>a.depth-b.depth).map(f=>`<polygon points="${f.pts.map(p=>[200+(p[0]-midX)*scale,150-(p[1]-midY)*scale].join(",")).join(" ")}" fill="${f.fill}" style="filter:brightness(${f.light.toFixed(2)})" stroke="#1f2a44" stroke-width="1.15" stroke-linejoin="round"/>`).join("");
       ["l", "w", "h"].forEach(k => el.querySelector(".v" + k).textContent = `${{ l, w, h }[k]} cm`);
       info.innerHTML = `<div class="ex-row">${T("Base area", "พื้นที่ฐาน")} = ${l} × ${w} = ${l * w} cm² · ${T("layers", "จำนวนชั้น")}: ${h}</div>
         <div class="ex-row"><b>${T("Volume", "ปริมาตร")}</b> = ${l} × ${w} × ${h} = <b>${l * w * h} cm³</b> (${l * w * h} ${T("cubes", "ลูกบาศก์")})</div>`;
     }
-    draw();
+    const spin=el.querySelector("[data-vspin]");
+    function syncSpin(){spin.innerHTML=camera.auto?T("⏸ Stop","หยุด"):T("▶ Spin","หมุนเอง");spin.setAttribute("aria-pressed",String(camera.auto));}
+    spin.onclick=()=>{camera.auto=!camera.auto;syncSpin();};
+    el.querySelectorAll("[data-vturn]").forEach(b=>b.onclick=()=>{camera.auto=false;camera.yaw+=Number(b.dataset.vturn)*.35;syncSpin();draw();});
+    viewDrag(svg,camera,()=>{syncSpin();draw();});
+    draw();syncSpin();
+    const tick=()=>{if(!el.isConnected)return;if(camera.auto){camera.yaw+=.022;draw();}setTimeout(tick,65);};setTimeout(tick,65);
   }
 
   // ================= WATER TANK (capacity) =================
@@ -636,7 +661,7 @@ const Explore = (() => {
     el.querySelector("#exEmpty").onclick = () => { water = 0; draw(); };
     const r2 = x => Math.round(x * 100) / 100;
     function draw() {
-      const k = 5, w = L * k, h = H * k, d = W * k * 0.45, ox = 200 - (w + d) / 2, oy = 250;
+      const k = Math.min(5, 285 / (L + W*.45), 195 / (H + W*.27)), w = L * k, h = H * k, d = W * k * 0.45, ox = 200 - (w + d) / 2, oy = 245;
       const wh = water * k;
       const box = (y0, hh, fill, op) => `<polygon points="${ox},${y0} ${ox + w},${y0} ${ox + w},${y0 - hh} ${ox},${y0 - hh}" fill="${fill}" fill-opacity="${op}"/>
         <polygon points="${ox},${y0 - hh} ${ox + w},${y0 - hh} ${ox + w + d},${y0 - hh - d * 0.6} ${ox + d},${y0 - hh - d * 0.6}" fill="${fill}" fill-opacity="${op * 0.9}"/>
