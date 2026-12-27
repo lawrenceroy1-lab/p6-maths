@@ -45,7 +45,7 @@ These come from Lawrence's own messages. Newer rules here win over older notes i
 - ALL point rules live once in `games/fair.js` (FairPoints), loaded by every game page, every leaderboard, unit pages (tests.js) and the tutoring My results page. Change the rules there only.
 - 📚 Academic (learning points): every academic row counts once per item, best try only. 10 a right answer (Speed Quiz, Match, Listen and Spell...), Unit Test up to 200 (score out of 20 x 10), Practice = "Whole unit (mastery)" rows whose score is the best points on each bank question (typed 10, hint 7, choices 5, shown 0). "Did you understand?" self-checks and logins never count.
 - 🎮 Games: about 100 a new right answer, about 10 a repeat (arcadeSeen_), and only 1,000 game points a day count in full, then 1 a right answer (FairPoints.gameAward on the device, countDay in the leaderboard, so old rows are recounted the same way). Games never stop.
-- Both boards default to This week (Monday 00:00 Thai time), with Last week and All time. Nothing in the sheet is changed: totals are worked out from the raw rows.
+- All three boards default to This month (1st at 00:00 Thai time), with Last month and All time. Nothing in the sheet is changed: totals are worked out from the raw rows.
 - Leaderboards (Maths, English, Health): teacher login sees both boards with class and subject tabs (Arts and all sites in Games). Pupils see My points, How points work, and on English/Health the Unit Test board (best try each).
 - Practice points no longer go into the Arcade total (typed.js addPoints does nothing).
 

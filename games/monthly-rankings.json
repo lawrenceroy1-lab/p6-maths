@@ -1,0 +1,40 @@
+{
+  "month": "2026-12-01",
+  "updatedAt": "2026-12-27T10:24:20.432Z",
+  "boards": {
+    "tests": [
+      1330,
+      790,
+      660
+    ],
+    "practice": [
+      230,
+      70,
+      60
+    ],
+    "games": [
+      1359
+    ]
+  },
+  "lastMonth": "2026-11-01",
+  "lastBoards": {
+    "tests": [],
+    "practice": [],
+    "games": []
+  },
+  "allBoards": {
+    "tests": [
+      1330,
+      790,
+      660
+    ],
+    "practice": [
+      230,
+      70,
+      60
+    ],
+    "games": [
+      1359
+    ]
+  }
+}

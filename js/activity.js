@@ -3,7 +3,7 @@
 const av = () => document.getElementById("aView");
 function lockPage(msg) {
   av().innerHTML = `<div class="panel"><p>🔒 ${msg}</p><div class="btnrow"><button class="bigbtn dark" id="aLogin">👩‍🏫 Teacher login</button></div></div>`;
-  document.getElementById("aLogin").onclick = () => askName(true);
+  document.getElementById("aLogin").onclick = () => askName(true, true);
 }
 function parseDT(s) {
   const m = String(s).match(/(\d+)\/(\d+)\/(\d+),?\s*(\d+):(\d+)(?::(\d+))?/);
@@ -33,7 +33,7 @@ function draw(all, lists) {
   const seen = new Set();
   const rows = all.filter(r => { const k = [r.datetime, r.name, r.cls, r.unit, r.section, r.activity, r.score, r.total, r.time].join("|"); if (seen.has(k)) return false; seen.add(k); return true; })
     .map(r => Object.assign({}, r, { d: parseDT(r.datetime) })).sort((a, b) => b.d - a.d);
-  const subj = r => /^Arts/.test(r.section) ? "Arts" : "Maths";
+  const subj = r => /^English/i.test(r.section) ? "English" : /^Health/i.test(r.section) ? "Health" : /^Arts/i.test(r.section) ? "Arts" : "Maths";
   const studentLogins = rows.filter(r => r.activity === "Login" && r.cls !== "Staff");
   const people = new Map(); studentLogins.forEach(r => { const k = r.cls + "|" + r.name; if (!people.has(k)) people.set(k, { name: r.name, cls: r.cls, n: 0, last: r.d, subs: new Set() }); const p = people.get(k); p.n++; p.subs.add(subj(r)); });
   const classes = ["6/1", "6/2", "6/3"];
@@ -77,7 +77,7 @@ function draw(all, lists) {
   const gModes = new Map(); games.forEach(r => { const k = subjOf(r) + " · " + r.activity.replace(/^Game: /, ""); const m = gModes.get(k) || { k, n: 0, ans: 0 }; m.n++; m.ans += r.total || 0; gModes.set(k, m); });
   const nf = n => Number(n || 0).toLocaleString("en-US");
   const gameHtml = `<div class="panel" style="margin-top:14px"><h2>🎮 Games leaderboard (all sites)</h2>
-      <p class="small">Points pupils earned in the Game Arcade on the Maths, English, Health and Arts sites. Typed answers earn the most. About 100 points the first time a question is right, about 10 when it comes again, and only 1,000 a day count in full (then 1 a right answer). All time here; the 🏅 Leaderboards page has This week. Game points are kept apart from the 📚 Academic leaderboard.</p>
+      <p class="small">Points pupils earned in the Game Arcade on the Maths, English, Health and Arts sites. Typed answers earn the most. About 100 points the first time a question is right, about 10 when it comes again, and only 1,000 a day count in full (then 1 a right answer). All time here; the 🏅 Leaderboards page has This month. Game points are kept apart from the 📚 Academic leaderboard.</p>
       <div class="statrow">${gClass.map(x => `<div class="stat"><b>${nf(x.total)}</b><br><span class="small">Class ${x.c} · ${x.players} players · ${nf(x.answers)} answers</span></div>`).join("")}</div>
       ${tbl(["Class", ...SUBJ], gClass.map(x => `<tr><td>${x.c}</td>${SUBJ.map(s => `<td>${nf(x.by[s])}</td>`).join("")}</tr>`))}
       <h3>Top players (games)</h3>
@@ -89,7 +89,9 @@ function draw(all, lists) {
     <div class="panel"><h2>👩‍🎓 Students who have logged in</h2>
       <div class="statrow"><div class="stat"><b>${people.size}</b><br><span class="small">students (all classes)</span></div>${perClass}</div>
       ${neverHtml}
-      <h3>Every login (newest first)</h3>
+      <p class="small">Last recorded pupil visit: <b>${studentLogins.length ? fmtDay(studentLogins[0].d) + " " + fmtTm(studentLogins[0].d) : "None yet"}</b> · Bangkok time. A visit is recorded when a pupil returns after a break; it is not a count of every page click.</p>
+      <button class="linkbtn" id="refreshActivity" onclick="location.reload()">↻ Refresh activity log</button>
+      <h3>Recorded pupil visits (newest first)</h3>
       ${tbl(["Date", "Time", "Name", "Class", "Site"], studentLogins.slice(0, 300).map(r => `<tr><td>${fmtDay(r.d)}</td><td>${fmtTm(r.d)}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${subj(r)}</td></tr>`))}
     </div>
     ${gameHtml}

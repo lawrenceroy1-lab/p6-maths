@@ -1,18 +1,18 @@
 // Fair points for all 7 sites (T. Roy, 21 Dec 2026).
-// One set of rules, used by every class site and every tutoring page, for two leaderboards that are never added together:
+// One set of rules, used by every class site and every tutoring page, for three leaderboards that are never added together:
 //   📚 Academic (learning points): every answer place in lessons, modules, exercises, quizzes and Unit Tests.
 //   🎮 Games (game points): the shared Game Arcade.
 // The ideas come from the best-known school point systems:
 //   - Quizlet / Duolingo: a question pays the FIRST time you get it right (mastery), so replaying can't farm points.
 //   - Kahoot / Blooket: about 100 for a right answer in a game, much less for one you have already answered.
-//   - Duolingo leagues: the leaderboard starts again at 0 every Monday, so a late starter can win this week.
+//   - Duolingo leagues: the leaderboard starts again at 0 on the 1st of every month, so a late starter can win this month.
 //   - Prodigy / Blooket daily limits: only 1,000 game points a day count in full, then 1 point a right answer.
-//   - Steam / Khan Academy: all-time points are still kept (teacher view and "My points"), they just don't decide the week.
+//   - Steam / Khan Academy: all-time points are still kept (teacher view and "My points"), they just don't decide the month.
 // Everything is worked out from the raw rows, so old rows are recounted fairly with the same rules (no data is changed).
 const FairPoints = (() => {
   const RULES = { ITEM: 10, TEST_MAX: 200, GROUP_MAX: 300, DAY_FULL: 1000, AFTER_CAP: 1 };
 
-  // ---------- dates: everything in Thai time, weeks start on Monday ----------
+  // ---------- dates: everything in Thai time, months start on the 1st ----------
   const pad = n => (n < 10 ? "0" : "") + n;
   function parts(v) {
     if (v instanceof Date) v = v.toISOString();
@@ -39,15 +39,10 @@ const FairPoints = (() => {
     return { y: b.getUTCFullYear(), m: b.getUTCMonth() + 1, d: b.getUTCDate(), H: b.getUTCHours(), M: b.getUTCMinutes(), S: b.getUTCSeconds() };
   }
   const today = () => dayOf(nowParts());
-  function weekOf(day) {                            // the Monday of that day's week, "2026-12-21"
-    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day || ""); if (!m) return "";
-    const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
-    t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
-    return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`;
-  }
-  function addDays(day, n) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day); const t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + n)); return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())}`; }
-  const thisWeek = () => weekOf(today());
-  const lastWeek = () => addDays(thisWeek(), -7);
+  function monthOf(day) { const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(day || ""); return m ? `${m[1]}-${m[2]}-01` : ""; }
+  function addMonths(day, n) { const m = /^(\d{4})-(\d{2})/.exec(day), t = new Date(Date.UTC(+m[1], +m[2] - 1 + n, 1)); return `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-01`; }
+  const thisMonth = () => monthOf(today());
+  const lastMonth = () => addMonths(thisMonth(), -1);
 
   // ---------- which rows count where ----------
   const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
@@ -87,31 +82,31 @@ const FairPoints = (() => {
   // Three boards, never added together (Lawrence, 25 Dec 2026): 📝 Unit Tests (strict, same for everyone),
   // ✏️ Practice (everything else you learn with: practice, quizzes, lesson activities) and 🎮 Games.
   const isTest = r => String(r.activity || "") === "Unit Test";
-  // ---------- Academic: best try per item; this week = what you improved this week ----------
+  // ---------- Academic: best try per item; this month = what you improved this month ----------
   function academic(rows, opts) {
     opts = opts || {};
-    const wk = opts.week || thisWeek(), nextWk = addDays(wk, 7);
+    const start = opts.month || thisMonth(), end = addMonths(start, 1);
     const list = rows.filter(isAcademic).filter(r => !opts.kind || (opts.kind === "test") === isTest(r)).filter(r => !opts.subject || opts.subject === "all" || subjectOf(r) === opts.subject)
       .map(r => ({ r, p: parts(r.datetime || r.time) || (opts.undated ? { y: 2000, m: 1, d: 1, H: 0, M: 0, S: 0 } : null) })).filter(x => x.p).sort((a, b) => sortKey(a.p) < sortKey(b.p) ? -1 : 1);
     const people = {}, best = {};
     for (const { r, p } of list) {
-      const day = dayOf(p); if (day >= nextWk) continue;                 // looking back at an older week: ignore later rows
+      const day = dayOf(p); if (day >= end) continue;                 // looking back at an older month: ignore later rows
       const k = keyOf(r), item = k + "#" + itemOf(r), pts = academicPoints(r);
-      const P = people[k] || (people[k] = { name: String(r.name).trim(), cls: r.cls, all: 0, week: 0, items: 0, tries: 0, weekTries: 0, by: {} });
+      const P = people[k] || (people[k] = { name: String(r.name).trim(), cls: r.cls, all: 0, month: 0, items: 0, tries: 0, monthTries: 0, by: {} });
       const b = best[item] || (best[item] = { now: 0, before: 0 });
-      P.tries++; if (day >= wk) P.weekTries++;
+      P.tries++; if (day >= start) P.monthTries++;
       if (pts > b.now) {
         const gain = pts - b.now;
         if (!b.now) P.items++;
         P.all += gain; b.now = pts;
-        if (day >= wk) P.week += gain;                                    // only the part you improved this week
+        if (day >= start) P.month += gain;                                    // only the part you improved this month
         const sj = subjectOf(r); P.by[sj] = (P.by[sj] || 0) + gain;
       }
     }
     return people;
   }
 
-  // ---------- Games: 1,000 a day in full, then 1 a right answer; weeks start again on Monday ----------
+  // ---------- Games: 1,000 a day in full, then 1 a right answer; months start on the 1st ----------
   function countDay(rowsOfDay) {          // rows of one pupil on one day, in time order
     let run = 0, counted = 0, answers = 0;
     for (const r of rowsOfDay) {
@@ -125,11 +120,11 @@ const FairPoints = (() => {
   }
   function games(rows, opts) {
     opts = opts || {};
-    const wk = opts.week || thisWeek(), nextWk = addDays(wk, 7);
+    const start = opts.month || thisMonth(), end = addMonths(start, 1);
     const byPD = {};
     rows.filter(r => isGame(r) && !isStaff(r)).filter(r => !opts.subject || opts.subject === "all" || subjectOf(r) === opts.subject).forEach(r => {
       const p = parts(r.datetime || r.time); if (!p) return;
-      const day = dayOf(p); if (day >= nextWk) return;
+      const day = dayOf(p); if (day >= end) return;
       const k = keyOf(r) + "#" + day;
       (byPD[k] || (byPD[k] = { r, day, rows: [] })).rows.push({ ...r, _s: sortKey(p) });
     });
@@ -137,10 +132,10 @@ const FairPoints = (() => {
     Object.values(byPD).forEach(g => {
       g.rows.sort((a, b) => a._s < b._s ? -1 : 1);
       const k = keyOf(g.r), c = countDay(g.rows);
-      const P = people[k] || (people[k] = { name: String(g.r.name).trim(), cls: g.r.cls, all: 0, week: 0, answers: 0, weekAnswers: 0, days: 0, weekDays: 0, raw: 0 });
+      const P = people[k] || (people[k] = { name: String(g.r.name).trim(), cls: g.r.cls, all: 0, month: 0, answers: 0, monthAnswers: 0, days: 0, monthDays: 0, raw: 0 });
       P.all += c.counted; P.answers += c.answers; P.days++;
       g.rows.forEach(x => P.raw += Math.max(0, num(x.score)));
-      if (g.day >= wk) { P.week += c.counted; P.weekAnswers += c.answers; P.weekDays++; }
+      if (g.day >= start) { P.month += c.counted; P.monthAnswers += c.answers; P.monthDays++; }
     });
     return people;
   }
@@ -174,15 +169,15 @@ const FairPoints = (() => {
   // Long histories: keep every row that raised an item's best (all that the points need) plus the newest 500 rows.
   function keep(rows) {
     if (rows.length <= 2000) return rows;
-    const run = {}, want = new Set();   // every row that raised an item's best, so "this week" stays right too
+    const run = {}, want = new Set();   // every row that raised an item's best, so "this month" stays right too
     rows.forEach((r, n) => { if (!isAcademic(r)) return; const k = keyOf(r) + "#" + itemOf(r), p = academicPoints(r); if (p > (run[k] || 0)) { run[k] = p; want.add(n); } });
     return rows.filter((r, n) => want.has(n) || n >= rows.length - 500);
   }
   function myGames() {
     const L = st().get("fairGame_" + me(), null) || { d: {} };
-    const wk = thisWeek(), t = today(); let week = 0, all = L.old || 0;
-    Object.keys(L.d || {}).forEach(d => { all += L.d[d]; if (d >= wk) week += L.d[d]; });
-    return { today: (L.d || {})[t] || 0, week, all, left: Math.max(0, RULES.DAY_FULL - ((L.d || {})[t] || 0)) };
+    const start = thisMonth(), end = addMonths(start, 1), t = today(); let month = 0, all = L.old || 0;
+    Object.keys(L.d || {}).forEach(d => { all += L.d[d]; if (d >= start && d < end) month += L.d[d]; });
+    return { today: (L.d || {})[t] || 0, month, all, left: Math.max(0, RULES.DAY_FULL - ((L.d || {})[t] || 0)) };
   }
   // Practice banks: the best points this pupil ever got on each question (typed 10, hint 7, choices 5, shown 0).
   function mastery(site, unit, id, pts) {
@@ -239,34 +234,34 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
       <h4>🤝 ${W("Fair for everyone", "ยุติธรรมกับทุกคน", "对每个人都公平")}</h4>
       <ol class="fp-rules">
         ${solo
-          ? `<li>${W("Every Monday your weekly points start again at 0. Try to beat last week!", "ทุกวันจันทร์ คะแนนประจำสัปดาห์เริ่มใหม่ที่ 0 ลองทำให้ดีกว่าสัปดาห์ที่แล้ว!", "每个星期一，你的本周分数从 0 重新开始。试着超过上周的自己！")}</li>`
-          : `<li>${W("Every Monday the leaderboards start again at 0, so anyone can win this week.", "ทุกวันจันทร์ กระดานคะแนนเริ่มใหม่ที่ 0 ใครก็ชนะสัปดาห์นี้ได้", "每个星期一排行榜从 0 重新开始，所以这周谁都可以赢。")}</li>`}
-        <li>${W("Your all-time points are kept too. Everyone has the same questions, so everyone can reach the top.", "คะแนนสะสมทั้งหมดยังเก็บไว้ ทุกคนมีคำถามชุดเดียวกัน ทุกคนจึงไปถึงจุดสูงสุดได้", "你的总分也会保存。大家的题目都一样，所以每个人都能拿到最高分。")}</li>
+          ? `<li>${W("On the 1st of every month your monthly points start again at 0. Try to beat last month!", "ทุกวันที่ 1 ของเดือน คะแนนประจำเดือนเริ่มใหม่ที่ 0 ลองทำให้ดีกว่าเดือนที่แล้ว!", "每个月1号，你的本月分数从 0 重新开始。试着超过上个月的自己！")}</li>`
+          : `<li>${W("On the 1st of every month the leaderboards start again at 0, so anyone can win this month.", "ทุกวันที่ 1 ของเดือน กระดานคะแนนเริ่มใหม่ที่ 0 ใครก็ชนะเดือนนี้ได้", "每个月1号排行榜从 0 重新开始，所以这个月谁都可以赢。")}</li>`}
+        <li>${W("Your all-time points are kept too. Everyone gets questions from the same bank, so everyone can reach the top.", "คะแนนสะสมทั้งหมดยังเก็บไว้ ทุกคนได้คำถามจากคลังคำถามเดียวกัน ทุกคนจึงไปถึงจุดสูงสุดได้", "你的总分也会保存。大家的题目都来自同一个题库，所以每个人都能拿到最高分。")}</li>
       </ol></div>`;
   }
 
-  // "My points" for the pupil on this device: this week and all time, both boards.
+  // "My points" for the pupil on this device: this month and all time, both boards.
   function myCard(acRows) {
     css();
     const g = myGames();
     const mk = me().replace(/^\s+|\s+(?=\|)/g, "");
     const mineRows = acRows ? acRows.filter(sameMe) : null;   // this pupil only, never someone else on a shared device
-    const T = mineRows ? (academic(mineRows, { kind: "test" })[mk] || { week: 0, all: 0 }) : null;
-    const A = mineRows ? (academic(mineRows, { kind: "practice" })[mk] || { week: 0, all: 0 }) : null;
+    const T = mineRows ? (academic(mineRows, { kind: "test" })[mk] || { month: 0, all: 0 }) : null;
+    const A = mineRows ? (academic(mineRows, { kind: "practice" })[mk] || { month: 0, all: 0 }) : null;
     const pct = Math.min(100, Math.round(g.today / RULES.DAY_FULL * 100));
     return `<div class="fp-card"><h3>🙋 ${W("My points", "คะแนนของฉัน", "我的分数")}</h3><div class="fp-grid">
-      ${T ? `<div class="fp-box"><small>📝 ${W("Unit Test points this week", "คะแนนสอบท้ายบทสัปดาห์นี้", "本周单元测试分")}</small><b>${fmt(T.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(T.all)}</small></div>` : ""}
-      ${A ? `<div class="fp-box"><small>✏️ ${W("Practice points this week", "คะแนนฝึกทำสัปดาห์นี้", "本周练习分")}</small><b>${fmt(A.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(A.all)}</small></div>` : ""}
-      <div class="fp-box"><small>🎮 ${W("Game points this week", "คะแนนเกมสัปดาห์นี้", "本周游戏分")}</small><b>${fmt(g.week)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(g.all)}</small></div>
+      ${T ? `<div class="fp-box"><small>📝 ${W("Unit Test points this month", "คะแนนสอบท้ายบทเดือนนี้", "本月单元测试分")}</small><b>${fmt(T.month)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(T.all)}</small></div>` : ""}
+      ${A ? `<div class="fp-box"><small>✏️ ${W("Practice points this month", "คะแนนฝึกทำเดือนนี้", "本月练习分")}</small><b>${fmt(A.month)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(A.all)}</small></div>` : ""}
+      <div class="fp-box"><small>🎮 ${W("Game points this month", "คะแนนเกมเดือนนี้", "本月游戏分")}</small><b>${fmt(g.month)}</b><small>${W("All time", "ทั้งหมด", "总共")}: ${fmt(g.all)}</small></div>
       <div class="fp-box"><small>📅 ${W("Today's full game points", "คะแนนเกมเต็มวันนี้", "今天的全额游戏分")}</small><b>${fmt(Math.min(g.today, RULES.DAY_FULL))} / 1,000</b><div class="fp-bar"><i style="width:${pct}%"></i></div></div>
-    </div><p class="fp-note">${W("Saved on this device only, so another phone or computer shows its own points. The class leaderboard comes from the shared score sheet. A new week starts every Monday.", "เก็บไว้ในเครื่องนี้เท่านั้น เครื่องอื่นจะแสดงคะแนนของเครื่องนั้นเอง กระดานคะแนนของห้องคิดจากตารางคะแนนรวมของครู สัปดาห์ใหม่เริ่มทุกวันจันทร์", "只保存在这台设备上，别的手机或电脑会显示它自己的分数。班级排行榜来自老师的共享成绩表。每个星期一开始新的一周。")}</p></div>`;
+    </div><p class="fp-note">${W("Saved on this device only, so another phone or computer shows its own points. The class leaderboard comes from the shared score sheet. A new month starts on the 1st.", "เก็บไว้ในเครื่องนี้เท่านั้น เครื่องอื่นจะแสดงคะแนนของเครื่องนั้นเอง กระดานคะแนนของห้องคิดจากตารางคะแนนรวมของครู เดือนใหม่เริ่มทุกวันที่ 1", "只保存在这台设备上，别的手机或电脑会显示它自己的分数。班级排行榜来自老师的共享成绩表。每个月1号开始新的一月。")}</p></div>`;
   }
 
   // ---------- the teacher's leaderboard (school sites) ----------
   function board(el, rows, opts) {
     css();
     opts = opts || {};
-    const S = { b: opts.board === "games" ? "games" : opts.board === "practice" ? "practice" : "tests", per: "week", cls: "all", subj: opts.subject || "all" };
+    const S = { b: opts.board === "games" ? "games" : opts.board === "practice" ? "practice" : "tests", per: "month", cls: "all", subj: opts.subject || "all" };
     const NAME = { tests: "📝 Unit Tests", practice: "✏️ Practice", games: "🎮 Games" };
     const pupil = !!opts.pupil, mine = me();
     const undated = rows.length && rows.every(r => !parts(r.datetime || r.time));   // the public list has no dates: all time only
@@ -277,37 +272,37 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
     const subjects = ["all", "Maths", "Arts", "English", "Health"];
     const tabs = (id, list, cur, label) => `<div class="fp-tabs" id="${id}">${list.map(v => `<button data-v="${v}" class="${v === cur ? "on" : ""}">${label(v)}</button>`).join("")}</div>`;
     const medal = i => ["🥇", "🥈", "🥉"][i] || i + 1;
-    const wkName = w => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(w); const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]; return m ? `${+m[3]} ${M[+m[2] - 1]}` : w; };
+    const monthName = w => { const m = /^(\d{4})-(\d{2})-01$/.exec(w); const M = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]; return m ? `${M[+m[2] - 1]} ${m[1]}` : w; };
     function render() {
-      const wk = S.per === "last" ? lastWeek() : thisWeek();
-      const o = { week: wk, subject: S.subj, undated };
+      const month = S.per === "last" ? lastMonth() : thisMonth();
+      const o = { month, subject: S.subj, undated };
       const ppl = S.b === "games" ? games(rows, o) : academic(rows, Object.assign({ kind: S.b === "tests" ? "test" : "practice" }, o));
-      const field = S.per === "all" ? "all" : "week";
+      const field = S.per === "all" ? "all" : "month";
       let list = Object.values(ppl).filter(p => (S.cls === "all" || p.cls === S.cls) && classes.includes(p.cls));
-      list = list.filter(p => p[field] > 0).sort((a, b) => b[field] - a[field] || (S.b === "games" ? a.weekAnswers - b.weekAnswers : a.tries - b.tries) || a.name.localeCompare(b.name));
-      const perLabel = S.per === "all" ? "All time" : S.per === "last" ? `Last week (from Mon ${wkName(wk)})` : `This week (from Mon ${wkName(wk)})`;
+      list = list.filter(p => p[field] > 0).sort((a, b) => b[field] - a[field] || (S.b === "games" ? a.monthAnswers - b.monthAnswers : a.tries - b.tries) || a.name.localeCompare(b.name));
+      const perLabel = S.per === "all" ? "All time" : S.per === "last" ? `Last month (${monthName(month)})` : `This month (${monthName(month)})`;
       const head = S.b === "games"
         ? `<tr><th>#</th><th>Name</th><th>Class</th><th>Game points</th><th>Right answers</th><th>Days played</th></tr>`
         : S.b === "tests" ? `<tr><th>#</th><th>Name</th><th>Class</th><th>Unit Test points</th><th>Units tested</th><th>Tries</th></tr>`
         : `<tr><th>#</th><th>Name</th><th>Class</th><th>Practice points</th><th>Things done</th><th>Tries</th></tr>`;
       const row = (p, i) => S.b === "games"
-        ? `<tr><td class="medal">${medal(i)}</td><td>${e_(p.name)}</td><td>${e_(p.cls)}</td><td><b>${fmt(p[field])}</b></td><td>${fmt(S.per === "all" ? p.answers : p.weekAnswers)}</td><td>${S.per === "all" ? p.days : p.weekDays}</td></tr>`
-        : `<tr class="${keyOf(p) === mine ? "me" : ""}"><td class="medal">${medal(i)}</td><td>${e_(p.name)}</td><td>${e_(p.cls)}</td><td><b>${fmt(p[field])}</b></td><td>${p.items}</td><td>${S.per === "all" ? p.tries : p.weekTries}</td></tr>`;
+        ? `<tr><td class="medal">${medal(i)}</td><td>${e_(p.name)}</td><td>${e_(p.cls)}</td><td><b>${fmt(p[field])}</b></td><td>${fmt(S.per === "all" ? p.answers : p.monthAnswers)}</td><td>${S.per === "all" ? p.days : p.monthDays}</td></tr>`
+        : `<tr class="${keyOf(p) === mine ? "me" : ""}"><td class="medal">${medal(i)}</td><td>${e_(p.name)}</td><td>${e_(p.cls)}</td><td><b>${fmt(p[field])}</b></td><td>${p.items}</td><td>${S.per === "all" ? p.tries : p.monthTries}</td></tr>`;
       const top = list.slice(0, 3), order = [top[1], top[0], top[2]];
       const podium = top.length ? `<div class="podium">${order.map((p, k) => p ? `<div class="${["p2", "p1", "p3"][k]}"><div class="medal">${["🥈", "🥇", "🥉"][k]}</div><div class="nm">${e_(p.name)}</div><div class="sc">${e_(p.cls)}<br>${fmt(p[field])} pts</div></div>` : "<div></div>").join("")}</div>` : "";
       el.innerHTML =
         (pupil ? "" : tabs("fpB", ["tests", "practice", "games"], S.b, v => NAME[v])) +
-        (undated ? "" : tabs("fpP", ["week", "last", "all"], S.per, v => v === "week" ? "📅 This week" : v === "last" ? "⏮ Last week" : "♾️ All time")) +
+        (undated ? "" : tabs("fpP", ["month", "last", "all"], S.per, v => v === "month" ? "📅 This month" : v === "last" ? "⏮ Last month" : "♾️ All time")) +
         tabs("fpC", ["all", ...classes], S.cls, v => v === "all" ? "All classes" : v) +
         (pupil ? "" : tabs("fpS", subjects, S.subj, v => v === "all" ? "All subjects" : v)) +
         `<h2>${NAME[S.b]}: ${e_(undated ? "best try each" : perLabel)}</h2>` +
         (list.length ? podium + `<table class="lb">${head}${list.map(row).join("")}</table>`
-          : `<p>${S.per === "week" ? "A fresh week: everyone starts at 0. The first right answer puts you on the board! 🚀" : "No points here yet."}</p>`) +
+          : `<p>${S.per === "month" ? "A fresh month: everyone starts at 0. The first right answer puts you on the board! 🚀" : "No points here yet."}</p>`) +
         `<p class="fp-note">${S.b === "games"
           ? "Game points: about 100 for a new right answer, about 10 for a repeat. Only 1,000 a day count in full, then 1 a right answer. Never added to learning points."
           : S.b === "tests" ? "Unit Test points: strict, the same for everyone. Score out of 20 x 10, up to 200 a unit, best try only. Never mixed with Practice or Games."
           : "Practice points: 10 for each question the first time it is right (a book question's 10 are split across its steps), best try only. Repeats never add. Tries show how hard someone is working. Never mixed with Unit Tests or Games."}
-          ${S.per === "all" ? "" : " Every Monday the week starts again at 0."} Worked out from the shared score sheet, so it counts every device.</p>` +
+          ${S.per === "all" ? "" : " On the 1st of every month the leaderboard starts again at 0."} Worked out from the shared score sheet, so it counts every device.</p>` +
         (pupil ? "" : `<details class="fp-how"><summary>⭐ How points work (show the class)</summary>${explain(false)}</details>`);
       el.querySelectorAll("#fpB button").forEach(b => b.onclick = () => { S.b = b.dataset.v; render(); });
       el.querySelectorAll("#fpP button").forEach(b => b.onclick = () => { S.per = b.dataset.v; render(); });
@@ -318,35 +313,117 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
     return { render };
   }
 
+  // Public school contest: only anonymous top scores, never names, class rosters or individual records.
+  // Official named rankings remain teacher-only. The snapshot is computed from the same point engine.
+  function januaryNotice() {
+    if (thisMonth() > "2027-01-01") return "";
+    return `<div class="fp-card"><h3>🏆 ${W("January challenge: 3 prizes!", "การแข่งขันเดือนมกราคม: 3 รางวัล!", "一月挑战：3份奖品！")}</h3>
+      <p>${W("Unit Tests · Practice · Games. Keep learning and earn points. T. Roy will announce the top scorers.", "สอบท้ายบท · ฝึกทำ · เกม ตั้งใจเรียนและสะสมคะแนน ครูรอยจะประกาศผู้ที่ได้คะแนนสูงสุด", "单元测试 · 练习 · 游戏。继续学习并赚取积分，Roy老师将公布高分获奖者。")}</p></div>`;
+  }
+  const publicRankings = () => `<div class="fp-card" id="fpPublicRankings"><h3>🏅 ${W("School rankings", "อันดับคะแนนของโรงเรียน", "")}</h3><p>${W("Loading anonymous top scores…", "กำลังโหลดคะแนนสูงสุดแบบไม่ระบุชื่อ…", "")}</p></div>`;
+  async function loadPublicRankings(box) {
+    if (!box) return;
+    try {
+      const response = await fetch("/p6-maths/games/monthly-rankings.json", { cache:"no-store" });
+      if (!response.ok) throw new Error("rankings unavailable");
+      const data = await response.json();
+      if (!box.isConnected) return;
+      if (data.month !== thisMonth()) {
+        box.innerHTML = `<h3>🏅 ${W("School rankings", "อันดับคะแนนของโรงเรียน", "")}</h3><p>${W("A fresh month: everyone starts at 0. The first right answer puts you on the board! The next score update will appear here.", "เดือนใหม่ทุกคนเริ่มที่ 0 คะแนนจะอัปเดตที่นี่", "")}</p>`;
+        return;
+      }
+      let period = "month";
+      const labels = {tests:"📝 Unit Tests",practice:"✏️ Practice",games:"🎮 Games"};
+      function draw() {
+        const boards = period === "last" ? data.lastBoards : period === "all" ? data.allBoards : data.boards;
+        const choices = [["month","This month"],["last","Last month"],["all","All time"]];
+        const stamp = new Date(data.updatedAt);
+        box.innerHTML = `<h3>🏅 ${W("School rankings", "อันดับคะแนนของโรงเรียน", "")}</h3>
+          <div class="fp-tabs">${choices.map(([k,t])=>`<button data-period="${k}" class="${k===period?"on":""}">${t}</button>`).join("")}</div>
+          <div class="fp-grid">${Object.keys(labels).map(k=>{
+            const points = Array.isArray(boards && boards[k]) ? boards[k].filter(n=>Number.isFinite(n)&&n>0).slice(0,3) : [];
+            return `<div class="fp-box"><strong>${labels[k]}</strong>${points.length ? points.map((n,i)=>`<p>${["🥇","🥈","🥉"][i]} #${i+1} · ${fmt(n)} pts</p>`).join("") : "<p>No points yet</p>"}</div>`;
+          }).join("")}</div>
+          <p class="fp-note">${W("Anonymous school-wide top scores. Official names and individual results are available to teachers only.", "แสดงคะแนนสูงสุดโดยไม่ระบุชื่อ ครูเท่านั้นที่ดูรายชื่อและผลคะแนนรายบุคคลได้", "")}
+          ${isNaN(stamp)?"":`<br>Updated: ${e_(stamp.toLocaleString("en-GB",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"}))} ICT`}</p>`;
+        box.querySelectorAll("[data-period]").forEach(b=>b.onclick=()=>{period=b.dataset.period;draw();});
+      }
+      draw();
+    } catch(e) {
+      if (box.isConnected) box.innerHTML=`<h3>🏅 ${W("School rankings", "อันดับคะแนนของโรงเรียน", "")}</h3><p>${W("Rankings are temporarily unavailable. Your points are safe.", "อันดับคะแนนยังไม่พร้อมใช้งาน คะแนนของคุณยังอยู่", "")}</p><button class="linkbtn">Try again</button>`, box.querySelector("button").onclick=()=>loadPublicRankings(box);
+    }
+  }
+
   // ---------- the leaderboard page on a school site (Maths, English, Health) ----------
   // Teacher: both boards, every subject, every class (rows from the teacher login).
-  // Pupils: their own points and the rules; where the site allows it (opts.pupilRows), this week's Academic board too.
-  async function page(o) {
+  // Pupils: their own points and the rules; where the site allows it (opts.pupilRows), this month's Academic board too.
+  let pageRequest = 0;
+  async function page(o, verifiedTeacher) {
+    const request = ++pageRequest;
     css(); o = o || {};
     const view = document.getElementById("lbView"); if (!view) return;
     ["lbUnits", "lbClass", "lbBoard"].forEach(id => { const x = document.getElementById(id); if (x) x.innerHTML = ""; });
     const h = document.querySelector(".unit-head h1"); if (h) h.textContent = "🏅 Leaderboards";
     const f = document.querySelector("p.footer");
-    if (f) f.textContent = "Three leaderboards, never added together: 📝 Unit Tests, ✏️ Practice and 🎮 Games. All start again at 0 every Monday, so anyone can win this week.";
+    if (f) f.textContent = "Three leaderboards, never added together: 📝 Unit Tests, ✏️ Practice and 🎮 Games. On the 1st of every month the leaderboards start again at 0, so anyone can win this month.";
     if (typeof isTeacher === "function" && isTeacher()) {
-      view.innerHTML = "<p>Loading…</p>";
+      const openTeacher = () => {
+        if (typeof askName === "function") {
+          askName(true, true);
+          // Older cached common.js builds still start at the role picker.
+          const pick = document.querySelector("#nameModal #tBtn");
+          if (pick) pick.click();
+        }
+      };
+      const showBoard = r => {
+        view.innerHTML = januaryNotice() + '<div id="fpTeacherBoard"></div>';
+        board(view.querySelector("#fpTeacherBoard"), r.rows || [], {
+          subject: o.subject || "all",
+          board: new URLSearchParams(location.search).get("board") || "tests"
+        });
+      };
       const pin = (typeof teacherPin === "function") ? teacherPin() : "";
-      let r = { ok: false };
-      try { if (pin && typeof teacherLogin === "function") r = await teacherLogin(pin); } catch (e) { }
-      if (r && r.ok) { board(view, r.rows || [], { subject: o.subject || "all", board: new URLSearchParams(location.search).get("board") || "tests" }); return; }
-      view.innerHTML = `<p>🔒 ${W("Please log in as the teacher again to see the leaderboards.", "กรุณาเข้าสู่ระบบครูอีกครั้งเพื่อดูกระดานคะแนน", "")}</p>`;
+      // The login dialog already authenticated this response. Do not make a second login request.
+      if (verifiedTeacher && verifiedTeacher.ok === true) { showBoard(verifiedTeacher); return; }
+      function locked(reason, th, retry, detail) {
+        if (request !== pageRequest) return;
+        view.innerHTML = `<div class="fp-card" role="status"><h3>🔐 ${W("Teacher access", "สำหรับครู", "")}</h3>
+          <p>${W(reason, th, "")}</p>
+          ${detail ? `<p class="fp-note">${e_(detail)}</p>` : ""}
+          <div class="btnrow">${retry ? `<button class="bigbtn green" id="lbRetry">${W("Try again", "ลองอีกครั้ง", "")}</button>` : ""}
+          <button class="bigbtn dark" id="lbReconnect">${W("Sign in as teacher", "เข้าสู่ระบบครู", "")}</button></div></div>`;
+        document.getElementById("lbReconnect").onclick = openTeacher;
+        const again = document.getElementById("lbRetry");
+        if (again) again.onclick = () => page(o);
+      }
+      if (!pin) {
+        locked("Your teacher name is remembered, but the secure sign-in for this tab has ended. Sign in once here; you can then keep using this tab.",
+          "ยังจำชื่อครูได้ แต่การเข้าสู่ระบบของแท็บนี้สิ้นสุดแล้ว กรุณาเข้าสู่ระบบอีกครั้งในแท็บนี้", false);
+        return;
+      }
+      view.innerHTML = "<p role=\"status\">Loading leaderboards…</p>";
+      let r;
+      try { if (typeof teacherLogin === "function") r = await teacherLogin(pin); } catch (e) { }
+      if (request !== pageRequest) return;
+      if (r && r.ok === true) { showBoard(r); return; }
+      const reason = String(r && r.error || "");
+      if (!r || /internet|network|try again|fetch|connection|unavailable/i.test(reason)) {
+        locked("The score service could not be reached. Your sign-in has not been cleared. Try again before entering your password.",
+          "ไม่สามารถเชื่อมต่อระบบคะแนนได้ การเข้าสู่ระบบยังไม่ถูกล้าง กรุณาลองอีกครั้ง", true, reason);
+      } else {
+        locked("The score service did not accept this session. Please reconnect using your teacher account.",
+          "ระบบคะแนนไม่ยอมรับการเข้าสู่ระบบนี้ กรุณาเข้าสู่ระบบครูอีกครั้ง", false, reason);
+      }
       return;
     }
     const hist = myHistory();
-    view.innerHTML = myCard(hist) + `<div id="fpPupilBoard"></div>` + explain(false) +
+    view.innerHTML = januaryNotice() + myCard(hist) + publicRankings() + explain(false) +
       `<div class="btnrow"><a class="bigbtn green" href="index.html">⬅ ${W("Back to the units", "กลับไปที่หน่วยการเรียน", "")}</a> <button class="bigbtn dark" id="lbLogin">👩‍🏫 Teacher login</button></div>`;
-    const lb = document.getElementById("lbLogin"); if (lb && typeof askName === "function") lb.onclick = () => askName(true);
-    if (o.pupilRows) {
-      try { const rows = await o.pupilRows(); const box = document.getElementById("fpPupilBoard"); if (box && rows && rows.length) board(box, rows, { subject: "all", pupil: true, board: "tests" }); } catch (e) { }
-    }
+    const lb = document.getElementById("lbLogin"); if (lb && typeof askName === "function") lb.onclick = () => { askName(true, true); const pick = document.querySelector("#nameModal #tBtn"); if (pick) pick.click(); };
+    loadPublicRankings(view.querySelector("#fpPublicRankings"));
   }
 
-  return { page, RULES, parts, dayOf, today, weekOf, thisWeek, lastWeek, isGame, isAcademic, subjectOf, academicPoints, itemOf,
+  return { page, RULES, parts, dayOf, today, monthOf, thisMonth, lastMonth, isGame, isAcademic, subjectOf, academicPoints, itemOf,
     academic, isTest, games, countDay, gameAward, myGames, myHistory, keep, histKey, mastery, masteryRow, explain, myCard, board, me, setMe, setLang };
 })();
 if (typeof module !== "undefined") module.exports = FairPoints;

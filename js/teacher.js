@@ -13,7 +13,7 @@ const tv = () => document.getElementById("tView");
 function needLogin(msg) {
   tv().innerHTML = `<div class="panel"><p>${msg || "Please log in as the teacher to see results."}</p>
     <div class="btnrow"><button class="bigbtn dark" id="tLogin">👩‍🏫 Teacher login</button></div></div>`;
-  document.getElementById("tLogin").onclick = () => askName(true);
+  document.getElementById("tLogin").onclick = () => askName(true, true);
 }
 
 // called by common.js after a correct PIN
