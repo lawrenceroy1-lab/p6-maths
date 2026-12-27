@@ -73,6 +73,7 @@
 }
 .unit-wrap .unit-side #acts .bp-games { display:flex; flex-direction:column; gap:2px; }
 .unit-wrap .unit-side #acts .bp-games .act { padding-right:24px !important; }
+.unit-wrap .unit-side #acts .pilot-status { display:block; font-size:.84em; color:var(--menu-secondary); font-weight:600; margin-top:2px; }
 .unit-wrap .unit-side #acts .bp-games .act.seen::after { color:var(--menu-secondary); right:7px; top:12px; }
 .unit-wrap .unit-side :is(.tab,.bp-h,.bp-item,.bp-chip,.act,.contents-toggle):focus-visible {
   outline:2px solid var(--menu-focus); outline-offset:1px;

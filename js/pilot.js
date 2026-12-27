@@ -23,25 +23,29 @@ function pilotLoad() { return store.get(pilotKey(), null); }
 function pilotSave(st) { store.set(pilotKey(), st); }
 function pilotFresh() { return { step: 0, sub: 0, visits: 0, completed: [], points: { game: 0, gameMax: 0, exit: [] }, review: [], reviewed: [], done: false }; }
 
-// ---------- the Start / Continue bar on the unit page ----------
+// ---------- the interactive lesson belongs in the Practise and play group ----------
 function renderPilotBar() {
-  let bar = document.getElementById("pilotBar");
-  const acts = document.getElementById("acts");
-  if (!bar && acts) { bar = document.createElement("div"); bar.id = "pilotBar"; bar.className = "no-print"; acts.parentNode.insertBefore(bar, acts); }
-  if (!bar) return;
-  const sec = DATA.sections[secIdx];
-  if (!PILOT || mode || !sec || sec.id !== PILOT.section) { bar.innerHTML = ""; return; }
+  // renderTabs replaces the contents menu, so find its current play group each time.
+  const games = document.querySelector('#acts .bp-group[data-g="play"] .bp-games');
+  const sec = DATA && DATA.sections[secIdx];
+  const old = document.getElementById("pilotBar");
+  if (old) old.remove();
+  if (!games || !PILOT || mode || !sec || sec.id !== PILOT.section) return;
   const st = pilotLoad();
   const n = PILOT.steps.length + 1;
-  let main, sub;
-  if (!st) { main = U("▶ Start lesson", "เริ่มบทเรียน"); sub = U(`${PILOT.title[0]}: ${n} short steps`, `${PILOT.title[1]}: ${n} ขั้นสั้น ๆ`); }
-  else if (st.done && !st.review.filter(t => !st.reviewed.includes(t)).length) { main = U("✅ Lesson done: go again", "เรียนจบแล้ว: ทบทวนอีกครั้ง"); sub = U("Ready for the next lesson", "พร้อมสำหรับบทเรียนถัดไป"); }
-  else { main = U("▶ Continue", "เรียนต่อ"); sub = U(`Step ${Math.min(st.step + 1, n)} of ${n}`, `ขั้นที่ ${Math.min(st.step + 1, n)} จาก ${n}`); }
-  bar.innerHTML = `<div class="pilotbar"><div><b>🕵️ ${T2(PILOT.title)}</b><div class="small">${T2(PILOT.intro)}</div></div>
-    <button class="bigbtn green" id="pilotGo">${main}</button><div class="small pilotsub">${sub}</div></div>`;
+  let status;
+  if (!st) status = U("Start lesson", "เริ่มบทเรียน");
+  else if (st.done && !st.review.filter(t => !st.reviewed.includes(t)).length) status = U("Lesson done: go again", "เรียนจบแล้ว: ทบทวนอีกครั้ง");
+  else status = U(`Continue · Step ${Math.min(st.step + 1, n)} of ${n}`, `เรียนต่อ · ขั้นที่ ${Math.min(st.step + 1, n)} จาก ${n}`);
+  const row = document.createElement("div");
+  row.id = "pilotBar";
+  row.className = "no-print";
+  row.innerHTML = `<button class="act pilot-entry" id="pilotGo" title="${esc(PILOT.intro[0])}">${menuIcon("explore")}<span class="menu-label">${T2(PILOT.title)}<span class="pilot-status">${status}</span></span></button>`;
+  games.appendChild(row);
   document.getElementById("pilotGo").onclick = () => {
     const s0 = pilotLoad();
     if (s0 && s0.done && !s0.review.filter(t => !s0.reviewed.includes(t)).length) pilotSave(Object.assign(pilotFresh(), { visits: s0.visits }));
+    setContentsOpen(false);
     mode = "lesson"; renderTabs(); go();
   };
 }
