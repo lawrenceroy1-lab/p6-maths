@@ -706,6 +706,9 @@ check(3 + 4 + 5, 12, "p.104"); check(3 * 4 / 2, 6, "p.104"); check(9 + 16, 25, "
 unit = {"unit": "09", "title": "Perimeter and Area of Triangles", "pages": "p.71 to 104", "sections": sections,
         "expectedPages": {"9-1": [74, 75, 76, 77], "9-2": [82, 83, 84, 85, 86, 87, 88], "9-3": [93, 94, 95, 96, 97, 98], "9-ch": [99, 101, 103]}}
 
+from fix_unit09_challenge import patch as patch_challenge
+patch_challenge(unit)
+
 if PROBLEMS:
     print("MATHS CHECK FAILED. Nothing was written. Add these to content/CHECK-ME.md:")
     for p in PROBLEMS:

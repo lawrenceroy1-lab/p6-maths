@@ -1,7 +1,7 @@
 """Make the game pages on one school site from its arcade.html (T. Roy, Dec 2026).
 
 Every site gets the same five pages, all running the shared games in /p6-maths/games/:
-  arcade.html   the Game Arcade: "Play with your teacher" and "Play on your own", then the six point games
+  arcade.html   the Game Arcade: "Play with your teacher" and "Play on your own", then the seven point games
   team.html     the class games (Buzzer Battle, Spin the Wheel, Memory Match, Drawing Contest)
   hero.html     Draw Your Hero
   thailand.html Thailand Map Game
@@ -12,7 +12,7 @@ import re
 import sys
 from pathlib import Path
 
-V = "20261225moon"
+V = "20261227qa1"
 G = "/p6-maths/games/"
 SHARED_CSS = f'<link rel="stylesheet" href="{G}games.css?v={V}">'
 

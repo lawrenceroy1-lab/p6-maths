@@ -70,7 +70,8 @@
     [color, width, erase] = keep;
   }
 
-  btn.onclick = () => document.body.classList.add("dp-on");
+  const open = () => document.body.classList.add("dp-on");
+  btn.onclick = open;
   bar.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.c || b.dataset.w || b.dataset.e) { document.body.classList.remove("dp-pass"); const pb = bar.querySelector("[data-pass]"); pb.classList.remove("on"); pb.textContent = "👆 Click page"; }
@@ -82,5 +83,5 @@
     if (b.dataset.clear) clearByUser();
     if (b.dataset.close) { document.body.classList.remove("dp-on", "dp-pass"); const pb = bar.querySelector("[data-pass]"); pb.classList.remove("on"); pb.textContent = "👆 Click page"; clear(); }
   });
-  window.DrawPad = { clear };
+  window.DrawPad = { clear, open };
 })();

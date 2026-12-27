@@ -27,7 +27,19 @@ const TeamGames = (() => {
     ["Hide a tiny cat somewhere in your picture.", "ซ่อนแมวตัวเล็ก ๆ ไว้ในภาพ"], ["Everything must be smiling.", "ทุกอย่างต้องยิ้ม"], ["Add something gold.", "เพิ่มของสีทอง 1 อย่าง"]];
   const PRIZES = [["💡", "Most creative", "สร้างสรรค์ที่สุด"], ["😂", "Funniest", "ตลกที่สุด"], ["🌈", "Best colours", "สีสวยที่สุด"], ["🔍", "Best details", "รายละเอียดดีที่สุด"]];
 
-  let SITE = null, GAME = "buzz", UNIT = null, ITEMS = [], PAIRS = [], deck = [], stopGame = null;
+  let SITE = null, GAME = "buzz", UNIT = null, ITEMS = [], PAIRS = [], deck = [], stopGame = null, loadEpoch = 0, loading = false;
+  function stop() { if (stopGame) { stopGame(); stopGame = null; } }
+  const pairKey = x => AnswerCheck.plain(x).toLowerCase().replace(/\s+/g, " ").trim();
+  function uniquePairs(pairs, max = 6) {
+    const seen = new Set(), board = [];
+    for (const p of mix(pairs)) {
+      const a = pairKey(p[0]), b = pairKey(p[1]);
+      if (!a || !b || a === b || seen.has(a) || seen.has(b)) continue;
+      seen.add(a); seen.add(b); board.push(p);
+      if (board.length >= max) break;
+    }
+    return board;
+  }
   const cupKey = () => "teamCup_" + (SITE.tag || "site") + "_" + (SITE.name || "");
   const cup = () => { try { const c = JSON.parse(localStorage.getItem(cupKey())); if (c && c.p) return c; } catch (e) { } return { n: 2, p: [0, 0, 0, 0], turn: 0 }; };
   const saveCup = c => { try { localStorage.setItem(cupKey(), JSON.stringify(c)); } catch (e) { } };
@@ -50,14 +62,18 @@ const TeamGames = (() => {
   }
 
   async function loadUnit(uid) {
-    UNIT = uid;
-    const ids = uid === "*" ? SITE.units.map(u => u.id) : [uid];
-    ITEMS = []; PAIRS = [];
+    const epoch = ++loadEpoch;
+    stop(); loading = true; UNIT = uid;
+    ITEMS = []; PAIRS = []; deck = [];
+    const ids = uid === "*" ? (SITE.units.some(u => u.id === "*") ? ["*"] : SITE.units.map(u => u.id)) : [uid];
+    const items = [], pairs = [];
     for (const id of ids) {
-      try { const d = await SITE.load(id); ITEMS = ITEMS.concat((d.items || []).filter(i => i.opts && i.opts.length >= 2)); PAIRS = PAIRS.concat(d.pairs || []); } catch (e) { }
+      try { const d = await SITE.load(id); items.push(...(d.items || []).filter(i => i.opts && i.opts.length >= 2)); pairs.push(...(d.pairs || [])); } catch (e) { }
+      if (epoch !== loadEpoch) return false;
     }
-    if (PAIRS.length < 6) ITEMS.forEach(i => { const a = AnswerCheck.plain(i.a); if (a.length <= 24 && AnswerCheck.plain(i.q).length <= 70) PAIRS.push([i.q, i.aShow || i.opts[0]]); });
-    deck = [];
+    if (pairs.length < 6) items.forEach(i => { const a = AnswerCheck.plain(i.a); if (a.length <= 24 && AnswerCheck.plain(i.q).length <= 70) pairs.push([i.q, i.aShow || i.opts[0]]); });
+    if (epoch !== loadEpoch) return false;
+    ITEMS = items; PAIRS = pairs; loading = false; return true;
   }
   const nextQ = () => { if (!deck.length) deck = mix(ITEMS); return deck.pop(); };
 
@@ -65,7 +81,7 @@ const TeamGames = (() => {
     const el = $("tgUnits"); if (!el) return;
     if (GAME === "draw") { el.innerHTML = ""; return; }
     el.innerHTML = (SITE.units.some(u => u.id === "*") ? [] : [{ id: "*", label: T("All units", "ทุกหน่วย"), icon: "🌈" }]).concat(SITE.units).map(u => `<button class="ar-ubtn ${u.id === UNIT ? "on" : ""}" data-u="${u.id}">${u.icon || ""} ${u.label}</button>`).join("");
-    el.querySelectorAll("[data-u]").forEach(b => b.onclick = async () => { await loadUnit(b.dataset.u); units(); show(); });
+    el.querySelectorAll("[data-u]").forEach(b => b.onclick = async () => { const pending = loadUnit(b.dataset.u); show(); if (await pending && GAME !== "draw") show(); });
   }
 
   // a question with big coloured choices; the teacher taps what the team says
@@ -120,7 +136,8 @@ const TeamGames = (() => {
     const n = slices.length, R = 150;
     const path = (i) => { const a0 = i / n * 2 * Math.PI - Math.PI / 2, a1 = (i + 1) / n * 2 * Math.PI - Math.PI / 2; return `M${R},${R} L${R + R * Math.cos(a0)},${R + R * Math.sin(a0)} A${R},${R} 0 0 1 ${R + R * Math.cos(a1)},${R + R * Math.sin(a1)} Z`; };
     const lab = i => { const a = (i + 0.5) / n * 2 * Math.PI - Math.PI / 2; return [R + R * 0.66 * Math.cos(a), R + R * 0.66 * Math.sin(a)]; };
-    let rot = 0, busy = false;
+    let rot = 0, busy = false, timer = null;
+    stopGame = () => clearTimeout(timer);
     v.innerHTML = `<div class="tg-wheel-wrap"><div class="tg-wheel-box"><div class="tg-pointer" aria-hidden="true">▼</div>
         <svg id="tgWheel" viewBox="0 0 300 300" class="tg-wheel">${slices.map((s, i) => `<path d="${path(i)}" fill="${cols[i % cols.length]}"/>`).join("")}
         ${slices.map((s, i) => { const [x, y] = lab(i); return `<text x="${x}" y="${y}" font-size="30" text-anchor="middle" dominant-baseline="middle">${s.e}</text>`; }).join("")}
@@ -130,16 +147,16 @@ const TeamGames = (() => {
     const turnMsg = () => { $("tgTurn").innerHTML = `${T("Whose turn:", "ตาของ")} <b style="color:${team(cup().turn)[2]}">${tName(cup().turn)}</b>`; };
     turnMsg();
     $("tgSpin").onclick = () => {
-      if (busy) return; busy = true; $("tgOut").innerHTML = `<p class="tg-msg">${T("Spinning…", "กำลังหมุน…")}</p>`;
+      if (busy) return; busy = true; $("tgSpin").disabled = true; $("tgOut").innerHTML = `<p class="tg-msg">${T("Spinning…", "กำลังหมุน…")}</p>`;
       const k = Math.floor(Math.random() * n), target = 360 * 5 + (360 - (k + 0.5) * 360 / n);
       rot = rot - (rot % 360) + target;
       const w = $("tgWheel"); w.style.transition = "transform 3.2s cubic-bezier(.17,.67,.2,1)"; w.style.transform = `rotate(${rot}deg)`;
-      setTimeout(() => { busy = false; land(slices[k]); }, 3300);
+      timer = setTimeout(() => land(slices[k]), 3300);
     };
     function finish() {
       const b = document.createElement("div"); b.className = "ar-row";
       b.innerHTML = `<button class="ar-btn go" id="tgNextT">${T("Next team", "ทีมต่อไป")} ▶</button>`; $("tgOut").appendChild(b);
-      $("tgNextT").onclick = () => { nextTurn(); turnMsg(); $("tgOut").innerHTML = ""; };
+      $("tgNextT").onclick = () => { nextTurn(); turnMsg(); $("tgOut").innerHTML = ""; busy = false; $("tgSpin").disabled = false; };
     }
     function land(s) {
       const me = cup().turn; beep("level");
@@ -165,17 +182,18 @@ const TeamGames = (() => {
   // ---------- Memory Match ----------
   function memory() {
     const v = $("tgView");
-    const pool = mix(PAIRS).filter((p, i, a) => a.findIndex(q => AnswerCheck.plain(q[0]) === AnswerCheck.plain(p[0])) === i).slice(0, 6);
+    const pool = uniquePairs(PAIRS);
     if (pool.length < 3) { v.innerHTML = `<p class="ar-small">${T("Not enough pairs in this unit. Try another game!", "หน่วยนี้มีคู่ไม่พอ")}</p>`; return; }
     const cards = mix(pool.flatMap((p, k) => [{ k, h: p[0] }, { k, h: p[1] }]));
-    let up = [], lock = false;
+    let up = [], lock = false, timer = null;
+    stopGame = () => clearTimeout(timer);
     const paint = () => {
       v.innerHTML = `<p class="tg-msg">${T("Whose turn:", "ตาของ")} <b style="color:${team(cup().turn)[2]}">${tName(cup().turn)}</b> · ${T("Tap two cards.", "เปิดไพ่ 2 ใบ")}</p>
         <div class="tg-cards">${cards.map((c, i) => `<button class="tg-card ${c.got !== undefined ? "got" : up.includes(i) ? "up" : ""}" style="${c.got !== undefined ? `--tc:${team(c.got)[2]}` : ""}" data-i="${i}" aria-label="card ${i + 1}">${c.got !== undefined || up.includes(i) ? `<span>${c.h}</span>` : `<span class="tg-back">${i + 1}</span>`}</button>`).join("")}</div>
         <div id="tgFb"></div>
         ${cards.every(c => c.got !== undefined) ? `<div class="ar-fb good">🎉 ${T("All pairs found!", "จับคู่ครบแล้ว")}</div><div class="ar-row"><button class="ar-btn go big" id="tgAgain">${T("New board", "กระดานใหม่")} ▶</button></div>` : ""}`;
       v.querySelectorAll(".tg-card").forEach(b => b.onclick = () => flip(+b.dataset.i));
-      const a = $("tgAgain"); if (a) a.onclick = memory;
+      const a = $("tgAgain"); if (a) a.onclick = () => { stop(); memory(); };
     };
     function flip(i) {
       if (lock || up.includes(i) || cards[i].got !== undefined) return;
@@ -184,10 +202,10 @@ const TeamGames = (() => {
       lock = true;
       const [a, b] = up, me = cup().turn;
       if (cards[a].k === cards[b].k) {
-        setTimeout(() => { cards[a].got = cards[b].got = me; up = []; lock = false; addPts(me, 100); beep("right"); paint(); $("tgFb").innerHTML = `<div class="ar-fb good">✅ ${T("A pair! Go again.", "จับคู่ได้ เล่นต่ออีกตา")} +100</div>`; if (cards.every(c => c.got !== undefined)) party(60); }, 500);
+        timer = setTimeout(() => { cards[a].got = cards[b].got = me; up = []; lock = false; addPts(me, 100); beep("right"); paint(); $("tgFb").innerHTML = `<div class="ar-fb good">✅ ${T("A pair! Go again.", "จับคู่ได้ เล่นต่ออีกตา")} +100</div>`; if (cards.every(c => c.got !== undefined)) party(60); }, 500);
       } else {
         $("tgFb").innerHTML = `<div class="ar-fb try">${T("Not a pair. Next team.", "ไม่ใช่คู่ ทีมต่อไป")}</div>`;
-        setTimeout(() => { up = []; lock = false; beep("wrong"); nextTurn(); paint(); }, 1600);
+        timer = setTimeout(() => { up = []; lock = false; beep("wrong"); nextTurn(); paint(); }, 1600);
       }
     }
     paint();
@@ -218,7 +236,7 @@ const TeamGames = (() => {
       pad.querySelector(".tg-clr").onclick = () => x.clearRect(0, 0, cv.width, cv.height);
     });
     const vote = () => {
-      if (prize >= PRIZES.length) { $("tgVote").innerHTML = `<div class="ar-fb good">🏆 ${T("Play again", "เล่นอีกครั้ง")}?</div>`; party(80); return; }
+      if (prize >= PRIZES.length) { $("tgVote").innerHTML = `<div class="ar-fb good">🏆 ${T("Round finished!", "จบรอบแล้ว")}</div><button class="ar-btn go big" id="tgDrawAgain">${T("Play again", "เล่นอีกครั้ง")} ▶</button>`; $("tgDrawAgain").onclick = show; party(80); return; }
       const z = PRIZES[prize];
       $("tgVote").innerHTML = `<div class="tg-vote"><p class="tg-msg">${z[0]} ${T(z[1], z[2])}<br><small>${T("Which team wins this prize? Tap the team.", "รางวัลนี้ทีมไหนได้ แตะชื่อทีม")}</small></p>
         <div class="ar-row">${Array.from({ length: c.n }, (_, i) => `<button class="tg-buzz small" style="--tc:${team(i)[2]}" data-i="${i}">${tName(i)}</button>`).join("")}</div></div>`;
@@ -233,21 +251,24 @@ const TeamGames = (() => {
   }
 
   function show() {
-    if (stopGame) { stopGame(); stopGame = null; }
+    stop();
     document.querySelectorAll(".tg-game").forEach(b => b.classList.toggle("on", b.dataset.g === GAME));
     const g = GAMES[GAME];
     $("tgTitle").innerHTML = `${g[0]} ${T(g[1], g[2])}`;
     bar(); units();
+    if (loading && GAME !== "draw") { $("tgView").innerHTML = `<p class="ar-small">${T("Loading the questions…", "กำลังโหลดคำถาม…")}</p>`; return; }
     ({ buzz, wheel, memory, draw })[GAME]();
   }
   async function start(site) {
+    stop();
     SITE = site;
     const q = new URLSearchParams(location.search);
     GAME = GAMES[q.get("g")] ? q.get("g") : "buzz";
     $("tgGames").innerHTML = Object.entries(GAMES).map(([id, g]) => `<button class="ar-ubtn tg-game" data-g="${id}">${g[0]} ${T(g[1], g[2])}</button>`).join("");
     $("tgGames").querySelectorAll(".tg-game").forEach(b => b.onclick = () => { GAME = b.dataset.g; history.replaceState(null, "", "?g=" + GAME); show(); });
-    await loadUnit(site.units[0] ? site.units[0].id : "*");
+    const pending = loadUnit(site.units[0] ? site.units[0].id : "*");
     show();
+    if (await pending && GAME !== "draw") show();
     const sw = $("arTh"); if (sw) sw.onclick = () => { GameLang.toggle(); start(site); };
     GameLang.paint();
   }

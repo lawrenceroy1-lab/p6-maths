@@ -25,7 +25,7 @@ const Arcade = (() => {
   const $ = id => document.getElementById(id);
   const plainText = h => AnswerCheck.plain(h);
 
-  let SITE = null, ROOT = null, UNIT = null, DATA = null, MODE = null, stopMode = null;
+  let SITE = null, ROOT = null, UNIT = null, DATA = null, MODE = null, stopMode = null, loadEpoch = 0;
 
   // ---------- sounds (made in the browser, no files) ----------
   let ac = null;
@@ -258,12 +258,11 @@ const Arcade = (() => {
     box.appendChild(d);
     const b = $("arNext");
     let done = false, timer = null;
-    const go = () => { if (done) return; done = true; clearTimeout(timer); document.removeEventListener("keydown", k); f(); };
-    const k = ev => { if (ev.key === "Enter") { ev.preventDefault(); go(); } };
-    setTimeout(() => document.addEventListener("keydown", k), 250);
+    // A focused native button already handles Enter; no document handler can outlive this view.
+    const go = () => { if (done || !b.isConnected) return; done = true; clearTimeout(timer); f(); };
     b.onclick = go;
     if (auto) timer = setTimeout(go, auto);
-    stopMode = () => { done = true; clearTimeout(timer); document.removeEventListener("keydown", k); };
+    stopMode = () => { done = true; clearTimeout(timer); };
     try { b.focus({ preventScroll: true }); } catch (e) { }
   }
 
@@ -452,13 +451,18 @@ const Arcade = (() => {
     run(box) {
       const pairs = DATA.pairs.length >= 3 ? DATA.pairs : DATA.items.filter(i => i.typeable && plainText(i.q).length < 70 && !i.fig).map(i => [i.q, i.aShow || i.opts[0]]);
       if (pairs.length < 3) { box.innerHTML = `<div class="ar-q"><p>${T("Not enough pairs in this unit. Try another game!", "หน่วยนี้มีคู่ไม่พอ")}</p></div>`; return; }
-      const next = deck(pairs);
+      const key = x => plainText(x).toLowerCase().replace(/\s+/g, " ").trim();
       let boards = 0, timer = null;
       this.hud = () => `<span class="ar-chip">${T("Boards", "กระดาน")} ${boards}</span>`;
       const board = () => {
         const pick = [], seen = new Set();
-        let guard = 0;
-        while (pick.length < Math.min(6, pairs.length) && guard++ < 200) { const p = next(); const k = plainText(p[0]) + "|" + plainText(p[1]); if (!seen.has(k)) { seen.add(k); pick.push(p); } }
+        for (const p of mix(pairs)) {
+          const a = key(p[0]), b = key(p[1]);
+          if (!a || !b || a === b || seen.has(a) || seen.has(b)) continue;
+          seen.add(a); seen.add(b); pick.push(p);
+          if (pick.length >= 6) break;
+        }
+        if (pick.length < 3) { box.innerHTML = `<div class="ar-q"><p>${T("Not enough different pairs in this unit. Try another game!", "หน่วยนี้มีคู่ที่แตกต่างกันไม่พอ ลองเกมอื่น!")}</p></div>`; return; }
         const tiles = mix(pick.flatMap((p, k) => [{ k, h: p[0] }, { k, h: p[1] }]));
         let sel = null, left = pick.length, miss = 0;
         const t0 = Date.now();
@@ -533,7 +537,7 @@ const Arcade = (() => {
             if (r.ok) {
               const g = stage === 0 || !it.typeable ? 50 : 150 * r.factor;
               level[ik(it)] = !it.typeable ? 2 : stage + 1;
-              right++; if (addPoints(g) > 0) fresh++;
+              right++; const first = REP >= 1; addPoints(g); if (first) fresh++;
               if (level[ik(it)] < 2) batch.push(it);
             } else { level[ik(it)] = 0; noAnswer(); batch.splice(Math.min(2, batch.length), 0, it); }
             st.set(key, level);
@@ -566,7 +570,7 @@ const Arcade = (() => {
           done: r => {
             // robots move a little each question (faster in later races)
             them = them.map(x => x + 6 + Math.random() * (8 + races * 1.5));
-            if (r.ok) { me += 12 + 12 * r.factor; right++; if (addPoints(100 * r.factor + 20) > 0) fresh++; } else noAnswer();
+            if (r.ok) { me += 12 + 12 * r.factor; right++; const first = REP >= 1; addPoints(100 * r.factor + 20); if (first) fresh++; } else noAnswer();
             const tr = box.querySelector(".ar-track"); if (tr) tr.outerHTML = track();
             const lead = Math.max(...them);
             if (me >= GOAL || lead >= GOAL) {
@@ -686,16 +690,22 @@ const Arcade = (() => {
     $("arBack").onclick = lobby;
     history.replaceState(null, "", `?u=${UNIT}&g=${m.id}`);
     hud();
+    if (!DATA.items.length && m.id !== "pairs") { $("arBox").innerHTML = `<p>${T("No questions in this unit. Try another unit!", "หน่วยนี้ยังไม่มีคำถาม ลองหน่วยอื่น!")}</p>`; return; }
     m.run($("arBox"));
   }
 
   async function open(uid, game) {
+    const epoch = ++loadEpoch;
     if (stopMode) { stopMode(); stopMode = null; }
-    bank();
+    bank(); MODE = null;
     UNIT = uid;
     ROOT.innerHTML = `<div class="ar-q"><p>${T("Loading the games…", "กำลังโหลดเกม…")}</p></div>`;
-    try { DATA = await SITE.load(uid); }
-    catch (err) { ROOT.innerHTML = `<div class="ar-q"><p>${T("Could not load this unit. Please check the internet and refresh 🙂", "โหลดไม่ได้ ลองรีเฟรช")}</p></div>`; return; }
+    let data;
+    try { data = await SITE.load(uid); }
+    catch (err) { if (epoch === loadEpoch) ROOT.innerHTML = `<div class="ar-q"><p>${T("Could not load this unit. Please check the internet and refresh 🙂", "โหลดไม่ได้ ลองรีเฟรช")}</p></div>`; return; }
+    if (epoch !== loadEpoch) return;
+    DATA = data || { items: [], pairs: [], title: "" };
+    DATA.items = Array.isArray(DATA.items) ? DATA.items : []; DATA.pairs = Array.isArray(DATA.pairs) ? DATA.pairs : [];
     DATA.items = DATA.items.filter(i => i && i.opts && i.opts.length >= 2 && plainText(i.a));
     DATA.items.forEach(i => { if (i.typeable === undefined) i.typeable = AnswerCheck.typeable(i.q, i.a); i.numeric = /^[\d.,\s/:%°π-]+[a-zA-Z²³ ]*$/.test(plainText(i.a)); });
     renderUnits();

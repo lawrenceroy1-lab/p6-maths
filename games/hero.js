@@ -223,16 +223,16 @@ const Hero = (() => {
         const row = document.createElement("div"); row.className = "ar-row";
         row.innerHTML = `<button class="ar-btn go big" id="hzGo">▶️ ${T("Keep flying", "บินต่อ")}</button>`;
         box.appendChild(row);
+        const next = $("hzGo"); let done = false;
         const go = () => {
-          document.removeEventListener("keydown", k);
+          if (done || !next.isConnected) return; done = true;
           over.hidden = true; box.innerHTML = "";
           if (knocked) { G.hearts = 3; G.hurt = 2; }
           if (r.ok) { G.foes.forEach(f => G.booms.push({ x: f.x, y: f.y, t: 0, txt: "💥" })); G.foes = []; G.shield = 5; Arcade.beep("level"); if (r.factor >= 1) Arcade.confetti(40); }
           G.last = performance.now(); G.paused = false; hud();
         };
-        const k = ev => { if (ev.key === "Enter") { ev.preventDefault(); go(); } };
-        setTimeout(() => document.addEventListener("keydown", k), 300);
-        $("hzGo").onclick = go;
+        next.onclick = go;
+        try { next.focus({ preventScroll: true }); } catch (e) { }
         hud();
       }
     });

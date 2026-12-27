@@ -1,6 +1,6 @@
 // Draw it: drawing tasks for every unit (13 Dec 2026, T. Roy class sites).
 // Each task shows a SAMPLE picture first, then numbered steps, then a drawing pad.
-// Students can also draw on paper and take a photo. "Save my drawing" keeps it in
+// Students can also draw on paper and choose an existing picture. "Save my drawing" keeps it in
 // 🖼️ My drawings on this device AND gives the student a picture file
 // (iPad/phone: the share sheet, pick "Save Image"; computer: Downloads).
 // The same file is used by the Maths, Arts, English and Health sites.
@@ -165,7 +165,7 @@
     all();
     return P;
   }
-  // A photo from the camera, made smaller so it saves quickly.
+  // An existing image file, made smaller so it saves quickly.
   function shrinkPhoto(file, cb) {
     const url = URL.createObjectURL(file), im = new Image();
     im.onload = () => {
@@ -226,8 +226,8 @@
           <ol id="dwSteps">${steps.map((s, i) => `<li data-k="${i}"><button type="button">${BL(s)}</button></li>`).join("")}</ol></div>
       </div>
       <div class="dw-padwrap">
-        <div class="dw-tag">${photoFirst ? "📷 " + B("3. Make it, then take a photo", "3. ทำงานให้เสร็จ แล้วถ่ายรูป") : "✏️ " + B("3. Draw it here (or on paper)", "3. วาดตรงนี้ (หรือวาดบนกระดาษ)")}</div>
-        <div class="dw-photo ${photoFirst ? "big" : ""}"><label class="dw-photobtn">📷 ${photoFirst ? B("Take a photo of my work", "ถ่ายรูปผลงานของฉัน") : B("Drew it on paper? Take a photo", "วาดบนกระดาษ? ถ่ายรูปเลย")}<input type="file" accept="image/*" capture="environment" id="dwCam" hidden></label>
+        <div class="dw-tag">${photoFirst ? "🖼️ " + B("3. Make it, then choose an existing picture", "3. ทำงานให้เสร็จ แล้วเลือกภาพที่มีอยู่") : "✏️ " + B("3. Draw it here (or on paper)", "3. วาดตรงนี้ (หรือวาดบนกระดาษ)")}</div>
+        <div class="dw-photo ${photoFirst ? "big" : ""}"><label class="dw-photobtn">🖼️ ${photoFirst ? B("Choose a picture of my work", "เลือกรูปผลงานของฉัน") : B("Drew it on paper? Choose an existing picture", "วาดบนกระดาษ? เลือกภาพที่มีอยู่")}<input type="file" accept="image/*" id="dwCam" hidden></label>
           <span class="small">${B("You can add labels on top of your photo.", "เขียนป้ายบนรูปได้ด้วย")}</span></div>
         <div class="dw-stepbar" id="dwStepbar"></div>
         <div class="dw-tools no-print" id="dwTools"></div>
@@ -277,10 +277,10 @@
     $("dwPeek").onclick = () => { peek = false; $("dwPeek").classList.add("hidden"); tools(); };
     getRow("work", key).then(w => { if (w) pad.load(w); else if (t.grid) pad.setGrid(true); tools(); }).catch(() => { if (t.grid) pad.setGrid(true); tools(); });
     tools();
-    $("dwCam").onchange = e => { const f = e.target.files && e.target.files[0]; if (!f) return; shrinkPhoto(f, url => { pad.setBg(url, () => { pad.ops = pad.ops || []; putRow("work", { k: key, ops: pad.ops, grid: pad.grid, bg: pad.bg, at: Date.now() }).catch(() => {}); }); toast("📷 " + B("Photo added. Add labels if you like, then tap 💾 Save.", "เพิ่มรูปแล้ว เขียนป้ายเพิ่มได้ แล้วแตะ 💾 บันทึก")); }); e.target.value = ""; };
+    $("dwCam").onchange = e => { const f = e.target.files && e.target.files[0]; if (!f) return; shrinkPhoto(f, url => { pad.setBg(url, () => { pad.ops = pad.ops || []; putRow("work", { k: key, ops: pad.ops, grid: pad.grid, bg: pad.bg, at: Date.now() }).catch(() => {}); }); toast("🖼️ " + B("Photo added. Add labels if you like, then tap 💾 Save.", "เพิ่มรูปแล้ว เขียนป้ายเพิ่มได้ แล้วแตะ 💾 บันทึก")); }); e.target.value = ""; };
     // save: the file first (straight from the tap), then My drawings
     $("dwSave").onclick = () => {
-      if (pad.empty()) { alert(thOn() ? "Draw something first, or take a photo of your paper. / วาดก่อน หรือถ่ายรูปงานบนกระดาษ" : "Draw something first, or take a photo of your paper."); return; }
+      if (pad.empty()) { alert(thOn() ? "Draw something first, or choose an existing picture of your paper. / วาดก่อน หรือเลือกรูปงานบนกระดาษ" : "Draw something first, or choose an existing picture of your paper."); return; }
       const w = who();
       if (!w && typeof askName === "function") { askName(true); return; }
       const now = new Date();

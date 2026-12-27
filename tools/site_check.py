@@ -51,6 +51,8 @@ def check(root):
                     if not u or u.endswith("/"): continue
                     base = site if u.startswith("/") else (dp if fn.endswith(".html") or fn.endswith(".css") else None)
                     cands = [os.path.normpath(os.path.join(site, u.lstrip("/")))] if base == site else []
+                    if u.startswith("/p6-maths/") and os.path.isdir(os.path.join(site, "games")):
+                        cands.append(os.path.join(site, u[len("/p6-maths/"):]))
                     if base and base != site: cands.append(os.path.normpath(os.path.join(base, u)))
                     cands += [os.path.normpath(os.path.join(site, u)), os.path.normpath(os.path.join(dp, u))]
                     for sub in ("", "..", "../.."):

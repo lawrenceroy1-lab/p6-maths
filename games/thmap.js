@@ -111,9 +111,9 @@
   function nextRow(f) {
     setTimeout(() => {
       const b = $("tmNext"); if (!b) return;
-      const k = ev => { if (ev.key === "Enter") { ev.preventDefault(); go(); } };
-      const go = () => { document.removeEventListener("keydown", k); f(); };
-      b.onclick = go; setTimeout(() => document.addEventListener("keydown", k), 250);
+      let done = false;
+      const go = () => { if (done || !b.isConnected) return; done = true; f(); };
+      b.onclick = go;
       try { b.focus({ preventScroll: true }); } catch (e) { }
     }, 0);
     return `<div class="ar-row"><button class="ar-btn go big" id="tmNext">${T("Next ▶", "ข้อต่อไป")}</button></div>`;

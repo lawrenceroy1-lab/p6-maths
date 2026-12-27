@@ -9,49 +9,55 @@ let BANK = null;
 
 async function loadBank() {
   if (BANK) return BANK;
+  const data = DATA;
   const r = await fetch(`content/bank${UNIT_ID}.json`, { cache: "no-cache" });
   if (!r.ok) throw new Error("no bank");
   const raw = (await r.json()).questions;
   // content/wrongXX.json (from tools/build_wrongwhy.py): why each wrong option is wrong. Missing file = no reasons.
   const ww = await fetch(`content/wrong${UNIT_ID}.json`, { cache: "no-cache" }).then(x => x.ok ? x.json() : []).catch(() => []);
-  BANK = thaiBank(JSON.parse(JSON.stringify(raw))).map((q, i) => {
+  const bank = thaiBank(JSON.parse(JSON.stringify(raw))).map((q, i) => {
     const w = ww[i] && raw[i].q.replace(/<[^>]+>/g, "").startsWith(ww[i].q) ? ww[i].wrong : null;
     const wrongWhy = {};
     if (w) q.options.forEach((o, j) => { const r_ = w[raw[i].options[j]]; if (r_) wrongWhy[o] = U(r_[0], r_[1]); });
     return { ...q, id: i, wrongWhy, en: raw[i].q, a0: raw[i].options[0], wr: raw[i].options.slice(1) };
   });
-  return BANK;
+  if (DATA === data) BANK = bank;
+  return bank;
 }
 
 // Unit Test B: the unit's lesson quiz questions that are not in Test A (content/formbXX.json, from tools/build_formb.py)
 let FORMB = null;
 async function loadFormB() {
   if (FORMB) return FORMB;
+  const data = DATA;
   const r = await fetch(`content/formb${UNIT_ID}.json`, { cache: "no-cache" });
   if (!r.ok) throw new Error("no form B");
   const raw = (await r.json()).questions;
-  FORMB = thaiBank(JSON.parse(JSON.stringify(raw))).map((q, i) => ({ ...q, id: "b" + i, wrongWhy: {}, en: raw[i].q, a0: raw[i].options[0], wr: raw[i].options.slice(1) }));
-  return FORMB;
+  const bank = thaiBank(JSON.parse(JSON.stringify(raw))).map((q, i) => ({ ...q, id: "b" + i, wrongWhy: {}, en: raw[i].q, a0: raw[i].options[0], wr: raw[i].options.slice(1) }));
+  if (DATA === data) FORMB = bank;
+  return bank;
 }
 // Every book question (Do and Learn, Exercise, Review, end pages) from content/guidedXX.json (tools/build_guided.py),
 // joined with the unit's own Guided Answers (DATA has the Thai lines, RAW the English).
 let BOOK = null;
 async function loadBook() {
   if (BOOK) return BOOK;
-  BOOK = [];
+  const data = DATA, book = [];
   try {
     const r = await fetch(`content/guided${UNIT_ID}.json`, { cache: "no-cache" });
-    if (!r.ok) return BOOK;
+    if (!r.ok) return book;
     const g = (await r.json()).questions;
     g.forEach(x => {
-      const si = DATA.sections.findIndex(s => s.id === x.sec);
+      const si = data.sections.findIndex(s => s.id === x.sec);
       if (si < 0) return;
-      const d = DATA.sections[si].questions[x.qi], raw = RAW.sections[si].questions[x.qi];
+      const d = data.sections[si].questions[x.qi], raw = RAW.sections[si].questions[x.qi];
       if (!d || !raw || raw.label !== x.label) return;          // the unit file changed: skip until tools/build_guided.py is run again
-      BOOK.push({ id: `g${x.sec}_${x.qi}`, sec: si, d, raw, info: x.steps, final: x.final, label: x.label, page: x.page });
+      book.push({ id: `g${x.sec}_${x.qi}`, sec: si, d, raw, info: x.steps, final: x.final, label: x.label, page: x.page });
     });
-  } catch (e) { BOOK = []; }
-  return BOOK;
+  } catch (e) { book.length = 0; }
+  book.sort((a, b) => Number(a.page || Infinity) - Number(b.page || Infinity) || a.sec - b.sec);
+  if (DATA === data) BOOK = book;
+  return book;
 }
 // Book questions that the Unit Test bank does not already have, asked like the book's answer line ("Perimeter = ?")
 function bookTestQs(book) {
@@ -83,12 +89,14 @@ function noBank() {
 
 // =============== PRACTICE ===============
 async function Practice() {
+  const epoch = viewEpoch;
   let bank;
-  try { bank = await loadBank(); } catch (e) { return noBank(); }
+  try { bank = await loadBank(); } catch (e) { if (epoch === viewEpoch) return noBank(); return; }
   const seenKey = `practiceSeen_${UNIT_ID}`;
   const fixKey = `practiceFix_${UNIT_ID}`;   // questions answered wrong (Practice or Unit Test), kept on this device until answered right
   const fixList = () => store.get(fixKey, []).filter(id => bank[id]);
   const book = await loadBook();
+  if (epoch !== viewEpoch || mode !== "practice") return;
   const stepIds = [].concat(...book.map(b => b.info.map((x, k) => x ? `${b.id}_${k}` : null).filter(Boolean)));
   const allIds = () => bank.map(x => x.id).concat(stepIds);   // fair learning points: test-bank questions and book steps, best try each
   let round = [], i = 0, right = 0, wrong = [], picks = [], typedI = [], pts = 0, t0p = 0;
@@ -100,8 +108,10 @@ async function Practice() {
     unsent = false;
     try { saveScore(FairPoints.masteryRow((location.pathname.includes("/health/") ? "health" : location.pathname.includes("/p6-english") ? "english" : "maths"), TEST_UNIT(), allIds(), { time: Math.round((Date.now() - t0p) / 1000) })); } catch (e) { }
   };
+  const onHidden = () => { if (document.visibilityState === "hidden") sendBest(); };
   window.addEventListener("pagehide", sendBest);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") sendBest(); });
+  document.addEventListener("visibilitychange", onHidden);
+  cleanup = () => { sendBest(); window.removeEventListener("pagehide", sendBest); document.removeEventListener("visibilitychange", onHidden); };
 
   function intro() {
     const seen = store.get(seenKey, []);
@@ -250,7 +260,7 @@ function hintShape(a0) { const a = String(a0), many = (a.match(/\d/g) || []).len
 function BookSteps(book, onPoints, onExit) {
   const site = "maths";
   let i = Math.max(0, book.findIndex(b => !bookDone().has(b.id))), k = 0, got = [], tries = 0, hint = false, chose = false, fb = "";
-  const figsOf = b => (typeof autoStepFigs === "function" ? autoStepFigs(b.d) : b.d.steps.map(() => b.d.fig));
+  const figsOf = b => b.d.stepFigs || (typeof autoStepFigs === "function" ? autoStepFigs(b.d) : b.d.steps.map(() => b.d.fig));
   const base = b => b.d.fig || b.d.origFig || b.d.contextArt || null;
   function preFig(b, j) {                                    // before the step is answered: no picture that gives the answer away
     if (b.d.stepFigs) return j ? b.d.stepFigs[j - 1] : base(b);
@@ -279,14 +289,14 @@ function BookSteps(book, onPoints, onExit) {
     if (!done) {
       const label = `<b class="n">${U(`Step ${k + 1} of ${n}:`, `ขั้นที่ ${k + 1} จาก ${n}:`)}</b> `;
       if (!inf) {
-        cur = `<div class="step new slide">${label}${d.steps[k]}</div><div class="btnrow"><button class="bigbtn" id="bsNext">${U("Got it, next step ➡", "เข้าใจแล้ว ขั้นต่อไป")}</button></div>`;
+        cur = `<div class="step new slide">${label}${d.steps[k]}</div><!--STEP_PICTURE--><div class="btnrow"><button class="bigbtn" id="bsNext">${U("Got it, next step ➡", "เข้าใจแล้ว ขั้นต่อไป")}</button></div>`;
         pic = figs[k] || base(b);
       } else if (answered) {
-        cur = `<div class="step new slide">${label}${d.steps[k]}</div>${fb}<div class="btnrow"><button class="bigbtn" id="bsNext">${k + 1 < n ? U("Next step ➡", "ขั้นต่อไป") : U("See the answer 🏁", "ดูคำตอบ")}</button></div>`;
+        cur = `<div class="step new slide">${label}${d.steps[k]}</div><!--STEP_PICTURE-->${fb}<div class="btnrow"><button class="bigbtn" id="bsNext">${k + 1 < n ? U("Next step ➡", "ขั้นต่อไป") : U("See the answer 🏁", "ดูคำตอบ")}</button></div>`;
         pic = figs[k] || base(b);
       } else {
         const opts = chose ? shuffle([inf.a0].concat(inf.wr)) : null;
-        cur = `<div class="step new slide">${label}${maskStep(d.steps[k], inf.a0)}</div>
+        cur = `<div class="step new slide">${label}${maskStep(d.steps[k], inf.a0)}</div><!--STEP_PICTURE-->
           <p class="small">${U("What goes in the box?", "ช่องว่างคือเท่าไร")}</p>
           ${chose ? `<div class="popts">${opts.map((o, j) => `<button class="popt" data-o="${esc(o)}"><b class="let">${LETTERS[j]}</b><span>${o}</span></button>`).join("")}</div>`
             : `<div class="tq"><div class="tq-row"><input id="bsIn" class="tq-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
@@ -297,6 +307,8 @@ function BookSteps(book, onPoints, onExit) {
           ${hint ? `<div class="hint-box">💡 ${d.hint ? d.hint + "<br>" : ""}${U("It looks like this:", "คำตอบหน้าตาแบบนี้:")} <b>${esc(hintShape(inf.a0))}</b></div>` : ""}${fb}`;
         pic = preFig(b, k);
       }
+      const image = fig(pic);
+      cur = cur.replace("<!--STEP_PICTURE-->", image);
     }
     const bookAns = done ? `<div class="answer-box"><div>${U("Answer:", "คำตอบ")} <span class="final">${d.answer}</span></div>${d.answerHtml || ""}${d.answerFig ? fig(d.answerFig) : ""}<div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${d.why}</div></div>
       <p class="pill" style="text-align:center">⭐ ${U(`${pt(earned)} of 10 points on this question`, `ได้ ${pt(earned)} จาก 10 คะแนนในข้อนี้`)}</p>
@@ -307,8 +319,7 @@ function BookSteps(book, onPoints, onExit) {
       <div class="q-card"><div class="q-head"><span>${d.label}</span><span class="badge">📖 p.${b.page}</span></div>
       <div class="q-body"><div class="q-text">${d.q}</div>
         <p class="small">⭐ ${asks ? U(`${asks} step${asks > 1 ? "s" : ""} to work out: 10 points in all (${pt(step)} a step)`, `มี ${asks} ขั้นให้คิด รวม 10 คะแนน (ขั้นละ ${pt(step)})`) : U("Read each step, then press Next.", "อ่านทีละขั้น แล้วกดถัดไป")}</p>
-        ${fig(done ? (figs[n - 1] || base(b)) : pic)}
-        ${pastSteps}${cur}${bookAns}
+        ${pastSteps}${cur}${done ? fig(figs[n - 1] || base(b)) : ""}${bookAns}
         <div class="workspace no-print">✏️ ${U("Working space", "พื้นที่ทดเลข")}</div></div></div>
       <div class="btnrow"><button class="bigbtn grey" id="bsBack">${U("⬅ Back to Practice", "กลับไปฝึกทำ")}</button>
         <button class="bigbtn grey" id="bsPrevQ" ${i === 0 ? "disabled" : ""}>${U("⬅ Previous question", "ข้อก่อนหน้า")}</button>
@@ -350,11 +361,14 @@ function BookSteps(book, onPoints, onExit) {
 
 // =============== UNIT TEST ===============
 async function UnitTest() {
+  const epoch = viewEpoch;
   let bank;
-  try { bank = await loadBank(); } catch (e) { return noBank(); }
+  try { bank = await loadBank(); } catch (e) { if (epoch === viewEpoch) return noBank(); return; }
   let bankB = [];
   try { bankB = await loadFormB(); } catch (e) { }
-  const book = bookTestQs(await loadBook());
+  const rawBook = await loadBook();
+  if (epoch !== viewEpoch || mode !== "test") return;
+  const book = bookTestQs(rawBook);
   // One test (25 Dec 2026, Lawrence: "no need of test A and test B"): the pool is every question of the unit
   // (the test bank, the lesson quiz questions and every book question), and each try draws a new set.
   const seenTxt = new Set(), pool = [];

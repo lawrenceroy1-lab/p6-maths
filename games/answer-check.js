@@ -118,9 +118,11 @@ const AnswerCheck = (() => {
   function one(typed, answer) {
     const T = base(typed), A = base(answer);
     if (!T || numbers(T).some(n => !Number.isFinite(n))) return false;
-    // a wrong sign is never a slip: -5 is not 5
-    const neg = x => /(^|[^\d\w)])-\s*\d/.test(x);
-    if (numbers(A).length && neg(T) !== neg(A)) return false;
+    // Signed numbers are compared in numbers(). Keep arithmetic operators when the answer is an expression.
+    // A slash alone may be a fraction, so it is handled by numerical equivalence, not this sequence.
+    const symbols = x => [...x.replace(/(^|[,(=:])\s*\+(?=\s*\d)/g, "$1").matchAll(/([+×*÷])|(?:\d|\)|π)\s*([x-])(?=\s*(?:\d|\(|π))/g)]
+      .map(m => (m[1] || m[2]).replace(/[×x]/, "*")).join("");
+    if (symbols(A) !== symbols(T)) return false;
     const denies = x => /\b(?:not|never|no|cannot|can't|isn't|aren't|without)\b/.test(x);
     if (denies(T) !== denies(A)) return false;
     const op = x => /\b(?:subtract|minus|decrease)\b/.test(x) ? "-" :
@@ -155,10 +157,16 @@ const AnswerCheck = (() => {
       const aw = textWords(A).filter(w => !["about", "add", "each", "time", "day", "figure", "and"].includes(w));
       if (!aw.length) return true;
       const tw = textWords(T);
-      return aw.every(w => tw.some(t => sameWord(t, w))) || tw.length === 0;
+      return aw.every(w => tw.some(t => sameWord(t, w)));
     }
 
-    // Words: every important word of the answer must be there (a small slip is fine), in any order.
+    // Grammar answers need the original word order, including pronouns and articles.
+    if (STRICT) {
+      const tokens = x => x.replace(/\([^)]*\)/g, " ").match(/[a-zπ']+/g) || [];
+      const aa = tokens(A), tt = tokens(T);
+      return aa.length > 0 && aa.length === tt.length && aa.every((w, i) => sameWord(tt[i], w));
+    }
+    // Other word answers tolerate different wording/order and small spelling slips.
     if (numbers(T).length) return false;                               // "radius × 2" is not "radius × radius": no numbers in a word answer
     const aw = words(A), tw = words(T);
     if (!aw.length) return false;

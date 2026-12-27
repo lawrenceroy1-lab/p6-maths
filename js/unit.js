@@ -6,6 +6,7 @@ let DATA = null, RAW = null, EXTRA = {};   // EXTRA = content/extraXX.json (expl
 let secIdx = 0;
 let act = "learn";
 let cardIdx = 0;              // zero-based internally; public #c is one-based
+let viewEpoch = 0;
 let cleanup = null;          // stops timers when leaving an activity
 
 const ACTS = [
@@ -46,6 +47,7 @@ fetch(`content/unit${UNIT_ID}.json`, { cache: "no-cache" })
 askName(false);
 
 let mode = "";               // "" = a section, "practice" or "test" = whole-unit modes
+const manuallyOpenTopics = new Set(), manuallyOpenGroups = new Set();
 
 // Simple, monochrome line icons used only in the unit's contents menu.
 function menuIcon(name) {
@@ -59,6 +61,10 @@ function menuIcon(name) {
     match: '<rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/>',
     quiz: '<path d="m12 2-7 12h7l-1 8 8-12h-7l1-8Z"/>',
     battle: '<path d="M7 4h10v5c0 4-2 6-5 6s-5-2-5-6V4Zm0 1H4v3c0 2 1 4 3 4m10-7h3v3c0 2-1 4-3 4m-5 3v4m-4 0h8"/>',
+    practice: '<path d="M4 20l4-1 12-12-3-3L5 16l-1 4Zm11-14 3 3"/>',
+    test: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    board: '<rect x="3" y="12" width="5" height="8" rx="1"/><rect x="9.5" y="5" width="5" height="15" rx="1"/><rect x="16" y="9" width="5" height="11" rx="1"/>',
+    draw: '<path d="M4 20l4-1 12-12-3-3L5 16l-1 4Zm11-14 3 3M3 21h18"/>',
     contents: '<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'
   };
   return `<svg class="menu-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${shapes[name] || shapes.module}</svg>`;
@@ -86,36 +92,58 @@ function initialCard(count) { return Number.isSafeInteger(cardIdx) && cardIdx >=
 function rememberCard(i) { cardIdx = i; writeHash(); markBook(); }
 
 function renderTabs() {
-  document.getElementById("unitBar").innerHTML = `
-    <button class="ubtn practice ${mode === "practice" ? "on" : ""}" data-m="practice">✏️ ${U("Practice", "ฝึกทำ")}</button>
-    <button class="ubtn test ${mode === "test" ? "on" : ""}" data-m="test">📝 ${U("Unit Test", "ทดสอบท้ายบท")}</button>
-    <a class="ubtn board staff-only" href="leaderboard.html?u=${UNIT_ID}">🏅 ${U("Leaderboard", "อันดับคะแนน")}</a><a class="ubtn arcade" href="arcade.html?u=${UNIT_ID}">🎮 ${U("Games", "เกม")}</a>${window.drawitLink ? drawitLink(UNIT_ID) : ""}${thaiSwitch()}`;
+  document.getElementById("unitBar").innerHTML = thaiSwitch();
+  document.getElementById("thSw").setAttribute("aria-pressed", String(thaiOn()));
   document.getElementById("thSw").onclick = () => {
     if (window.TEST_RUNNING) return alert("Please finish the Unit Test first.");
-    store.set("thai", !thaiOn()); DATA = thaiUnit(RAW); if (typeof BANK !== "undefined") BANK = null; renderTabs(); go();
+    store.set("thai", !thaiOn()); DATA = thaiUnit(RAW);
+    if (typeof BANK !== "undefined") BANK = null;
+    if (typeof FORMB !== "undefined") FORMB = null;
+    if (typeof BOOK !== "undefined") BOOK = null;
+    renderTabs(); go();
   };
-  const leaveOk = () => !window.TEST_RUNNING || confirm("Leave the Unit Test? Your answers will be lost.");
-  document.querySelectorAll(".ubtn[data-m]").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = b.dataset.m; cardIdx = 0; renderTabs(); go(); });
-  document.getElementById("tabs").innerHTML = DATA.sections.map((s, i) =>
-    `<button class="tab ${!mode && i === secIdx ? "on" : ""}" data-i="${i}"${!mode && i === secIdx ? ' aria-current="true"' : ""}>${menuIcon("module")}<span class="menu-label">${esc(menuName(s))}${s.thTitle ? `<span class="th" lang="th">${s.thTitle}</span>` : ""}</span><span class="menu-chevron" aria-hidden="true"></span></button>`).join("");
-  document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
-    if (!leaveOk()) return;
-    mode = ""; secIdx = +b.dataset.i;
-    const first = firstBookCard(DATA.sections[secIdx]); act = first.a; cardIdx = first.i;
-    renderTabs(); go(true);
-  });
-  const acts = document.getElementById("acts");
-  acts.style.display = mode ? "none" : "";
+  const leaveOk = () => !window.TEST_RUNNING || confirm("Your Unit Test is still open. Your answers are kept, but the clock keeps running. Go anyway?");
+  // Each topic is an independent disclosure. A click expands it; only a book page changes the lesson.
+  const tabs = document.getElementById("tabs"), acts = document.getElementById("acts");
+  const openTopics = new Set(manuallyOpenTopics);
+  const openGroups = new Set(manuallyOpenGroups);
+  const playOpen = !!acts.querySelector('[data-g="play"][open]');
+  openTopics.add(secIdx);
   if (act === "battle" && !isTeacher()) act = "learn";       // Class Battle is for the teacher's smart board
   const secId = DATA.sections[secIdx].id, hasEx = !!EXTRA[secId];
   if (act === "explore" && !hasEx) act = "learn";
   const seen = new Set(store.get(`seen_${UNIT_ID}`, []));
-  acts.innerHTML = bookPath(DATA.sections[secIdx], secId, seen);   // the book path: Learn cards, exercises by page, then practise and play
+  tabs.innerHTML = DATA.sections.map((topic, i) => {
+    const current = !mode && i === secIdx;
+    return `<details class="topic-group" data-s="${i}"${openTopics.has(i) ? " open" : ""}>
+      <summary class="tab topic-heading ${current ? "on" : ""}"${current ? ' aria-current="true"' : ""}>${menuIcon("module")}<span class="menu-label">${esc(menuName(topic))}${topic.thTitle ? `<span class="th" lang="th">${topic.thTitle}</span>` : ""}</span><span class="menu-chevron" aria-hidden="true"></span></summary>
+      <div class="topic-body">${topicPath(topic, i, openGroups)}</div>
+    </details>`;
+  }).join("");
+  tabs.onclick = ev => {
+    const heading = ev.target.closest && ev.target.closest("summary");
+    if (!heading || !tabs.contains(heading)) return;
+    const folder = heading.parentElement;
+    if (folder.classList.contains("topic-group")) {
+      const key = +folder.dataset.s;
+      if (folder.open) manuallyOpenTopics.delete(key); else manuallyOpenTopics.add(key);
+    } else if (folder.classList.contains("bp-group")) {
+      const key = folder.dataset.s + ":" + folder.dataset.g;
+      if (folder.open) manuallyOpenGroups.delete(key); else manuallyOpenGroups.add(key);
+    }
+  };
+  acts.style.display = "";
+  acts.innerHTML = playPath(secId, seen, playOpen);
   const contentsToggle = document.getElementById("contentsToggle");
   contentsToggle.innerHTML = `${menuIcon("contents")}<span class="menu-label">${U("Contents", "สารบัญ")}</span><span class="contents-current">${esc(menuName(DATA.sections[secIdx]))}</span><span class="menu-chevron" aria-hidden="true"></span>`;
-  contentsToggle.onclick = () => setContentsOpen(contentsToggle.getAttribute("aria-expanded") !== "true");
-  acts.querySelectorAll("[data-bp]").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = ""; act = b.dataset.bp; cardIdx = +b.dataset.c; setContentsOpen(false); renderTabs(); go(); });
-  document.querySelectorAll(".act").forEach(b => b.onclick = () => { act = b.dataset.a; cardIdx = 0; setContentsOpen(false); renderTabs(); go(); });
+  contentsToggle.onclick = () => setContentsOpen(contentsToggle.getAttribute("aria-expanded") !== "true", true);
+  document.getElementById("closeContents").onclick = () => setContentsOpen(false, true);
+  document.getElementById("contentsScrim").onclick = () => setContentsOpen(false, true);
+  acts.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = b.dataset.m; cardIdx = 0; setContentsOpen(false); renderTabs(); go(); });
+  const annotation = document.getElementById("openAnnotation");
+  if (annotation) annotation.onclick = () => { setContentsOpen(false); if (window.DrawPad && DrawPad.open) DrawPad.open(); };
+  tabs.querySelectorAll("[data-bp]").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = ""; secIdx = +b.dataset.s; act = b.dataset.bp; cardIdx = +b.dataset.c; setContentsOpen(false); renderTabs(); go(); });
+  acts.querySelectorAll(".act[data-a]").forEach(b => b.onclick = () => { if (!leaveOk()) return; mode = ""; act = b.dataset.a; cardIdx = 0; setContentsOpen(false); renderTabs(); go(); });
   if (typeof renderPilotBar === "function") renderPilotBar();
   renderBackBars();
 }
@@ -131,12 +159,28 @@ function renderBackBars() {
   document.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => { if (window.TEST_RUNNING && !confirm("Leave the Unit Test? Your answers will be lost.")) return; mode = ""; act = "learn"; cardIdx = 0; renderTabs(); go(); });
 }
 
-function setContentsOpen(open) {
+function setContentsOpen(open, focus = false) {
   const t = document.getElementById("contentsToggle");
   t.setAttribute("aria-expanded", String(open));
   t.closest(".unit-side").classList.toggle("contents-open", open);
+  if (focus && window.matchMedia("(max-width: 899px)").matches) (open ? document.getElementById("closeContents") : t).focus();
 }
+document.addEventListener("keydown", e => {
+  const t = document.getElementById("contentsToggle");
+  if (e.key === "Escape" && t && t.getAttribute("aria-expanded") === "true" && window.matchMedia("(max-width: 899px)").matches) setContentsOpen(false, true);
+});
+const syncTopHeight = () => {
+  const top = document.querySelector(".topbar");
+  if (top) document.documentElement.style.setProperty("--unit-top-height", top.offsetHeight + "px");
+};
+syncTopHeight();
+if (typeof ResizeObserver !== "undefined") {
+  const top = document.querySelector(".topbar");
+  if (top) new ResizeObserver(syncTopHeight).observe(top);
+}
+
 function go(keepMenu = false) {
+  viewEpoch++;
   if (cleanup) { cleanup(); cleanup = null; }
   writeHash();
   { const a = ACTS.find(x => x.id === act); trackUse(`U${Number(UNIT_ID) || "R"} ` + (mode === "practice" ? "Practice" : mode === "test" ? "Unit Test" : mode === "lesson" ? "Lesson" : (a ? a.name : act))); }
@@ -148,7 +192,7 @@ function go(keepMenu = false) {
     const seen = new Set(store.get(`seen_${UNIT_ID}`, [])); seen.add(sec.id + ":" + act); store.set(`seen_${UNIT_ID}`, [...seen]);
     ({ learn: Learn, explore: ExploreTab, guided: Guided, flash: Flash, match: Match, quiz: Quiz, battle: Battle })[act](sec);
   }
-  if (go.done && !(keepMenu && window.matchMedia("(max-width: 1099px)").matches)) { const v = document.getElementById("bookBar") || view(); window.scrollTo({ top: Math.max(0, v.getBoundingClientRect().top + window.scrollY - 70), behavior: "smooth" }); }
+  if (go.done && !(keepMenu && window.matchMedia("(max-width: 899px)").matches)) { const v = document.getElementById("bookBar") || view(); window.scrollTo({ top: Math.max(0, v.getBoundingClientRect().top + window.scrollY - (document.querySelector(".topbar")?.offsetHeight || 58) - 10), behavior: "auto" }); }
   go.done = true;
   renderBookBar();
 }
@@ -181,35 +225,49 @@ function jumpBook(offset) {
   if (!step) return;
   secIdx = step.s; act = step.a; cardIdx = step.i; mode = ""; renderTabs(); go();
 }
-function bookPath(sec, secId, seen) {
+function bookGroup(key, title, sub, body, open, sIndex = "") {
+  return `<details class="bp-group" data-g="${key}" data-s="${sIndex}"${open ? " open" : ""}><summary class="bp-h">${menuIcon(key)}<span class="menu-label">${title}${sub ? `<small>${sub}</small>` : ""}</span></summary><div class="bp-body">${body}</div></details>`;
+}
+function topicPath(sec, sIndex, openGroups) {
   const L = sec.learn || [], Q = sec.questions || [];
   const range = arr => { const ps = arr.map(x => x.page).filter(Boolean); if (!ps.length) return ""; const a = Math.min(...ps), b = Math.max(...ps); return a === b ? `p.${a}` : `p.${a} to ${b}`; };
-  const on = (a, i) => !mode && act === a && cardIdx === i ? " on" : "";
+  const on = (a, i) => !mode && secIdx === sIndex && act === a && cardIdx === i ? " on" : "";
   const learn = bookSteps(sec).filter(x => x.a === "learn").map(({ i }) => {
     const c = L[i];
-    return `<button class="bp-item${on("learn", i)}" data-bp="learn" data-c="${i}"${on("learn", i) ? ' aria-current="page"' : ""}><span class="bp-n">${i + 1}</span><span class="bp-t">${esc(bpEn(c.title))}</span><span class="bp-p">${c.page ? "p." + c.page : U("Extra", "เพิ่มเติม")}</span></button>`;
+    return `<button class="bp-item${on("learn", i)}" data-s="${sIndex}" data-bp="learn" data-c="${i}"${on("learn", i) ? ' aria-current="page"' : ""}><span class="bp-n">${i + 1}</span><span class="bp-t">${esc(bpEn(c.title))}</span><span class="bp-p">${c.page ? "p." + c.page : U("Extra", "เพิ่มเติม")}</span></button>`;
   }).join("");
   const rows = [];
   bookSteps(sec).filter(x => x.a === "guided").forEach(({ i }) => { const q = Q[i]; const key = (q.page || "") + "|" + qBase(q.label); let r = rows.find(x => x.key === key); if (!r) { r = { key, page: q.page, name: qBase(q.label) || "Exercise", items: [] }; rows.push(r); } r.items.push(i); });
-  const ex = rows.map(r => `<div class="bp-ex${r.items.some(i => on("guided", i)) ? " on" : ""}"><button class="bp-item" data-bp="guided" data-c="${r.items[0]}"><span class="bp-t">${esc(r.name)}</span>${r.page ? `<span class="bp-p">p.${r.page}</span>` : ""}</button>${r.items.length > 1 ? `<div class="bp-chips">${r.items.map((i, k) => `<button class="bp-chip${on("guided", i)}" data-bp="guided" data-c="${i}" aria-label="${esc(bpEn(Q[i].label))}">${esc(qChip(Q[i].label, k))}</button>`).join("")}</div>` : ""}</div>`).join("");
+  const ex = rows.map(r => `<div class="bp-ex${r.items.some(i => on("guided", i)) ? " on" : ""}"><button class="bp-item" data-s="${sIndex}" data-bp="guided" data-c="${r.items[0]}"><span class="bp-t">${esc(r.name)}</span>${r.page ? `<span class="bp-p">p.${r.page}</span>` : ""}</button>${r.items.length > 1 ? `<div class="bp-chips">${r.items.map((i, k) => `<button class="bp-chip${on("guided", i)}" data-s="${sIndex}" data-bp="guided" data-c="${i}" aria-label="${esc(bpEn(Q[i].label))}">${esc(qChip(Q[i].label, k))}</button>`).join("")}</div>` : ""}</div>`).join("");
+  const groupIsOpen = (key, a) => openGroups.has(sIndex + ":" + key) || (!mode && secIdx === sIndex && act === a);
+  return `<div class="bpath topic-path">
+    ${L.length ? bookGroup("learn", U("Learn", "เรียนรู้"), range(L), learn, groupIsOpen("learn", "learn"), sIndex) : ""}
+    ${Q.length ? bookGroup("ex", U("Exercises / Guided answers", "แบบฝึกหัดทีละขั้น"), range(Q), ex, groupIsOpen("ex", "guided"), sIndex) : ""}
+  </div>`;
+}
+function playPath(secId, seen, opened) {
   const games = ACTS.filter(a => !["learn", "guided"].includes(a.id) && (a.id !== "battle" || isTeacher()) && (a.id !== "explore" || !!EXTRA[secId])).map(a =>
     `<button class="act ${!mode && a.id === act ? "on" : ""} ${seen.has(secId + ":" + a.id) ? "seen" : ""}" data-a="${a.id}">${menuIcon(a.id)}<span class="menu-label">${U(a.name, a.th)}</span></button>`).join("");
-  const gOpen = { learn: act === "learn", ex: act === "guided", play: !["learn", "guided"].includes(act) };
-  const grp = (key, title, sub, body) => `<details class="bp-group" data-g="${key}"${gOpen[key] || mode ? " open" : ""}><summary class="bp-h">${menuIcon(key)}<span class="menu-label">${title}${sub ? `<small>${sub}</small>` : ""}</span></summary><div class="bp-body">${body}</div></details>`;
-  return `<div class="bpath">
-    ${L.length ? grp("learn", U("Learn", "เรียนรู้"), range(L), learn) : ""}
-    ${Q.length ? grp("ex", U("Exercises", "แบบฝึกหัดทีละขั้น"), range(Q), ex) : ""}
-    ${grp("play", U("Practise and play", "ฝึกและเล่น"), "", `<div class="bp-games">${games}</div>`)}</div>`;
+  const tool = (id, label, th, href = "") => href
+    ? `<a class="act menu-tool ${id === "board" ? "staff-only" : ""}" href="${href}">${menuIcon(id)}<span class="menu-label">${U(label, th)}</span></a>`
+    : `<button class="act menu-tool ${mode === id ? "on" : ""}" data-m="${id}"${mode === id ? ' aria-current="page"' : ""}>${menuIcon(id)}<span class="menu-label">${U(label, th)}</span></button>`;
+  const tools = tool("practice", "Practice", "ฝึกทำ") + tool("test", "Unit Test", "ทดสอบท้ายบท")
+    + tool("board", "Leaderboard", "อันดับคะแนน", `leaderboard.html?u=${UNIT_ID}`)
+    + tool("play", "Game Arcade", "เกม", `arcade.html?u=${UNIT_ID}`)
+    + (window.drawitLink && drawitLink(UNIT_ID) ? tool("draw", "Draw it", "วาดภาพ", `drawit.html?u=${UNIT_ID}`) : "")
+    + `<button class="act menu-tool" id="openAnnotation">${menuIcon("draw")}<span class="menu-label">${U("Draw on this page", "วาดบนหน้า")}</span></button>`;
+  const playOpen = opened || !!mode || !["learn", "guided"].includes(act);
+  return `<div class="bpath">${bookGroup("play", U("Practise and play", "ฝึกและเล่น"), "", `<div class="bp-games">${tools}<div class="menu-divider" aria-hidden="true"></div>${games}</div>`, playOpen)}</div>`;
 }
 function markBook() {
-  document.querySelectorAll("#acts [data-bp]").forEach(b => {
-    const selected = !mode && b.dataset.bp === act && +b.dataset.c === cardIdx;
+  document.querySelectorAll("#tabs [data-bp]").forEach(b => {
+    const selected = !mode && +b.dataset.s === secIdx && b.dataset.bp === act && +b.dataset.c === cardIdx;
     b.classList.toggle("on", selected);
     // The first part has both an exercise heading and a chip. Mark only the chip as the current page.
     if (selected && !b.parentElement.querySelector(".bp-chips")) b.setAttribute("aria-current", "page");
     else b.removeAttribute("aria-current");
   });
-  document.querySelectorAll("#acts .bp-ex").forEach(r => r.classList.toggle("on", !!r.querySelector(".bp-chip.on, .bp-item.on")));
+  document.querySelectorAll("#tabs .bp-ex").forEach(r => r.classList.toggle("on", !!r.querySelector(".bp-chip.on, .bp-item.on")));
   renderBookBar();
 }
 function renderBookBar() {
@@ -238,8 +296,8 @@ function header(sec, title, extra) {
 const plain = h => String(h || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 const short = (h, n = 46) => { const t = plain(h); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
 function sideList(title, names, cur, marks) {
-  return `<nav class="sidelist no-print" aria-label="${esc(title)}"><h3>${title}</h3>${names.map((nm, k) =>
-    `<button class="${k === cur ? "on" : ""}" data-j="${k}"><span class="n">${k + 1}</span><span>${esc(nm)}${marks && marks[k] ? " " + marks[k] : ""}</span></button>`).join("")}</nav>`;
+  return `<details class="sidelist no-print book-index" aria-label="${esc(title)}"${window.matchMedia("(min-width: 1024px)").matches ? " open" : ""}><summary>${title}</summary><div class="book-index-items">${names.map((nm, k) =>
+    `<button class="${k === cur ? "on" : ""}" data-j="${k}"><span class="n">${k + 1}</span><span>${esc(nm)}${marks && marks[k] ? " " + marks[k] : ""}</span></button>`).join("")}</div></details>`;
 }
 // Two versions of one picture (the original and ChatGPT's): one big hero + a tile to swap.
 // heroPick "art" puts ChatGPT's picture first; otherwise the original is the hero.
@@ -256,9 +314,9 @@ function cardGallery(c, photo) {
 }
 function withSide(main, side) { return `<div class="with-side"><div class="side-main">${main}</div>${side}</div>`; }
 function onJump(f) {
-  view().querySelectorAll(".sidelist button").forEach(b => b.onclick = () => { f(+b.dataset.j); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  view().querySelectorAll(".sidelist button").forEach(b => b.onclick = () => { f(+b.dataset.j); window.scrollTo({ top: 0, behavior: "auto" }); });
   const on = view().querySelector(".sidelist button.on");
-  const box = on && on.parentElement;      // keep the list's title and the current item in view (offsetTop is measured from the page, not the list)
+  const box = on && on.closest(".sidelist");      // keep the list's title and the current item in view (offsetTop is measured from the page, not the list)
   if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 80);
 }
 
