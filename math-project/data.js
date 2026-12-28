@@ -20,12 +20,12 @@ window.TALK = {
        "p": 2
       },
       {
-       "t": "My name is *Dodo* *Phithakpong*.",
+       "t": "My name is *Dodo* (say your first name).",
        "a": "down",
        "p": 0
       }
      ],
-     "th": "สวัสดีครับ คณะกรรมการทุกท่าน ผมชื่อ Dodo Phithakpong",
+     "th": "สวัสดีครับ คณะกรรมการทุกท่าน ผมชื่อ Dodo (พูดชื่อจริง)",
      "cue": "Stand tall and smile at the committee",
      "cueTh": "ยืนตัวตรง ยิ้มให้กรรมการ"
     },
@@ -37,17 +37,17 @@ window.TALK = {
        "p": 1
       },
       {
-       "t": "*Su* Pareena",
+       "t": "*Su* (say the first name)",
        "a": "up",
        "p": 1
       },
       {
-       "t": "and *Tonkhaw* Jiratchaya.",
+       "t": "and *Tonkhaw* (say the first name).",
        "a": "down",
        "p": 0
       }
      ],
-     "th": "นี่คือเพื่อนของผม Su Pareena และ Tonkhaw Jiratchaya",
+     "th": "นี่คือเพื่อนของผม Su (พูดชื่อจริง) และ Tonkhaw (พูดชื่อจริง)",
      "cue": "Open your hand toward each friend",
      "cueTh": "ผายมือไปทางเพื่อนทีละคน"
     },
@@ -115,7 +115,7 @@ window.TALK = {
      "cuePTh": "ชี้ที่ชื่อโครงงานด้านบนของโปสเตอร์"
     }
    ],
-   "sec": 21
+   "sec": 24
   },
   {
    "n": 2,
@@ -264,7 +264,7 @@ window.TALK = {
      "cuePTh": "ชี้ที่กล่องสีฟ้า"
     }
    ],
-   "sec": 14
+   "sec": 13
   },
   {
    "n": 3,
@@ -484,7 +484,7 @@ window.TALK = {
      "cueTh": "มองไปที่ Su แล้วถอยหลัง 1 ก้าว"
     }
    ],
-   "sec": 25
+   "sec": 23
   },
   {
    "n": 4,
@@ -546,12 +546,22 @@ window.TALK = {
         750,
         108
        ]
-      },
+      }
+     ],
+     "alt": [
       {
        "b": [
         833,
         200,
-        424,
+        207,
+        230
+       ]
+      },
+      {
+       "b": [
+        1050,
+        200,
+        207,
         230
        ]
       }
@@ -572,16 +582,6 @@ window.TALK = {
          868,
          130,
          82
-        ]
-       }
-      ],
-      "alt": [
-       {
-        "b": [
-         49,
-         836,
-         585,
-         115
         ]
        }
       ]
@@ -613,8 +613,8 @@ window.TALK = {
       }
      ],
      "th": "เรายังใช้ม้วนเทปเป็นวงกลม D และใช้ฝาหม้อเป็นวงกลม E",
-     "cue": "Point to the tape and the pot lid in the photos",
-     "cueTh": "ชี้ที่ม้วนเทปและฝาหม้อในรูป",
+     "cue": "Point to the tape, then to the pot lid",
+     "cueTh": "ชี้ที่ม้วนเทป แล้วชี้ที่ฝาหม้อ",
      "pt": [
       {
        "b": [
@@ -630,16 +630,6 @@ window.TALK = {
         440,
         207,
         230
-       ]
-      }
-     ],
-     "alt": [
-      {
-       "b": [
-        58,
-        317,
-        750,
-        108
        ]
       }
      ],
@@ -662,7 +652,9 @@ window.TALK = {
         ]
        }
       ]
-     }
+     },
+     "cueP": "Point to the tape photo, then to the pot lid photo",
+     "cuePTh": "ชี้ที่รูปม้วนเทป แล้วชี้ที่รูปฝาหม้อ"
     },
     {
      "c": [
@@ -819,13 +811,13 @@ window.TALK = {
      "cuePTh": "ชี้ที่ 31.4, 62.8 และ 94.2 ในตาราง"
     }
    ],
-   "sec": 31
+   "sec": 30
   },
   {
    "n": 5,
    "who": "su",
-   "en": "Every circle gives 3.14",
-   "th": "วงกลมทุกวงได้ 3.14",
+   "en": "Every circle gives about 3.14",
+   "th": "วงกลมทุกวงได้ประมาณ 3.14",
    "lines": [
     {
      "c": [
@@ -845,20 +837,20 @@ window.TALK = {
        "p": 1
       },
       {
-       "t": "we got *3.14*!",
+       "t": "we got *about* *3.14*!",
        "a": "down",
        "p": 0
       }
      ],
-     "th": "แล้วเราหารแต่ละระยะทางด้วยเส้นผ่านศูนย์กลาง ได้ 3.14 ทุกครั้ง",
+     "th": "แล้วเราหารแต่ละระยะทางด้วยเส้นผ่านศูนย์กลาง ได้ประมาณ 3.14 ทุกครั้ง",
      "cue": "Say 3.14 slowly and clearly",
      "cueTh": "พูด 3.14 ช้าๆ ชัดๆ",
      "pt": [
       {
        "b": [
-        565,
+        511,
         276,
-        105,
+        159,
         330
        ]
       }
@@ -901,12 +893,12 @@ window.TALK = {
        "p": 1
       },
       {
-       "t": "gave *3.14* *too*.",
+       "t": "gave *about* *3.14* *too*.",
        "a": "down",
        "p": 2
       }
      ],
-     "th": "ม้วนเทปและฝาหม้อก็ได้ 3.14 เหมือนกัน",
+     "th": "ม้วนเทปและฝาหม้อก็ได้ประมาณ 3.14 เหมือนกัน",
      "cue": "Point to D and E in the table",
      "cueTh": "ชี้ที่ D และ E ในตาราง",
      "pt": [
@@ -933,7 +925,7 @@ window.TALK = {
      }
     }
    ],
-   "sec": 12
+   "sec": 13
   },
   {
    "n": 6,
@@ -975,7 +967,9 @@ window.TALK = {
         1050,
         292
        ]
-      },
+      }
+     ],
+     "alt": [
       {
        "b": [
         880,
@@ -1135,15 +1129,17 @@ window.TALK = {
      "pt": [
       {
        "b": [
-        680,
+        985,
         310,
         280,
         290
        ]
-      },
+      }
+     ],
+     "alt": [
       {
        "b": [
-        985,
+        680,
         310,
         280,
         290
@@ -1222,7 +1218,7 @@ window.TALK = {
        "p": 0
       }
      ],
-     "th": "ขอบคุณค่ะ Su ต่อไปหนูจะเล่าว่าเราหาพื้นที่ของวงกลมได้อย่างไร",
+     "th": "ขอบคุณค่ะ Su ต่อไปหนูจะแสดงให้ดูว่าเราหาพื้นที่ของวงกลมได้อย่างไร",
      "cue": "Hold up the paper circle",
      "cueTh": "ยกวงกลมกระดาษให้ดู"
     },
@@ -1422,17 +1418,17 @@ window.TALK = {
        "p": 1
       },
       {
-       "t": "it looks *almost*",
+       "t": "it gets *closer*",
        "a": "flat",
        "p": 1
       },
       {
-       "t": "like a *rectangle*.",
+       "t": "to a *rectangle*.",
        "a": "down",
        "p": 0
       }
      ],
-     "th": "รูปใหม่ดูเหมือนสี่เหลี่ยมด้านขนาน ยิ่งตัดชิ้นบางลง ก็ยิ่งดูเกือบเหมือนสี่เหลี่ยมผืนผ้า",
+     "th": "รูปใหม่ดูเหมือนสี่เหลี่ยมด้านขนาน ยิ่งตัดชิ้นบางลง ก็ยิ่งใกล้เคียงสี่เหลี่ยมผืนผ้า",
      "cue": "Trace the shape with your finger",
      "cueTh": "ลากนิ้วรอบรูป",
      "pt": [
@@ -1473,32 +1469,6 @@ window.TALK = {
          47
         ]
        }
-      ],
-      "alt": [
-       {
-        "b": [
-         905,
-         1057,
-         146,
-         46
-        ]
-       },
-       {
-        "b": [
-         905,
-         1209,
-         137,
-         47
-        ]
-       },
-       {
-        "b": [
-         745,
-         1370,
-         425,
-         26
-        ]
-       }
       ]
      },
      "cueP": "Trace the slanted shape, then point to the one with 64 parts",
@@ -1516,17 +1486,17 @@ window.TALK = {
     {
      "c": [
       {
-       "t": "The *height* of the shape",
+       "t": "The *height*",
        "a": "flat",
        "p": 1
       },
       {
-       "t": "is the *radius* (r).",
+       "t": "gets *closer* to the *radius*, *r*.",
        "a": "down",
        "p": 0
       }
      ],
-     "th": "ความสูงของรูปนี้ คือ รัศมี (r)",
+     "th": "ความสูงของรูปนี้จะใกล้เคียงรัศมี r มากขึ้น",
      "cue": "Trace the height",
      "cueTh": "ลากนิ้วตามความสูง",
      "pt": [
@@ -1622,17 +1592,17 @@ window.TALK = {
        "p": 1
       },
       {
-       "t": "is *half* of the *circumference*,",
+       "t": "gets *closer*",
        "a": "up",
        "p": 1
       },
       {
-       "t": "so it is *πr*.",
+       "t": "to *half* of the *circumference*, *πr*.",
        "a": "down",
        "p": 0
       }
      ],
-     "th": "ฐาน คือ ครึ่งหนึ่งของเส้นรอบวง ฐานจึงเท่ากับ πr",
+     "th": "ฐานของรูปนี้จะใกล้เคียงครึ่งหนึ่งของเส้นรอบวง คือ πr มากขึ้น",
      "cue": "Trace the base",
      "cueTh": "ลากนิ้วตามฐาน",
      "pt": [
@@ -2021,8 +1991,8 @@ window.TALK = {
   {
    "q": "Does pi change for a bigger circle?",
    "qTh": "วงกลมใหญ่ขึ้น พายเปลี่ยนไหม",
-   "a": "No. All five circles gave 3.14, even the roll of tape and the pot lid. The circumference and the diameter grow together.",
-   "aTh": "ไม่เปลี่ยน วงกลมทั้ง 5 วงได้ 3.14 รวมทั้งม้วนเทปและฝาหม้อ เส้นรอบวงกับเส้นผ่านศูนย์กลางเพิ่มขึ้นไปด้วยกัน"
+   "a": "No. All five circles gave about 3.14, even the roll of tape and the pot lid. The circumference and the diameter grow together.",
+   "aTh": "ไม่เปลี่ยน วงกลมทั้ง 5 วงได้ประมาณ 3.14 รวมทั้งม้วนเทปและฝาหม้อ เส้นรอบวงกับเส้นผ่านศูนย์กลางเพิ่มขึ้นไปด้วยกัน"
   },
   {
    "q": "Why can a hand measurement differ from 3.14?",
@@ -2034,35 +2004,82 @@ window.TALK = {
    "q": "Is the new shape really a rectangle?",
    "qTh": "รูปใหม่เป็นสี่เหลี่ยมผืนผ้าจริงไหม",
    "a": "Not exactly. With thinner pieces, this shape gets closer and closer to a rectangle. So we can use base × height.",
-   "aTh": "ยังไม่พอดี ยิ่งตัดชิ้นบางลง รูปนี้ก็ยิ่งใกล้เคียงสี่เหลี่ยมผืนผ้า เราจึงใช้ ฐาน × สูง ได้"
+   "aTh": "ไม่ใช่เสียทีเดียว ยิ่งตัดชิ้นบางลง รูปนี้ก็ยิ่งใกล้เคียงสี่เหลี่ยมผืนผ้า เราจึงใช้ ฐาน × สูง ได้"
   },
   {
    "q": "Why is the base half of the circumference?",
    "qTh": "ทำไมฐานเป็นครึ่งหนึ่งของเส้นรอบวง",
-   "a": "Half of the curved edge is on the top, and half is on the bottom. So the base is πr.",
-   "aTh": "ขอบโค้งครึ่งหนึ่งอยู่ด้านบน อีกครึ่งอยู่ด้านล่าง ฐานจึงเท่ากับ πr"
+   "a": "Half of the curved edge is on the top, and half is on the bottom. So the base gets closer to half of the circumference, πr.",
+   "aTh": "ขอบโค้งครึ่งหนึ่งอยู่ด้านบน อีกครึ่งอยู่ด้านล่าง ฐานจึงใกล้เคียงครึ่งหนึ่งของเส้นรอบวง คือ πr"
   },
   {
    "q": "What is the area of a circle with a radius of 7 cm?",
    "qTh": "ถ้ารัศมี 7 ซม. พื้นที่เท่าไร",
-   "a": "The area of the circle is 22 over 7 × 7 × 7 = 154 square centimeters.",
-   "aTh": "พื้นที่ของวงกลม = 22 ส่วน 7 × 7 × 7 = 154 ตารางเซนติเมตร",
+   "a": "We use 22 over 7 for pi. The area of the circle is about 154 square centimeters.",
+   "aTh": "เราใช้ 22 ส่วน 7 แทนพาย พื้นที่ของวงกลมประมาณ 154 ตารางเซนติเมตร",
    "work": [
     "A = πr²",
-    "A = {22/7} × 7 × 7",
-    "A = 154 cm²"
+    "A ≈ {22/7} × 7 × 7",
+    "A ≈ 154 cm²"
    ]
   },
   {
    "q": "How can we use this in real life?",
    "qTh": "ใช้ในชีวิตจริงได้อย่างไร",
-   "a": "For a round flower bed with a radius of 3 meters, we need 18.84 meters of edging and 28.26 square meters of soil.",
-   "aTh": "แปลงดอกไม้วงกลมรัศมี 3 เมตร ต้องใช้ขอบยาว 18.84 เมตร และดิน 28.26 ตารางเมตร",
+   "a": "For a round flower bed with a radius of 3 meters, we need about 18.84 meters of edging. We have about 28.26 square meters of ground to cover.",
+   "aTh": "แปลงดอกไม้วงกลมรัศมี 3 เมตร ต้องใช้ขอบยาวประมาณ 18.84 เมตร และมีพื้นดินที่ต้องปลูกประมาณ 28.26 ตารางเมตร",
    "work": [
-    "C = 2 × 3.14 × 3 = 18.84 m",
-    "A = 3.14 × 3 × 3 = 28.26 m²"
+    "C ≈ 2 × 3.14 × 3 = 18.84 m",
+    "A ≈ 3.14 × 3 × 3 = 28.26 m²"
    ],
    "slide": 12
+  },
+  {
+   "q": "What does the slope of your graph tell us?",
+   "qTh": "ความชันของกราฟบอกอะไร",
+   "a": "The slope is about 3.14. When the diameter grows by 1 centimeter, the circumference grows by about 3.14 centimeters. This number is pi.",
+   "aTh": "ความชันประมาณ 3.14 เมื่อเส้นผ่านศูนย์กลางเพิ่มขึ้น 1 เซนติเมตร เส้นรอบวงจะเพิ่มขึ้นประมาณ 3.14 เซนติเมตร เลขนี้คือ พาย",
+   "x": 1,
+   "slide": 5
+  },
+  {
+   "q": "What did you change, measure and keep the same?",
+   "qTh": "เปลี่ยนอะไร วัดอะไร และอะไรที่เหมือนเดิม",
+   "a": "We changed the size of the circle. We measured how far it rolled. We always rolled it one full turn along a straight line.",
+   "aTh": "เราเปลี่ยนขนาดของวงกลม วัดระยะทางที่กลิ้งได้ และกลิ้ง 1 รอบเต็มตามเส้นตรงทุกครั้ง",
+   "x": 1,
+   "slide": 4
+  },
+  {
+   "q": "What is GSP? Does it prove your answer?",
+   "qTh": "GSP คืออะไร พิสูจน์คำตอบได้ไหม",
+   "a": "GSP is the Geometer's Sketchpad. It is a computer program that draws and measures circles. We used it to check our answers, not to prove them.",
+   "aTh": "GSP คือโปรแกรม Geometer's Sketchpad ใช้วาดและวัดวงกลมในคอมพิวเตอร์ เราใช้ตรวจคำตอบ ไม่ได้ใช้พิสูจน์",
+   "x": 1,
+   "slide": 6
+  },
+  {
+   "q": "Why is the area the same after you cut the circle?",
+   "qTh": "ทำไมตัดวงกลมแล้วพื้นที่เท่าเดิม",
+   "a": "We only moved the pieces. We did not add any paper or take any away.",
+   "aTh": "เราแค่ย้ายชิ้นกระดาษ ไม่ได้เพิ่มหรือเอากระดาษออก",
+   "x": 1,
+   "slide": 8
+  },
+  {
+   "q": "Why do you use meters and square meters?",
+   "qTh": "ทำไมใช้ทั้งเมตรและตารางเมตร",
+   "a": "Edging is a length, so we use meters. The ground is an area, so we use square meters.",
+   "aTh": "ขอบแปลงเป็นความยาว จึงใช้เมตร ส่วนพื้นดินเป็นพื้นที่ จึงใช้ตารางเมตร",
+   "x": 1,
+   "slide": 12
+  },
+  {
+   "q": "How did you share your project?",
+   "qTh": "แบ่งปันโครงงานอย่างไร",
+   "a": "We taught our Primary 6 friends. We showed them how to roll a circle to find pi, and how to cut a circle to find its area.",
+   "aTh": "เราสอนเพื่อน ป.6 ให้ดูวิธีกลิ้งวงกลมเพื่อหาพาย และวิธีตัดวงกลมเพื่อหาพื้นที่",
+   "x": 1
   }
  ],
  "secs": {
