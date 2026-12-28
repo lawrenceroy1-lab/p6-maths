@@ -173,7 +173,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:6px 10px
 .teach main{max-width:1160px;margin:0 auto;padding:18px}
 .rcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.rc{background:#fff;border-radius:18px;padding:14px 18px;border-top:8px solid var(--me)}.rc h2{font-weight:600;font-size:24px;color:var(--navy)}
 .nums{display:flex;gap:26px}.nums b{display:block;font:600 36px/1.1 Mitr,sans-serif;color:var(--navy)}.nums small{display:block}
-.rc ul{margin:10px 0}.rc li{position:relative;display:flex;justify-content:space-between;padding:4px 8px;margin:4px 0;font-size:15px;border-radius:7px;overflow:hidden;background:#F1F5FB}.rc li i{position:absolute;left:0;top:0;bottom:0;background:var(--tint)}.rc li span,.rc li em{position:relative;font-style:normal}
+.rc ul{margin:10px 0}.rc li{position:relative;display:flex;justify-content:space-between;padding:4px 8px;margin:4px 0;font-size:15px;border-radius:7px;overflow:hidden;background:#F1F5FB}.rc li i{position:absolute;left:0;top:0;bottom:0;background:var(--tint)}.rc li span,.rc li em{position:relative;z-index:1;font-style:normal}.dhd small{margin-left:8px;font-size:15px}
 .rc .tms span{display:block}.dhd{font-weight:500;font-size:20px;margin:20px 0 6px;color:var(--navy)}.dt{background:#fff;border-radius:14px;overflow:hidden;max-width:640px}
 .look{margin-top:16px;background:#fff;border-radius:14px;padding:12px 18px}.look small{display:block}.load{padding:30px;text-align:center}
 
