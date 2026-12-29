@@ -317,8 +317,8 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
   // Official named rankings remain teacher-only. The snapshot is computed from the same point engine.
   function januaryNotice() {
     if (thisMonth() > "2027-01-01") return "";
-    return `<div class="fp-card"><h3>🏆 ${W("January challenge: 3 prizes!", "การแข่งขันเดือนมกราคม: 3 รางวัล!", "一月挑战：3份奖品！")}</h3>
-      <p>${W("Unit Tests · Practice · Games. Keep learning and earn points. T. Roy will announce the top scorers.", "สอบท้ายบท · ฝึกทำ · เกม ตั้งใจเรียนและสะสมคะแนน ครูรอยจะประกาศผู้ที่ได้คะแนนสูงสุด", "单元测试 · 练习 · 游戏。继续学习并赚取积分，Roy老师将公布高分获奖者。")}</p></div>`;
+    return `<div class="fp-card"><h3>🏆 ${W("January challenge: 9 prizes, 3 in each class!", "การแข่งขันเดือนมกราคม: 9 รางวัล ห้องละ 3 รางวัล!", "一月挑战：9个奖项，每班3个！")}</h3>
+      <p>${W("Three winners in each of P.6/1, P.6/2 and P.6/3. Only your best January Maths and Arts Unit Test scores count towards prizes. Ties: fewer attempts, then faster time. Practice and Games have separate boards. T. Roy will announce the winners.", "ผู้ชนะ 3 คนในแต่ละห้อง ป.6/1 ป.6/2 และ ป.6/3 นับเฉพาะคะแนนสอบท้ายบทวิชาคณิตศาสตร์และศิลปะที่ดีที่สุดในเดือนมกราคม หากคะแนนเท่ากัน ให้ผู้ที่ใช้จำนวนครั้งน้อยกว่าก่อน แล้วจึงพิจารณาเวลาที่เร็วกว่า คะแนนฝึกทำและเกมแยกกระดาน ครูรอยจะประกาศผู้ชนะ", "六年级1班、2班和3班各有3名获奖者。只有一月份数学和美术单元测试的最佳成绩计入评奖。同分时先比较尝试次数，次数少者优先，再比较用时，用时短者优先。练习和游戏有独立排行榜。Roy老师将公布获奖者。")}</p></div>`;
   }
   const publicRankings = () => `<div class="fp-card" id="fpPublicRankings"><h3>🏅 ${W("School rankings", "อันดับคะแนนของโรงเรียน", "")}</h3><p>${W("Loading anonymous top scores…", "กำลังโหลดคะแนนสูงสุดแบบไม่ระบุชื่อ…", "")}</p></div>`;
   async function loadPublicRankings(box) {
@@ -328,22 +328,27 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
       if (!response.ok) throw new Error("rankings unavailable");
       const data = await response.json();
       if (!box.isConnected) return;
-      if (data.month !== thisMonth()) {
-        box.innerHTML = `<h3>🏅 ${W("School rankings", "อันดับคะแนนของโรงเรียน", "")}</h3><p>${W("A fresh month: everyone starts at 0. The first right answer puts you on the board! The next score update will appear here.", "เดือนใหม่ทุกคนเริ่มที่ 0 คะแนนจะอัปเดตที่นี่", "")}</p>`;
-        return;
-      }
       let period = "month";
       const labels = {tests:"📝 Unit Tests",practice:"✏️ Practice",games:"🎮 Games"};
       function draw() {
-        const boards = period === "last" ? data.lastBoards : period === "all" ? data.allBoards : data.boards;
+        const current = thisMonth(), previous = lastMonth();
+        const boards = period === "last"
+          ? (data.month === previous ? data.boards : data.lastMonth === previous ? data.lastBoards : null)
+          : period === "all" ? data.allBoards : data.month === current ? data.boards : null;
+        const waiting = period !== "all" && boards == null;
+        const periodMonth = period === "last" ? previous : current;
+        const monthLabel = new Date(periodMonth + "T00:00:00Z").toLocaleString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"});
         const choices = [["month","This month"],["last","Last month"],["all","All time"]];
         const stamp = new Date(data.updatedAt);
         box.innerHTML = `<h3>🏅 ${W("School rankings", "อันดับคะแนนของโรงเรียน", "")}</h3>
           <div class="fp-tabs">${choices.map(([k,t])=>`<button data-period="${k}" class="${k===period?"on":""}">${t}</button>`).join("")}</div>
-          <div class="fp-grid">${Object.keys(labels).map(k=>{
+          ${period === "all" ? "" : `<p class="fp-note">${e_(monthLabel)}</p>`}
+          ${waiting ? `<p>${period === "month"
+            ? W("A fresh month: the next score update will appear here.", "เดือนใหม่ คะแนนจะอัปเดตที่นี่", "新的一月，下一次积分更新将在此显示。")
+            : W("Last month's rankings are awaiting an update.", "กำลังรออัปเดตอันดับคะแนนเดือนที่แล้ว", "上个月的排行榜正在等待更新。")}</p>` : `<div class="fp-grid">${Object.keys(labels).map(k=>{
             const points = Array.isArray(boards && boards[k]) ? boards[k].filter(n=>Number.isFinite(n)&&n>0).slice(0,3) : [];
             return `<div class="fp-box"><strong>${labels[k]}</strong>${points.length ? points.map((n,i)=>`<p>${["🥇","🥈","🥉"][i]} #${i+1} · ${fmt(n)} pts</p>`).join("") : "<p>No points yet</p>"}</div>`;
-          }).join("")}</div>
+          }).join("")}</div>`}
           <p class="fp-note">${W("Anonymous school-wide top scores. Official names and individual results are available to teachers only.", "แสดงคะแนนสูงสุดโดยไม่ระบุชื่อ ครูเท่านั้นที่ดูรายชื่อและผลคะแนนรายบุคคลได้", "")}
           ${isNaN(stamp)?"":`<br>Updated: ${e_(stamp.toLocaleString("en-GB",{timeZone:"Asia/Bangkok",dateStyle:"medium",timeStyle:"short"}))} ICT`}</p>`;
         box.querySelectorAll("[data-period]").forEach(b=>b.onclick=()=>{period=b.dataset.period;draw();});

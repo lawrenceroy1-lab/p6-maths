@@ -18,7 +18,7 @@ SHARED_CSS = f'<link rel="stylesheet" href="{G}games.css?v={V}">'
 
 
 def sc(name):
-    return f'<script src="{G}{name}?v={"20261227monthly1" if name=="fair.js" else V}"></script>'
+    return f'<script src="{G}{name}?v={"20261229janprize1" if name=="fair.js" else V}"></script>'
 
 
 def parts(src):
