@@ -519,7 +519,7 @@ function autoStepFigs(q) {
   if (!q.fig) return q.steps.map(() => null);
   if (q.fig.img) return q.steps.map(() => q.fig);
   // slideFigs: a step can bring its own marked-up picture (equal sides highlighted, a reason box)
-  return q.steps.map((st, k) => { const sf = slideOverlay(q.fig, q.slideFigs && q.slideFigs[k]), base = sf || q.fig, fc = q.stepNoFocus && q.stepNoFocus[k] ? null : stepFocus(st, base); return fc ? Object.assign({}, base, { focus: fc }) : base; });
+  return q.steps.map((st, k) => { const sf = slideOverlay(q.fig, q.slideFigs && q.slideFigs[k]), base = sf || q.fig, fc = (q.stepNoFocus && q.stepNoFocus[k]) || (q.stepSuppressAuto && q.stepSuppressAuto[k]) ? null : stepFocus(st, base); return fc ? Object.assign({}, base, { focus: fc }) : base; });
 }
 
 // One new, unscored check after the final Guided Answer. No scoreboard entry.
