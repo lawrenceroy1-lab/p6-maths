@@ -484,7 +484,8 @@ function whyFig(src) {
 // with the part the step talks about in a spotlight (net E, net 3, option c) and its numbers highlighted (10 cm, 70°).
 function stepFocus(stepHtml, spec) {
   if (!spec || spec.img || !spec.items) return null;
-  const en = plain(String(stepHtml).split('<span class="th" lang="th">')[0]);
+  const en = plain(String(stepHtml).split('<span class="th" lang="th">')[0]
+    .replace(/<sup\s*>\s*([23])\s*<\/sup>/gi, (_, n) => n === "2" ? "²" : "³"));
   const panels = new Set(spec.items.filter(it => it.t === "txt" && /^[A-Za-z0-9]$/.test(String(it.s))).map(it => String(it.s)));
   const found = new Set();
   if (panels.size >= 2) {
@@ -494,7 +495,13 @@ function stepFocus(stepHtml, spec) {
     if (nets) (nets[1].replace(/\b(?:and|or)\b/g, " ").match(/[0-9A-Za-z]/g) || []).forEach(t => { if (panels.has(t)) found.add(t); });
     for (const m of en.matchAll(/(?:^|[.!?]\s+)([0-9A-Z])\s+is\b/g)) if (panels.has(m[1])) found.add(m[1]);
   }
-  const marks = spec.items.filter(it => ["txt", "len", "ang"].includes(it.t) && it.s && String(it.s).length > 1 && /\d/.test(it.s) && en.includes(String(it.s))).map(it => String(it.s));
+  // A label must be a complete numeric token (not 60 inside 160, nor 5 cm inside 12.5 cm or 5 cm²).
+  const matchesMark = value => {
+    const label = String(value).trim().replace(/\s+/g, " ");
+    const pattern = label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+");
+    return new RegExp("(?:^|[^\\p{L}\\p{N}.,/])" + pattern + "(?![\\p{L}\\p{N}²³^]|[.,/]\\d)", "u").test(en);
+  };
+  const marks = spec.items.filter(it => ["txt", "len", "ang"].includes(it.t) && it.s && String(it.s).length > 1 && /\d/.test(it.s) && matchesMark(it.s)).map(it => String(it.s));
   if (!found.size && !marks.length) return null;
   const badge = found.size === 1 ? (en.includes("✓") ? "✓" : en.includes("✗") ? "✗" : "") : "";
   return { panels: [...found], marks, badge };
