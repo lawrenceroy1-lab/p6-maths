@@ -131,28 +131,8 @@
    "h": "<p>Shaded = <b>whole shape - white part</b></p><p>Rectangle 12 × 8 = 96 cm²</p><p>White triangle ½ × 12 × 8 = 48 cm²</p><p>Shaded = 96 - 48 = <b>48 cm²</b></p>",
    "th": "ส่วนที่แรเงา = ทั้งหมด - ส่วนสีขาว สี่เหลี่ยมผืนผ้า 12 × 8 = 96 cm² สามเหลี่ยมสีขาว ½ × 12 × 8 = 48 cm² ส่วนที่แรเงา = 96 - 48 = 48 cm²"
   },
-  {
-   "s": 2,
-   "e": "📖",
-   "p": 89,
-   "t": "Perimeter or area?",
-   "tt": "ความยาวรอบรูปหรือพื้นที่",
-   "h": "<p>Around the edge (fence, frame) → <b>perimeter</b>, in cm or m.</p><p>Covering the inside (paint, tiles) → <b>area</b>, in cm² or m².</p>",
-   "th": "รอบขอบ (รั้ว กรอบ) → ความยาวรอบรูป หน่วย cm หรือ m ปิดข้างใน (ทาสี ปูกระเบื้อง) → พื้นที่ หน่วย cm² หรือ m²",
-   "a": "Lily paints a triangle of wood. Perimeter or area?",
-   "at": "ลิลี่ทาสีแผ่นไม้รูปสามเหลี่ยม ความยาวรอบรูปหรือพื้นที่",
-   "n": "Area: paint covers the inside.",
-   "nt": "พื้นที่: สีปิดข้างใน"
-  },
-  {
-   "s": 2,
-   "e": "🔁",
-   "p": 89,
-   "t": "Change units first",
-   "tt": "เปลี่ยนหน่วยก่อน",
-   "h": "<p>1 m = 100 cm.</p><p>Tom's scarf: 1.2 m + 0.8 m + 0.8 m = 2.8 m</p><p>2.8 × 100 = <b>280 cm</b></p>",
-   "th": "1 m = 100 cm ผ้าพันคอของทอม: 1.2 m + 0.8 m + 0.8 m = 2.8 m แล้ว 2.8 × 100 = 280 cm"
-  },
+  {"s":2,"e":"📖","p":89,"t":"Perimeter or area?","tt":"ความยาวรอบรูปหรือพื้นที่","h":"<p>Around the edge (fence, frame) → <b>perimeter</b>, in cm or m.</p><p>Covering the inside (paint, tiles) → <b>area</b>, in cm² or m².</p>","th":"รอบขอบ (รั้ว กรอบ) → ความยาวรอบรูป หน่วย cm หรือ m ปิดข้างใน (ทาสี ปูกระเบื้อง) → พื้นที่ หน่วย cm² หรือ m²","a":"Siti paints a triangle of wood. Perimeter or area?","at":"Siti ทาสีแผ่นไม้รูปสามเหลี่ยม ความยาวรอบรูปหรือพื้นที่","n":"Area: paint covers the inside.","nt":"พื้นที่: สีปิดข้างใน"},
+  {"s":2,"e":"🔁","p":89,"t":"Change units first","tt":"เปลี่ยนหน่วยก่อน","h":"<p>1 m = 100 cm.</p><p>Mom's scarf: 1.2 m + 0.8 m + 0.8 m = 2.8 m</p><p>2.8 × 100 = <b>280 cm</b></p>","th":"1 m = 100 cm ผ้าพันคอของคุณแม่: 1.2 m + 0.8 m + 0.8 m = 2.8 m แล้ว 2.8 × 100 = 280 cm"},
   {
    "s": 2,
    "e": "🎉",
