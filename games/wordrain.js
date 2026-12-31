@@ -83,16 +83,16 @@ const WordRain = (() => {
     const tables = set.pack === "*x", best = st.get("arcadeBest_" + meKey(), {}).wordrain || 0;
     ROOT.innerHTML = `<div class="wr-setup">
       <p class="wr-lead">${T("Words fall from the sky. Hit the right match before it lands. The better you do, the faster they fall!", "คำศัพท์ตกลงมาจากฟ้า เลือกคำที่ตรงกันก่อนถึงพื้น ยิ่งเก่งยิ่งตกเร็ว!")}</p>
-      <h2>1. ${T("Pick your words", "เลือกคำศัพท์")}</h2>
+      <div class="wr-cols"><section><h2>1. ${T("Pick your words", "เลือกคำศัพท์")}</h2>
       <div class="wr-chips packs">${PACKS.map(p => chip(p.id === set.pack, `data-p="${e_(p.id)}"`, `<span aria-hidden="true">${p.icon}</span> <span>${e_(p.en)}<span class="th" lang="${L2}">${e_(p.zh || p.l2)}</span></span>`)).join("")}
-        ${chip(tables, 'data-p="*x"', `<span aria-hidden="true">✖️</span> <span>${T("Times tables", "สูตรคูณ")}</span>`)}</div>
+        ${chip(tables, 'data-p="*x"', `<span aria-hidden="true">✖️</span> <span>${T("Times tables", "สูตรคูณ")}</span>`)}</div></section><section>
       ${tables ? `<h2>2. ${T("Pick your tables", "เลือกแม่สูตรคูณ")}</h2><div class="wr-chips nums">${TABLES.map(n => chip(set.tables.includes(n), `data-n="${n}"`, "×" + n)).join("")}</div>`
         : set.how === "tap" ? `<h2>2. ${T("What falls?", "อะไรตกลงมา")}</h2><div class="wr-chips">${chip(set.dir === "mix", 'data-d="mix"', `🔀 ${T("Mixed", "สลับกัน")}`)}${chip(set.dir === "l2", 'data-d="l2"', T(L2NAME[0], L2NAME[1]))}${chip(set.dir === "en", 'data-d="en"', T("English", "ภาษาอังกฤษ"))}</div>` : ""}
       <h2>${tables || set.how === "tap" ? 3 : 2}. ${T("How do you want to play?", "อยากเล่นแบบไหน")}</h2>
       <div class="wr-chips">${chip(set.how === "tap", 'data-h="tap"', `👆 ${T("Tap the match", "แตะคำที่ตรงกัน")}`)}${chip(set.how === "type", 'data-h="type"', `⌨️ ${T("Type it: more points", "พิมพ์คำตอบ: ได้คะแนนมากกว่า")}`)}</div>
       <div class="wr-go"><button type="button" class="ar-btn go big" id="wrStart">▶ ${T("Start", "เริ่ม")}</button>
         ${best ? `<span class="ar-chip">🏅 ${T("Your best game", "เกมที่ดีที่สุด")} ${fmt(best)}</span>` : ""}
-        <button type="button" class="ar-btn soft" id="wrSnd" aria-label="Sound">${st.get("arcadeSound", true) ? "🔊" : "🔇"}</button></div></div>`;
+        <button type="button" class="ar-btn soft" id="wrSnd" aria-label="Sound">${st.get("arcadeSound", true) ? "🔊" : "🔇"}</button></div></section></div></div>`;
     const keep = () => { st.set(setKey(), set); setup(); };
     ROOT.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { set.pack = b.dataset.p; keep(); });
     ROOT.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { set.dir = b.dataset.d; keep(); });
@@ -123,7 +123,7 @@ const WordRain = (() => {
     </div>`;
     $("wrPause").onclick = () => G && G.paused ? resume() : pause(true);
     if (typing) $("wrForm").onsubmit = ev => { ev.preventDefault(); typed(); };
-    window.scrollTo(0, 0);
+    window.scrollTo(0, 0); fit();
     next();
   }
   function hud() {
@@ -134,7 +134,7 @@ const WordRain = (() => {
     const sky = $("wrSky"); if (!sky) return;
     const vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const form = $("wrForm"), top = sky.getBoundingClientRect().top + window.scrollY;
-    sky.style.height = Math.max(150, Math.min(620, vh - top - (form ? form.offsetHeight + 8 : 0) - 16)) + "px";
+    sky.style.height = Math.max(150, Math.min(620, vh - top - (form ? form.offsetHeight + 8 : 0) - 30)) + "px";
   }
   function path() {                                                           // where the fall starts and ends: the right word touches the ground
     const layer = $("wrLayer"), hit = layer.querySelector('[data-ok="1"]');
@@ -153,6 +153,7 @@ const WordRain = (() => {
   const text = (s, l2) => `<span lang="${l2 ? L2 : "en"}">${e_(s)}</span>`;
   function next() {
     if (!G) return;
+    const nb = $("wrNext"); if (nb) nb.remove();
     if (!G.queue.length) { G.queue = mix(G.all); if (G.queue.length > 1 && G.queue[0] === G.last) G.queue.push(G.queue.shift()); }
     const it = G.cur = G.last = G.queue.shift();
     G.tries = 0; G.state = "fall";
@@ -174,7 +175,7 @@ const WordRain = (() => {
       layer.querySelectorAll(".wr-drop").forEach(b => { b.onpointerdown = ev => { if (ev.button) return; ev.preventDefault(); tap(b); }; b.onclick = () => tap(b); });
       $("wrAsk").innerHTML = `<small>${T("Find", "หาคำนี้")}</small> <b>${l2Falls ? text(it.a) : text(it.b, true)}</b>`;
     }
-    hud(); fit();
+    hud();
     const a = G.anim = layer.animate(path(), { duration: seconds() * 1000, easing: "linear", fill: "forwards" });
     a.onfinish = () => { if (G && G.anim === a && G.state === "fall") miss(); };
     if (G.paused) a.pause();
@@ -230,7 +231,8 @@ const WordRain = (() => {
     if (++G.down >= 2) { G.down = 0; G.level = Math.max(1, G.level - 1); }
     G.queue.splice(Math.min(3, G.queue.length), 0, it);                       // it comes back soon
     $("wrLayer").querySelectorAll(".wr-drop").forEach(x => x.classList.add(x.dataset.ok === "1" ? "show" : "dim"));
-    $("wrAsk").innerHTML = `💡 ${pair(it)} <button type="button" class="ar-btn go" id="wrNext">${T("Next ▶", "ข้อต่อไป")}</button>`;
+    $("wrAsk").innerHTML = `💡 ${pair(it)}`;
+    $("wrSky").insertAdjacentHTML("beforeend", `<button type="button" class="ar-btn go wr-next" id="wrNext">${T("Next ▶", "ข้อต่อไป")}</button>`);
     $("wrNext").onclick = go;
     hud();
     G.timer = setTimeout(go, 3500);
