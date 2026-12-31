@@ -1,0 +1,56 @@
+/* Word Rain (31 Dec 2026): the falling-word game, same page on all 7 sites. Uses the Arcade's buttons and chips from games.css. */
+.wr-lead { margin: 0 0 6px; font-weight: 700; color: #334155; }
+.wr-setup h2 { margin: 12px 0 6px; font-size: 1.05em; color: #1d2b5a; }
+.wr-setup h2 .th { display: inline; margin-left: 6px; font-size: .85em; }
+.wr-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.wr-chips.packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.wr-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 14px; border-radius: 14px; border: 2px solid #d6dae3; background: #fff; color: #1d2b5a; font: inherit; font-weight: 800; text-align: left; cursor: pointer; line-height: 1.2; }
+.wr-chip .th { display: block; font-size: .82em; margin: 1px 0 0; }
+.wr-chip.on { background: #1d3270; border-color: #1d3270; color: #fff; }
+.wr-chip.on .th { color: #cfe3ff; }
+.nums .wr-chip { min-width: 52px; justify-content: center; }
+.wr-go { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.wr-hud, #wrHud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wr-hud .ar-btn { padding: 6px 12px; min-height: 44px; }
+.wr-ask { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 10px; min-height: 58px; margin: 8px 0; padding: 4px 14px; border-radius: 16px; background: #fff; border: 2px solid #f2c45a; color: #0f172a; font-weight: 800; text-align: center; }
+.wr-ask b { font-size: 1.45em; line-height: 1.2; }
+.wr-ask small { color: #475569; }
+.wr-ask .ar-btn { min-height: 44px; padding: 6px 14px; }
+.wr-sky { position: relative; height: 360px; border-radius: 20px; overflow: hidden; background: linear-gradient(#0b1026, #1e2a5a 65%, #35468c); touch-action: manipulation; }
+.wr-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(#f2c45a, #b67d12); }
+.wr-layer { position: absolute; left: 0; right: 0; top: 0; padding: 0 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 12px; align-items: start; will-change: transform; }
+.wr-layer.one { display: block; }
+.wr-drop { position: relative; box-sizing: border-box; width: 100%; min-height: 72px; display: flex; align-items: center; justify-content: center; padding: 10px 12px; border: 0; border-radius: 18px; color: #fff; font: inherit; font-weight: 800; font-size: 1.15em; line-height: 1.3; text-align: center; overflow-wrap: anywhere; cursor: pointer; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35); }
+.wr-layer.one .wr-drop { width: 60%; font-size: 1.5em; cursor: default; }
+.wr-drop i { position: absolute; left: 6px; top: 6px; font-style: normal; font-size: .62em; width: 20px; height: 20px; line-height: 20px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
+.wr-drop.c0 { background: #0b7a6c; } .wr-drop.c1 { background: #5b3fd6; } .wr-drop.c2 { background: #a8500a; } .wr-drop.c3 { background: #b3275c; }
+.wr-drop.bad { background: #475569; text-decoration: line-through; }
+.wr-drop.dim { opacity: .3; }
+.wr-drop.hit, .wr-drop.show { background: #15803d; box-shadow: 0 0 0 4px #bbf7d0; }
+.wr-type { display: flex; gap: 8px; margin-top: 8px; }
+.wr-type .ar-in { flex: 1 1 auto; width: 100%; padding: 8px 14px; }
+.wr-note { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #f2c45a; color: #3b2a05; border-radius: 999px; padding: 8px 18px; font-weight: 900; white-space: nowrap; }
+.wr-note .th { display: inline; margin-left: 6px; color: inherit; }
+.wr-over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; background: rgba(6, 13, 34, .8); overflow: auto; }
+.wr-over[hidden] { display: none; }
+.wr-card { background: #fff; color: #0f172a; border-radius: 18px; padding: 12px 18px; max-width: 640px; max-height: 100%; overflow: auto; }
+.wr-card h2 { margin: 0 0 4px; font-size: 1.15em; }
+.wr-card p { margin: 4px 0; font-weight: 700; }
+.wr-card ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 14px; }
+/* while playing, only the game shows, so it fits one screen */
+body.wr-on .backbar, body.wr-on .ar-head, body.wr-on .footer, body.wr-on .gp-top, body.wr-on .topbar { display: none !important; }
+body.wr-on main.ar-page { margin: 8px auto !important; padding: 10px 12px 8px !important; }
+@media (max-width: 640px) {
+  .wr-chips.packs { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .wr-chips.packs .wr-chip { padding: 5px 8px; gap: 6px; font-size: .88em; }
+  .wr-chip { padding: 6px 10px; }
+  .wr-setup h2 { margin: 10px 0 4px; }
+  .wr-lead { font-size: .92em; }
+  .wr-hud .ar-btn > span { display: none; }
+  .wr-hud .ar-chip { padding: 5px 9px; font-size: .9em; }
+  .wr-hud .ar-chip .th { display: none; }
+  .wr-hud, #wrHud { flex-wrap: nowrap; gap: 5px; }
+  .wr-layer { grid-template-columns: 1fr 1fr; gap: 14px 10px; padding: 0 8px; }
+  .wr-drop { min-height: 60px; font-size: 1em; padding: 8px 10px 8px 24px; }
+  .wr-layer.one .wr-drop { padding: 8px 10px; }
+}
