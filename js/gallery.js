@@ -24,6 +24,7 @@ const Gallery = (() => {
     const c = g.querySelector(".pg-count"); if (c) c.textContent = `${k + 1} of ${n}`;
     const t = tiles[k]; if (t && t.scrollIntoView) t.scrollIntoView({ block: "nearest", inline: "nearest" });
     g.dataset.k = k;
+    if (typeof UnitPictures !== "undefined") UnitPictures.queueReveal();
   }
   document.addEventListener("click", (e) => {
     const t = e.target.closest && e.target.closest(".pg-tile"); if (!t) return;

@@ -44,7 +44,7 @@ const UnitPictures = (() => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "picture-retry";
-    button.textContent = "Retry picture / ลองโหลดภาพอีกครั้ง";
+    button.textContent = "Picture did not load. Tap to try again. / โหลดภาพไม่สำเร็จ แตะเพื่อลองอีกครั้ง";
     button.onclick = () => { button.remove(); img.dataset.pictureManual = "1"; retry(img); };
     f.append(button);
   }
@@ -58,5 +58,39 @@ const UnitPictures = (() => {
   document.addEventListener("error", e => {
     if (e.target instanceof HTMLImageElement && e.target.dataset.unitPicture) failed(e.target);
   }, true);
-  return { markup, promote };
+  // A short laptop or phone may leave the picture below the title and menu.
+  // Keep the active picture fully in the pupil's viewport without requiring
+  // a manual scroll; do not move the page if the picture is already visible.
+  function revealOverview() {
+    const root = document.querySelector("#view");
+    if (!root || root.querySelector(".step.new.slide")) return;
+    const card = root.querySelector(".learn-card, .q-body");
+    if (!card) return;
+    const picture = [...card.querySelectorAll('.pg-stage, img[data-unit-picture="primary"], svg.diagram')].find(x => {
+      const r = x.getBoundingClientRect();
+      return r.width > 40 && r.height > 35 && !x.closest(".pg-tile,.pg-slide[hidden],.answer-box,.fold-box,.step-fig");
+    });
+    if (!picture) return;
+    const r = picture.getBoundingClientRect();
+    const bar = document.querySelector(".topbar");
+    const book = document.querySelector(".bookbar");
+    const top = (bar?.offsetHeight || 0) + (book?.offsetHeight || 0) + 12;
+    const bottom = innerHeight - 12;
+    // The picture box already has real dimensions, including before image decode.
+    let dy = r.bottom > bottom ? r.bottom - bottom : r.top < top ? r.top - top : 0;
+    if (dy > 0 && r.top - dy < top) dy = r.top - top;
+    if (Math.abs(dy) > 2) window.scrollBy({ top: dy, behavior: "auto" });
+  }
+  let queued = 0, lastManual = 0;
+  ["wheel", "touchmove", "pointerdown", "keydown"].forEach(event =>
+    document.addEventListener(event, () => { lastManual = performance.now(); }, {capture:true, passive:true}));
+  function queueReveal() {
+    const id = ++queued, t = performance.now();
+    // Run after the immediate layout and after the quick font/icon settling pass.
+    // Do not move the page after the pupil has interacted with it.
+    const run = () => { if (id === queued && lastManual <= t) revealOverview(); };
+    requestAnimationFrame(run);
+    setTimeout(run, 180);
+  }
+  return { markup, promote, revealOverview, queueReveal };
 })();

@@ -22,6 +22,12 @@
   #view .pg-stage { padding:8px; }
   #view .step.new.slide:has(+ .step-fig) { font-size:clamp(17px,4.6vw,20px); line-height:1.45; padding:10px; }
 }
+@media(max-height:800px) and (min-width:600px) {
+  #view .step.new.slide:has(+ .step-fig) { font-size:clamp(18px,1.5vw,21px); line-height:1.38; padding:12px; }
+}
+@media(max-height:760px) and (max-width:599px) {
+  #view .step.new.slide:has(+ .step-fig) { line-height:1.36; padding:8px; }
+}
 @media print {
   #view figure.photo > img[data-unit-picture] { max-height:none; }
   #view .picture-context, #view .picture-context > div { display:block; }

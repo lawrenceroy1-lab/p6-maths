@@ -195,6 +195,7 @@ function go(keepMenu = false) {
   if (go.done && !(keepMenu && window.matchMedia("(max-width: 899px)").matches)) { const v = document.getElementById("bookBar") || view(); window.scrollTo({ top: Math.max(0, v.getBoundingClientRect().top + window.scrollY - (document.querySelector(".topbar")?.offsetHeight || 58) - 10), behavior: "auto" }); }
   go.done = true;
   renderBookBar();
+  if (!mode && (act === "learn" || act === "guided")) UnitPictures.queueReveal();
 }
 
 // ---------- Book path (25 Dec 2026, Lawrence: "go one by one, the way the book goes") ----------
@@ -340,7 +341,7 @@ function cardGallery(c, photo) {
 }
 function withSide(main, side) { return `<div class="with-side"><div class="side-main">${main}</div>${side}</div>`; }
 function onJump(f) {
-  view().querySelectorAll(".sidelist button").forEach(b => b.onclick = () => { f(+b.dataset.j); window.scrollTo({ top: 0, behavior: "auto" }); });
+  view().querySelectorAll(".sidelist button").forEach(b => b.onclick = () => { f(+b.dataset.j); window.scrollTo({ top: 0, behavior: "auto" }); if (!mode && (act === "learn" || act === "guided")) UnitPictures.queueReveal(); });
   const on = view().querySelector(".sidelist button.on");
   const box = on && on.closest(".sidelist");      // keep the list's title and the current item in view (offsetTop is measured from the page, not the list)
   if (box && box.scrollHeight > box.clientHeight) box.scrollTop = Math.max(0, on.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 80);
@@ -461,14 +462,18 @@ function stepIndex(n, shown) {
 }
 function keepStepPictureVisible() {
   const step = view().querySelector(".step.new.slide"), picture = view().querySelector(".step-fig");
-  if (!step || !picture || !picture.children.length) return;
+  if (!step || !picture || !picture.children.length) { UnitPictures.revealOverview(); return; }
   const bar = document.querySelector(".topbar"), book = document.querySelector(".bookbar");
-  const top = Math.max(bar?.getBoundingClientRect().bottom || 0, book?.getBoundingClientRect().bottom || 0);
+  const top = Math.max(bar?.getBoundingClientRect().bottom || 0, book?.getBoundingClientRect().bottom || 0) + 10;
   const a = step.getBoundingClientRect(), r = picture.getBoundingClientRect();
-  // A step button may have been below the fold. Bring the description and its new
-  // drawing back into sight together, without requiring the pupil to scroll around.
-  if (a.top < top || r.top >= innerHeight - 90 || r.bottom > innerHeight) {
-    window.scrollTo({ top: Math.max(0, window.scrollY + a.top - top - 10), behavior:"auto" });
+  // Keep the numbered step in its original place above the picture. Prefer to show
+  // both in the viewport. On a very short screen, reveal the whole diagram, while
+  // the long original step remains directly above it and can be read by scrolling up.
+  if (a.top < top || r.top >= innerHeight - 90 || r.bottom > innerHeight - 10) {
+    const bottomShift = r.bottom - innerHeight + 10;
+    const wholeStepShift = a.top - top;
+    const targetShift = Math.max(wholeStepShift, bottomShift);
+    window.scrollTo({ top: Math.max(0, window.scrollY + targetShift), behavior:"auto" });
   }
 }
 function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEach(b => b.onclick = () => { go(+b.dataset.k); keepStepPictureVisible(); }); }
