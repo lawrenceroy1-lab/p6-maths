@@ -1,7 +1,13 @@
 {
-  "month": "2026-12-01",
-  "updatedAt": "2026-12-31T12:27:18.949Z",
+  "month": "2027-01-01",
+  "updatedAt": "2026-12-31T17:03:16.750Z",
   "boards": {
+    "tests": [],
+    "practice": [],
+    "games": []
+  },
+  "lastMonth": "2026-12-01",
+  "lastBoards": {
     "tests": [
       1330,
       790,
@@ -15,12 +21,6 @@
     "games": [
       1359
     ]
-  },
-  "lastMonth": "2026-11-01",
-  "lastBoards": {
-    "tests": [],
-    "practice": [],
-    "games": []
   },
   "allBoards": {
     "tests": [
