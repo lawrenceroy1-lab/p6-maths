@@ -315,10 +315,80 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
 
   // Public school contest: only anonymous top scores, never names, class rosters or individual records.
   // Official named rankings remain teacher-only. The snapshot is computed from the same point engine.
+  // This one-off contest is intentionally separate from monthly improvement points.
+  // Only a verified teacher response may supply the private roster and rows.
+  function januaryPrizes(rows, roster) {
+    const classes = ["6/1", "6/2", "6/3"], byClass = Object.fromEntries(classes.map(c => [c, []]));
+    const norm = v => String(v || "").normalize("NFKC").trim().toLowerCase().replace(/\s+/g, " ");
+    const classOf = v => norm(v).replace(/^(?:p\.?|ป\.?)\s*/, "");
+    const pupils = new Map(), aliases = new Map();
+    for (const [cls, names] of Object.entries(roster || {})) {
+      const c = classOf(cls); if (!classes.includes(c) || !Array.isArray(names)) continue;
+      for (const record of names) {
+        const name = String(typeof record === "string" ? record : record && record.name || "").trim();
+        if (!name) continue;
+        const id = c + "|" + norm(name);
+        if (!pupils.has(id)) pupils.set(id, { name, cls: c, tries: 0, best: new Map() });
+        for (const alias of [name, ...(record && Array.isArray(record.aka) ? record.aka : [])]) {
+          const k = c + "|" + norm(alias);
+          if (aliases.has(k) && aliases.get(k) !== id) aliases.set(k, null); else if (!aliases.has(k)) aliases.set(k,id);
+        }
+      }
+    }
+    const seen = new Set();
+    for (const r of Array.isArray(rows) ? rows : []) {
+      const day = dayOf(parts(r.datetime));
+      if (day < "2027-01-01" || day >= "2027-02-01" || !isAcademic(r) || !isTest(r)) continue;
+      const subject = subjectOf(r), c = classOf(r.cls);
+      if (subject !== "Maths" && subject !== "Arts") continue;
+      // Reject malformed records and ambiguous aliases rather than awarding points to another pupil.
+      const id = aliases.get(c + "|" + norm(r.name)), P = pupils.get(id);
+      const unit = String(r.unit == null ? "" : r.unit).trim();
+      const score = Number(r.score), total = Number(r.total);
+      if (!P || !unit || !Number.isFinite(score) || !Number.isFinite(total) || score < 0 || score > total) continue;
+      const item = subject + "|" + (/^\d+$/.test(unit) ? String(Number(unit)) : norm(unit));
+      const duplicate = JSON.stringify([id, r.datetime, item, score, total, r.time]);
+      if (seen.has(duplicate)) continue; seen.add(duplicate);
+      P.tries++;
+      const pts = academicPoints(r), duration = Number(r.time) > 0 && Number.isFinite(Number(r.time)) ? Number(r.time) : Infinity;
+      const previous = P.best.get(item);
+      if (!previous || pts > previous.pts || (pts === previous.pts && duration < previous.duration)) P.best.set(item, {pts,duration});
+    }
+    const compare = (a,b) => b.points-a.points || a.tries-b.tries || (a.duration===b.duration ? 0 : a.duration-b.duration);
+    for (const P of pupils.values()) {
+      let points=0, duration=0;
+      for (const item of P.best.values()) { points+=item.pts; duration+=item.duration; }
+      if (points>0) byClass[P.cls].push({name:P.name,points,tries:P.tries,duration});
+    }
+    for (const c of classes) {
+      const scores=byClass[c].sort((a,b)=>compare(a,b)||a.name.localeCompare(b.name));
+      let rank=0;
+      byClass[c]=scores.map((p,i)=>{if(!i||compare(p,scores[i-1]))rank=i+1;return {...p,rank};}).filter(p=>p.rank<=3);
+    }
+    return byClass;
+  }
+  const janBilingual = (en,th) => `${en}<span class="fp-2" lang="th">${th}</span>`;
+  function januaryStatus() {
+    const day=today();
+    if(day<"2027-01-01") return janBilingual("Starts 1 January 2027", "เริ่มวันที่ 1 มกราคม 2570");
+    if(day>"2027-01-31") return janBilingual("January challenge completed. T. Roy will announce the verified winners.", "การแข่งขันเดือนมกราคมสิ้นสุดแล้ว ครูรอยจะประกาศรายชื่อผู้ชนะที่ตรวจสอบแล้ว");
+    const days=32-Number(day.slice(-2));
+    return janBilingual(`${days} day${days===1?"":"s"} left (including today)`, `เหลือ ${days} วัน (รวมวันนี้)`);
+  }
+  function januaryDetails() {
+    return `<p><strong>${januaryStatus()}</strong></p><div class="fp-grid"><div class="fp-box"><strong>${janBilingual("🥇 1st: Special gift", "อันดับ 1: ของขวัญพิเศษ")}</strong></div><div class="fp-box"><strong>${janBilingual("🥈 2nd: A squishy", "อันดับ 2: สกุชชี่")}</strong></div><div class="fp-box"><strong>${janBilingual("🥉 3rd: A squishy", "อันดับ 3: สกุชชี่")}</strong></div></div><p>${janBilingual("Prizes come from Maths and Arts Unit Tests. Three winners in each of P.6/1, P.6/2 and P.6/3. Only your best January score per unit counts. Ties: fewer attempts, then faster time. Practice and Games stay separate.", "รางวัลคิดจากคะแนนสอบท้ายบทวิชาคณิตศาสตร์และศิลปะ ห้อง ป.6/1 ป.6/2 และ ป.6/3 มีผู้ชนะห้องละ 3 คน นับเฉพาะคะแนนที่ดีที่สุดของแต่ละบทในเดือนมกราคม ถ้าคะแนนเท่ากันให้ดูจำนวนครั้งที่สอบน้อยกว่า แล้วจึงดูเวลาที่เร็วกว่า คะแนนฝึกทำและเกมแยกกัน")}</p><p class="fp-note">${janBilingual("Official class winners are verified by T. Roy. The public standings show anonymous school-wide scores only.", "ครูรอยตรวจสอบผู้ชนะของแต่ละห้อง ส่วนอันดับคะแนนสาธารณะแสดงคะแนนรวมของโรงเรียนแบบไม่ระบุชื่อเท่านั้น")}</p>`;
+  }
   function januaryNotice() {
-    if (thisMonth() > "2027-01-01") return "";
-    return `<div class="fp-card"><h3>🏆 ${W("January challenge: 9 prizes, 3 in each class!", "การแข่งขันเดือนมกราคม: 9 รางวัล ห้องละ 3 รางวัล!", "一月挑战：9个奖项，每班3个！")}</h3>
-      <p>${W("Three winners in each of P.6/1, P.6/2 and P.6/3. Only your best January Maths and Arts Unit Test scores count towards prizes. Ties: fewer attempts, then faster time. Practice and Games have separate boards. T. Roy will announce the winners.", "ผู้ชนะ 3 คนในแต่ละห้อง ป.6/1 ป.6/2 และ ป.6/3 นับเฉพาะคะแนนสอบท้ายบทวิชาคณิตศาสตร์และศิลปะที่ดีที่สุดในเดือนมกราคม หากคะแนนเท่ากัน ให้ผู้ที่ใช้จำนวนครั้งน้อยกว่าก่อน แล้วจึงพิจารณาเวลาที่เร็วกว่า คะแนนฝึกทำและเกมแยกกระดาน ครูรอยจะประกาศผู้ชนะ", "六年级1班、2班和3班各有3名获奖者。只有一月份数学和美术单元测试的最佳成绩计入评奖。同分时先比较尝试次数，次数少者优先，再比较用时，用时短者优先。练习和游戏有独立排行榜。Roy老师将公布获奖者。")}</p></div>`;
+    return `<div class="fp-card"><h3>🏆 ${janBilingual("January challenge: 9 prizes, 3 in each class!", "การแข่งขันเดือนมกราคม: 9 รางวัล ห้องละ 3 รางวัล!")}</h3>${januaryDetails()}</div>`;
+  }
+  function januaryTeacher(r) {
+    if (!r.students || !Object.keys(r.students).length) return `<div class="fp-card"><h3>January class winners</h3><p>Roster unavailable. Reconnect to the verified teacher score service; no names will be inferred.</p></div>`;
+    const winners=januaryPrizes(r.rows,r.students);
+    return `<div class="fp-card" id="fpJanuaryOfficial"><h3>🔐 ${janBilingual("January 2027 official prize standings (teachers only)", "อันดับรางวัลเดือนมกราคม 2570 (เฉพาะครู)")}</h3><div class="fp-grid">${Object.entries(winners).map(([c,ps])=>`<div class="fp-box"><strong>P. ${c}</strong>${ps.length?ps.map(p=>`<p>${["🥇","🥈","🥉"][p.rank-1]} ${e_(p.name)} · ${fmt(p.points)} pts</p>`).join(""):`<p>${janBilingual("Everyone starts at 0. You could be first!", "ทุกคนเริ่มที่ 0 คุณอาจเป็นคนแรก!")}</p>`}${ps.some((p,i)=>i&&p.rank===ps[i-1].rank)?`<p class="fp-note">${janBilingual("Exact tie: teacher review required before awarding prizes.", "เสมอกันทุกเกณฑ์ ครูต้องตรวจสอบก่อนมอบรางวัล")}</p>`:""}</div>`).join("")}</div></div>`;
+  }
+  function mountJanuaryHome() {
+    const el=document.getElementById("januaryPrizeHome"); if(!el) return;
+    css(); el.innerHTML=januaryNotice()+`<a class="r-pill" href="/p6-maths/leaderboard.html">${janBilingual("View anonymous school standings", "ดูอันดับคะแนนของโรงเรียนแบบไม่ระบุชื่อ")}</a>`;
   }
   const publicRankings = () => `<div class="fp-card" id="fpPublicRankings"><h3>🏅 ${W("School rankings", "อันดับคะแนนของโรงเรียน", "")}</h3><p>${W("Loading anonymous top scores…", "กำลังโหลดคะแนนสูงสุดแบบไม่ระบุชื่อ…", "")}</p></div>`;
   async function loadPublicRankings(box) {
@@ -381,7 +451,7 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
         }
       };
       const showBoard = r => {
-        view.innerHTML = januaryNotice() + '<div id="fpTeacherBoard"></div>';
+        view.innerHTML = januaryNotice() + januaryTeacher(r) + '<div id="fpTeacherBoard"></div>';
         board(view.querySelector("#fpTeacherBoard"), r.rows || [], {
           subject: o.subject || "all",
           board: new URLSearchParams(location.search).get("board") || "tests"
@@ -428,7 +498,7 @@ details.fp-how{margin:10px 0}details.fp-how summary{cursor:pointer;font-weight:8
     loadPublicRankings(view.querySelector("#fpPublicRankings"));
   }
 
-  return { page, RULES, parts, dayOf, today, monthOf, thisMonth, lastMonth, isGame, isAcademic, subjectOf, academicPoints, itemOf,
+  return { page, januaryPrizes, mountJanuaryHome, RULES, parts, dayOf, today, monthOf, thisMonth, lastMonth, isGame, isAcademic, subjectOf, academicPoints, itemOf,
     academic, isTest, games, countDay, gameAward, myGames, myHistory, keep, histKey, mastery, masteryRow, explain, myCard, board, me, setMe, setLang };
 })();
 if (typeof module !== "undefined") module.exports = FairPoints;

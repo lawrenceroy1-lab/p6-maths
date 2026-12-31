@@ -74,11 +74,11 @@ html[data-page="home"] .r-card, html[data-page="home"] .r-pill { animation:none 
     <p class="sub">Learn, practise and play at your own pace.<span class="th" lang="th">เรียนรู้ ฝึกฝน และเล่นเกมตามจังหวะของตัวเอง</span></p>
     <div class="r-ctas"><a class="r-pill" href="#all-units">Start learning<span class="th" lang="th">เริ่มเรียน</span></a></div>
   </section>
-  <section class="r-dark staff-only">
-    <div class="trophy" aria-hidden="true">🏅</div>
-    <h2>Who is on top?<span class="th" lang="th">ใครได้คะแนนสูงสุด</span></h2>
-    <p>Best Unit Test scores for every class.</p>
-    <div class="r-ctas"><a class="r-pill" href="leaderboard.html">Leaderboard<span class="th" lang="th">อันดับคะแนน</span></a></div>
+  <section id="januaryPrizeHome" aria-label="January prize challenge" style="margin:24px 0">
+    <h2>🏆 January challenge · การแข่งขันเดือนมกราคม</h2>
+    <p>Prizes come from Maths and Arts Unit Tests. 1st: Special gift. 2nd and 3rd: a squishy.</p>
+    <p lang="th">รางวัลคิดจากคะแนนสอบท้ายบทวิชาคณิตศาสตร์และศิลปะ อันดับ 1: ของขวัญพิเศษ อันดับ 2 และ 3: สกุชชี่</p>
+    <a class="r-pill" href="/p6-maths/leaderboard.html">View anonymous school standings · ดูอันดับคะแนน</a>
   </section>
 </main>
 <p class="r-foot">Made by T. Roy for classes 6/1, 6/2 and 6/3 · For educational purposes only · <span class="th" lang="th">สำหรับการศึกษาเท่านั้น</span></p>
@@ -107,5 +107,7 @@ html[data-page="home"] .r-card, html[data-page="home"] .r-pill { animation:none 
   askName(false);
 </script>
 <script src="js/icons.js?v=3"></script>
+<script src="/p6-maths/games/fair.js?v=20261231janprize2"></script>
+<script>if(typeof FairPoints!=="undefined"&&FairPoints.mountJanuaryHome)FairPoints.mountJanuaryHome();</script>
 </body>
 </html>
