@@ -9,7 +9,7 @@ import re
 import sys
 from pathlib import Path
 
-V = "20261231rain3"
+V = "20261231rain4"
 G = "/p6-maths/games/"
 TUTORING = {"daisy", "lyra", "issie"}
 
