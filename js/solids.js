@@ -273,7 +273,7 @@
   }
   function layerLine() {
     const h = s.size[2];
-    $("sdLayer").innerHTML = layer ? U(`Layer <b>${layer}</b> of ${h}`, `ชั้นที่ <b>${layer}</b> จาก ${h}`) : U("Empty: press Add a layer", "ว่าง: กดเพิ่มหนึ่งชั้น");
+    $("sdLayer").innerHTML = U(`Layer <b>${layer}</b> of ${h}`, `ชั้นที่ <b>${layer}</b> จาก ${h}`);
     $("sdLess").disabled = layer <= 0; $("sdMore").disabled = layer >= h;
   }
   function turn(dy, dp) {
@@ -308,7 +308,7 @@
     s = SOLIDS.find(x => x.id === id) || SOLIDS.find(x => x.id === "c432");
     at = 0; open = -1; tries = 0; finished = false; found = []; tween++; cam = { ...BOOK };
     if (s.build) s.size = [4, 3, 2];
-    prepare(); renderList(); renderText();
+    prepare(); if (!s.build) showStep(0); renderList(); renderText();
     if (user && typeof trackUse === "function") trackUse("3D shapes");
   }
   function prepare() {
@@ -318,13 +318,13 @@
     layerLine();
     cv.setAttribute("aria-label", `${s.name[0]}, page ${s.page}. A solid you can turn. Use the arrow keys or the turn buttons.`);
   }
-  function showStep(i) { open = i; const st = s.steps[i]; setGrid(paintGrid(s, st.paint || [["all", O]])); layer = s.size[2]; layerLine(); $("sdLayer").innerHTML = U(`Picture for step ${i + 1}`, `ภาพของขั้นที่ ${i + 1}`); }
+  function showStep(i) { open = i; const st = s.steps[i]; setGrid(paintGrid(s, st.paint || [["all", O]])); layer = 0; layerLine(); $("sdLayer").innerHTML = U(`Picture for step <b>${i + 1}</b>`, `ภาพขั้นที่ <b>${i + 1}</b>`); }
   function renderText() {
     $("sdQ").innerHTML = `<span class="sd-page">📖 p.${s.page}</span> ${T(s.q)}`;
     $("sdKey").innerHTML = s.edge ? U("1 small cube: every edge is 0.5 m", "ลูกบาศก์เล็ก 1 ลูก: ทุกด้านยาว 0.5 m") : s.u ? U(`1 small cube = 1 ${s.u}³`, `ลูกบาศก์เล็ก 1 ลูก = 1 ${s.u}³`) : U("1 small cube = 1 cubic unit", "ลูกบาศก์เล็ก 1 ลูก = 1 ลูกบาศก์หน่วย");
     $("sdLayers").hidden = !!s.build;
     s.build ? renderBuild() : renderSteps();
-    if (!s.build && open < 0) layerLine();
+    if (!s.build && open >= 0 && !layer) showStep(open);
   }
   function renderSteps(focus) {
     const n = s.steps.length;
@@ -343,7 +343,7 @@
     if (at < n) {
       const st = s.steps[at], inp = $("sdIn");
       if (focus) inp.focus({ preventScroll: false });
-      inp.onfocus = () => { if (open !== at) showStep(at); };
+      inp.onfocus = () => { if (open !== at || layer) showStep(at); };
       $("sdForm").onsubmit = e => {
         e.preventDefault(); const v = inp.value.trim(), m = $("sdMsg");
         if (!v) { m.className = ""; m.innerHTML = U("Type your answer first.", "พิมพ์คำตอบก่อน"); return; }

@@ -238,9 +238,19 @@ function conceptExplorer(sec) {
     : {title:"Interactive water tank",th:"ถังน้ำแบบโต้ตอบ",kind:"tank"};
   return null;
 }
+// 3D shapes page (solids.html): the book's own solids to turn and fill with cubes. A card or question about one of them opens that solid.
+const SOLID_PAGE = { "Let's Recall 1 (a)":"r1a", "Let's Recall 1 (b)":"r1b", "Let's Recall 1 (c)":"r1c", "Let's Recall 2":"r2", "Let's Recall 3":"r3", "Exercise 4 (a)":"e4a", "Exercise 4 (b)":"e4b", "Exercise 4 (c)":"e4c",
+  "Volume":"r1a", "Volume of a cube and a cuboid":"r2", "Build the same volume":"b24", "Cube edges and volumes":"r2", "Staircase volume":"stair", "Pair and share: C-shaped solid":"cshape", "Pair and share: T-shaped solid":"tshape" };
+function solidsHref(sec) {
+  const c = act === "learn" ? (sec.learn || [])[cardIdx] : act === "guided" ? (sec.questions || [])[cardIdx] : null;
+  const id = c && (SOLID_PAGE[c.label] || SOLID_PAGE[c.title] || SOLID_PAGE[plain(bpEn(c.label || c.title))]);
+  return `solids.html?s=${id || "c432"}${c ? `&b=${act}.${cardIdx + 1}` : ""}`;
+}
 function explorerLink(sec) {
-  const v=conceptExplorer(sec); if (!v || mode || act === "explore") return "";
-  return `<div class="btnrow no-print"><a class="bigbtn green" href="#s=${secIdx}&a=explore" data-concept-explorer>${U(v.title,v.th)}</a></div>`;
+  const v=conceptExplorer(sec); if (!v || mode) return "";
+  const cubes = sec.id === "12-1" ? `<a class="bigbtn green" href="${solidsHref(sec)}">🧊 ${U("Fill the shape with cubes","เติมรูปทรงด้วยลูกบาศก์")}</a>` : "";
+  if (act === "explore") return cubes ? `<div class="btnrow no-print">${cubes}</div>` : "";
+  return `<div class="btnrow no-print">${cubes}<a class="bigbtn ${cubes ? "grey" : "green"}" href="#s=${secIdx}&a=explore" data-concept-explorer>${U(v.title,v.th)}</a></div>`;
 }
 function topicPath(sec, sIndex, openGroups) {
   const L = sec.learn || [], Q = sec.questions || [];
@@ -257,6 +267,7 @@ function topicPath(sec, sIndex, openGroups) {
   return `<div class="bpath topic-path">
     ${L.length ? bookGroup("learn", U("Learn", "เรียนรู้"), range(L), learn, groupIsOpen("learn", "learn"), sIndex) : ""}
     ${conceptExplorer(sec) ? `<button class="bp-item${on("explore",0)}" data-s="${sIndex}" data-bp="explore" data-c="0"><span class="bp-n">3D</span><span class="bp-t">${U(conceptExplorer(sec).title,conceptExplorer(sec).th)}</span><span class="bp-p">${U("Explore","สำรวจ")}</span></button>` : ""}
+    ${sec.id === "12-1" ? `<a class="bp-item" style="text-decoration:none" href="solids.html"><span class="bp-n">🧊</span><span class="bp-t">${U("Fill the shape with cubes","เติมรูปทรงด้วยลูกบาศก์")}</span><span class="bp-p">p.182 to 194</span></a>` : ""}
     ${Q.length ? bookGroup("ex", U("Exercises / Guided answers", "แบบฝึกหัดทีละขั้น"), range(Q), ex, groupIsOpen("ex", "guided"), sIndex) : ""}
   </div>`;
 }
