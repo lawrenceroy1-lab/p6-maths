@@ -1,0 +1,101 @@
+/* solids.html only: 3D shapes to turn and fill with cubes (31 Dec 2026). Laptop: picture, steps, index on the right. Phone: index strip, picture, steps. */
+.sd-wrap { max-width: 1360px; margin: 0 auto; padding: 8px 16px 20px; }
+.sd-top { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin: 4px 0 8px; }
+.sd-top h1 { margin: 0; color: #fff; font-size: 1.35rem; line-height: 1.25; }
+.sd-top h1 .th { display: inline; color: #9fe6d6; font-size: .68em; margin-left: 10px; }
+.sd-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.sd-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.12); color: #fff; font: 700 .86rem/1.2 var(--font); text-decoration: none; cursor: pointer; }
+.sd-btn:hover { background: rgba(255,255,255,.22); }
+.sd-btn .th { display: inline; color: #cfe0ff; font-size: .88em; margin: 0; }
+.sd-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(330px, 1fr) 208px; grid-template-areas: "stage steps list"; gap: 0 20px; background: #fff; color: var(--ink); border-radius: 22px; padding: 14px 16px; }
+.sd-stage { grid-area: stage; min-width: 0; }
+.sd-q { margin: 0 0 6px; font-weight: 600; line-height: 1.45; }
+.sd-page { display: inline-block; background: var(--acc-bg); color: var(--acc-ink); border-radius: 999px; padding: 1px 10px; font-size: .82em; font-weight: 700; }
+#sdCanvas { display: block; width: 100%; height: clamp(230px, calc(100vh - 400px), 470px); background: #f7faff; border-radius: 16px; touch-action: pan-y; cursor: grab; }
+#sdCanvas:active { cursor: grabbing; }
+#sdCanvas:focus-visible, .sd-wrap :is(button, a, input):focus-visible { outline: 3px solid #1a5fc8; outline-offset: 2px; }
+.sd-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.sd-bar[hidden] { display: none; }
+.sd-bar button { min-height: 42px; padding: 3px 13px; border-radius: 12px; border: 1.5px solid #c9d6ea; background: #fff; color: var(--title); font: 700 .88rem/1.2 var(--font); cursor: pointer; }
+.sd-bar button:hover:not(:disabled) { background: var(--acc-bg); }
+.sd-bar button.main { background: var(--teach); border-color: var(--teach); color: #fff; }
+.sd-bar button.main:hover:not(:disabled) { background: #164fa8; }
+.sd-bar button:disabled { opacity: .4; cursor: default; }
+.sd-bar button .th { display: inline; margin-left: 4px; font-size: .86em; }
+.sd-bar.turn button { min-height: 38px; font-size: .82rem; padding: 2px 11px; }
+#sdLayer { min-width: 150px; text-align: center; font-size: .92rem; }
+.sd-note { margin: 7px 0 0; text-align: center; color: #55617a; font-size: .84rem; }
+.sd-note .th, #sdLayer .th { display: inline; margin-left: 4px; }
+.sd-note > span + span { margin-left: 10px; }
+
+.sd-steps { grid-area: steps; min-width: 0; border-left: 1px solid var(--line); padding-left: 20px; }
+.sd-ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.sd-n { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--teach); color: #fff; font-weight: 800; font-size: .9rem; }
+.sd-step.ok button { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; border: 1.5px solid transparent; border-radius: 14px; background: var(--answer-bg); color: var(--ink); padding: 8px 10px; font: 500 .96rem/1.5 var(--font); cursor: pointer; }
+.sd-step.ok .sd-n { background: var(--answer); }
+.sd-step.ok.on button { border-color: #ee9a24; background: #fff7ea; }
+.sd-step.ok .th { font-size: .86em; margin-top: 2px; }
+.sd-step.later { opacity: .45; padding-left: 11px; }
+.sd-step.later .sd-n { background: #98a2b3; }
+.sd-ask { display: flex; gap: 10px; background: var(--question-bg); border-radius: 14px; padding: 10px; }
+.sd-ask .sd-n { background: var(--question); }
+.sd-ask > div { flex: 1; min-width: 0; }
+.sd-ask label { display: block; font-weight: 700; line-height: 1.45; }
+.sd-ask form { display: flex; gap: 8px; margin: 8px 0 4px; }
+.sd-ask input { flex: 1; min-width: 0; min-height: 44px; border: 2px solid #c9d6ea; border-radius: 12px; padding: 4px 12px; font: 700 1.1rem var(--font); background: #fff; color: var(--ink); }
+.sd-ask .bigbtn { min-height: 44px; padding: 4px 18px; font-size: .95rem; }
+.sd-steps .bigbtn .th { display: inline; color: inherit; margin-left: 5px; }
+#sdMsg:empty { display: none; }
+#sdMsg { font-weight: 600; line-height: 1.45; margin: 4px 0; }
+#sdMsg.no, #sdMsg .no { color: #a53a08; }
+#sdMsg .yes { color: var(--answer); }
+.sd-ask .linkish { border: 0; background: none; padding: 8px 0; color: #14509f; font: 700 .9rem var(--font); text-decoration: underline; cursor: pointer; }
+.sd-ask .linkish .th { display: inline; margin-left: 5px; color: inherit; }
+.sd-answer { margin-top: 10px; border: 2px solid var(--answer); border-radius: 14px; padding: 9px 14px; background: #fff; font-size: 1.08rem; font-weight: 700; line-height: 1.5; }
+.sd-answer > b { color: var(--answer); font-size: .86rem; }
+.sd-answer > b .th { display: inline; margin-left: 5px; }
+.sd-rule { margin: 8px 2px 0; color: var(--title); font-weight: 700; font-size: .92rem; line-height: 1.45; }
+.sd-end { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.sd-end .bigbtn { min-height: 42px; padding: 4px 16px; font-size: .9rem; }
+.sd-end .bigbtn.grey { background: #5b667c; color: #fff; }
+.sd-sizes { display: grid; gap: 6px; }
+.sd-size { display: grid; grid-template-columns: 1fr 44px 62px 44px; align-items: center; gap: 8px; font-weight: 700; }
+.sd-size .th { display: inline; margin-left: 6px; }
+.sd-size button { height: 42px; border-radius: 12px; border: 1.5px solid #c9d6ea; background: #fff; color: var(--title); font: 800 1.3rem var(--font); cursor: pointer; }
+.sd-size button:disabled { opacity: .35; }
+.sd-size b { text-align: center; }
+.sd-work { margin: 10px 0 4px; line-height: 1.6; font-size: 1.05rem; }
+.sd-work .th { display: inline; margin-left: 5px; }
+.sd-steps p { margin-bottom: 6px; }
+.sd-found { display: flex; gap: 8px; flex-wrap: wrap; }
+.sd-found span { min-width: 88px; text-align: center; border: 1.5px dashed #aab6cc; border-radius: 12px; padding: 5px 10px; color: #667085; font-weight: 700; }
+.sd-found .got { border: 1.5px solid var(--answer); background: var(--answer-bg); color: var(--answer); }
+
+.sd-list { grid-area: list; display: flex; flex-direction: column; gap: 3px; border-left: 1px solid var(--line); padding-left: 14px; }
+.sd-pick { display: flex; justify-content: space-between; align-items: center; gap: 6px; border-radius: 10px; padding: 5px 9px; min-height: 36px; color: var(--ink); text-decoration: none; font-size: .84rem; line-height: 1.25; }
+.sd-pick b { font-weight: 700; } .sd-pick .th { font-size: .84em; margin: 0; line-height: 1.3; }
+.sd-pick small { color: #55617a; white-space: nowrap; }
+.sd-pick:hover { background: var(--acc-bg); }
+.sd-pick.on { background: var(--teach); color: #fff; } .sd-pick.on :is(.th, small) { color: #e3edff; }
+.sd-wrap > .footer { text-align: center; color: #93a3c8; margin: 14px 0 0; font-size: .82rem; }
+
+@media (max-width: 1080px) {
+  .sd-card { grid-template-columns: minmax(0, 1.1fr) minmax(300px, 1fr); grid-template-areas: "list list" "stage steps"; gap: 10px 16px; }
+  .sd-list { flex-direction: row; overflow-x: auto; border: 0; padding: 0 0 6px; gap: 6px; }
+  .sd-pick { flex: none; border: 1.5px solid #d5deec; border-radius: 999px; padding: 3px 13px; min-height: 40px; }
+  .sd-pick .th { display: none; }
+}
+@media (max-width: 700px) {
+  .sd-wrap { padding: 4px 8px 16px; }
+  .sd-top h1 { font-size: 1.08rem; } .sd-top h1 .th { display: block; margin: 0; }
+  .sd-btn { min-height: 38px; padding: 3px 11px; font-size: .78rem; } .sd-btn .th { display: none; }
+  .sd-card { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 18px; }
+  .sd-list { order: 0; } .sd-stage { order: 1; } .sd-steps { order: 2; border: 0; padding: 0; }
+  .sd-q { font-size: .93rem; }
+  #sdCanvas { height: clamp(200px, 33vh, 300px); }
+  .sd-bar { gap: 6px; margin-top: 6px; }
+  .sd-bar button { padding: 2px 10px; font-size: .84rem; } .sd-bar .th { display: none; }
+  .sd-bar.turn button { padding: 2px 8px; font-size: .78rem; flex: 1 1 auto; }
+  #sdLayer { min-width: 0; flex: 1; font-size: .85rem; }
+}
+@media print { .sd-nav, .sd-list, .sd-bar, .sd-end { display: none; } }
