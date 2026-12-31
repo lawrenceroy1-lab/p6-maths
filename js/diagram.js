@@ -275,7 +275,7 @@ const Diagram = (() => {
             + `<line x1="${f(h[0])}" y1="${f(h[1])}" x2="${f(p[0])}" y2="${f(p[1])}" stroke="#ef6c00" stroke-width="2"/>`
             + `<line x1="${f(h[0])}" y1="${f(h[1])}" x2="${f(top[0])}" y2="${f(top[1])}" stroke="#37474f" stroke-width="6"/>`
             + `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="6" fill="#37474f"/><circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.5" fill="#e65100"/></g>`
-            + text(top[0], top[1] - 8, "compass", { size: 12, color: "#546e7a", bold: true, anchor: "middle" }));
+            + text(top[0] + (it.labelDx || 0), top[1] - 8, "compass", { size: 12, color: "#546e7a", bold: true, anchor: "middle" }));
           extra.push(h, [top[0], top[1] - 22], p);
           break;
         }
