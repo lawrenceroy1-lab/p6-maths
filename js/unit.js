@@ -463,6 +463,9 @@ function stepIndex(n, shown) {
 function keepStepPictureVisible() {
   const step = view().querySelector(".step.new.slide"), picture = view().querySelector(".step-fig");
   if (!step || !picture || !picture.children.length) { UnitPictures.revealOverview(); return; }
+  const route = new URLSearchParams(location.hash.slice(1)), unit = Number(new URLSearchParams(location.search).get("u"));
+  const k = Number(view().querySelector(".stepidx button.on")?.dataset.k), section = Number(route.get("s")), card = Number(route.get("c"));
+  const targeted = route.get("a") === "guided" && ((unit === 10 && section === 2 && card === 3 && [2,3].includes(k)) || (unit === 11 && section === 0 && [10,11].includes(card) && [2,3,4].includes(k)));
   const bar = document.querySelector(".topbar"), book = document.querySelector(".bookbar");
   const top = Math.max(bar?.getBoundingClientRect().bottom || 0, book?.getBoundingClientRect().bottom || 0) + 10;
   const a = step.getBoundingClientRect(), r = picture.getBoundingClientRect();
@@ -473,7 +476,25 @@ function keepStepPictureVisible() {
     const bottomShift = r.bottom - innerHeight + 10;
     const wholeStepShift = a.top - top;
     const targetShift = Math.max(wholeStepShift, bottomShift);
-    window.scrollTo({ top: Math.max(0, window.scrollY + targetShift), behavior:"auto" });
+    window.scrollTo({ top: Math.max(0, window.scrollY + targetShift), behavior:targeted ? "instant" : "auto" });
+  }
+  // Only these long bilingual worked steps need one bounded late alignment after
+  // fonts and the stacked-fraction layout settle. Never steal the reader's scroll.
+  if (targeted) {
+    let readerMoved = false;
+    const signal = () => { readerMoved = true; };
+    const events = ["wheel","touchstart","pointerdown","keydown"];
+    events.forEach(name => window.addEventListener(name, signal, {passive:true,once:true}));
+    Promise.race([document.fonts?.ready || Promise.resolve(),new Promise(resolve=>setTimeout(resolve,100))]).then(() => {
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        events.forEach(name=>window.removeEventListener(name,signal));
+        if (readerMoved || !picture.isConnected || view().querySelector(".step-fig") !== picture) return;
+        const rr = picture.getBoundingClientRect(), bb = Math.max(bar?.getBoundingClientRect().bottom || 0, book?.getBoundingClientRect().bottom || 0)+10;
+        if (rr.bottom > innerHeight-10 && rr.height < innerHeight-bb-10) {
+          window.scrollTo({top:Math.max(0,window.scrollY+rr.bottom-innerHeight+10),behavior:"instant"});
+        }
+      }));
+    });
   }
 }
 function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEach(b => b.onclick = () => { go(+b.dataset.k); keepStepPictureVisible(); }); }
