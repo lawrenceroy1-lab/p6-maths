@@ -1,0 +1,29 @@
+/* Only unit lessons. Main teaching pictures must be immediately discoverable. */
+#view img[data-unit-picture] { max-width:100%; object-fit:contain; }
+#view figure.photo:not(:is(.pg-slide *, .pg-tile *)) > img[data-unit-picture] {
+  display:block; width:min(100%, 520px); height:auto; max-height:340px;
+  margin-inline:auto; border-radius:10px;
+}
+#view .geometry-lesson-art:has(.geometry-full) img[data-unit-picture] { max-height:340px; }
+#view img[data-picture-state="loading"] { background:#f4f7fb; }
+#view img[data-picture-state="failed"] { background:#f4f7fb; outline:1px solid #adbdcf; }
+#view .picture-retry { display:block; position:relative; padding:9px 14px; min-height:40px;
+  margin:6px auto 0; border:1px solid #64748b; border-radius:8px; background:#fff;
+  color:#1f3e66; font-weight:700; cursor:pointer; }
+#view .pg-slide .picture-retry { flex:none; font-size:.78rem; }
+#view .pg-slide figure:has(.picture-retry) > img { max-height:calc(100% - 66px) !important; }
+#view .pg-slide figure:has(.picture-retry):has(figcaption) > img { max-height:calc(100% - 88px) !important; }
+#view .picture-context { margin:8px 0; padding:6px 10px; border:1px solid #a8bbd0; border-radius:8px; }
+#view .picture-context > summary { cursor:pointer; font-weight:750; color:#1f3e66; min-height:32px; }
+@media(max-width:599px) {
+  #view figure.photo:not(:is(.pg-slide *, .pg-tile *)) > img[data-unit-picture] { max-height:270px; }
+  #view .geometry-lesson-art:has(.geometry-full) img[data-unit-picture] { max-height:270px; }
+  #view .pg-wrap { --pg-h:230px; }
+  #view .pg-stage { padding:8px; }
+  #view .step.new.slide:has(+ .step-fig) { font-size:clamp(17px,4.6vw,20px); line-height:1.45; padding:10px; }
+}
+@media print {
+  #view figure.photo > img[data-unit-picture] { max-height:none; }
+  #view .picture-context, #view .picture-context > div { display:block; }
+  #view .picture-retry { display:none; }
+}

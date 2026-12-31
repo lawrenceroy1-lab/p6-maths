@@ -3,21 +3,23 @@
 // list = array of HTML strings, the first one is the hero.
 // Tap a tile (or swipe the big picture on a phone) to change the hero.
 const Gallery = (() => {
-  const html = (list) => {
+  const html = (list, pictures = null) => {
     list = (list || []).filter(Boolean);
     if (list.length < 2) return list[0] || "";
     const n = list.length;
+    const picture = (h, active) => pictures ? pictures.markup(h, active) : h;
     return `<div class="pg" data-pg><div class="pg-wrap">` +
-      `<div class="pg-stage">${list.map((h, k) => `<div class="pg-slide"${k ? " hidden" : ""}>${h}</div>`).join("")}` +
+      `<div class="pg-stage">${list.map((h, k) => `<div class="pg-slide"${k ? " hidden" : ""}>${picture(h, k === 0)}</div>`).join("")}` +
       `<span class="pg-count" aria-live="polite">1 of ${n}</span></div>` +
       `<div class="pg-strip" role="group" aria-label="More pictures">${list.map((h, k) =>
-        `<button type="button" class="pg-tile${k ? "" : " on"}" data-k="${k}" aria-pressed="${k ? "false" : "true"}" aria-label="Show picture ${k + 1} of ${n}">${h}</button>`).join("")}</div>` +
+        `<button type="button" class="pg-tile${k ? "" : " on"}" data-k="${k}" aria-pressed="${k ? "false" : "true"}" aria-label="Show picture ${k + 1} of ${n}">${picture(h, false)}</button>`).join("")}</div>` +
       `</div></div>`;
   };
   function show(g, k) {
     const slides = g.querySelectorAll(".pg-slide"), tiles = g.querySelectorAll(".pg-tile");
     const n = slides.length; k = (k + n) % n;
     slides.forEach((s, j) => { s.hidden = j !== k; });
+    if (typeof UnitPictures !== "undefined") UnitPictures.promote(slides[k]);
     tiles.forEach((t, j) => { t.classList.toggle("on", j === k); t.setAttribute("aria-pressed", j === k ? "true" : "false"); });
     const c = g.querySelector(".pg-count"); if (c) c.textContent = `${k + 1} of ${n}`;
     const t = tiles[k]; if (t && t.scrollIntoView) t.scrollIntoView({ block: "nearest", inline: "nearest" });

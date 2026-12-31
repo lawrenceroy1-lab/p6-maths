@@ -19,7 +19,7 @@ const ACTS = [
   { id: "battle",  e: "🏆", name: "Class Battle", th: "แข่งขันในห้อง" }
 ];
 
-const fig = (spec, cls) => spec ? Diagram.render(spec).replace('class="diagram"', `class="diagram ${cls || ""}"`) : "";
+const fig = (spec, cls) => spec ? UnitPictures.markup(Diagram.render(spec).replace('class="diagram"', `class="diagram ${cls || ""}"`)) : "";
 const view = () => document.getElementById("view");
 
 // ---------- Load ----------
@@ -329,14 +329,14 @@ function sideList(title, names, cur, marks) {
 // heroPick "art" puts ChatGPT's picture first; otherwise the original is the hero.
 function picks(orig, art, heroPick) {
   const list = [fig(orig), fig(art)];
-  return typeof Gallery === "undefined" ? list.join("") : Gallery.html(heroPick === "art" ? list.reverse() : list);
+  return typeof Gallery === "undefined" ? list.join("") : Gallery.html(heroPick === "art" ? list.reverse() : list, UnitPictures);
 }
 // The unit's real photo joins the first card's gallery as the big picture; the card's own pictures become tiles.
 function cardGallery(c, photo) {
   const own = c.origFig && c.fig ? [fig(c.origFig), fig(c.fig)] : c.lessonArt && c.fig ? [fig(c.fig), fig(c.lessonArt)] : [fig(c.lessonArt || c.fig)];
   if (c.heroPick === "art") own.reverse();
   const list = [photo, ...own].filter(Boolean);
-  return typeof Gallery === "undefined" ? list.join("") : Gallery.html(list);
+  return typeof Gallery === "undefined" ? list.join("") : Gallery.html(list, UnitPictures);
 }
 function withSide(main, side) { return `<div class="with-side"><div class="side-main">${main}</div>${side}</div>`; }
 function onJump(f) {
@@ -395,11 +395,10 @@ function Learn(sec) {
         <span class="tag ${c.tag === "Example" ? "ex" : ""}">${c.tag === "Example" ? "✏️ Example" : "💡 " + esc(c.tag || "Idea")}</span>
         ${c.page ? `<span class="badge" style="float:right;color:var(--teach)">📖 p.${c.page}</span>` : ""}
         <h3>${sticker(c, i)}${c.title}</h3>
-        ${lsFigs ? `<div>${c.html}</div>` : ""}
         ${!ls ? (c.stepFigureInPlace ? fig(overviewFig) : unitPhoto && i === 0 ? cardGallery(c, fig(unitPhoto)) : c.origFig && c.fig ? picks(c.origFig, c.fig, c.heroPick) : c.lessonArt && c.fig ? picks(c.fig, c.lessonArt, c.heroPick) : c.lessonArt ? `<div class="geometry-lesson-art">${fig(c.lessonArt)}${/^img\/unit(?:10|11|12)\/[a-z0-9/_-]+\.svg$/i.test(c.lessonArt.img || "") ? `<a class="geometry-full no-print" href="${esc(c.lessonArt.img)}" target="_blank" rel="noopener">${U("Open full-size diagram (new tab)", "เปิดภาพขนาดเต็ม (แท็บใหม่)")}</a>` : ""}</div>` : fig(c.fig)) : ""}
-        ${!lsFigs ? `<div>${c.html}</div>` : ""}
+        ${!lsFigs || !ls ? `<div>${c.html}</div>` : ""}
         ${example ? '<div data-worked></div>' : ""}
-        ${lsFigs ? `${stepView(c.steps, lsFigs, ls)}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
+        ${lsFigs ? `${stepView(c.steps, lsFigs, ls)}${ls ? `<details class="picture-context" open><summary>${U("Lesson context", "เนื้อหาบทเรียน")}</summary><div>${c.html}</div></details>` : ""}<div class="btnrow">${ls > 0 ? `<button class="bigbtn grey" id="lsb">${U("⬅ Step back", "ย้อนขั้น")}</button>` : ""}${ls < c.steps.length ? `<button class="bigbtn" id="lsn">${ls === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>` : ""}</div>` : ""}
       </div>
       ${i === cards.length - 1 ? `<div data-learn-tip>${funBox(sec)}</div>` : ""}
       <div class="btnrow">
@@ -410,8 +409,8 @@ function Learn(sec) {
     if (example) Worked.mount(view().querySelector("[data-worked]"), example);
     onJump(k => { i = k; ls = 0; draw(); });
     const b1 = document.getElementById("lsn"), b2 = document.getElementById("lsb");
-    if (b1) b1.onclick = () => { ls++; draw(); };
-    if (b2) b2.onclick = () => { ls--; draw(); };
+    if (b1) b1.onclick = () => { ls++; draw(); keepStepPictureVisible(); };
+    if (b2) b2.onclick = () => { ls--; draw(); keepStepPictureVisible(); };
     wireStepIndex(k => { ls = k; draw(); });
     document.getElementById("lp").onclick = () => jumpBook(-1);
     document.getElementById("ln").onclick = () => jumpBook(1);
@@ -460,7 +459,19 @@ function toolOf(s) { const t = TOOLS.find(([w]) => s.toLowerCase().includes(`<b>
 function stepIndex(n, shown) {
   return `<div class="stepidx no-print"><span>${U("Go to step:", "ไปที่ขั้น:")}</span>${Array.from({ length: n }, (_, j) => `<button class="${j + 1 === shown ? "on" : ""}" data-k="${j + 1}">${j + 1}</button>`).join("")}</div>`;
 }
-function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEach(b => b.onclick = () => go(+b.dataset.k)); }
+function keepStepPictureVisible() {
+  const step = view().querySelector(".step.new.slide"), picture = view().querySelector(".step-fig");
+  if (!step || !picture || !picture.children.length) return;
+  const bar = document.querySelector(".topbar"), book = document.querySelector(".bookbar");
+  const top = Math.max(bar?.getBoundingClientRect().bottom || 0, book?.getBoundingClientRect().bottom || 0);
+  const a = step.getBoundingClientRect(), r = picture.getBoundingClientRect();
+  // A step button may have been below the fold. Bring the description and its new
+  // drawing back into sight together, without requiring the pupil to scroll around.
+  if (a.top < top || r.top >= innerHeight - 90 || r.bottom > innerHeight) {
+    window.scrollTo({ top: Math.max(0, window.scrollY + a.top - top - 10), behavior:"auto" });
+  }
+}
+function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEach(b => b.onclick = () => { go(+b.dataset.k); keepStepPictureVisible(); }); }
 function stepView(steps, figs, shown, hideFigure = false) {
   if (!shown) return stepIndex(steps.length, 0);
   const k = shown - 1;
@@ -687,15 +698,22 @@ function Guided(sec) {
     if (!hint) btns += `<button class="bigbtn yellow" id="gh">${U("💡 Hint", "คำใบ้")}</button>`;
     if (stepped && shown > 0) btns += `<button class="bigbtn grey" id="gb">${U("⬅ Step back", "ย้อนขั้น")}</button>`;
     if (!done) btns += `<button class="bigbtn" id="gs">${shown === 0 ? U("Show Step 1", "ดูขั้นที่ 1") : U("Next step ➡", "ขั้นต่อไป")}</button>`;
+    const questionText = `<div class="q-text">${q.q}</div>`;
+    const overview = shown ? "" : q.origFig && q.fig ? picks(q.origFig, q.fig, q.heroPick) : q.contextArt && q.fig ? picks(q.fig, q.contextArt, q.heroPick) : fig(q.fig || q.origFig || q.contextArt);
+    // Keep short questions and all step descriptions above diagrams. When a long
+    // repeated prompt would hide the active figure, keep that full text available just below.
+    const longPrompt = plain(q.q).length > (window.matchMedia("(max-width: 599px)").matches ? 90 : 220) && !!(shown ? figs[shown - 1] : overview);
     view().innerHTML = `<div class="panel">${header(sec, U("🧭 Guided Answers", "เฉลยทีละขั้น"),
         `<button class="bigbtn dark no-print" id="gprint">🖨️ Print / Save as PDF</button>`)}
       ${withSide(`<div class="q-card">
         <div class="q-head"><span>${q.label}</span><span class="badge">📖 p.${q.page}</span></div>
         <div class="q-body">
-          <div class="q-text">${q.q}</div>
-          ${shown ? "" : q.origFig && q.fig ? picks(q.origFig, q.fig, q.heroPick) : q.contextArt && q.fig ? picks(q.fig, q.contextArt, q.heroPick) : fig(q.fig || q.origFig || q.contextArt)}
+          ${!longPrompt ? questionText : ""}
+          ${overview}
+          ${longPrompt && !shown ? questionText : ""}
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}
+          ${longPrompt && shown ? `<details class="picture-context" open><summary>${U("Read the full question", "อ่านโจทย์ทั้งหมด")}</summary>${questionText}</details>` : ""}
           ${foldKey ? [].concat(foldKey).map((k, j) => `<div class="fold-box no-print" id="gfold${j}"></div>`).join("") : ""}
           ${guidedModelHTML(companion)}
           ${ans && cur ? `<div class="answer-box"><div>${U("Answer for this one:", "คำตอบของรูปนี้")} <span class="final">${cur.answer}</span></div><div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${cur.why}</div></div>`
@@ -725,8 +743,8 @@ function Guided(sec) {
     const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
     on("gh", () => { hint = true; draw(); });
     const hideEach = () => { if (q.stepAnswers) ans = false; };   // a new figure: think first, then show its answer
-    on("gs", () => { shown++; hideEach(); draw(); });
-    on("gb", () => { shown--; hideEach(); draw(); });
+    on("gs", () => { shown++; hideEach(); draw(); keepStepPictureVisible(); });
+    on("gb", () => { shown--; hideEach(); draw(); keepStepPictureVisible(); });
     wireStepIndex(k => { shown = k; hideEach(); draw(); });
     on("ga", () => { ans = !ans; draw(); });
     on("gp", () => { i--; reset(); });
