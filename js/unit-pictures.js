@@ -61,10 +61,10 @@ const UnitPictures = (() => {
   // A short laptop or phone may leave the picture below the title and menu.
   // Keep the active picture fully in the pupil's viewport without requiring
   // a manual scroll; do not move the page if the picture is already visible.
-  function revealOverview() {
+  function revealOverview(keepQuestion = false) {
     const root = document.querySelector("#view");
     if (!root || root.querySelector(".step.new.slide")) return;
-    const card = root.querySelector(".learn-card, .q-body");
+    const card = root.querySelector(".learn-card, .q-body, .quiz-q");
     if (!card) return;
     const picture = [...card.querySelectorAll('.pg-stage, img[data-unit-picture="primary"], svg.diagram')].find(x => {
       const r = x.getBoundingClientRect();
@@ -76,19 +76,24 @@ const UnitPictures = (() => {
     const book = document.querySelector(".bookbar");
     const top = (bar?.offsetHeight || 0) + (book?.offsetHeight || 0) + 12;
     const bottom = innerHeight - 12;
+    // In a quiz/test, keep the prompt above its figure when both fit.
+    // Long teaching cards retain picture-first alignment.
+    const question = keepQuestion ? (card.querySelector(".q-text") || card) : null;
+    const questionTop = question?.getBoundingClientRect().top ?? r.top;
+    const anchorTop = r.bottom - questionTop <= bottom - top ? Math.min(r.top, questionTop) : r.top;
     // The picture box already has real dimensions, including before image decode.
-    let dy = r.bottom > bottom ? r.bottom - bottom : r.top < top ? r.top - top : 0;
-    if (dy > 0 && r.top - dy < top) dy = r.top - top;
+    let dy = r.bottom > bottom ? r.bottom - bottom : anchorTop < top ? anchorTop - top : 0;
+    if (dy > 0 && anchorTop - dy < top) dy = anchorTop - top;
     if (Math.abs(dy) > 2) window.scrollBy({ top: dy, behavior: "auto" });
   }
   let queued = 0, lastManual = 0;
   ["wheel", "touchmove", "pointerdown", "keydown"].forEach(event =>
     document.addEventListener(event, () => { lastManual = performance.now(); }, {capture:true, passive:true}));
-  function queueReveal() {
+  function queueReveal(keepQuestion = false) {
     const id = ++queued, t = performance.now();
     // Run after the immediate layout and after the quick font/icon settling pass.
     // Do not move the page after the pupil has interacted with it.
-    const run = () => { if (id === queued && lastManual <= t) revealOverview(); };
+    const run = () => { if (id === queued && lastManual <= t) revealOverview(keepQuestion); };
     requestAnimationFrame(run);
     setTimeout(run, 180);
   }

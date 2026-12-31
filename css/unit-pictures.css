@@ -26,6 +26,8 @@
   #view .step.new.slide:has(+ .step-fig) { font-size:clamp(18px,1.5vw,21px); line-height:1.38; padding:12px; }
 }
 @media(max-height:760px) and (max-width:599px) {
+  /* Keep long bilingual illustrated prompts readable with the complete diagram. */
+  #view .quiz-q.illustrated-quiz { font-size:clamp(18px,5.5vw,22px); line-height:1.42; padding:12px; }
   #view .step.new.slide:has(+ .step-fig) { line-height:1.36; padding:8px; }
 }
 @media print {

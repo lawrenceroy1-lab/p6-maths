@@ -100,6 +100,7 @@ async function Practice() {
   const stepIds = [].concat(...book.map(b => b.info.map((x, k) => x ? `${b.id}_${k}` : null).filter(Boolean)));
   const allIds = () => bank.map(x => x.id).concat(stepIds);   // fair learning points: test-bank questions and book steps, best try each
   let round = [], i = 0, right = 0, wrong = [], picks = [], typedI = [], pts = 0, t0p = 0;
+  let lastPictureIndex = -1;
   // Points earned in a round that is never finished still reach the leaderboard (25 Dec 2026): the best-points row
   // is sent when the page is hidden or closed. Sending it twice is safe, only the best try per question counts.
   let unsent = false;
@@ -138,7 +139,7 @@ async function Practice() {
     const old = shuffle(bank.filter(q => seen.has(q.id)));
     return fresh.concat(old).slice(0, PRACTICE_N);
   }
-  function start(qs) { round = qs.map(prep); i = 0; right = 0; wrong = []; picks = []; typedI = []; pts = 0; t0p = Date.now(); ask(); }
+  function start(qs) { lastPictureIndex = -1; round = qs.map(prep); i = 0; right = 0; wrong = []; picks = []; typedI = []; pts = 0; t0p = Date.now(); ask(); }
 
   function ask() {
     const q = round[i];
@@ -161,6 +162,8 @@ async function Practice() {
     document.getElementById("pBack").onclick = () => { i--; ask(); };
     onJump(j => { i = j; ask(); });
     if (picks[i] !== undefined && !q.again) choose(picks[i], true);   // already answered: show it again; "Try it again" lets them answer once more (first answer still counts)
+    if (q.fig && i !== lastPictureIndex) UnitPictures.queueReveal(true);
+    lastPictureIndex = i;
   }
 
   function choose(k, review) {
@@ -388,6 +391,7 @@ async function UnitTest() {
     return shuffle(pick);
   }
   let qs = [], answers = [], flags = [], i = 0, t0 = 0, timer = null, finished = false;
+  let lastPictureIndex = -1;
   const guard = e => { e.preventDefault(); e.returnValue = ""; };
   // A link to another page (Games, Leaderboard...) while the test is open: our own kind question, never the browser's "Leave site?" box (25 Dec 2026)
   const linkGuard = e => {
@@ -495,6 +499,8 @@ async function UnitTest() {
     on("tNext", () => { i++; draw(); });
     on("tSubmit", () => submit(false));
     on("tFlag", () => { flags[i] = !flags[i]; draw(); });
+    if (q.fig && i !== lastPictureIndex) UnitPictures.queueReveal(true);
+    lastPictureIndex = i;
   }
 
   function submit(timeUp) {

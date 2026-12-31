@@ -932,9 +932,10 @@ function Quiz(sec) {
     view().innerHTML = `<div class="panel">
       <div class="quiz-top"><span>Question ${i + 1} / ${qs.length}</span><span>⭐ ${points}</span><span id="qt">${LIMIT}</span></div>
       <div class="timebar"><div id="tb" style="width:100%"></div></div>
-      <div class="quiz-q">${q.q}${fig(q.fig)}</div>
+      <div class="quiz-q${q.fig ? " illustrated-quiz" : ""}">${q.q}${fig(q.fig)}</div>
       <div class="opts">${q.opts.map((o, k) => `<button class="opt c${k}" data-k="${k}"><span class="shape">${SHAPES[k]}</span><span>${o.o}</span></button>`).join("")}</div>
       <div id="fb"></div></div>`;
+    if (q.fig) UnitPictures.queueReveal(true);
     const tb = document.getElementById("tb"), qt = document.getElementById("qt");
     timer = setInterval(() => {
       const el = (Date.now() - t0) / 1000;
