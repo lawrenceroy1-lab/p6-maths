@@ -51,7 +51,7 @@ window.TH_MAP_ZH = {
   "Phuket": "泰国最大的岛。",
   "Prachin Buri": "以 Chao Phraya Abhaibhubejhr 医院的泰国草药闻名。",
   "Prachuap Khiri Khan": "泰国最窄的地方，华欣海滩就在这里。",
-  "Ranong": "泰国雨下得最多的府，在安达曼海边。",
+  "Ranong": "泰国雨下得最多的府之一，在安达曼海边。",
   "Ratchaburi": "以丹嫩沙多水上市场和龙缸闻名。",
   "Rayong": "以沙美岛和水果农场闻名。",
   "Roi Et": "名字的意思是“一百零一”。这里有 Phra Maha Chedi Chai Mongkhon。",
