@@ -209,7 +209,244 @@
     "46 m²"
    ],
    "why": "The answer is 76 m². Look back at the lesson: Finding Area of a Polygon.",
-   "src": "Lesson: Finding Area of a Polygon"
+   "src": "Lesson: Finding Area of a Polygon",
+   "fig": {
+    "w": 320,
+    "h": 240,
+    "pts": {
+     "a": [
+      45,
+      98
+     ],
+     "T": [
+      90,
+      26
+     ],
+     "b": [
+      135,
+      98
+     ],
+     "c": [
+      243,
+      98
+     ],
+     "d": [
+      243,
+      206
+     ],
+     "e": [
+      45,
+      206
+     ],
+     "_h": [
+      90,
+      98
+     ],
+     "_x": [
+      135,
+      206
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "a",
+       "T",
+       "b"
+      ],
+      "fill": "#C8E6C9"
+     },
+     {
+      "t": "poly",
+      "p": [
+       "a",
+       "b",
+       "c",
+       "d",
+       "e"
+      ],
+      "fill": "#C8E6C9"
+     },
+     {
+      "t": "seg",
+      "p": [
+       "a",
+       "b"
+      ],
+      "dash": true
+     },
+     {
+      "t": "seg",
+      "p": [
+       "b",
+       "_x"
+      ],
+      "dash": true
+     },
+     {
+      "t": "seg",
+      "p": [
+       "T",
+       "_h"
+      ],
+      "dash": true
+     },
+     {
+      "t": "txt",
+      "at": [
+       106,
+       79
+      ],
+      "s": "A",
+      "size": 17,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": true
+     },
+     {
+      "t": "txt",
+      "at": [
+       90,
+       153
+      ],
+      "s": "B",
+      "size": 18,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": true
+     },
+     {
+      "t": "txt",
+      "at": [
+       189,
+       153
+      ],
+      "s": "C",
+      "size": 18,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": true
+     },
+     {
+      "t": "txt",
+      "at": [
+       12,
+       65
+      ],
+      "s": "4 m",
+      "size": 14,
+      "bold": true,
+      "color": "#1565c0",
+      "halo": true,
+      "anchor": "middle"
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        25,
+        26
+       ],
+       [
+        90,
+        26
+       ]
+      ],
+      "dash": true
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        25,
+        98
+       ],
+       [
+        45,
+        98
+       ]
+      ],
+      "dash": true
+     },
+     {
+      "t": "len",
+      "p": [
+       "e",
+       "a"
+      ],
+      "s": "6 m",
+      "size": 15,
+      "off": -18
+     },
+     {
+      "t": "len",
+      "p": [
+       "e",
+       "_x"
+      ],
+      "s": "5 m",
+      "size": 15,
+      "off": 17
+     },
+     {
+      "t": "len",
+      "p": [
+       "_x",
+       "d"
+      ],
+      "s": "6 m",
+      "size": 15,
+      "off": 17
+     },
+     {
+      "t": "ra",
+      "v": "_h",
+      "a": "T",
+      "b": "b",
+      "size": 9
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        25,
+        26
+       ],
+       [
+        25,
+        98
+       ]
+      ],
+      "color": "#607D8B",
+      "width": 1.4
+     },
+     {
+      "t": "tick",
+      "p": [
+       "b",
+       "c"
+      ],
+      "n": 1
+     },
+     {
+      "t": "tick",
+      "p": [
+       "c",
+       "d"
+      ],
+      "n": 1
+     },
+     {
+      "t": "tick",
+      "p": [
+       "_x",
+       "d"
+      ],
+      "n": 1
+     }
+    ]
+   }
   },
   {
    "q": "Trapezium: height 5 m, parallel sides 19 m and 26 m. Area?",
@@ -253,7 +490,156 @@
     "252 m²"
    ],
    "why": "The answer is 36 m². Look back at the lesson: Finding Area of a Polygon.",
-   "src": "Lesson: Finding Area of a Polygon"
+   "src": "Lesson: Finding Area of a Polygon",
+   "fig": {
+    "w": 320,
+    "h": 230,
+    "pts": {
+     "W": [
+      60,
+      30
+     ],
+     "X": [
+      210,
+      30
+     ],
+     "Y": [
+      210,
+      180
+     ],
+     "Z": [
+      60,
+      180
+     ],
+     "_T": [
+      135,
+      30
+     ],
+     "_M": [
+      135,
+      105
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "W",
+       "X",
+       "Y",
+       "Z"
+      ],
+      "fill": "#ffffff"
+     },
+     {
+      "t": "poly",
+      "p": [
+       "Z",
+       "_T",
+       "Y",
+       "_M"
+      ],
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "len",
+      "p": [
+       "Z",
+       "Y"
+      ],
+      "s": "12 m",
+      "off": 16
+     },
+     {
+      "t": "seg",
+      "p": [
+       "_T",
+       [
+        135,
+        180
+       ]
+      ],
+      "dash": true
+     },
+     {
+      "t": "pl",
+      "p": "W",
+      "d": [
+       -12.3,
+       -3.2
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "X",
+      "d": [
+       12.3,
+       -3.2
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "Y",
+      "d": [
+       10.4,
+       19.1
+      ]
+     },
+     {
+      "t": "pl",
+      "p": "Z",
+      "d": [
+       -10.4,
+       19.1
+      ]
+     },
+     {
+      "t": "tick",
+      "p": [
+       "W",
+       "Z"
+      ],
+      "n": 1
+     },
+     {
+      "t": "tick",
+      "p": [
+       "X",
+       "Y"
+      ],
+      "n": 1
+     },
+     {
+      "t": "tick",
+      "p": [
+       "_T",
+       "_M"
+      ],
+      "n": 2
+     },
+     {
+      "t": "tick",
+      "p": [
+       "_M",
+       [
+        135,
+        180
+       ]
+      ],
+      "n": 2
+     },
+     {
+      "t": "len",
+      "p": [
+       "W",
+       "Z"
+      ],
+      "s": "12 m",
+      "off": 17,
+      "size": 14
+     }
+    ]
+   }
   },
   {
    "q": "Rectangle 18 m × 10.2 m. Area?",

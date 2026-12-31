@@ -176,7 +176,78 @@
     "24 cm²"
    ],
    "why": "The answer is 48 cm². Look back at the lesson: Finding Area of a Triangle.",
-   "src": "Lesson: Finding Area of a Triangle"
+   "src": "Lesson: Finding Area of a Triangle",
+   "fig": {
+    "w": 320,
+    "h": 242,
+    "pts": {
+     "A": [
+      48,
+      55
+     ],
+     "B": [
+      272,
+      55
+     ],
+     "C": [
+      272,
+      197
+     ],
+     "D": [
+      48,
+      197
+     ],
+     "T": [
+      160.0,
+      55
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "fill": "#D6EAFC"
+     },
+     {
+      "t": "poly",
+      "p": [
+       "D",
+       "T",
+       "C"
+      ],
+      "fill": "#ffffff"
+     },
+     {
+      "t": "txt",
+      "at": [
+       160,
+       24
+      ],
+      "s": "Rectangle: 96 cm²",
+      "size": 14,
+      "bold": true,
+      "color": "#0D2B6B",
+      "halo": true
+     },
+     {
+      "t": "txt",
+      "at": [
+       160,
+       157.24
+      ],
+      "s": "48 cm²",
+      "size": 14,
+      "bold": true,
+      "color": "#0D2B6B",
+      "halo": true
+     }
+    ]
+   }
   },
   {
    "q": "Base 7 cm, height 5 cm. Area?",
@@ -286,7 +357,98 @@
     "50 cm²"
    ],
    "why": "The answer is 100 cm². Look back at the lesson: Word Problems.",
-   "src": "Lesson: Word Problems"
+   "src": "Lesson: Word Problems",
+   "fig": {
+    "w": 320,
+    "h": 212,
+    "pts": {
+     "A": [
+      48,
+      55
+     ],
+     "B": [
+      272,
+      55
+     ],
+     "C": [
+      272,
+      167
+     ],
+     "D": [
+      48,
+      167
+     ],
+     "T": [
+      160.0,
+      55
+     ]
+    },
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       "A",
+       "B",
+       "C",
+       "D"
+      ],
+      "fill": "#D6EAFC"
+     },
+     {
+      "t": "poly",
+      "p": [
+       "D",
+       "T",
+       "C"
+      ],
+      "fill": "#ffffff"
+     },
+     {
+      "t": "txt",
+      "at": [
+       160,
+       24
+      ],
+      "s": "Rectangle: 20 cm × 10 cm",
+      "size": 14,
+      "bold": true,
+      "color": "#0D2B6B",
+      "halo": true
+     },
+     {
+      "t": "txt",
+      "at": [
+       160,
+       135.64
+      ],
+      "s": "100 cm²",
+      "size": 14,
+      "bold": true,
+      "color": "#0D2B6B",
+      "halo": true
+     },
+     {
+      "t": "len",
+      "p": [
+       "D",
+       "C"
+      ],
+      "s": "20 cm",
+      "off": 20,
+      "size": 14
+     },
+     {
+      "t": "len",
+      "p": [
+       "A",
+       "D"
+      ],
+      "s": "10 cm",
+      "off": 20,
+      "size": 14
+     }
+    ]
+   }
   },
   {
    "q": "James's triangle has perimeter 60 cm. Two sides are 25 cm and 20 cm. Third side?",
