@@ -259,6 +259,8 @@
   const $ = id => document.getElementById(id);
   const BACK = new URLSearchParams(location.search).get("b") || "";      // the lesson card the pupil came from
   const T = p => U(p[0], p[1] && p[1] !== p[0] ? p[1] : "").replace('<span class="th" lang="th"></span>', "");
+  // Working: the sums are the same in both languages, so the Thai part keeps only the lines with Thai words
+  const TW = p => { const en = p[0].split("<br>"); return T([p[0], p[1].split("<br>").filter(x => !en.includes(x)).join("<br>")]); };
   const cv = $("sdCanvas"), ctx = cv.getContext("2d");
   let s, at = 0, open = -1, grid, edges, glass, layer = 0, cam = { ...BOOK }, tries = 0, finished = false, found = [], raf = 0, tween = 0;
   const done = new Set(store.get("solids_done", []) || []);
@@ -330,7 +332,7 @@
     const n = s.steps.length;
     let h = "";
     s.steps.forEach((st, i) => {
-      if (i < at) h += `<li class="sd-step ok${open === i ? " on" : ""}"><button type="button" data-step="${i}" aria-label="Show step ${i + 1} in the picture"><span class="sd-n">${i + 1}</span><span>${T(st.work)}</span></button></li>`;
+      if (i < at) h += `<li class="sd-step ok${open === i ? " on" : ""}"><button type="button" data-step="${i}" aria-label="Show step ${i + 1} in the picture"><span class="sd-n">${i + 1}</span><span>${TW(st.work)}</span></button></li>`;
       else if (i === at) h += `<li class="sd-step now"><div class="sd-ask"><span class="sd-n">${i + 1}</span><div><label for="sdIn">${T(st.q)}</label>
         <form id="sdForm"><input id="sdIn" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal" enterkeyhint="go" aria-describedby="sdMsg"><button class="bigbtn green" type="submit">${U("Check", "ตรวจ")}</button></form>
         <div id="sdMsg" role="status"></div><button class="linkish" type="button" id="sdShow">${U("Show this step", "ดูขั้นนี้")}</button></div></div></li>`;
