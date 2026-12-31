@@ -34,19 +34,27 @@
 .wr-type .ar-in { flex: 1 1 auto; width: 100%; padding: 8px 14px; }
 .wr-note { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); background: #f2c45a; color: #3b2a05; border-radius: 999px; padding: 8px 18px; font-weight: 900; white-space: nowrap; }
 .wr-note .th { display: inline; margin-left: 6px; color: inherit; }
-.wr-over { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; background: rgba(6, 13, 34, .8); overflow: auto; }
+.wr-over { position: absolute; z-index: 2; inset: 0; display: flex; align-items: center; justify-content: center; padding: 8px; background: rgba(6, 13, 34, .8); overflow: auto; }
 .wr-over[hidden] { display: none; }
 .wr-card { background: #fff; color: #0f172a; border-radius: 18px; padding: 12px 18px; max-width: 640px; max-height: 100%; overflow: auto; }
 .wr-card h2 { margin: 0 0 4px; font-size: 1.15em; }
 .wr-card p { margin: 4px 0; font-weight: 700; }
 .wr-card ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 14px; }
+/* a short page head, so the choices fit one screen */
+body:not(.wr-on) main.ar-page { padding-top: 14px !important; }
+.ar-page .backbar { margin: 0; }
+.ar-page .backbtn { flex-direction: row; min-height: 44px; }
+.ar-page .ar-head { margin: 4px 0; }
+.ar-page .ar-head h1 { font-size: 1.4em; }
+.ar-page .ar-head h1 .th { display: inline; margin-left: 8px; }
 /* while playing, only the game shows, so it fits one screen */
 body.wr-on .backbar, body.wr-on .ar-head, body.wr-on .footer, body.wr-on .gp-top, body.wr-on .topbar { display: none !important; }
 body.wr-on main.ar-page { margin: 8px auto !important; padding: 10px 12px 8px !important; }
 @media (max-width: 640px) {
   .wr-setup { font-size: .9em; }
   .wr-cols { grid-template-columns: 1fr; }
-  .wr-setup .wr-go { position: sticky; bottom: 0; margin: 10px -4px 0; padding: 8px 4px; background: #f4f6fb; }
+  .wr-setup .wr-go { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 20px; background: #fff; border-top: 2px solid #f2c45a; }
+  .wr-setup { padding-bottom: 56px; }
   .wr-ask { height: 72px; padding: 2px 8px; }
   .wr-ask b { font-size: 1.2em; }
   .wr-chips.packs { grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -62,4 +70,3 @@ body.wr-on main.ar-page { margin: 8px auto !important; padding: 10px 12px 8px !i
   .wr-drop { min-height: 60px; font-size: 1em; padding: 8px 10px 8px 24px; }
   .wr-layer.one .wr-drop { padding: 8px 10px; }
 }
-@media (min-width: 641px) { .wr-setup { margin-top: -4px; } }

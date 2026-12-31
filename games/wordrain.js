@@ -93,11 +93,15 @@ const WordRain = (() => {
       <div class="wr-go"><button type="button" class="ar-btn go big" id="wrStart">▶ ${T("Start", "เริ่ม")}</button>
         ${best ? `<span class="ar-chip">🏅 ${T("Your best game", "เกมที่ดีที่สุด")} ${fmt(best)}</span>` : ""}
         <button type="button" class="ar-btn soft" id="wrSnd" aria-label="Sound">${st.get("arcadeSound", true) ? "🔊" : "🔇"}</button></div></section></div></div>`;
-    const keep = () => { st.set(setKey(), set); setup(); };
-    ROOT.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { set.pack = b.dataset.p; keep(); });
-    ROOT.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { set.dir = b.dataset.d; keep(); });
-    ROOT.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { set.how = b.dataset.h; keep(); });
-    ROOT.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { const n = +b.dataset.n; const t = set.tables.includes(n) ? set.tables.filter(x => x !== n) : set.tables.concat(n).sort((x, y) => x - y); if (t.length) set.tables = t; keep(); });
+    const keep = ev => {                                                     // draw again, and keep the keyboard on the same button
+      const b = ev.currentTarget, k = ["p", "d", "h", "n"].find(x => b.dataset[x] !== undefined), v = b.dataset[k];
+      st.set(setKey(), set); setup();
+      const again = [...ROOT.querySelectorAll(`[data-${k}]`)].find(x => x.dataset[k] === v); if (again) again.focus({ preventScroll: true });
+    };
+    ROOT.querySelectorAll("[data-p]").forEach(b => b.onclick = ev => { set.pack = b.dataset.p; keep(ev); });
+    ROOT.querySelectorAll("[data-d]").forEach(b => b.onclick = ev => { set.dir = b.dataset.d; keep(ev); });
+    ROOT.querySelectorAll("[data-h]").forEach(b => b.onclick = ev => { set.how = b.dataset.h; keep(ev); });
+    ROOT.querySelectorAll("[data-n]").forEach(b => b.onclick = ev => { const n = +b.dataset.n; const t = set.tables.includes(n) ? set.tables.filter(x => x !== n) : set.tables.concat(n).sort((x, y) => x - y); if (t.length) set.tables = t; keep(ev); });
     $("wrSnd").onclick = () => { st.set("arcadeSound", !st.get("arcadeSound", true)); setup(); };
     $("wrStart").onclick = play;
   }
