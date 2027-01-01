@@ -472,9 +472,10 @@ const Arcade = (() => {
         }
         if (pick.length < 3) { box.innerHTML = `<div class="ar-q"><p>${T("Not enough different pairs in this unit. Try another game!", "หน่วยนี้มีคู่ที่แตกต่างกันไม่พอ ลองเกมอื่น!")}</p></div>`; return; }
         const tiles = mix(pick.flatMap((p, k) => [{ k, h: p[0] }, { k, h: p[1] }]));
+        const pictureBoard = tiles.some(t => key(t.h).startsWith("\0image:"));
         let sel = null, left = pick.length, miss = 0;
         const t0 = Date.now();
-        box.innerHTML = `<div class="ar-q"><div class="ar-qnum"><span id="arPt">0.0</span> s · ${T("A wrong pair costs 25 points", "จับผิดเสีย 25 คะแนน")}</div>
+        box.innerHTML = `<div class="ar-q${pictureBoard ? " ar-picture-board" : ""}"><div class="ar-qnum"><span id="arPt">0.0</span> s · ${T("A wrong pair costs 25 points", "จับผิดเสีย 25 คะแนน")}</div>
           <div class="ar-grid">${tiles.map((t, i) => `<button class="ar-tile" data-i="${i}"><span>${t.h}</span></button>`).join("")}</div></div>`;
         timer = setInterval(() => { const e = $("arPt"); if (e) e.textContent = ((Date.now() - t0) / 1000).toFixed(1); }, 100);
         stopMode = () => clearInterval(timer);
@@ -503,6 +504,13 @@ const Arcade = (() => {
           a.classList.remove("sel"); sel = null;
         });
         hud();
+        // A picture board starts in view instead of below the long game menu.
+        if (pictureBoard && boards === 0) {
+          const heading = ROOT.querySelector(matchMedia("(max-width: 640px)").matches ? ".ar-hud" : ".ar-top");
+          const nav = document.querySelector(".topbar");
+          const margin = nav && /^(sticky|fixed)$/.test(getComputedStyle(nav).position) ? nav.offsetHeight : 0;
+          if (heading) window.scrollTo({ top: Math.max(0, window.scrollY + heading.getBoundingClientRect().top - margin - 8), behavior: "instant" });
+        }
       };
       board();
     }
