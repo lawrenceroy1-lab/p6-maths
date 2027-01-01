@@ -97,6 +97,7 @@
 .ar-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
 .ar-tile { min-width: 0; overflow-wrap: anywhere; min-height: 96px; border: 3px solid var(--line, #d6dae3); background: #fff; border-radius: 16px; padding: 8px; font-weight: 800; cursor: pointer; color: #0f172a; font-size: 1em; }
 .ar-tile .th { font-size: .85em; }
+.ar-tile img, .tg-card img { display: block; width: auto; height: auto; max-width: 100%; max-height: 96px; object-fit: contain; margin: 0 auto; }
 .ar-tile.sel { border-color: #7c4dff; background: #f5f3ff; }
 .ar-tile.bad { border-color: #e11d48; background: #fff1f2; }
 .ar-tile.gone { visibility: hidden; }

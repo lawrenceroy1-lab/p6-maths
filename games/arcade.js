@@ -451,7 +451,15 @@ const Arcade = (() => {
     run(box) {
       const pairs = DATA.pairs.length >= 3 ? DATA.pairs : DATA.items.filter(i => i.typeable && plainText(i.q).length < 70 && !i.fig).map(i => [i.q, i.aShow || i.opts[0]]);
       if (pairs.length < 3) { box.innerHTML = `<div class="ar-q"><p>${T("Not enough pairs in this unit. Try another game!", "หน่วยนี้มีคู่ไม่พอ")}</p></div>`; return; }
-      const key = x => plainText(x).toLowerCase().replace(/\s+/g, " ").trim();
+      const key = x => {
+        const word = plainText(x).toLowerCase().replace(/\s+/g, " ").trim();
+        if (word) return word;
+        // Picture-only cards need a stable identity, independent of their (empty) alt text.
+        const match = String(x).match(/<img\b[^>]*\ssrc\s*=\s*(['"])([^'"]+)\1/i);
+        const src = match && match[2].trim();
+        return src && /^(?:\.\/)?(?:img|assets\/img)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:png|jpe?g|webp|svg|gif)(?:\?v=[a-z0-9_-]+)?$/i.test(src)
+          ? "\0image:" + src.replace(/^\.\//, "").split("?")[0] : "";
+      };
       let boards = 0, timer = null;
       this.hud = () => `<span class="ar-chip">${T("Boards", "กระดาน")} ${boards}</span>`;
       const board = () => {

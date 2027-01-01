@@ -29,7 +29,15 @@ const TeamGames = (() => {
 
   let SITE = null, GAME = "buzz", UNIT = null, ITEMS = [], PAIRS = [], deck = [], stopGame = null, loadEpoch = 0, loading = false;
   function stop() { if (stopGame) { stopGame(); stopGame = null; } }
-  const pairKey = x => AnswerCheck.plain(x).toLowerCase().replace(/\s+/g, " ").trim();
+  const pairKey = x => {
+    const word = AnswerCheck.plain(x).toLowerCase().replace(/\s+/g, " ").trim();
+    if (word) return word;
+    // Picture-only cards need a stable identity, independent of their (empty) alt text.
+    const match = String(x).match(/<img\b[^>]*\ssrc\s*=\s*(['"])([^'"]+)\1/i);
+    const src = match && match[2].trim();
+    return src && /^(?:\.\/)?(?:img|assets\/img)\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:png|jpe?g|webp|svg|gif)(?:\?v=[a-z0-9_-]+)?$/i.test(src)
+      ? "\0image:" + src.replace(/^\.\//, "").split("?")[0] : "";
+  };
   function uniquePairs(pairs, max = 6) {
     const seen = new Set(), board = [];
     for (const p of mix(pairs)) {
@@ -71,7 +79,7 @@ const TeamGames = (() => {
       try { const d = await SITE.load(id); items.push(...(d.items || []).filter(i => i.opts && i.opts.length >= 2)); pairs.push(...(d.pairs || [])); } catch (e) { }
       if (epoch !== loadEpoch) return false;
     }
-    if (pairs.length < 6) items.forEach(i => { const a = AnswerCheck.plain(i.a); if (a.length <= 24 && AnswerCheck.plain(i.q).length <= 70) pairs.push([i.q, i.aShow || i.opts[0]]); });
+    if (pairs.length < 6) items.forEach(i => { const a = AnswerCheck.plain(i.a); if (!i.fig && a.length <= 24 && AnswerCheck.plain(i.q).length <= 70) pairs.push([i.q, i.aShow || i.opts[0]]); });
     if (epoch !== loadEpoch) return false;
     ITEMS = items; PAIRS = pairs; loading = false; return true;
   }
