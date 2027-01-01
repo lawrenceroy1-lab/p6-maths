@@ -460,21 +460,26 @@ function toolOf(s) { const t = TOOLS.find(([w]) => s.toLowerCase().includes(`<b>
 function stepIndex(n, shown) {
   return `<div class="stepidx no-print"><span>${U("Go to step:", "ไปที่ขั้น:")}</span>${Array.from({ length: n }, (_, j) => `<button class="${j + 1 === shown ? "on" : ""}" data-k="${j + 1}">${j + 1}</button>`).join("")}</div>`;
 }
-function keepStepPictureVisible() {
-  const step = view().querySelector(".step.new.slide"), picture = view().querySelector(".step-fig");
-  if (!step || !picture || !picture.children.length) { UnitPictures.revealOverview(); return; }
-  const bar = document.querySelector(".topbar"), book = document.querySelector(".bookbar");
-  const top = Math.max(bar?.getBoundingClientRect().bottom || 0, book?.getBoundingClientRect().bottom || 0) + 10;
-  const a = step.getBoundingClientRect(), r = picture.getBoundingClientRect();
-  // Keep the numbered step in its original place above the picture. Prefer to show
-  // both in the viewport. On a very short screen, reveal the whole diagram, while
-  // the long original step remains directly above it and can be read by scrolling up.
-  if (a.top < top || r.top >= innerHeight - 90 || r.bottom > innerHeight - 10) {
-    const bottomShift = r.bottom - innerHeight + 10;
-    const wholeStepShift = a.top - top;
-    const targetShift = Math.max(wholeStepShift, bottomShift);
-    window.scrollTo({ top: Math.max(0, window.scrollY + targetShift), behavior:"auto" });
-  }
+function keepStepPictureVisible(reveal = false) {
+  const step = view().querySelector(".step.new.slide"), pictureBox = view().querySelector(".step-fig");
+  const picture = pictureBox?.querySelector("svg.diagram, img[data-unit-picture]") || pictureBox;
+  if (!step || !picture || !pictureBox.children.length) { UnitPictures.revealOverview(); return; }
+  const align = () => {
+    if (!picture.isConnected) return;
+    const bar = document.querySelector(".topbar"), book = document.querySelector(".bookbar");
+    const top = Math.max(bar?.getBoundingClientRect().bottom || 0, book?.getBoundingClientRect().bottom || 0) + 10;
+    const bottom = innerHeight - 12, r = picture.getBoundingClientRect(), a = step.getBoundingClientRect();
+    const answer = reveal ? view().querySelector(".answer-box") : null;
+    const end = answer?.getBoundingClientRect().bottom || r.bottom;
+    // Prefer explanation and diagram, then diagram and answer, then complete diagram.
+    const start = !reveal && r.bottom - a.top <= bottom - top ? Math.min(a.top,r.top) : r.top;
+    const last = reveal && end - start <= bottom - top ? end : r.bottom;
+    let shift = last > bottom ? last - bottom : start < top ? start - top : 0;
+    if (start - shift < top) shift = start - top;
+    if (Math.abs(shift) > 1) window.scrollBy({top:shift,behavior:"auto"});
+  };
+  align();
+  requestAnimationFrame(align);
 }
 function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEach(b => b.onclick = () => { go(+b.dataset.k); keepStepPictureVisible(); }); }
 function stepView(steps, figs, shown, hideFigure = false) {
@@ -718,7 +723,7 @@ function Guided(sec) {
           ${longPrompt && !shown ? questionText : ""}
           ${hint ? `<div class="hint-box">💡 ${q.hint}</div>` : ""}
           ${steps}
-          ${longPrompt && shown ? `<details class="picture-context" open><summary>${U("Read the full question", "อ่านโจทย์ทั้งหมด")}</summary>${questionText}</details>` : ""}
+          ${longPrompt && shown ? `<details class="picture-context" ${ans ? "" : "open"}><summary>${U("Read the full question", "อ่านโจทย์ทั้งหมด")}</summary>${questionText}</details>` : ""}
           ${foldKey ? [].concat(foldKey).map((k, j) => `<div class="fold-box no-print" id="gfold${j}"></div>`).join("") : ""}
           ${guidedModelHTML(companion)}
           ${ans && cur ? `<div class="answer-box"><div>${U("Answer for this one:", "คำตอบของรูปนี้")} <span class="final">${cur.answer}</span></div><div class="why">✅ WHY${thaiOn() ? " (เพราะอะไร)" : ""}: ${cur.why}</div></div>`
@@ -751,7 +756,7 @@ function Guided(sec) {
     on("gs", () => { shown++; hideEach(); draw(); keepStepPictureVisible(); });
     on("gb", () => { shown--; hideEach(); draw(); keepStepPictureVisible(); });
     wireStepIndex(k => { shown = k; hideEach(); draw(); });
-    on("ga", () => { ans = !ans; draw(); });
+    on("ga", () => { ans = !ans; draw(); keepStepPictureVisible(ans); });
     on("gp", () => { i--; reset(); });
     on("gn", () => { i++; reset(); });
     on("gprint", () => printGuided(sec));
