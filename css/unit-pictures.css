@@ -35,3 +35,8 @@
   #view .picture-context, #view .picture-context > div { display:block; }
   #view .picture-retry { display:none; }
 }
+
+/* Guided slides: avoid animation and scroll anchoring shifting the diagram. */
+#view .q-card:has(.step-fig) { overflow-anchor:none; }
+#view .q-card .step.new.slide:has(+ .step-fig), #view .q-card:has(.step-fig) .answer-box { animation:none; }
+#view .q-card .step-fig svg.diagram { max-height:calc(100dvh - 150px); object-fit:contain; }
