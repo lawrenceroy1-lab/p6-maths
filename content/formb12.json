@@ -66,7 +66,107 @@
     "7 m"
    ],
    "why": "The answer is 3 m. Look back at the lesson: Volume of 3D Shapes Made up of Cubes and Cuboids.",
-   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids"
+   "src": "Lesson: Volume of 3D Shapes Made up of Cubes and Cuboids",
+   "fig": {
+    "w": 390,
+    "h": 316,
+    "pts": {},
+    "items": [
+     {
+      "t": "poly",
+      "p": [
+       [
+        259.7,
+        260.0
+       ],
+       [
+        320.0,
+        221.3
+       ],
+       [
+        320.0,
+        183.4
+       ],
+       [
+        259.7,
+        222.1
+       ]
+      ],
+      "fill": "#b8cbd2"
+     },
+     {
+      "t": "poly",
+      "p": [
+       [
+        70.0,
+        222.1
+       ],
+       [
+        259.7,
+        222.1
+       ],
+       [
+        320.0,
+        183.4
+       ],
+       [
+        130.3,
+        183.4
+       ]
+      ],
+      "fill": "#f7b95c"
+     },
+     {
+      "t": "poly",
+      "p": [
+       [
+        70.0,
+        260.0
+       ],
+       [
+        259.7,
+        260.0
+       ],
+       [
+        259.7,
+        222.1
+       ],
+       [
+        70.0,
+        222.1
+       ]
+      ],
+      "fill": "#e4edf0"
+     },
+     {
+      "t": "txt",
+      "at": [
+       195.0,
+       202.7
+      ],
+      "s": "700 m²",
+      "size": 15,
+      "bold": true,
+      "color": "#163a5d"
+     },
+     {
+      "t": "len",
+      "p": [
+       [
+        70.0,
+        260.0
+       ],
+       [
+        70.0,
+        222.1
+       ]
+      ],
+      "s": "?",
+      "off": -23,
+      "size": 15
+     }
+    ]
+   }
   },
   {
    "q": "A solid is 12 × 9 × 12 plus 28 × 9 × 12 (cm). Volume?",

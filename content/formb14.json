@@ -77,7 +77,201 @@
     "50"
    ],
    "why": "The answer is 34. Look back at the lesson: Reading Pie Charts.",
-   "src": "Lesson: Reading Pie Charts"
+   "src": "Lesson: Reading Pie Charts",
+   "fig": {
+    "w": 334,
+    "h": 331,
+    "pts": {},
+    "items": [
+     {
+      "t": "sector",
+      "c": [
+       162,
+       145
+      ],
+      "r": 92,
+      "a0": -88,
+      "a1": -30.4,
+      "fill": "#FFCDD2"
+     },
+     {
+      "t": "sector",
+      "c": [
+       162,
+       145
+      ],
+      "r": 92,
+      "a0": -30.4,
+      "a1": 77.6,
+      "fill": "#FFF59D"
+     },
+     {
+      "t": "sector",
+      "c": [
+       162,
+       145
+      ],
+      "r": 92,
+      "a0": 77.6,
+      "a1": 149.6,
+      "fill": "#C8E6C9"
+     },
+     {
+      "t": "sector",
+      "c": [
+       162,
+       145
+      ],
+      "r": 92,
+      "a0": 149.6,
+      "a1": 272.0,
+      "fill": "#BBDEFB"
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        198.7,
+        83.4
+       ],
+       [
+        215.3,
+        55.7
+       ]
+      ],
+      "color": "#455a64",
+      "width": 2
+     },
+     {
+      "t": "txt",
+      "at": [
+       217.3,
+       37.2
+      ],
+      "s": "Swordfish",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0,
+      "anchor": "start"
+     },
+     {
+      "t": "txt",
+      "at": [
+       217.3,
+       55.2
+      ],
+      "s": "16",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0,
+      "anchor": "start"
+     },
+     {
+      "t": "txt",
+      "at": [
+       212.6,
+       163.1
+      ],
+      "s": "Angelfish",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0
+     },
+     {
+      "t": "txt",
+      "at": [
+       212.6,
+       181.1
+      ],
+      "s": "30",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        133.3,
+        210.8
+       ],
+       [
+        120.4,
+        240.3
+       ]
+      ],
+      "color": "#455a64",
+      "width": 2
+     },
+     {
+      "t": "txt",
+      "at": [
+       118.8,
+       254.0
+      ],
+      "s": "Goldfish",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0,
+      "anchor": "end"
+     },
+     {
+      "t": "txt",
+      "at": [
+       118.8,
+       272.0
+      ],
+      "s": "20",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0,
+      "anchor": "end"
+     },
+     {
+      "t": "txt",
+      "at": [
+       114.6,
+       121.7
+      ],
+      "s": "Guppies",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0
+     },
+     {
+      "t": "txt",
+      "at": [
+       114.6,
+       140.7
+      ],
+      "s": "?",
+      "size": 14,
+      "bold": true,
+      "color": "#18334e"
+     },
+     {
+      "t": "box",
+      "at": [
+       167.0,
+       308
+      ],
+      "lines": [
+       "Half = 50 fish",
+       "ครึ่งหนึ่ง"
+      ],
+      "size": 13,
+      "fill": "#e8f2f7",
+      "color": "#244c67"
+     }
+    ]
+   }
   },
   {
    "q": "Blue is 10% of 200 buttons. How many blue buttons?",
@@ -209,7 +403,293 @@
     "240"
    ],
    "why": "The answer is 190. Look back at the lesson: Unit 14 Challenge.",
-   "src": "Lesson: Unit 14 Challenge"
+   "src": "Lesson: Unit 14 Challenge",
+   "fig": {
+    "w": 350,
+    "h": 347,
+    "pts": {},
+    "items": [
+     {
+      "t": "sector",
+      "c": [
+       170,
+       153
+      ],
+      "r": 100,
+      "a0": -118,
+      "a1": -80.5,
+      "fill": "#BBDEFB"
+     },
+     {
+      "t": "sector",
+      "c": [
+       170,
+       153
+      ],
+      "r": 100,
+      "a0": -80.5,
+      "a1": 62.0,
+      "fill": "#FFF59D"
+     },
+     {
+      "t": "sector",
+      "c": [
+       170,
+       153
+      ],
+      "r": 100,
+      "a0": 62.0,
+      "a1": 99.5,
+      "fill": "#C8E6C9"
+     },
+     {
+      "t": "sector",
+      "c": [
+       170,
+       153
+      ],
+      "r": 100,
+      "a0": 99.5,
+      "a1": 129.5,
+      "fill": "#B2EBF2"
+     },
+     {
+      "t": "sector",
+      "c": [
+       170,
+       153
+      ],
+      "r": 100,
+      "a0": 129.5,
+      "a1": 219.5,
+      "fill": "#FFE0B2"
+     },
+     {
+      "t": "sector",
+      "c": [
+       170,
+       153
+      ],
+      "r": 100,
+      "a0": 219.5,
+      "a1": 242.0,
+      "fill": "#F8BBD0"
+     },
+     {
+      "t": "ra",
+      "v": [
+       170,
+       153
+      ],
+      "a": [
+       144.55687118888943,
+       183.86498333550878
+      ],
+      "b": [
+       139.13501666449122,
+       127.55687118888945
+      ],
+      "size": 15
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        157.5,
+        76.0
+       ],
+       [
+        152.0,
+        42.5
+       ]
+      ],
+      "color": "#455a64",
+      "width": 2
+     },
+     {
+      "t": "txt",
+      "at": [
+       151.4,
+       23.5
+      ],
+      "s": "Pineapples",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0
+     },
+     {
+      "t": "txt",
+      "at": [
+       151.4,
+       41.5
+      ],
+      "s": "50",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0
+     },
+     {
+      "t": "txt",
+      "at": [
+       229.2,
+       148.4
+      ],
+      "s": "Oranges",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        182.5,
+        230.0
+       ],
+       [
+        188.0,
+        263.5
+       ]
+      ],
+      "color": "#455a64",
+      "width": 2
+     },
+     {
+      "t": "txt",
+      "at": [
+       188.6,
+       277.5
+      ],
+      "s": "Apples",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        137.7,
+        224.0
+       ],
+       [
+        123.6,
+        254.9
+       ]
+      ],
+      "color": "#455a64",
+      "width": 2
+     },
+     {
+      "t": "txt",
+      "at": [
+       121.9,
+       268.6
+      ],
+      "s": "Pears",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0,
+      "anchor": "end"
+     },
+     {
+      "t": "txt",
+      "at": [
+       121.9,
+       286.6
+      ],
+      "s": "40",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0,
+      "anchor": "end"
+     },
+     {
+      "t": "txt",
+      "at": [
+       110.3,
+       163.8
+      ],
+      "s": "Mangoes",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0
+     },
+     {
+      "t": "seg",
+      "p": [
+       [
+        120.6,
+        92.6
+       ],
+       [
+        99.1,
+        66.3
+       ]
+      ],
+      "color": "#455a64",
+      "width": 2
+     },
+     {
+      "t": "txt",
+      "at": [
+       96.6,
+       48.2
+      ],
+      "s": "Papayas",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0,
+      "anchor": "end"
+     },
+     {
+      "t": "txt",
+      "at": [
+       96.6,
+       66.2
+      ],
+      "s": "30",
+      "size": 14,
+      "bold": true,
+      "color": "#1f2a44",
+      "halo": 0,
+      "anchor": "end"
+     },
+     {
+      "t": "txt",
+      "at": [
+       229.2,
+       167.4
+      ],
+      "s": "?",
+      "size": 14,
+      "bold": true,
+      "color": "#18334e"
+     },
+     {
+      "t": "box",
+      "at": [
+       175.0,
+       324
+      ],
+      "lines": [
+       "Half = 240",
+       "ครึ่งหนึ่ง"
+      ],
+      "size": 13,
+      "fill": "#e8f2f7",
+      "color": "#244c67"
+     }
+    ]
+   }
   },
   {
    "q": "100% - 20% - 50% = ?",
