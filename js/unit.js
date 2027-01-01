@@ -481,6 +481,23 @@ function keepStepPictureVisible(reveal = false) {
   align();
   requestAnimationFrame(align);
 }
+// Once the pupil asks for an answer, bring that existing gated answer into view.
+// Preserve the normal step/picture alignment when hiding the answer.
+function revealGuidedAnswer() {
+  const answer = view().querySelector(".answer-box");
+  if (!answer) return;
+  const align = () => {
+    if (!answer.isConnected) return;
+    const header = document.querySelector(".topbar"), book = document.querySelector(".bookbar");
+    const top = Math.max(header?.getBoundingClientRect().bottom || 0, book?.getBoundingClientRect().bottom || 0) + 10;
+    const r = answer.getBoundingClientRect(), bottom = innerHeight;
+    if (r.top >= top && r.bottom <= bottom) return;
+    // A long table cannot fit on a phone: start at the answer heading, not its last row.
+    const shift = r.top - top;
+    if (Math.abs(shift) > 1) window.scrollBy({top:shift,behavior:"auto"});
+  };
+  requestAnimationFrame(() => requestAnimationFrame(align));
+}
 function wireStepIndex(go) { document.querySelectorAll(".stepidx button").forEach(b => b.onclick = () => { go(+b.dataset.k); keepStepPictureVisible(); }); }
 function stepView(steps, figs, shown, hideFigure = false) {
   if (!shown) return stepIndex(steps.length, 0);
@@ -756,7 +773,7 @@ function Guided(sec) {
     on("gs", () => { shown++; hideEach(); draw(); keepStepPictureVisible(); });
     on("gb", () => { shown--; hideEach(); draw(); keepStepPictureVisible(); });
     wireStepIndex(k => { shown = k; hideEach(); draw(); });
-    on("ga", () => { ans = !ans; draw(); keepStepPictureVisible(ans); });
+    on("ga", () => { ans = !ans; draw(); keepStepPictureVisible(ans); if (ans) revealGuidedAnswer(); });
     on("gp", () => { i--; reset(); });
     on("gn", () => { i++; reset(); });
     on("gprint", () => printGuided(sec));
