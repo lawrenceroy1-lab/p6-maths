@@ -71,14 +71,30 @@ const UnitPictures = (() => {
       return r.width > 40 && r.height > 35 && !x.closest(".pg-tile,.pg-slide[hidden],.answer-box,.fold-box,.step-fig");
     });
     if (!picture) return;
-    const r = picture.getBoundingClientRect();
+    let r = picture.getBoundingClientRect();
     const bar = document.querySelector(".topbar");
     const book = document.querySelector(".bookbar");
-    const top = (bar?.offsetHeight || 0) + (book?.offsetHeight || 0) + 12;
+    const headerBottom = bar?.offsetHeight || 0;
     const bottom = innerHeight - 12;
+    // Learn only: on short landscape screens, keep the card heading and
+    // complete SVG together. Modest proportional scaling is allowed only
+    // while the diagram retains at least 300 CSS px of readable width.
+    // Guided, assessment and game diagrams use their original rules.
+    const learnTitle = card.classList.contains("learn-card") ? card.querySelector("h3") : null;
+    if (learnTitle && picture.matches("svg.diagram") && innerWidth >= 900) {
+      const t = learnTitle.getBoundingClientRect();
+      const gap = Math.max(0, r.top - t.bottom);
+      const budget = bottom - headerBottom - 12 - t.height - gap;
+      const fitWidth = Math.floor(r.width * budget / r.height);
+      if (r.height > budget && fitWidth >= 300 && fitWidth < r.width) {
+        picture.style.width = fitWidth + "px";
+        r = picture.getBoundingClientRect();
+      }
+    }
+    const top = headerBottom + (learnTitle ? 0 : (book?.offsetHeight || 0)) + 12;
     // In a quiz/test, keep the prompt above its figure when both fit.
     // Long teaching cards retain picture-first alignment.
-    const question = keepQuestion ? (card.querySelector(".q-text") || card) : null;
+    const question = keepQuestion ? (card.querySelector(".q-text") || card) : learnTitle;
     const questionTop = question?.getBoundingClientRect().top ?? r.top;
     const anchorTop = r.bottom - questionTop <= bottom - top ? Math.min(r.top, questionTop) : r.top;
     // The picture box already has real dimensions, including before image decode.
@@ -96,6 +112,7 @@ const UnitPictures = (() => {
     const run = () => { if (id === queued && lastManual <= t) revealOverview(keepQuestion); };
     requestAnimationFrame(run);
     setTimeout(run, 180);
+    if (document.querySelector("#view .learn-card")) setTimeout(run, 420);
   }
   return { markup, promote, revealOverview, queueReveal };
 })();

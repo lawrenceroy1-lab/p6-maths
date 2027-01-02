@@ -200,3 +200,20 @@
   .unit-wrap .card-table table.t.wordbank {min-width: 100%; font-size: .86em;}
   .unit-wrap .card-table table.t.wordbank :is(td,th) {white-space: normal; overflow-wrap: anywhere;}
 }
+
+/* Learn-only compact book controls in the existing sticky header. They do not
+   consume a new row on phones, and never appear in Practice, Test or games. */
+.topbar .learn-quick-nav { display:flex; align-items:center; gap:4px; flex:0 0 auto; margin-inline:auto; }
+.topbar .learn-quick-nav[hidden] { display:none !important; }
+.topbar .learn-quick-nav button { min-width:42px; height:38px; padding:3px 7px; border-radius:9px; font-size:1.05rem; font-weight:800; line-height:1; }
+.topbar .learn-quick-nav button:disabled { opacity:.35; cursor:default; }
+.topbar .learn-quick-nav button:focus-visible { outline:2px solid var(--gold) !important; outline-offset:2px; }
+@media(min-width:900px) { .topbar .learn-quick-nav #learnQuickContents { display:none; } }
+@media(max-width:640px) {
+  .topbar .learn-quick-nav { position:absolute; top:5px; right:12px; margin:0; }
+  .topbar .learn-quick-nav button { min-width:44px; height:44px; }
+}
+@media print { .topbar .learn-quick-nav { display:none !important; } }
+
+/* Avoid scroll anchoring undoing the Learn picture alignment after media settles. */
+#view:has(.learn-card) { overflow-anchor:none; }

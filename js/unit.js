@@ -159,11 +159,22 @@ function renderBackBars() {
   document.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => { if (window.TEST_RUNNING && !confirm("Leave the Unit Test? Your answers will be lost.")) return; mode = ""; act = "learn"; cardIdx = 0; renderTabs(); go(); });
 }
 
-function setContentsOpen(open, focus = false) {
+let quickOpenedContents = false;
+function setContentsOpen(open, focus = false, fromQuick = false) {
   const t = document.getElementById("contentsToggle");
+  const q = document.getElementById("learnQuickContents");
+  if (open) quickOpenedContents = fromQuick;
   t.setAttribute("aria-expanded", String(open));
+  if (q) q.setAttribute("aria-expanded", String(open));
   t.closest(".unit-side").classList.toggle("contents-open", open);
-  if (focus && window.matchMedia("(max-width: 899px)").matches) (open ? document.getElementById("closeContents") : t).focus();
+  if (window.matchMedia("(max-width: 899px)").matches) {
+    if (open && focus) document.getElementById("closeContents").focus();
+    else if (!open && (focus || quickOpenedContents)) {
+      const trigger = quickOpenedContents && q && !q.closest("[hidden]") ? q : t;
+      trigger.focus({ preventScroll: true });
+    }
+  }
+  if (!open) quickOpenedContents = false;
 }
 document.addEventListener("keydown", e => {
   const t = document.getElementById("contentsToggle");
@@ -297,7 +308,40 @@ function markBook() {
   document.querySelectorAll("#tabs .bp-ex").forEach(r => r.classList.toggle("on", !!r.querySelector(".bp-chip.on, .bp-item.on")));
   renderBookBar();
 }
+// Learn cards can automatically scroll to make a large teaching picture visible.
+// Keep the same book navigation available in the existing header, only in Learn.
+function renderLearnQuickNav() {
+  const top = document.querySelector(".topbar");
+  if (!top) return;
+  let nav = document.getElementById("learnQuickNav");
+  if (!nav) {
+    nav = document.createElement("nav");
+    nav.id = "learnQuickNav"; nav.className = "learn-quick-nav no-print";
+    nav.setAttribute("aria-label", "Book navigation / หน้าบทเรียน");
+    nav.innerHTML = '<button type="button" id="learnQuickBack"><span aria-hidden="true">←</span></button><button type="button" id="learnQuickContents" aria-controls="contentsDrawer" aria-expanded="false"><span aria-hidden="true">☰</span></button><button type="button" id="learnQuickNext"><span aria-hidden="true">→</span></button>';
+    top.insertBefore(nav, document.getElementById("studentBar"));
+    nav.querySelector("#learnQuickBack").onclick = () => jumpBook(-1);
+    nav.querySelector("#learnQuickNext").onclick = () => jumpBook(1);
+    nav.querySelector("#learnQuickContents").onclick = () => {
+      const open = document.getElementById("contentsToggle").getAttribute("aria-expanded") === "true";
+      setContentsOpen(!open, true, true);
+    };
+  }
+  nav.hidden = !!mode || act !== "learn";
+  // On Learn only. Preserve original book order, disabled boundaries and existing scores.
+  if (nav.hidden) return;
+  const labels = [
+    ["learnQuickBack", "Previous in book / หน้าก่อน", !bookNeighbor(-1)],
+    ["learnQuickContents", "Contents / สารบัญ", false],
+    ["learnQuickNext", "Next in book / หน้าถัดไป", !bookNeighbor(1)]
+  ];
+  for (const [id, label, disabled] of labels) {
+    const b = document.getElementById(id); b.setAttribute("aria-label", label); b.title = label; b.disabled = disabled;
+  }
+  document.getElementById("learnQuickContents").setAttribute("aria-expanded", document.getElementById("contentsToggle").getAttribute("aria-expanded") || "false");
+}
 function renderBookBar() {
+  renderLearnQuickNav();
   let bar = document.getElementById("bookBar");
   if (!bar) { bar = document.createElement("div"); bar.id = "bookBar"; bar.className = "no-print"; view().parentNode.insertBefore(bar, view()); }
   const sec = DATA && DATA.sections[secIdx];
