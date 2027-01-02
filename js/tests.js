@@ -160,7 +160,7 @@ async function Practice() {
       choices: () => { q.chose = true; ask(); }
     });
     document.getElementById("pBack").onclick = () => { i--; ask(); };
-    onJump(j => { i = j; ask(); });
+    onJump(j => { i = j; lastPictureIndex = -1; ask(); });
     if (picks[i] !== undefined && !q.again) choose(picks[i], true);   // already answered: show it again; "Try it again" lets them answer once more (first answer still counts)
     if (q.fig && i !== lastPictureIndex) UnitPictures.queueReveal(true);
     lastPictureIndex = i;
@@ -532,7 +532,7 @@ async function UnitTest() {
       };
       tin.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); if (i < n - 1) { i++; draw(); } } };
     }
-    view().querySelectorAll(".navgrid button").forEach(b => b.onclick = () => { i = +b.dataset.k; draw(); });
+    view().querySelectorAll(".navgrid button").forEach(b => b.onclick = () => { i = +b.dataset.k; lastPictureIndex = -1; draw(); });
     const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
     on("tPrev", () => { i--; draw(); });
     on("tNext", () => { i++; draw(); });
