@@ -414,7 +414,15 @@ async function UnitTest() {
   // One test (25 Dec 2026, Lawrence: "no need of test A and test B"): the pool is every question of the unit
   // (the test bank, the lesson quiz questions and every book question), and each try draws a new set.
   const seenTxt = new Set(), pool = [];
-  bank.concat(bankB, book).forEach(q => { const k = plain(q.en || q.q).toLowerCase(); if (!seenTxt.has(k + "|" + q.a0)) { seenTxt.add(k + "|" + q.a0); pool.push(q); } });
+  bank.concat(bankB, book).forEach(q => {
+    const k = plain(q.en || q.q).toLowerCase();
+    // These source questions deliberately use the identical wording and answer
+    // for different solid shapes (e.g. triangular and square pyramids).
+    // Retain distinct original figure-bearing questions, not duplicated copies.
+    const visual = q.fig && k.trim() === "which solid is this?" ? "|" + JSON.stringify(q.fig) : "";
+    const key = k + "|" + q.a0 + visual;
+    if (!seenTxt.has(key)) { seenTxt.add(key); pool.push(q); }
+  });
   let begin = null;
   const n = Math.min(TEST_N, pool.length);
   const bestKey = () => `testBest_${UNIT_ID}`;
