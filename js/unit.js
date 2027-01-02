@@ -480,6 +480,24 @@ function keepStepPictureVisible(reveal = false) {
   };
   align();
   requestAnimationFrame(align);
+  // These long bilingual source diagrams can settle after the first alignment
+  // on a short laptop. Realign once after layout, only if the reader has not
+  // touched or navigated the page. Keep all diagram labels at their normal size.
+  const stepNumber = Number(view().querySelector(".stepidx button.on")?.dataset.k);
+  const needsLateAlignment = !reveal && act === "guided" && innerWidth >= 600 && innerHeight <= 820 &&
+    ((UNIT_ID === "13" && secIdx === 1 && cardIdx === 4) ||
+     (UNIT_ID === "14" && secIdx === 0 && [0,1,2].includes(cardIdx) && stepNumber >= 1));
+  if (needsLateAlignment) {
+    let readerMoved = false;
+    const signal = () => { readerMoved = true; };
+    const events = ["wheel", "touchstart", "pointerdown", "keydown"];
+    events.forEach(name => window.addEventListener(name, signal, {passive:true, once:true}));
+    setTimeout(() => requestAnimationFrame(() => {
+      events.forEach(name => window.removeEventListener(name, signal));
+      if (!readerMoved && picture.isConnected && view().querySelector(".step-fig") === pictureBox)
+        align();
+    }), 160);
+  }
 }
 // Once the pupil asks for an answer, bring that existing gated answer into view.
 // Preserve the normal step/picture alignment when hiding the answer.
