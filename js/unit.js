@@ -733,6 +733,17 @@ function Guided(sec) {
     // the summary slide keeps its ticks, crosses and folders hidden until "Show the answer"
     const hideSummary = q.stepNoFocus && q.stepNoFocus[shown - 1] && !ans;
     if (hideSummary) figs[shown - 1] = q.fig;
+    // Mike's Figure 10 already contains the exact 37 tiles. Complete only its
+    // final caption after the existing answer button is explicitly activated.
+    if (ans && sec.id === "13-ch" && String(q.page) === "225"
+        && shown === q.steps.length) {
+      const f = figs[shown - 1];
+      if (f?.items?.filter(it => it.t === "poly").length === 37) figs[shown - 1] = Object.assign({}, f, {
+        items: f.items.map(it => it.t === "box" && it.lines?.[0] === "1 + (9 × 4) = ? tiles"
+          && it.lines[1] === "คำตอบ ? แผ่น"
+          ? Object.assign({}, it, { lines: ["1 + (9 × 4) = 37 tiles", "คำตอบ 37 แผ่น"] }) : it)
+      });
+    }
     const NETS3D = (Object.values(EXTRA).find(v => v && v.nets) || {}).nets, foldKey = q.stepNets && shown > 0 && NETS3D && !hideSummary ? q.stepNets[shown - 1] : null;
     const companion = guidedModelSpec(sec,q,shown,ans,foldKey);
     const texts = q.steps.map((s, k) => (k === q.steps.length - 1 && !ans && !drawn ? maskLast(s) : s));
