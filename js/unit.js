@@ -484,9 +484,11 @@ function keepStepPictureVisible(reveal = false) {
   // on a short laptop. Realign once after layout, only if the reader has not
   // touched or navigated the page. Keep all diagram labels at their normal size.
   const stepNumber = Number(view().querySelector(".stepidx button.on")?.dataset.k);
-  const needsLateAlignment = !reveal && act === "guided" && innerWidth >= 600 && innerHeight <= 820 &&
-    ((UNIT_ID === "13" && secIdx === 1 && cardIdx === 4) ||
-     (UNIT_ID === "14" && secIdx === 0 && [0,1,2].includes(cardIdx) && stepNumber >= 1));
+  const needsLateAlignment = !reveal && act === "guided" && innerHeight <= 820 &&
+    ((innerWidth >= 600 && ((UNIT_ID === "13" && secIdx === 1 && cardIdx === 4) ||
+      (UNIT_ID === "14" && secIdx === 0 && [0,1,2].includes(cardIdx) && stepNumber >= 1))) ||
+     (innerWidth < 600 && UNIT_ID === "review" && ((secIdx === 0 && cardIdx === 16) ||
+      (secIdx === 1 && cardIdx === 6)) && stepNumber >= 2));
   if (needsLateAlignment) {
     let readerMoved = false;
     const signal = () => { readerMoved = true; };
