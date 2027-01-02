@@ -255,7 +255,24 @@ function maskStep(html, a0) {
     const tail = part.slice(k).replace(re, (m, pre) => (pre || "") + '<b class="mask">?</b>');
     return part.slice(0, k) + tail;
   };
-  return html.split('<span class="th" lang="th">').map(p => later(hide(p))).join('<span class="th" lang="th">');
+  // The scored answer may be a Thai tool or shape name rather than a number.
+  // Hide only the exact translated target in the Thai part, not other givens.
+  const thaiResult = {
+    "ruler":"ไม้บรรทัด", "compass":"วงเวียน", "protractor":"ไม้โปรแทรกเตอร์", "set square":"ไม้ฉาก",
+    "diameter":"เส้นผ่านศูนย์กลาง", "radius":"รัศมี", "center":"จุดศูนย์กลาง", "centre":"จุดศูนย์กลาง",
+    "equilateral":"ด้านเท่า", "circumference":"เส้นรอบวง", "chord":"คอร์ด",
+    "cylinder":"ทรงกระบอก", "sphere":"ทรงกลม", "prism":"ปริซึม", "cone":"กรวย",
+    "pyramid":"พีระมิด", "triangular pyramid":"พีระมิดฐานสามเหลี่ยม"
+  }[String(a0).trim().toLowerCase()];
+  const parts = html.split('<span class="th" lang="th">');
+  return parts.map((p, i) => {
+    let result = later(hide(p));
+    if (i && thaiResult) {
+      const mask = '<b class="mask">?</b>';
+      result = result.split('<b>' + thaiResult + '</b>').join(mask).split(thaiResult).join(mask);
+    }
+    return result;
+  }).join('<span class="th" lang="th">');
 }
 // "62 cm" → "6_ cm", "8 cm" → "_ cm": how many digits, without giving a one-digit answer away
 const pt = n => String(Math.round((n || 0) * 10) / 10);
@@ -337,6 +354,28 @@ function BookSteps(book, onPoints, onExit) {
     on("bsBack", onExit);
     on("bsEnd", onExit);
     onJump(j => open(j));
+    // Keep this book-step picture in view after navigation, without scrolling
+    // over a reader who has touched or moved the page. No marking/points logic.
+    const current = view().querySelector(".q-body .step.new.slide");
+    const picture = current && view().querySelector(".q-body svg.diagram, .q-body img[data-unit-picture]");
+    if (picture) {
+      let readerMoved = false;
+      const signal = () => { readerMoved = true; };
+      const events = ["wheel", "touchstart", "pointerdown", "keydown"];
+      events.forEach(name => window.addEventListener(name, signal, {passive:true, once:true}));
+      const align = () => {
+        if (readerMoved || !picture.isConnected) return;
+        const top = Math.max(document.querySelector(".topbar")?.getBoundingClientRect().bottom || 0,
+          document.querySelector(".bookbar")?.getBoundingClientRect().bottom || 0) + 10;
+        const bottom = innerHeight - 12, r = picture.getBoundingClientRect(), a = current.getBoundingClientRect();
+        const start = r.bottom - a.top <= bottom - top ? Math.min(a.top,r.top) : r.top;
+        let shift = r.bottom > bottom ? r.bottom - bottom : start < top ? start - top : 0;
+        if (start - shift < top) shift = start - top;
+        if (Math.abs(shift) > 1) window.scrollBy({top:shift,behavior:"auto"});
+      };
+      requestAnimationFrame(align);
+      setTimeout(() => { events.forEach(name => window.removeEventListener(name, signal)); requestAnimationFrame(align); }, 180);
+    }
     if (!inf || answered) return;
     const right = (p, how) => { award(p); fb = `<div class="fb-box good">✅ <b>${U("Correct!", "ถูกต้อง!")}</b> ${how ? `<span class="small">${how}</span>` : ""} ⭐ +${pt(p)}</div>`; draw(); };
     const reveal = text => { award(0); fb = `<div class="fb-box bad">${text ? `${U("You wrote:", "เธอตอบ:")} <b>${esc(text)}</b> ❌<br>` : ""}${U("The answer is", "คำตอบคือ")} <b><u>${inf.a0}</u></b>. ${U("Read the step again, then carry on.", "อ่านขั้นนี้อีกครั้ง แล้วทำต่อ")}</div>`; draw(); };
